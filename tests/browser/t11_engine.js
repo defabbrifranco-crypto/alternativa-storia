@@ -119,7 +119,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   await defer('__dt'); await queueText('__dt');
   await say('Primo messaggio');
   let d = await talk();
-  check('talk: message sent, spinner on, send button off', d.hist === 1 && !d.spinnerHidden && d.sendOff && d.dom === 1, d);
+  check('talk: message sent, spinner on, send button off', d.hist === 0 && !d.spinnerHidden && d.sendOff && d.dom === 1, d);
   await endTalk();
   d = await talk();
   check('closing the talk clears it and frees the send button', d.target === '' && d.hist === 0 && d.dom === 0 && d.spinnerHidden && !d.sendOff && d.chatHidden && d.input === '', d);
@@ -144,7 +144,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   await say('Altro messaggio');
   await page.waitForFunction(() => document.getElementById('diploLog').textContent.includes('Nessuna risposta al momento') && document.getElementById('diploThinking').classList.contains('hidden'));
   d = await talk();
-  check('a failed answer: history keeps alternating (message withdrawn), button back', d.hist === 2 && d.bub === 3 && !d.sendOff, d);
+  check('a failed answer: history keeps alternating (message withdrawn), button back', d.hist === 2 && d.bub === 2 && !d.sendOff, d);
 
   // ------------------------------------------------------------------ the interface is restored whatever happens
   console.log('— the turn restores the interface');

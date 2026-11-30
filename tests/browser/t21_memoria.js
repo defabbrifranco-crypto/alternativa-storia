@@ -410,8 +410,8 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await chiudiColloquio(); await apriColloquio('IL  CANCELLIERE   TEDESCO');
   await queueText('Ancora lei'); await scrivi('Un\'altra cosa');
   const HC2 = await storia();
-  check('riaprendo il colloquio con lo stesso nome scritto in altro modo (maiuscole, spazi) si ritrova lo stesso quaderno: il primo messaggio porta la voce di prima; i quaderni con parole sono ancora uno solo',
-    HC2[0].content.includes(` Ciò che ricordi (dal più vecchio al più recente): [${GEN}, colloquio] Colloquio: il giocatore dice «Buongiorno, Cancelliere»; risposta: «Guten Tag». Rispondi sempre in character`)
+  check('riaprendo il colloquio con lo stesso nome scritto in altro modo (maiuscole, spazi) si ritrova lo stesso quaderno: la nazione rilegge le battute già scambiate; il quaderno resta uno solo',
+    HC2.length === 4 && HC2[0].content.endsWith('Buongiorno, Cancelliere') && HC2[1].content === 'Guten Tag'
     && (await chiavi()).filter(k => k[0] === '~').length === 1 && (await memory())['~il cancelliere tedesco'].e.length === 2, HC2[0].content.slice(-300));
   // il quaderno del giocatore non c'è: parlare con la propria nazione non scrive nulla
   const prima = (await chiavi()).join();
@@ -452,8 +452,8 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await chiudiColloquio(); await apriColloquio('PERSIA');
   await queueText('Ancora voi'); await scrivi('Un\'altra cosa');
   const HL = await storia();
-  check('riaprendo con «PERSIA» si ritrova lo stesso quaderno: il primo messaggio porta la voce di prima; il quaderno resta uno solo',
-    HL[0].content.includes(' Ciò che ricordi (dal più vecchio al più recente): [400 d.C., colloquio] Colloquio: il giocatore dice «Pace?»; risposta: «Salve, console». Rispondi sempre in character') && (await chiavi()).join() === '~persia', HL[0].content.slice(-300));
+  check('riaprendo con «PERSIA» si ritrova lo stesso quaderno: la cronologia riprende dalle stesse battute e il quaderno resta uno solo',
+    HL.length === 4 && HL[0].content.endsWith('Pace?') && HL[1].content === 'Salve, console' && (await chiavi()).join() === '~persia', HL[0].content.slice(-300));
   await chiudiColloquio();
 
   // =============================================================== 8. il Consigliere: legge il quaderno, gli ordini già eseguiti e i suoi ultimi consigli

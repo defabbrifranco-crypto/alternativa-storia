@@ -4,6 +4,12 @@ Qui sono annotate le modifiche rilevanti del progetto, dalla più recente alla p
 
 Le date sono quelle di consegna dei pacchetti di modifiche. Prima della versione 23 il progetto non aveva un registro: le versioni fino alla 22 non sono documentate in questo repository (`archive/` conserva una versione precedente; `src/storia-alternativa-prototipo-map-overlay.html` è il file di partenza della mappa a sovrapposizione). Il numero 0.23.0 è stato assegnato a posteriori: allora non c'era ancora `package.json`.
 
+## [0.37.0] - 2026-11-30
+
+- Ogni interlocutore conserva la sua conversazione. In Diplomazia puoi riprenderla dall’elenco, scrivendo lo stesso nome o usando «Rispondi» nella posta. Il salvataggio comprende anche i colloqui chiusi.
+- Per una proposta ricevuta, il mittente comunica l’esito insieme alla battuta. La posta e il colloquio mostrano subito la decisione. «Accetta» e «Rifiuta» hanno la precedenza e «Avanza» applica l’effetto una volta.
+- I salvataggi precedenti recuperano la conversazione che contengono e le scelte manuali già fatte.
+
 ## [0.36.0] - 2026-11-28
 
 La **memoria delle nazioni**: ogni nazione ha un **quaderno** di poche voci brevi (messaggi, contatti, colloqui, mosse e note del motore), con la data e l'origine, che leggono il motore a ogni «Avanza», la nazione con cui si parla nella scheda Diplomazia e il Consigliere, e che si salva con la partita. Prima il motore non ricordava i turni precedenti e ogni colloquio cominciava da capo. Il quaderno lo scrive in parte la pagina (ciò che sa) e in parte il motore (le note), quindi è **finzione generata, non storia**. È la risposta alla richiesta dell'autore del 22 novembre («le chat non hanno memoria, e così le nazioni»), con la scelta «nazioni, chat e Consigliere». Questa versione parte dalla 35, già unita (pull request n. 21). Non chiude nessuna issue.
