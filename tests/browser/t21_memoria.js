@@ -54,6 +54,14 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   const scrivi = async testo => { await page.fill('#diploInput', testo); await page.click('#diploSendBtn'); await page.waitForFunction(() => document.getElementById('diploThinking').classList.contains('hidden') && !window.__t.getDiploBusy()); };
   const storia = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().diplo.history)));
   const chiudiColloquio = () => ev(() => document.getElementById('diploResetBtn').click());
+  // «Elimina» dall'elenco dei colloqui precedenti (due pressioni): il colloquio sparisce, il quaderno della nazione resta
+  const eliminaColloquio = nome => ev(nome => {
+    const li = [...document.querySelectorAll('#diploThreads .thread-item')].find(x => x.querySelector('.thread-name').textContent === nome);
+    const b = li && li.querySelector('button[data-act="delete"]');
+    if (!b) return false;
+    b.click(); b.click();
+    return !document.querySelector('#diploThreads .thread-item[data-key="' + li.dataset.key + '"]');
+  }, nome);
   const testoDi = sel => ev(sel => { const e = document.querySelector(sel); return e ? e.innerText.replace(/\s+/g, ' ').trim() : null; }, sel);
   const promptAt = i => ev(i => { const p = window.__prompts[i]; return Array.isArray(p) ? String(p[0].content) : String(p); }, i);
   const clicca = (id, act) => page.click(`#msgList button[data-id="${id}"][data-act="${act}"]`);
@@ -410,9 +418,18 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await chiudiColloquio(); await apriColloquio('IL  CANCELLIERE   TEDESCO');
   await queueText('Ancora lei'); await scrivi('Un\'altra cosa');
   const HC2 = await storia();
-  check('riaprendo il colloquio con lo stesso nome scritto in altro modo (maiuscole, spazi) si ritrova lo stesso quaderno: il primo messaggio porta la voce di prima; i quaderni con parole sono ancora uno solo',
-    HC2[0].content.includes(` Ciò che ricordi (dal più vecchio al più recente): [${GEN}, colloquio] Colloquio: il giocatore dice «Buongiorno, Cancelliere»; risposta: «Guten Tag». Rispondi sempre in character`)
-    && (await chiavi()).filter(k => k[0] === '~').length === 1 && (await memory())['~il cancelliere tedesco'].e.length === 2, HC2[0].content.slice(-300));
+  check('riaprendo il colloquio con lo stesso nome scritto in altro modo (maiuscole, spazi) il colloquio di prima riprende (la storia ha quattro messaggi: i due di prima, che non portano nessun quaderno, e i due nuovi) e lo scambio entra nello stesso quaderno: i quaderni con parole sono ancora uno solo, con due voci',
+    HC2.length === 4 && !HC2[0].content.includes('Ciò che ricordi') && HC2[2].content === 'Un\'altra cosa' && HC2[3].content === 'Ancora lei'
+    && (await chiavi()).filter(k => k[0] === '~').length === 1 && (await memory())['~il cancelliere tedesco'].e.length === 2, HC2.map(x => x.content.slice(-60)));
+  // tolto dall'elenco il colloquio di prima, il quaderno resta: un colloquio nuovo con lo stesso nome (scritto in un altro modo ancora) comincia con le voci di prima davanti
+  await chiudiColloquio();
+  check('«Elimina» toglie dall\'elenco il colloquio con «il Cancelliere tedesco» e non tocca il suo quaderno (due voci)', (await eliminaColloquio('il Cancelliere tedesco')) === true && (await memory())['~il cancelliere tedesco'].e.length === 2, await memory());
+  await apriColloquio('Il cancelliere TEDESCO');
+  await queueText('Di nuovo'); await scrivi('Ricominciamo');
+  const HC3 = await storia();
+  check('un colloquio nuovo con lo stesso nome è di nuovo un primo messaggio: porta le due voci di prima, dalla più vecchia; i quaderni con parole sono ancora uno solo, con tre voci',
+    HC3.length === 2 && HC3[0].content.includes(` Ciò che ricordi (dal più vecchio al più recente): [${GEN}, colloquio] Colloquio: il giocatore dice «Buongiorno, Cancelliere»; risposta: «Guten Tag»; [${GEN}, colloquio] Colloquio: il giocatore dice «Un\'altra cosa»; risposta: «Ancora lei». Rispondi sempre in character`)
+    && (await chiavi()).filter(k => k[0] === '~').length === 1 && (await memory())['~il cancelliere tedesco'].e.length === 3, HC3[0] && HC3[0].content.slice(-400));
   // il quaderno del giocatore non c'è: parlare con la propria nazione non scrive nulla
   const prima = (await chiavi()).join();
   await chiudiColloquio(); await apriColloquio('Italia');
@@ -452,8 +469,13 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await chiudiColloquio(); await apriColloquio('PERSIA');
   await queueText('Ancora voi'); await scrivi('Un\'altra cosa');
   const HL = await storia();
-  check('riaprendo con «PERSIA» si ritrova lo stesso quaderno: il primo messaggio porta la voce di prima; il quaderno resta uno solo',
-    HL[0].content.includes(' Ciò che ricordi (dal più vecchio al più recente): [400 d.C., colloquio] Colloquio: il giocatore dice «Pace?»; risposta: «Salve, console». Rispondi sempre in character') && (await chiavi()).join() === '~persia', HL[0].content.slice(-300));
+  check('riaprendo con «PERSIA» il colloquio di prima riprende (quattro messaggi) e lo scambio entra nello stesso quaderno: resta uno solo, con due voci',
+    HL.length === 4 && HL[2].content === 'Un\'altra cosa' && (await chiavi()).join() === '~persia' && (await memory())['~persia'].e.length === 2, HL.map(x => x.content.slice(-60)));
+  await chiudiColloquio(); await eliminaColloquio('Persia'); await apriColloquio('PERSIA');
+  await queueText('Di nuovo'); await scrivi('Ricominciamo');
+  const HLN = await storia();
+  check('tolto il colloquio dall\'elenco, uno nuovo con «PERSIA» comincia con le voci del quaderno di prima davanti; il quaderno resta uno solo',
+    HLN.length === 2 && HLN[0].content.includes(' Ciò che ricordi (dal più vecchio al più recente): [400 d.C., colloquio] Colloquio: il giocatore dice «Pace?»; risposta: «Salve, console»; [400 d.C., colloquio] Colloquio: il giocatore dice «Un\'altra cosa»; risposta: «Ancora voi». Rispondi sempre in character') && (await chiavi()).join() === '~persia', HLN[0] && HLN[0].content.slice(-400));
   await chiudiColloquio();
 
   // =============================================================== 8. il Consigliere: legge il quaderno, gli ordini già eseguiti e i suoi ultimi consigli

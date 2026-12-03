@@ -54,6 +54,9 @@ function instrument(html) {
     ORDER_MEM_LEN, MAX_ADVICE_KEPT, ADVICE_MEM_LEN, MEM_TAGS, MSG_PLAYER_DID, clip, memLine, memKeyOf, memAdd, memName, memBooks, rememberMessages, rememberContacts,
     rememberMoves, rememberTalk, rememberOrders, rememberAdvice, applyMemoryNotes, memoryLines, memPick, memoryBook, memoryOrders, memoryRules, memorySchema, memoryForChat,
     chatRefresh, memoryForAdvisor, memoryForSave, cleanMemorySave, cleanNotesSave, renderMemory, renderDiploMem, prepareDiploSetup, otherMoveItems });
+  if (typeof splitOutcome !== 'undefined') Object.assign(window.__t, { MAX_THREADS, THREAD_LAST, MAX_BUBBLES, THREAD_MSG_LEN, THREAD_FIRST_LEN, THREAD_INTRO_LEN, TALK_OPEN,
+    splitOutcome, talkOutcomeOf, settleTalk, talkNote, messageIntro, threadKey, linkedMessage, settledHistory, capHistory, cleanBubbles, stashTalk, takeTalk, renderThreads,
+    resumeThread, deleteThread, renderDiploOutcome, refreshDiploStart, threadsForSave, cleanTalkSave, cleanThreadsSave });
 })();`;
   return html.replace(tail, hook);
 }

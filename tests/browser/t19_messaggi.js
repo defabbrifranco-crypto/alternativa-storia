@@ -38,7 +38,7 @@ const PAROLE_PESO = ['Minore', 'Medio', 'Rilevante', 'Alto', 'Cruciale'];
 const effetto = (tipo, scelta, peso) => TAVOLA[tipo][scelta] * peso;
 const minuscolo = tipo => NOME_TIPO[tipo].toLowerCase();
 const PL = 'ITA';
-const stakes = (da, tipo, peso) => { const v = base(PL, da); return `Relazioni con ${NOME[da]} ora ${segno(v)} (${banda(v)}). Se accetti ${segno(effetto(tipo, 'accetta', peso))}, se rifiuti ${segno(effetto(tipo, 'rifiuta', peso))}, se non rispondi ${segno(effetto(tipo, 'ignora', peso))}; con un colloquio nessun effetto automatico.`; };
+const stakes = (da, tipo, peso) => { const v = base(PL, da); return `Relazioni con ${NOME[da]} ora ${segno(v)} (${banda(v)}). Se accetti ${segno(effetto(tipo, 'accetta', peso))}, se rifiuti ${segno(effetto(tipo, 'rifiuta', peso))}, se non rispondi ${segno(effetto(tipo, 'ignora', peso))}; una trattativa ancora aperta vale 0.`; };
 const etichetta = (act, da, tipo, peso) => { const quale = `messaggio di ${NOME[da]} (${minuscolo(tipo)}, peso ${peso})`;
   return act === 'accept' ? `Accetta il ${quale}` : act === 'refuse' ? `Rifiuta il ${quale}` : `Rispondi al ${quale} con un colloquio nella scheda Diplomazia`; };
 const STATUS = { nuovo: 'Senza risposta: se fai avanzare il tempo conta come ignorato.', accettato: 'Accettato: avrà effetto quando fai avanzare il tempo.',
@@ -292,7 +292,7 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   check('la posta ora ha solo il messaggio nuovo (m4, numerazione che continua), senza risposta; i tre di prima sono chiusi', JSON.stringify(await inbox()) === JSON.stringify([{ id: 'm4', from: 'GBR', type: 'richiesta', weight: 3, text: 'Chiediamo aiuto.', decision: '', talk: false }]));
   p = await pannello();
   check('il pannello mostra il nuovo messaggio con il suo peso e i suoi effetti (+9, −9, −6: richiesta di peso 3 con Regno Unito a +33)', p.title === 'Messaggi in arrivo (1)' && p.items.length === 1 && p.items[0].from === 'Regno Unito' && p.items[0].weight === 'Peso 3 su 5 · Rilevante'
-    && p.items[0].stakes === 'Relazioni con Regno Unito ora +33 (Amichevoli). Se accetti +9, se rifiuti −9, se non rispondi −6; con un colloquio nessun effetto automatico.' && p.warn === 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.', p.items[0]);
+    && p.items[0].stakes === 'Relazioni con Regno Unito ora +33 (Amichevoli). Se accetti +9, se rifiuti −9, se non rispondi −6; una trattativa ancora aperta vale 0.' && p.warn === 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.', p.items[0]);
   check('chi ascolta sente «Nuovo messaggio da un\'altra nazione.»', (await annuncio()) === 'Nuovo messaggio da un\'altra nazione.', await annuncio());
   const pr2 = String(await ev(n => window.__prompts[n], nBefore));
   const intest = 'Messaggi che il giocatore aveva ricevuto e come ha risposto (il gioco applica da solo l\'effetto sulle relazioni: non ripeterlo in "relazioni"; racconta invece le conseguenze di ciò che ha accettato, rifiutato o lasciato cadere, anche con statistiche e territori se valgono):';
@@ -341,9 +341,12 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   await queueText('Ci vediamo a Ginevra in primavera.');
   await scrivi('Accogliamo volentieri la vostra richiesta di incontro.');
   const primo = await ev(() => { const h = window.__prompts[window.__prompts.length - 1]; return Array.isArray(h) ? h.map(x => [x.role, String(x.content)]) : null; });
-  check('al primo messaggio la AI riceve il contesto (con la presentazione del messaggio e il suo peso) e la frase del giocatore; la sua replica si aggiunge alla stessa conversazione', primo && primo.length === 2 && primo[0][0] === 'user' && primo[1][0] === 'assistant' && primo[1][1] === 'Ci vediamo a Ginevra in primavera.' && primo[0][1].includes('Sei Regno Unito, una figura di potere straniera')
+  check('al primo messaggio la AI riceve il contesto (con la presentazione del messaggio e il suo peso) e la frase del giocatore, e davanti a tutto la nota del gioco con le tre righe d\'esito', primo && primo.length === 1 && primo[0][0] === 'user' && primo[0][1].startsWith('[Nota del gioco, non citarla: la tua lettera al giocatore («Vorremmo incontrarvi.») è ancora da regolare.')
+    && primo[0][1].includes('ESITO: ACCETTATO se il giocatore ha accettato') && primo[0][1].includes('ESITO: RIFIUTATO se lo ha rifiutato') && primo[0][1].includes('ESITO: IN TRATTATIVA se resta qualcosa da concordare') && primo[0][1].includes('Sei Regno Unito, una figura di potere straniera')
     && primo[0][1].includes('Poco fa hai scritto tu al giocatore questo messaggio (richiesta di colloquio, peso 2 su 5): «Vorremmo incontrarvi.». Ora il giocatore ti risponde. Rispondi sempre in character')
-    && primo[0][1].endsWith('Accogliamo volentieri la vostra richiesta di incontro.'), primo && primo[0][1].slice(0, 600));
+    && primo[0][1].endsWith('Accogliamo volentieri la vostra richiesta di incontro.'), primo && primo[0][1].slice(0, 900));
+  const stor = await ev(() => JSON.parse(JSON.stringify(window.__t.getState().diplo.history)));
+  check('la nota non resta nella storia: il primo messaggio salvato è il contesto e la frase, la replica si aggiunge', stor.length === 2 && stor[0].role === 'user' && !stor[0].content.includes('Nota del gioco') && !stor[0].content.includes('ESITO') && stor[0].content.startsWith('Sei Regno Unito') && stor[1].content === 'Ci vediamo a Ginevra in primavera.', stor);
   check('la conversazione ha ora tre battute: il messaggio, la risposta del giocatore, la replica', JSON.stringify(await bolle()) === JSON.stringify(['Vorremmo incontrarvi.', 'Accogliamo volentieri la vostra richiesta di incontro.', 'Ci vediamo a Ginevra in primavera.']), await bolle());
   check('il colloquio è annotato per il motore (a chi, che cosa hai detto, che cosa ha risposto) e il messaggio è «in trattativa»', JSON.stringify(await talks()) === JSON.stringify([{ to: 'Regno Unito', you: 'Accogliamo volentieri la vostra richiesta di incontro.', they: 'Ci vediamo a Ginevra in primavera.' }])
     && (await inbox())[2].talk === true && (await inbox())[2].decision === '', [await talks(), (await inbox())[2]]);
@@ -365,7 +368,7 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
     (await relOf(PL, 'GBR')) === 35 && (await relOf(PL, 'FRA')) === 51 && (await relOf(PL, 'URSS')) === -85 && (await logLines('m'))[1].includes('Messaggio di Regno Unito (richiesta di colloquio, peso 2): in trattativa (colloquio)')
     && !(await logLines('r'))[0].some(x => /Regno Unito/.test(x)), await logLines('m'));
   check('dopo il turno i colloqui letti dal motore sono cancellati: non tornano né nel turno dopo né nel salvataggio', (await talks()).length === 0 && !('talks' in (await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())).game))));
-  check('la conversazione aperta resta (le battute si possono ancora leggere) ma non è più legata a un messaggio chiuso: al salvataggio e al caricamento il legame cade', (await ev(() => window.__t.getState().diplo.msgId)) === 'm3' && (await bolle()).length === 3);
+  check('la conversazione aperta resta (le battute si possono ancora leggere) ma non è più legata a un messaggio chiuso: il legame cade già al cambio di turno', (await ev(() => window.__t.getState().diplo.msgId)) === '' && (await bolle()).length === 3);
 
   console.log('— un turno che fallisce non perde risposte né colloqui');
   await conMessaggi();
@@ -595,7 +598,7 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   const tavolaTesto = 'Richiesta di colloquio: accettare +2, rifiutare −1, ignorare −1; Proposta di accordo: accettare +4, rifiutare −2, ignorare −1; Richiesta: accettare +3, rifiutare −3, ignorare −2; Ultimatum: accettare 0, rifiutare −5, ignorare −5';
   check('«Come funzionano i messaggi» è un riquadro che si apre (details/summary): peso da 1 a 5, risposte che contano all\'«Avanza», senza risposta = ignorato, «Rispondi» = colloquio, la tavola dei valori, «regole del gioco, non dati storici»',
     p.howTag === 'DETAILS' && p.howOpen && p.howSummary === 'Come funzionano i messaggi' && p.note.includes('Ogni messaggio ha un peso da 1 a 5, scelto dal motore: più è alto, più pesa la tua risposta sulle relazioni con chi lo scrive.')
-    && p.note.includes('Le risposte contano quando fai avanzare il tempo. Un messaggio senza risposta conta come ignorato.') && p.note.includes('«Rispondi» apre un colloquio nella scheda Diplomazia: il motore lo legge e non c\'è un effetto automatico.')
+    && p.note.includes('Le risposte contano quando fai avanzare il tempo. Un messaggio senza risposta conta come ignorato.') && p.note.includes('«Rispondi» apre un colloquio nella scheda Diplomazia: se alla fine chi ti scrive accetta o rifiuta, il messaggio conta come accettato o rifiutato (lo puoi cambiare con i pulsanti); finché la trattativa è aperta non c\'è un effetto automatico e il motore legge il colloquio.')
     && p.note.includes('Per ogni punto di peso le relazioni cambiano così — ' + tavolaTesto + '. Sono regole del gioco, non dati storici.'), p.note);
   const misure = await ev(() => [...document.querySelectorAll('#msgList .msg-actions button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
   check('i pulsanti sono abbastanza grandi da toccare (almeno 24 × 24 pixel)', misure.length === 9 && misure.every(([w, h]) => w >= 24 && h >= 24), misure);
@@ -634,6 +637,76 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   await ev(() => { window.__t.resetGame(); });
   p = await pannello();
   check('senza partita il pannello e l\'avviso sono nascosti', p.hidden && p.warnHidden && p.items.length === 0);
+
+  console.log('— versione 37: trattativa con il Pakistan, esito detto dal mittente e cronologia per interlocutore');
+  const STATUS_COLLOQUIO = { accettato: 'Accettato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Rifiuta»; premendo di nuovo «Accetta» lo annulli.',
+    rifiutato: 'Rifiutato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Accetta»; premendo di nuovo «Rifiuta» lo annulli.' };
+  const proposta = 'Chiediamo un accordo commerciale entro tre mesi.';
+  await conMessaggi([MSG('PAK', 'accordo', 3, proposta), MSG('FRA', 'richiesta', 2, 'Attendiamo i documenti.')]);
+  const basePakistan = await relOf(PL, 'PAK');
+  const esito = () => page.textContent('#diploOutcome');
+  const esitoVisibile = () => ev(() => { const n = document.getElementById('diploOutcome'); return !n.classList.contains('hidden') && n.offsetParent !== null; });
+  const storia = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().diplo.history)));
+  await clicca('m1', 'reply');
+  check('«Rispondi» sulla proposta del Pakistan apre il colloquio con la proposta come prima battuta; la riga di stato non c\'è ancora', JSON.stringify(await bolle()) === JSON.stringify([proposta]) && !(await esitoVisibile()), await bolle());
+  await queueText('Ci riserviamo di verificare la scadenza.\nESITO: in trattativa');
+  await scrivi("Accettiamo, ma se l'accordo non esce in tre mesi decade.");
+  let m1 = (await inbox())[0];
+  check('una condizione ancora da concordare mantiene aperta la trattativa: la posta non cambia e la riga di stato lo dice', (await esito()).startsWith('In trattativa: puoi continuare il colloquio') && m1.decision === '' && !m1.auto && m1.talk === true && (await esitoVisibile()), [await esito(), m1]);
+  await queueText('Confermiamo la scadenza concordata.\n**ESITO:** accettato');
+  await scrivi('Sarà fatto.');
+  m1 = (await inbox())[0];
+  check('il mittente conferma in chat: la posta cambia subito («Accettato nel colloquio»), la riga di stato lo dice e le relazioni aspettano il turno', (await esito()).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.')
+    && m1.decision === 'accept' && m1.auto === true && (await pannello()).items[0].status === STATUS_COLLOQUIO.accettato && (await relOf(PL, 'PAK')) === basePakistan, [await esito(), m1]);
+  const trascrizione = await bolle(), storiaPak = await storia();
+  check('la riga d\'esito è tolta dalle battute e dalle annotazioni per il motore, e c\'è una nota del gioco in chat; la storia tiene le risposte come sono arrivate, senza la nota del gioco',
+    trascrizione.length === 6 && !trascrizione.join().includes('ESITO') && trascrizione[5].startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.') && !(await talks()).some(t => t.they.includes('ESITO'))
+    && storiaPak.length === 4 && storiaPak[1].content === 'Ci riserviamo di verificare la scadenza.\nESITO: in trattativa' && storiaPak[3].content === 'Confermiamo la scadenza concordata.\n**ESITO:** accettato' && !JSON.stringify(storiaPak).includes('Nota del gioco'), [trascrizione, storiaPak]);
+  await tabAzioni(); await clicca('m2', 'reply');
+  await queueText('Non invieremo i documenti.\nESITO: rifiutato'); await scrivi('Rifiutiamo.');
+  const documenti = await bolle();
+  check('un altro mittente ha la sua conversazione e il suo rifiuto: la nazione non vede quella col Pakistan', (await esito()).startsWith('Esito del colloquio: il messaggio di Francia è rifiutato.') && documenti.length === 4 && !(await lastPrompt()).includes('accordo commerciale') && (await inbox())[0].decision === 'accept' && (await inbox())[1].decision === 'refuse', [documenti, await inbox()]);
+  await page.click('#diploResetBtn');
+  check('«Cambia» mette da parte la conversazione con la Francia e quella col Pakistan: l\'elenco le mostra, la più recente per prima', JSON.stringify(await ev(() => [...document.querySelectorAll('#diploThreads .thread-name')].map(n => n.textContent))) === JSON.stringify(['Francia', 'Pakistan']));
+  const copia = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+  await ev(d => window.__t.applySave(d), copia);
+  await tabDiplo();
+  await page.click('#diploThreads button[data-act="resume"][aria-label="Riprendi il colloquio con Pakistan"]');
+  let ripresa = await bolle();
+  check('dall\'elenco dopo il caricamento ricompare l\'intero scambio col Pakistan e il suo esito, con una nota che dice che il colloquio è ripreso', JSON.stringify(ripresa.slice(0, 6)) === JSON.stringify(trascrizione) && ripresa.length === 7 && ripresa[6].startsWith('Colloquio ripreso') && (await esito()).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.'), [ripresa, await esito()]);
+  await tabAzioni(); await clicca('m2', 'reply'); await tabAzioni(); await clicca('m1', 'reply');
+  ripresa = await bolle();
+  check('«Rispondi» dopo aver cambiato mittente conserva le battute e non aggiunge di nuovo la proposta: compare una volta sola', JSON.stringify(ripresa.slice(0, 6)) === JSON.stringify(trascrizione) && ripresa.filter(b => b === proposta).length === 1 && ripresa.length === 7, ripresa);
+  await queueText('La data resta confermata.'); await scrivi('Confermate ancora?');
+  const riletta = await ev(() => window.__prompts.at(-1).map(m => m.content));
+  check('il Pakistan rilegge i due scambi precedenti, con le righe d\'esito come le aveva scritte; la nota del gioco sta solo davanti all\'ultima battuta; la Francia non c\'è', riletta.length === 5 && riletta[1] === 'Ci riserviamo di verificare la scadenza.\nESITO: in trattativa' && riletta[3] === 'Confermiamo la scadenza concordata.\n**ESITO:** accettato'
+    && !riletta.slice(0, 4).join().includes('Nota del gioco') && riletta[4].startsWith('[Nota del gioco, non citarla:') && riletta[4].endsWith('Confermate ancora?') && !riletta.join().includes('invieremo i documenti'), riletta.map(x => x.slice(0, 90)));
+  m1 = (await inbox())[0];
+  check('una battuta senza riga d\'esito non annulla la decisione: la riga di stato lo dice e l\'accordo resta', m1.decision === 'accept' && m1.auto === true && (await esito()).startsWith('Pakistan non ha ripetuto l\'esito nell\'ultima risposta: resta quello di prima. Esito del colloquio: il messaggio di Pakistan è accettato.'), [await esito(), m1]);
+  const primaDellaScelta = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+  await tabAzioni(); await clicca('m1', 'refuse'); await tabDiplo();
+  check('con «Rifiuta» nella posta la scelta è sua: la riga di stato lo dice', (await esito()) === 'Scelta tua: il messaggio di Pakistan è rifiutato. Avrà effetto quando fai avanzare il tempo.' && (await pannello()).items[0].status === STATUS.rifiutato, await esito());
+  await queueText('Siamo ancora disposti a firmare.\nESITO: accettato'); await scrivi('Cambiamo idea.');
+  m1 = (await inbox())[0];
+  check('un nuovo esito del colloquio non cambia una scelta fatta a mano: resta «rifiutato» e una nota in chat lo spiega', m1.decision === 'refuse' && !m1.auto && (await esito()).startsWith('Scelta tua:') && (await bolle()).at(-1) === 'Il colloquio si è concluso con «accettato», ma il messaggio di Pakistan resta come l\'hai deciso tu: rifiutato.', [m1, (await bolle()).at(-1)]);
+  const manuale = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+  await ev(d => window.__t.applySave(d), manuale);
+  check('il caricamento rispetta il rifiuto manuale', (await esito()).startsWith('Scelta tua: il messaggio di Pakistan è rifiutato.') && (await inbox())[0].decision === 'refuse' && !(await inbox())[0].auto);
+  await tabAzioni(); await advance();
+  check('con il rifiuto manuale una proposta di peso 3 vale −6 al turno', (await relOf(PL, 'PAK')) === basePakistan - 6, [await relOf(PL, 'PAK'), basePakistan]);
+  await ev(d => window.__t.applySave(d), primaDellaScelta);
+  await tabAzioni(); await turn({ messaggi: [MSG('PAK', 'richiesta', 1, 'E ora chiediamo un incontro separato.')] });
+  check('nel salvataggio con l\'accordo della chat il turno applica +12', (await relOf(PL, 'PAK')) === basePakistan + 12, [await relOf(PL, 'PAK'), basePakistan]);
+  check('chiusi i messaggi, il colloquio non è più legato a nessuno (né l\'aperto né quelli messi da parte), ma le battute si leggono ancora', (await ev(() => { const st = window.__t.getState(); return [st.diplo, ...Object.values(st.threads)].every(d => d.msgId === '' && d.intro === '' && d.news === ''); })) && (await bolle()).length >= 6);
+  await clicca('m3', 'reply');
+  const nuovoMessaggio = await bolle();
+  check('una nuova lettera dallo stesso Stato riprende la cronologia, con una nota e una proposta distinta, ancora senza risposta', nuovoMessaggio.at(-1) === 'E ora chiediamo un incontro separato.' && nuovoMessaggio.at(-2) === 'Nuovo messaggio di Pakistan: richiesta, peso 1 su 5.' && nuovoMessaggio.includes('Sarà fatto.') && !(await esitoVisibile()), nuovoMessaggio);
+  await queueText('Valuteremo la richiesta.\nESITO: in trattativa'); await scrivi('Ne parleremo.');
+  const ultima = await ev(() => window.__prompts.at(-1).map(m => m.content));
+  check('la nazione sa della nuova lettera con la battuta che segue, e la nota del gioco parla di quella lettera', ultima[ultima.length - 1].startsWith('[Nota del gioco, non citarla: la tua lettera al giocatore («E ora chiediamo un incontro separato.»)') && ultima[ultima.length - 1].includes('Poco fa hai scritto tu al giocatore un nuovo messaggio (richiesta, peso 1 su 5): «E ora chiediamo un incontro separato.». Ora il giocatore ti risponde. Ne parleremo.'), ultima[ultima.length - 1].slice(0, 700));
+  await tabAzioni(); await turn();
+  const righeAccordo = (await logLines('m')).flat().filter(l => l.startsWith('Messaggio di Pakistan (proposta di accordo, peso 3)'));
+  check('il turno seguente non applica una seconda volta il vecchio accordo: la cronaca lo dice una volta sola («accettato nel colloquio»)', righeAccordo.length === 1 && righeAccordo[0].endsWith(': accettato nel colloquio') && (await relOf(PL, 'PAK')) <= basePakistan + 12, righeAccordo);
 
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
