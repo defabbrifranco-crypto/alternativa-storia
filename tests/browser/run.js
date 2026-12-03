@@ -26,6 +26,7 @@ const SUITES = [
   ['t19_messaggi.js', 'Messaggi in arrivo dalle altre nazioni: peso, risposte (accetta, rifiuta, colloquio, ignora), effetto sulle relazioni, colloqui, salvataggio, guasti messi apposta'],
   ['t20_contatti.js', 'Contatti fra altre nazioni: tipo, esito e peso, effetto sulle relazioni, ordine degli effetti nel turno, cronaca, salvataggio, richiesta al motore, guasti messi apposta'],
   ['t21_memoria.js', 'Quaderno delle nazioni: ricordi scritti dalla pagina e dal motore, richiesta al motore, colloqui, Consigliere, salvataggio, pannello e aspetto, guasti messi apposta'],
+  ['t22_trattative.js', 'Colloqui che si concludono da soli e cronologia per interlocutore: riga d\'esito, nota a ogni battuta, accetto/rifiuto/trattativa, effetti all\'«Avanza», elenco dei colloqui, limiti, salvataggi manomessi, aspetto'],
 ];
 if (process.argv.includes('--perf')) SUITES.push(['t6_perf.js', 'Prestazioni (soglie dipendenti dalla macchina)']);
 
