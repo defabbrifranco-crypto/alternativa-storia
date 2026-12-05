@@ -1,10 +1,12 @@
-// Colloqui che si concludono da soli e cronologia per interlocutore (versione 37).
+// Colloqui che si concludono da soli e cronologia per interlocutore (versione 37; rifiniti nella 38).
 // 1) «Rispondi» a un messaggio apre un colloquio sul messaggio. Finché il messaggio è da regolare, a ogni battuta la nazione riceve una nota del gioco
 //    (davanti all'ultimo messaggio, non salvata nella storia) e chiude la risposta con una riga a sé: «ESITO: ACCETTATO», «ESITO: RIFIUTATO» oppure
 //    «ESITO: IN TRATTATIVA». La pagina toglie la riga dal testo mostrato; l'esito vale come una risposta data dal giocatore (conta all'«Avanza»),
 //    il pulsante scelto a mano vale sempre di più, e una risposta senza riga valida avverte il giocatore e lascia le cose come stavano.
 // 2) Ogni interlocutore (stesso nome, scritto come si vuole) ha la sua cronologia: si salva con la partita, si ritrova da «Colloqui precedenti» o
 //    scrivendo di nuovo il nome o con «Rispondi», e la nazione rilegge ciò che vi siete detti. Dentro i limiti: 10 colloqui, ultimi 18 messaggi, 30 bolle.
+//    Dalla versione 38 il nome di uno Stato, il suo codice e parole che nominano quello Stato soltanto («Austria», «AUT», «Cancelliere austriaco») sono lo
+//    stesso interlocutore, come per il quaderno delle nazioni; e la nota che dice «come hai deciso tu» non dice «ma» quando nazione e giocatore concordano.
 // Le attese sono scritte qui, a mano; i valori delle relazioni vengono dalla tavola dei messaggi riscritta qui e non letta dalla pagina.
 const { launch, check, summary } = require('./harness');
 
@@ -73,7 +75,7 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   check('la pagina si carica senza errori', errors.length === 0, errors);
-  check('ci sono i ganci di prova della versione 37', await ev(() => ['splitOutcome', 'settleTalk', 'talkNote', 'threadKey', 'capHistory', 'settledHistory'].every(k => typeof window.__t[k] === 'function')));
+  check('ci sono i ganci di prova della versione 37 e 38', await ev(() => ['splitOutcome', 'settleTalk', 'talkNote', 'threadKey', 'stateOfName', 'capHistory', 'settledHistory'].every(k => typeof window.__t[k] === 'function')));
 
   // =============================================================== 1. la riga d'esito: come si legge
   console.log('— la riga d\'esito si legge in tutte le forme e si toglie dal testo');
@@ -224,6 +226,18 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   n = (await bolle()).length;
   await dici('Ripensateci.\nESITO: IN TRATTATIVA', 'No');
   check('«in trattativa» non tocca una scelta a mano e non scrive nessuna nota', (await m1()).decision === 'refuse' && !(await m1()).auto && (await bolle()).length === n + 2);
+  n = (await bolle()).length;
+  await dici('Rifiutiamo anche noi.\nESITO: RIFIUTATO', 'Siamo d\'accordo?');
+  check('se il colloquio si conclude come la scelta fatta a mano, la nota dice «come hai deciso tu» (senza «ma») e la scelta resta sua', (await m1()).decision === 'refuse' && !(await m1()).auto && (await bolle()).length === n + 3
+    && (await bolle()).at(-1) === 'Il colloquio si è concluso con «rifiutato», come hai deciso tu: il messaggio di Pakistan resta rifiutato.', [await m1(), (await bolle()).at(-1)]);
+  n = (await bolle()).length;
+  await dici('Confermiamo il rifiuto.\nESITO: RIFIUTATO', 'Sicuri?');
+  check('la stessa intesa detta di nuovo non scrive di nuovo la nota: solo le due battute', (await m1()).decision === 'refuse' && (await bolle()).length === n + 2
+    && (await bolle()).filter(b => b.startsWith('Il colloquio si è concluso con «rifiutato», come hai deciso tu')).length === 1, await bolle());
+  n = (await bolle()).length;
+  await dici('Anzi no, accettiamo.\nESITO: ACCETTATO', 'Cosa?');
+  check('se poi la nazione conclude in modo diverso la nota con «ma» torna, e quella di prima resta nella chat', (await m1()).decision === 'refuse' && !(await m1()).auto && (await bolle()).length === n + 3
+    && (await bolle()).at(-1) === 'Il colloquio si è concluso con «accettato», ma il messaggio di Pakistan resta come l\'hai deciso tu: rifiutato.' && (await bolle()).filter(b => b.startsWith('Il colloquio si è concluso con «rifiutato», come hai deciso tu')).length === 1, await bolle());
   await tabAzioni(); await clicca('m1', 'refuse'); await tabDiplo();
   check('premendo di nuovo «Rifiuta» la scelta a mano si annulla: «in trattativa» (c\'è stato un colloquio)', (await m1()).decision === '' && !(await m1()).auto && (await esito()).startsWith('In trattativa:'));
 
@@ -236,6 +250,22 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('con la sola riga «accettato» la bolla dice «Accettato.» e subito dopo c\'è la nota del gioco con l\'esito', (await bolle()).at(-2) === 'Accettato.' && (await bolle()).at(-1).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.') && (await talks()).at(-1).they === 'Accettato.', await bolle());
   await dici('ESITO: RIFIUTATO', 'Davvero?');
   check('con la sola riga «rifiutato» la bolla dice «Rifiutato.»', (await bolle()).at(-2) === 'Rifiutato.' && (await talks()).at(-1).they === 'Rifiutato.' && (await m1()).decision === 'refuse', await bolle());
+  await cambia();
+
+  console.log('— scelta a mano e colloquio che finiscono allo stesso modo');
+  await conMessaggi();
+  await tabAzioni(); await clicca('m1', 'accept'); await clicca('m1', 'reply');
+  n = (await bolle()).length;
+  await dici('Accettiamo con piacere.\nESITO: ACCETTATO', 'Allora ci siamo');
+  check('accettato a mano e accettato dalla nazione: la nota dice «come hai deciso tu», non «ma», e il messaggio resta una scelta sua', (await m1()).decision === 'accept' && !(await m1()).auto && (await bolle()).length === n + 3
+    && (await bolle()).at(-1) === 'Il colloquio si è concluso con «accettato», come hai deciso tu: il messaggio di Pakistan resta accettato.' && !(await bolle()).at(-1).includes(' ma '), [await m1(), (await bolle()).at(-1)]);
+  n = (await bolle()).length;
+  await dici('Ci vediamo presto.\nESITO: ACCETTATO', 'Quando?');
+  check('lo stesso accordo detto ancora non scrive altre note', (await bolle()).length === n + 2 && (await bolle()).filter(b => b.includes('come hai deciso tu')).length === 1, await bolle());
+  n = (await bolle()).length;
+  await dici('Ci ripensiamo.\nESITO: RIFIUTATO', 'Davvero?');
+  check('e se la nazione conclude all\'opposto la nota dice «ma» e la scelta resta quella a mano', (await m1()).decision === 'accept' && !(await m1()).auto && (await bolle()).length === n + 3
+    && (await bolle()).at(-1) === 'Il colloquio si è concluso con «rifiutato», ma il messaggio di Pakistan resta come l\'hai deciso tu: accettato.', [await m1(), (await bolle()).at(-1)]);
   await cambia();
 
   // =============================================================== 4. all'«Avanza»: gli effetti, il motore, il Consigliere, il quaderno
@@ -337,7 +367,7 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   await clicca(nuovo, 'reply');
   check('«Rispondi» a un nuovo messaggio di chi ha già un colloquio lo riprende e prepara la novità da raccontare alla nazione', (await diplo()).news.startsWith('Poco fa hai scritto tu al giocatore un nuovo messaggio (richiesta, peso 1 su 5): «E ora un incontro.»') && (await diplo()).msgId === nuovo, await diplo());
   await cambia();
-  check('messo da parte prima di scrivere, il colloquio tiene la novità e il legame con il messaggio', (await threads()).pakistan.news.startsWith('Poco fa hai scritto tu al giocatore un nuovo messaggio') && (await threads()).pakistan.msgId === nuovo && uguali(await elenco(), ['Pakistan']), await threads());
+  check('messo da parte prima di scrivere, il colloquio tiene la novità e il legame con il messaggio', !!(await threads()).pakistan && (await threads()).pakistan.news.startsWith('Poco fa hai scritto tu al giocatore un nuovo messaggio') && (await threads()).pakistan.msgId === nuovo && uguali(await elenco(), ['Pakistan']), await threads());
   await riprendi('Pakistan');
   await dici('Un incontro, certo.\nESITO: IN TRATTATIVA', 'Quando?');
   const pr = await ultimo(), ultimaPr = pr[pr.length - 1].content;
@@ -353,6 +383,56 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('«Riprendi» con un altro colloquio aperto mette da parte quello aperto (con la sua storia) e apre quello scelto', (await diplo()).target === 'Svizzera' && uguali(Object.keys(await threads()), ['belgio']) && (await threads()).belgio.history.length === 2 && (await threads()).belgio.history[1].content === 'Pronto.' && uguali((await bolle()).slice(0, 2), ['Ciao', 'Salve.']), [await diplo(), await threads()]);
   await ev(() => { const i = document.getElementById('diploTarget'); i.value = 'BELGIO'; i.dispatchEvent(new Event('input')); document.getElementById('diploStartBtn').click(); });
   check('«Riprendi colloquio» con un altro colloquio aperto mette da parte quello aperto e apre quello scritto', (await diplo()).target === 'Belgio' && uguali(Object.keys(await threads()), ['svizzera']) && (await threads()).svizzera.history.length === 2 && (await threads()).svizzera.history[1].content === 'Salve.', [await diplo(), await threads()]);
+  await cambia();
+
+  console.log('— lo stesso Stato scritto in modi diversi è un solo interlocutore');
+  const chiave = nome => ev(n => window.__t.threadKey(n), nome);
+  const stessa = async (...nomi) => { const k = await Promise.all(nomi.map(chiave)); return k[0] !== '' && k.every(x => x === k[0]); };
+  check('il nome di uno Stato, il suo codice e parole che nominano solo quello Stato sono lo stesso interlocutore', await stessa('Austria', 'AUT', 'aut', '  AUSTRIA! ', 'Cancelliere austriaco', 'il cancelliere dell\'Austria')
+    && await stessa('Germania Ovest', 'FRG', 'germania ovest') && await stessa('Francia', 'FRA') && await stessa('Regno Unito', 'GBR', 'Gran Bretagna') && await stessa('Unione Sovietica', 'URSS') && await stessa('Italia', 'ITA', 'il governo italiano'),
+    await Promise.all(['Austria', 'AUT', 'Cancelliere austriaco', 'Germania Ovest', 'FRG', 'Gran Bretagna', 'Italia', 'ITA', 'il governo italiano'].map(chiave)));
+  check('Stati diversi, e nomi che non indicano uno Stato solo, restano interlocutori diversi', !(await stessa('Germania Ovest', 'Germania Est')) && !(await stessa('Cancelliere tedesco', 'Germania Ovest')) && !(await stessa('Cancelliere tedesco', 'Germania Est'))
+    && !(await stessa('Il presidente francese', 'Francia')) && !(await stessa('Stato 1', 'Stato 2')) && !(await stessa('Liechtenstein', 'Austria')) && !(await stessa('Austria', 'Svizzera')),
+    await Promise.all(['Cancelliere tedesco', 'Il presidente francese', 'Liechtenstein'].map(chiave)));
+  check('la chiave di uno Stato è il suo nome senza maiuscole, accenti e punteggiatura; quella degli altri nomi sono le parole scritte; un nome vuoto non ha chiave', (await chiave('AUT')) === 'austria' && (await chiave('Germania Est')) === 'germania est'
+    && (await chiave('Cancelliere tedesco')) === 'cancelliere tedesco' && (await chiave('Il Presidente!')) === 'il presidente' && (await chiave('   ')) === '' && (await chiave('!!!')) === '');
+  check('stateOfName dà il codice dello Stato (da codice, da nome o da parole che ne nominano uno solo) o niente', await ev(() => { const f = window.__t.stateOfName; return f('AUT') === 'AUT' && f('austria') === 'AUT' && f('Cancelliere austriaco') === 'AUT' && f('Cancelliere tedesco') === '' && f('Liechtenstein') === '' && f('Stato 1') === ''
+      && f('il governo italiano') === 'ITA' && f('Iran') === 'IRN' && f('Germania Ovest') === 'FRG' && f('Corea del Sud') === 'KOR' && f('Hong Kong') === 'HKG' && f('Laos') === 'LAO'; }));
+  check('il nome esatto di uno Stato lo indica anche quando le parole da sole non bastano (nomi corti o che nominano due Stati)', await ev(() => { const T = window.__t; return Object.keys(T.countries).every(c => T.stateOfName(T.countries[c].name) === c); }));
+  await restart(PL); await tabDiplo();
+  await apri('Austria'); await dici('Buongiorno, Vienna.', 'Salve'); await dici('Parliamo di Vaduz.', 'E Vaduz?'); await cambia();
+  await page.fill('#diploTarget', 'Cancelliere austriaco');
+  check('scrivendo un altro nome dell\'Austria il pulsante dice «Riprendi colloquio» e la nota dice con chi si è già parlato', (await ev(() => document.getElementById('diploStartBtn').textContent)) === 'Riprendi colloquio'
+    && (await ev(() => document.getElementById('diploTargetNote').textContent)) === 'Hai già parlato con Austria (ultimo scambio: 31 dicembre 1960): il colloquio riprende da dove era rimasto e l\'altra parte rilegge ciò che vi siete detti.');
+  await page.click('#diploStartBtn');
+  check('il colloquio con l\'Austria riprende com\'era (stesse bolle, nome Austria, elenco vuoto)', uguali((await bolle()).slice(0, 4), ['Salve', 'Buongiorno, Vienna.', 'E Vaduz?', 'Parliamo di Vaduz.']) && (await bolle()).length === 5 && (await diplo()).target === 'Austria'
+    && (await ev(() => document.getElementById('diploTargetLabel').textContent)) === 'Austria' && Object.keys(await threads()).length === 0, [await bolle(), await diplo()]);
+  await dici('Ancora.', 'Novità?');
+  const ra = await ultimo();
+  check('e l\'Austria rilegge tutto ciò che si è detto, anche se il colloquio è stato ripreso con un altro nome', ra.length === 5 && ra[0].content.startsWith('Sei Austria') && ra[1].content === 'Buongiorno, Vienna.' && ra[2].content === 'E Vaduz?' && ra[3].content === 'Parliamo di Vaduz.' && ra[4].content === 'Novità?', ra.map(x => x.content.slice(0, 40)));
+  await cambia();
+  await page.fill('#diploTarget', 'aut');
+  check('anche con il codice dello Stato il colloquio si ritrova', (await ev(() => document.getElementById('diploStartBtn').textContent)) === 'Riprendi colloquio' && uguali(await elenco(), ['Austria']), await elenco());
+  await page.click('#diploStartBtn'); await cambia();
+  await apri('Cancelliere tedesco');
+  check('«Cancelliere tedesco» non nomina uno Stato solo: è un colloquio nuovo, che non riprende quello con l\'Austria', (await bolle()).length === 0 && (await diplo()).target === 'Cancelliere tedesco' && uguali(Object.keys(await threads()), ['austria']), [await bolle(), Object.keys(await threads())]);
+  await dici('Guten Tag.', 'Salve'); await cambia();
+  check('l\'elenco ha un colloquio per Stato e uno per il nome che non nomina uno Stato solo, il più recente per primo', uguali(await elenco(), ['Cancelliere tedesco', 'Austria']), await elenco());
+
+  console.log('— «Rispondi» con il colloquio aperto sotto un altro nome dello stesso Stato');
+  await conMessaggi([MSG('AUT', 'richiesta', 2, 'Servono tecnici a Vienna.')]);
+  await tabDiplo(); await apri('Cancelliere austriaco'); await dici('Salve.', 'Buongiorno');
+  await tabAzioni(); await clicca('m1', 'reply');
+  const att = await bolle();
+  check('«Rispondi» a un messaggio dell\'Austria, con il colloquio aperto con il «Cancelliere austriaco», lo continua: niente colloquio messo da parte, poi la nota e la lettera', Object.keys(await threads()).length === 0 && (await diplo()).target === 'Cancelliere austriaco'
+    && (await diplo()).msgId === 'm1' && att.length === 4 && att[2] === 'Nuovo messaggio di Austria: richiesta, peso 2 su 5.' && att[3] === 'Servono tecnici a Vienna.', att);
+  await dici('Mandiamo i tecnici.\nESITO: ACCETTATO', 'Accettiamo');
+  check('e il colloquio con l\'altro nome decide il messaggio dell\'Austria: accettato nel colloquio, con la nota che porta il nome dello Stato', (await m1()).decision === 'accept' && (await m1()).auto === true
+    && (await bolle()).at(-1) === 'Esito del colloquio: il messaggio di Austria è accettato. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.' && (await esito()).startsWith('Esito del colloquio: il messaggio di Austria è accettato.'), [await m1(), await bolle()]);
+  await cambia();
+  await tabAzioni(); await clicca('m1', 'reply');
+  check('messo da parte, il colloquio si ritrova con «Rispondi» al messaggio dell\'Austria: è lo stesso, con la sua storia e senza ripetere la lettera', (await diplo()).target === 'Cancelliere austriaco' && Object.keys(await threads()).length === 0
+    && (await bolle()).filter(b => b === 'Servono tecnici a Vienna.').length === 1 && (await bolle()).at(-1).startsWith('Colloquio ripreso'), await bolle());
   await cambia();
 
   console.log('— il nome scritto a mano si ripulisce come quello di un salvataggio');
@@ -509,8 +589,18 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
       c => c.voci.map(x => x.target).sort().join() === Array.from({ length: 10 }, (_, i) => 'Paese ' + i).join()],
     ['dodici colloqui, sei con lo stesso nome', g => { g.threads = [...['Cile', ' CILE ', 'cile!', 'Cìle', 'Cile.', 'cile'].map((n, i) => ({ target: n, history: par('u' + i, 'r' + i) })), ...Array.from({ length: 8 }, (_, i) => ({ target: 'Altro ' + i, history: par('a', 'b') }))]; }, 9,
       c => !!c.t.cile && c.t.cile.history[0].content === 'u0'],
+    ['dodici colloqui, sei con nomi diversi dello stesso Stato', g => { g.threads = [...['Austria', ' AUSTRIA ', 'aut', 'Cancelliere austriaco', 'AUT', "il cancelliere dell'Austria"].map((n, i) => ({ target: n, history: par('u' + i, 'r' + i) })), ...Array.from({ length: 8 }, (_, i) => ({ target: 'Altro ' + i, history: par('a', 'b') }))]; }, 9,
+      c => !!c.t.austria && c.t.austria.history[0].content === 'u0' && c.voci.length === 9],
     ['due colloqui con lo stesso nome scritto in modo diverso', g => { g.threads = [{ target: 'Belgio', history: par('uno', 'due') }, { target: ' BELGIO! ', history: par('tre', 'quattro') }]; }, 1,
       c => c.voci[0].history[0].content === 'uno'],
+    ['tre colloqui con nomi diversi dello stesso Stato', g => { g.threads = [{ target: 'Austria', history: par('uno', 'due') }, { target: 'Cancelliere austriaco', history: par('tre', 'quattro') }, { target: ' aut ', history: par('cinque', 'sei') }]; }, 1,
+      c => uguali(Object.keys(c.t), ['austria']) && c.voci[0].target === 'Austria' && c.voci[0].history[0].content === 'uno'],
+    ['un colloquio da parte con un altro nome dello Stato del colloquio aperto', g => { g.diplo.target = 'Cancelliere austriaco'; g.threads = [{ target: 'Austria', history: par('uno', 'due') }]; }, 0,
+      c => c.d.target === 'Cancelliere austriaco'],
+    ['colloquio da parte legato a un messaggio, con il codice dello Stato al posto del nome', g => { g.threads = [{ target: 'PAK', history: par('a', 'b'), msgId: 'm1', intro: 'una introduzione', news: 'una novità', noVerdict: true }]; }, 1,
+      c => c.voci[0].target === 'PAK' && c.voci[0].msgId === 'm1' && c.voci[0].intro === 'una introduzione' && c.voci[0].news === 'una novità' && c.voci[0].noVerdict === true && !!c.t.pakistan],
+    ['colloquio aperto legato a un messaggio, con un nome diverso dello stesso Stato', g => { g.diplo = { target: 'Governo pakistano', history: par('a', 'b'), bubbles: [], msgId: 'm1', intro: 'una introduzione', news: '', seen: 0, when: 'oggi', noVerdict: false }; }, 2,
+      c => c.d.msgId === 'm1' && c.d.intro === 'una introduzione' && c.t.pakistan === undefined],
     ['storia che non alterna', g => { g.threads = [{ target: 'Belgio', history: [{ role: 'assistant', content: 'x' }, { role: 'user', content: 'a' }, { role: 'user', content: 'b' }, { role: 'assistant', content: 'c' }, { role: 'assistant', content: 'd' }] }]; }, 1,
       c => uguali(testi(c.voci[0]), ['a', 'c'])],
     ['storia con voci sbagliate', g => { g.threads = [{ target: 'Belgio', history: [{ role: 'system', content: 'x' }, { role: 'user', content: 5 }, null, 'a', { role: 'user', content: 'ok' }, { role: 'assistant', content: 'ok2' }] }]; }, 1,
@@ -598,6 +688,9 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   await dici('Ancora.', 'Di nuovo');
   check('in una partita libera la nazione rilegge ciò che vi siete detti: tre messaggi, il primo con il contesto', (await ultimo()).length === 3 && (await ultimo())[1].content === 'Salve.\nESITO: ACCETTATO' && (await ultimo())[2].content === 'Di nuovo');
   await cambia();
+  await apri('Francia'); await dici('Bonjour.', 'Salve'); await cambia();
+  await page.fill('#diploTarget', 'FRA');
+  check('anche in una partita libera il nome di uno Stato e il suo codice sono lo stesso interlocutore', (await ev(() => document.getElementById('diploStartBtn').textContent)) === 'Riprendi colloquio' && uguali(await elenco(), ['Francia', 'il Presidente']), await elenco());
 
   // =============================================================== 11. aspetto: stretto, due temi, colori forzati, nomi per i lettori di schermo
   console.log('— aspetto: 360 pixel, temi, contrasto, nomi accessibili');

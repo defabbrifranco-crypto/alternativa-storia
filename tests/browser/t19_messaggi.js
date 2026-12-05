@@ -435,9 +435,15 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   check('un secondo colloquio si aggiunge al primo (due annotati, in ordine) e anche la Francia è «in trattativa»', JSON.stringify((await talks()).map(t => t.to)) === JSON.stringify(['Regno Unito', 'Francia']) && (await inbox())[0].talk === true);
   await ev(() => document.getElementById('diploResetBtn').click());
   check('«Cambia» chiude la conversazione e la scollega dal messaggio; le risposte e i colloqui già annotati restano', (await ev(() => { const d = window.__t.getState().diplo; return [d.target, d.msgId, d.intro, d.history.length, d.bubbles.length]; })).join('|') === '|||0|0' && (await talks()).length === 2 && (await inbox())[0].talk === true);
+  // dalla versione 38 un nome che indica lo stesso Stato è lo stesso interlocutore: il colloquio messo da parte con la Francia si riprende (con il suo messaggio)
   await ev(() => { document.getElementById('diploTarget').value = 'il Presidente della Francia'; document.getElementById('diploStartBtn').click(); });
+  check('scrivere «il Presidente della Francia» (lo stesso Stato) riprende il colloquio con la Francia, con le sue battute e il suo messaggio, invece di aprirne uno nuovo',
+    JSON.stringify((await bolle()).slice(0, 3)) === JSON.stringify(['Proponiamo un patto di amicizia.', 'Parliamone.', 'Francia risponde.']) && (await ev(() => document.getElementById('diploTargetLabel').textContent)) === 'Francia'
+    && (await ev(() => window.__t.getState().diplo.msgId)) === 'm1' && (await talks()).length === 2, [await bolle(), await talks()]);
+  await ev(() => document.getElementById('diploResetBtn').click());
+  await ev(() => { document.getElementById('diploTarget').value = 'il Presidente'; document.getElementById('diploStartBtn').click(); });
   await queueText('Qui il Presidente.'); await scrivi('Buongiorno, Presidente.');
-  check('un colloquio avviato a mano (scrivendo con chi) conta lo stesso per il motore, ma non tocca i messaggi', JSON.stringify((await talks()).map(t => t.to)) === JSON.stringify(['Regno Unito', 'Francia', 'il Presidente della Francia'])
+  check('un colloquio avviato a mano (scrivendo con chi) conta lo stesso per il motore, ma non tocca i messaggi', JSON.stringify((await talks()).map(t => t.to)) === JSON.stringify(['Regno Unito', 'Francia', 'il Presidente'])
     && (await ev(() => window.__t.getState().diplo.msgId)) === '' && (await inbox()).filter(m => m.talk).length === 2);
   await tabAzioni();
   await clicca('m2', 'reply');

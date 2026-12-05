@@ -338,7 +338,7 @@
     <header class="panel" id="appHead">
       <h1 id="appTitle" tabindex="-1"><span aria-hidden="true">🗺️ </span>Storia Alternativa</h1>
       <p class="sub">Prototipo ispirato al funzionamento di Pax Historia: scegli lo scenario fisso della Guerra Fredda o crea un tuo scenario libero.</p>
-      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 37</p>
+      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 38</p>
     </header>
 
     <div class="panel hidden" id="resumeBanner">
@@ -6847,11 +6847,11 @@ window.MAP_SVG = {
     YUG: ['jugoslavia', 'iugoslavia'], CHN: ['cina', 'cinese'], TWN: ['taiwan', 'formosa']
   };
   const GENERIC_WORDS = new Set(['unione', 'repubblica', 'regno', 'stati', 'della', 'federazione', 'britannico', 'portoghese']);
-  function mentionedCountries(text) {
+  function mentionedCountries(text, except = selectedCountryId) {      // except: the state left out (the player's own nation, unless told otherwise)
     const t = String(text || '').toLowerCase();
     const found = [];
     for (const c in countries) {
-      if (c === selectedCountryId) continue;
+      if (c === except) continue;
       const words = countries[c].name.replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[^a-zà-ÿ']+/)
         .filter(w => w.length >= 5 && !GENERIC_WORDS.has(w));
       const keys = words.concat(COUNTRY_ALIASES[c] || []);
@@ -8183,11 +8183,27 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
      A talk is kept for whoever it is with. «Cambia» (or a «Rispondi» to somebody else) sets the open talk aside, and writing the same name again, «Riprendi» in the
      list of the earlier talks, or a «Rispondi» to a message of the same state, brings it back with its bubbles and its history: the other side reads again what was
      said, and a note brings it up to date if the time has advanced meanwhile. Two names are the same interlocutor when they are the same words without case,
-     accents or punctuation. Kept: up to MAX_THREADS talks besides the open one (the one set aside longest ago goes), and in each the first message (it carries the
+     accents or punctuation, or when both stand for the same state of the map (its code, its name, or words that name that state only: «Austria», «AUT» and
+     «Cancelliere austriaco»). In a game on the map the notebook of the nations tells names apart in the same way; in a free game it keeps them apart, the talks
+     do not. Kept: up to MAX_THREADS talks besides the open one (the one set aside longest ago goes), and in each the first message (it carries the
      context), a note that the middle is left out, the last THREAD_LAST messages and the last MAX_BUBBLES bubbles. Only a talk in which the other side answered is
      kept: a message that never got its answer is not part of the history (it would break the alternation of the turns). They are saved with the game. */
   const MAX_THREADS = 10, THREAD_LAST = 18, MAX_BUBBLES = 30, THREAD_MSG_LEN = 1500, THREAD_FIRST_LEN = 12000, THREAD_INTRO_LEN = 700;
-  function threadKey(name) { return foldName(cleanText(name, MEM_NAME_LEN)).slice(0, 40).trim(); }
+  // The state of the map a name stands for: its code, its exact name, or words that name one state only. It does not depend on the game running (a save is checked
+  // before the game is set up), so the player's own nation counts like any other here.
+  function stateOfName(raw) {
+    const up = raw.toUpperCase();
+    if (own(countries, up)) return up;
+    const f = foldName(raw);
+    for (const c in countries) if (foldName(countries[c].name) === f) return c;
+    const m = mentionedCountries(raw, '');
+    return m.length === 1 ? m[0] : '';
+  }
+  // Who a talk is with: the name of its state when the name stands for one («AUT» and «Cancelliere austriaco» are «Austria»), otherwise the words written.
+  function threadKey(name) {
+    const raw = cleanText(name, MEM_NAME_LEN), c = raw ? stateOfName(raw) : '';
+    return foldName(c ? countries[c].name : raw).slice(0, 40).trim();
+  }
   // The message a talk is about: while it is still in the inbox and written by the interlocutor of the talk.
   function linkedMessage(d) {
     return d && d.msgId ? state.inbox.find(m => m.id === d.msgId && own(countries, m.from) && threadKey(countries[m.from].name) === threadKey(d.target)) || null : null;
@@ -8398,7 +8414,11 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
           const was = settleTalk(about, end.outcome), word = end.outcome === 'accept' ? 'accettato' : 'rifiutato', from = countries[about.from].name;
           if (was === 'set') addBubble({ w: 's', t: `Esito del colloquio: il messaggio di ${from} è ${word}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.` });
           else if (was === 'reopen') addBubble({ w: 's', t: `Il colloquio torna in trattativa: il messaggio di ${from} non è più deciso.` });
-          else if (was === 'hand' && end.outcome !== 'open') addBubble({ w: 's', t: `Il colloquio si è concluso con «${word}», ma il messaggio di ${from} resta come l'hai deciso tu: ${about.decision === 'accept' ? 'accettato' : 'rifiutato'}.` });
+          else if (was === 'hand' && end.outcome !== 'open') {      // he had answered by hand: his choice stays; the note says whether the talk ended the same way
+            const mine = about.decision === 'accept' ? 'accettato' : 'rifiutato', agree = end.outcome === about.decision;
+            const note = agree ? `Il colloquio si è concluso con «${word}», come hai deciso tu: il messaggio di ${from} resta ${mine}.` : `Il colloquio si è concluso con «${word}», ma il messaggio di ${from} resta come l'hai deciso tu: ${mine}.`;
+            if (!(agree && state.diplo.bubbles.some(b => b.w === 's' && b.t === note))) addBubble({ w: 's', t: note });      // the same agreement, said again, is not written again
+          }
         }
       }
     } catch (e) {
