@@ -35,6 +35,8 @@ Fuori da Claude i pulsanti **Salva partita** e **Carica partita**, il salvataggi
 - si perde se cancelli i dati del sito; alcuni browser (soprattutto Safari) possono cancellare i dati dei siti che non apri da tempo;
 - per le partite a cui tieni, o per spostarle su un altro dispositivo, usa **Esporta** e **Importa**.
 
+Dalla versione 39 la riga sotto i pulsanti dice **«Partita salvata.» solo quando la partita è stata scritta davvero** (se una scrittura è già in corso dice prima «Salvataggio in corso…»). Se la memoria del browser è piena o bloccata lo dice: «Salvataggio non riuscito. Usa «Esporta» per conservare la partita.», e lo stesso fa il salvataggio automatico («Salvataggio automatico non riuscito: riprova con «Salva partita».»). La partita in pagina non si perde: finché la pagina resta aperta si può riprovare, e con **Esporta** si ha comunque il file.
+
 Questi pulsanti riguardano la **partita in corso**: senza una partita, «Salva partita» lo dice e non scrive nulla (così non può sovrascrivere una partita salvata prima). Uno scenario preparato con l'**Editor scenario** non si salva qui: si conserva come file con **Esporta** (vedi [EDITOR-SCENARIO.md](EDITOR-SCENARIO.md)).
 
 ## Esportare e importare una partita

@@ -6,9 +6,9 @@ Guide e documentazione del progetto. Per una panoramica vedi il [README](../READ
 
 | Documento | Di cosa parla |
 |---|---|
-| [`TURNO-E-AZIONI.md`](TURNO-E-AZIONI.md) | Il turno: la casella delle azioni con «Invia», il pulsante «Avanza» e le altre nazioni che agiscono |
+| [`TURNO-E-AZIONI.md`](TURNO-E-AZIONI.md) | Il turno: la casella delle azioni con «Invia», il pulsante «Avanza» e le altre nazioni che agiscono; che cosa succede se qualcosa va storto (anche una risposta vuota) e come si scrive il salvataggio (versione 39) |
 | [`RELAZIONI.md`](RELAZIONI.md) | Le relazioni fra gli Stati, da −100 a +100: scala e fasce, valori di partenza (una stima, non dati storici), come cambiano nel gioco, che cosa si vede, limiti |
-| [`MESSAGGI.md`](MESSAGGI.md) | I messaggi delle altre nazioni al giocatore: tipi e peso da 1 a 5, risposte (accetta, rifiuta, colloquio, ignora) e loro effetto sulle relazioni (regole del gioco, non storia), colloqui che si concludono da soli (versione 37) e cronologia per interlocutore (una per Stato dalla 38), contatti fra le altre nazioni, salvataggio, limiti |
+| [`MESSAGGI.md`](MESSAGGI.md) | I messaggi delle altre nazioni al giocatore: tipi e peso da 1 a 5, risposte (accetta, rifiuta, colloquio, ignora) e loro effetto sulle relazioni (regole del gioco, non storia), colloqui che si concludono da soli (versione 37; dalla 39 una riga «ACCETTATO» sopra parole che rifiutano non conta come esito) e cronologia per interlocutore (una per Stato dalla 38), contatti fra le altre nazioni, salvataggio, limiti |
 | [`MEMORIA.md`](MEMORIA.md) | La memoria delle nazioni (versione 36): il quaderno di ogni nazione (messaggi, contatti, colloqui, mosse e note del motore), chi lo scrive e chi lo legge, ordini e consigli ricordati, tetti, salvataggio, limiti (finzione, non storia), come è stato provato |
 | [`EDITOR-SCENARIO.md`](EDITOR-SCENARIO.md) | Modalità Gioco ed Editor scenario; lo scenario come file; verifica dei dati di partenza (Siria, Cipro, repubbliche sovietiche) |
 | [`USO-FUORI-DA-CLAUDE.md`](USO-FUORI-DA-CLAUDE.md) | Salvataggi nel browser, esportazione e importazione, modalità manuale |

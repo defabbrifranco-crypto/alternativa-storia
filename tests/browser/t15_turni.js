@@ -1,6 +1,7 @@
 // Il turno diviso in due: «Invia» mette le azioni in attesa (una casella, anche più azioni), «Avanza» fa passare il tempo
 // e, nello stesso periodo, anche le altre nazioni agiscono liberamente. Coda, blocchi, prompt, risposte del motore
-// (mosse delle altre nazioni), errori, risposte tardive, salvataggio e dati ostili.
+// (mosse delle altre nazioni), errori, risposte tardive, salvataggio e dati ostili. Dalla versione 39 anche le risposte non giocabili ({}, senza narrativa):
+// il turno non avanza e nulla cambia (sezione 10b).
 const { launch, check, summary } = require('./harness');
 
 const TURN = (extra = {}) => Object.assign({ evento_titolo: 'Titolo di prova', narrativa: 'Narrativa di prova.', riepilogo_mondo: 'Riepilogo di prova.',
@@ -389,6 +390,58 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
   await ev(() => { window.__queue.push(Object.assign(new Error('Finisce con il punto.'), {})); });
   await advance();
   check('un messaggio d\'errore che finisce già con il punto non ne riceve un secondo', /Errore nella generazione: Finisce con il punto\.\s*$/.test((await dom()).log) && !/\.\./.test((await dom()).log));
+
+  // =============================================================== 10b. una risposta vuota non è un turno (versione 39)
+  console.log('— una risposta vuota («{}») o senza la narrativa del turno non fa passare il tempo e non consuma nulla');
+  // la fotografia di tutto: lo stato della partita e il documento che se ne salverebbe (senza l'ora del salvataggio, che cambia a ogni chiamata)
+  const fotografia = () => ev(() => { const p = JSON.parse(JSON.stringify(window.__t.buildSavePayload())); delete p.savedAt; return JSON.stringify({ stato: window.__t.getState(), salvataggio: p }); });
+  const relPak = () => ev(() => window.__t.relGet('ITA', 'PAK'));
+  await restart('ITA');
+  await queueJson(TURN({ messaggi: [{ da: 'PAK', tipo: 'accordo', peso: 3, testo: 'Proponiamo un patto di amicizia.' }, { da: 'FRA', tipo: 'richiesta', peso: 2, testo: 'Attendiamo i documenti.' }] }));
+  await advance();
+  await ev(() => { window.__t.decideMessage('m1', 'accept'); window.__t.recordTalk('Francia', 'Ci pensiamo', 'Attendiamo una risposta.'); });
+  await send('Primo ordine del periodo\nSecondo ordine del periodo');
+  const R0 = await relPak(), anno0 = (await dom()).year;
+  const prima = await fotografia();
+  const in0 = await ev(() => ({ inbox: window.__t.getState().inbox.map(m => m.id + ':' + m.decision), talks: window.__t.getState().talks.length, turn: window.__t.getState().turn }));
+  check('prima di provare: due messaggi, uno accettato a mano, un colloquio da far leggere al motore, due ordini in coda, il turno è il primo', JSON.stringify(in0) === JSON.stringify({ inbox: ['m1:accept', 'm2:'], talks: 1, turn: 1 }) && (await q()).length === 2, in0);
+  const RISPOSTE_NON_VALIDE = [
+    ['un oggetto vuoto «{}»', {}, 'la risposta del motore è vuota'],
+    ['un oggetto con statistiche e anno ma senza narrativa', { evento_titolo: 'Titolo', stabilita: 90, economia: 90, esercito: 90, prestigio: 90, nuovo_anno: 'marzo 1962', riepilogo_mondo: 'Altro.' }, 'nella risposta del motore manca la narrativa del turno'],
+    ['una narrativa vuota', TURN({ narrativa: '' }), 'nella risposta del motore manca la narrativa del turno'],
+    ['una narrativa di soli spazi e a capo', TURN({ narrativa: '  \n \t ' }), 'nella risposta del motore manca la narrativa del turno'],
+    ['una narrativa che è un numero', TURN({ narrativa: 7 }), 'nella risposta del motore manca la narrativa del turno'],
+    ['una narrativa che è un elenco', TURN({ narrativa: ['Una frase.'] }), 'nella risposta del motore manca la narrativa del turno'],
+    ['una narrativa nulla', TURN({ narrativa: null }), 'nella risposta del motore manca la narrativa del turno']
+  ];
+  for (const [nome, risposta, perche] of RISPOSTE_NON_VALIDE) {
+    const pP = await nPrompts();
+    await queueJson(risposta);
+    await advance();
+    d = await dom();
+    const dopo = await fotografia();
+    check(`risposta del motore con ${nome}: errore con il motivo e la frase sugli ordini che restano in attesa, e il tempo non passa`,
+      d.log.trim().endsWith(`Errore nella generazione: ${perche}. Le tue azioni restano in attesa.`) && d.year === anno0 && (await nPrompts()) === pP + 1, { log: d.log.slice(-160), year: d.year, anno0 });
+    check(`…niente cambia: stato della partita e documento che se ne salverebbe sono identici a prima (turno, data, statistiche, cronaca, messaggi, colloqui, quaderni, relazioni)`, dopo === prima);
+    check('…i due ordini sono ancora in coda e nell\'elenco, i pulsanti sono tornati attivi e il cursore è su «Avanza»', JSON.stringify((await q())) === JSON.stringify(['Primo ordine del periodo', 'Secondo ordine del periodo']) && d.items.length === 2 && !d.send && !d.adv && d.focus === 'advanceBtn', d);
+  }
+  const inD = await ev(() => ({ inbox: window.__t.getState().inbox.map(m => m.id + ':' + m.decision + ':' + (m.auto ? 'a' : '')), talks: window.__t.getState().talks.length, turn: window.__t.getState().turn, orders: window.__t.getState().orders.length }));
+  check('dopo tutti i tentativi: la scelta sul messaggio resta com\'era (accettato, a mano), il colloquio aspetta ancora di essere letto, il turno è il primo e il quaderno non conosce gli ordini', JSON.stringify(inD) === JSON.stringify({ inbox: ['m1:accept:', 'm2::'], talks: 1, turn: 1, orders: 0 }) && (await relPak()) === R0, inD);
+  check('…e anche l\'avviso a schermo non è stato salvato nella storia della partita', !(await ev(() => JSON.stringify(window.__t.getState().log))).includes('Errore'));
+  // una risposta valida, anche minima: solo la narrativa
+  const pV = await nPrompts();
+  await queueJson({ narrativa: 'Passa un periodo senza grandi novità.' });
+  await advance();
+  d = await dom(); s = await st();
+  const inV = await ev(() => ({ inbox: window.__t.getState().inbox.length, talks: window.__t.getState().talks.length, orders: window.__t.getState().orders.length, log: window.__t.getState().log.filter(e => e.k === 'm').map(e => e.lines).flat() }));
+  check('una risposta valida, anche solo con la narrativa, fa passare il turno: una richiesta, coda vuota e vuoto l\'elenco, narrativa in cronaca, pulsanti attivi', (await nPrompts()) === pV + 1 && s.turn === 2 && s.pending.length === 0 && d.items.length === 0 && /Passa un periodo senza grandi novità\./.test(d.log) && !d.send && !d.adv, { s, log: d.log.slice(-200) });
+  check('…la cronaca ha, per questo turno, i due ordini e poi la narrativa, e dopo gli effetti sulle relazioni e sui messaggi; la data resta (la risposta non ne dà una nuova)', s.log.join() === 't,m,a,a,t,r,m' && d.year === anno0, { log: s.log, year: d.year, anno0 });
+  check('…il messaggio accettato a mano conta ora, una volta sola: il Pakistan migliora di 12 (4 per il peso 3); i messaggi sono chiusi e il colloquio con la Francia è stato letto', inV.inbox === 0 && inV.talks === 0 && (await relPak()) === R0 + 12 && inV.log.filter(l => l.startsWith('Messaggio di Pakistan')).length === 1, { inV, rel: await relPak(), R0 });
+  check('…e gli ordini entrano solo ora nel quaderno: nulla era stato consumato prima', inV.orders === 2, inV);
+  await queueJson(TURN({ nuovo_anno: 'ottobre 1961' }));
+  await advance();
+  check('al turno dopo quei messaggi non pesano più sulle relazioni: nessun secondo effetto (il tempo, anzi, riavvicina il valore a quello di partenza) e nessuna seconda riga in cronaca', (await relPak()) <= R0 + 12
+    && (await ev(() => window.__t.getState().log.filter(e => e.k === 'm').map(e => e.lines).flat().filter(l => l.startsWith('Messaggio di Pakistan')).length)) === 1, [await relPak(), R0]);
 
   // =============================================================== 11. mentre il motore lavora
   console.log('— mentre il motore lavora');

@@ -1,4 +1,4 @@
-// Colloqui che si concludono da soli e cronologia per interlocutore (versione 37; rifiniti nella 38).
+// Colloqui che si concludono da soli e cronologia per interlocutore (versione 37; rifiniti nella 38; riga e parole che si contraddicono nella 39).
 // 1) «Rispondi» a un messaggio apre un colloquio sul messaggio. Finché il messaggio è da regolare, a ogni battuta la nazione riceve una nota del gioco
 //    (davanti all'ultimo messaggio, non salvata nella storia) e chiude la risposta con una riga a sé: «ESITO: ACCETTATO», «ESITO: RIFIUTATO» oppure
 //    «ESITO: IN TRATTATIVA». La pagina toglie la riga dal testo mostrato; l'esito vale come una risposta data dal giocatore (conta all'«Avanza»),
@@ -7,6 +7,9 @@
 //    scrivendo di nuovo il nome o con «Rispondi», e la nazione rilegge ciò che vi siete detti. Dentro i limiti: 10 colloqui, ultimi 18 messaggi, 30 bolle.
 //    Dalla versione 38 il nome di uno Stato, il suo codice e parole che nominano quello Stato soltanto («Austria», «AUT», «Cancelliere austriaco») sono lo
 //    stesso interlocutore, come per il quaderno delle nazioni; e la nota che dice «come hai deciso tu» non dice «ma» quando nazione e giocatore concordano.
+// 3) Dalla versione 39 una riga «ESITO: ACCETTATO» sopra parole che rifiutano («rifiutiamo l'accordo…», il caso del Pakistan) non conta come esito: il messaggio
+//    non si accetta da solo, un esito dato prima dal colloquio si ritira, la scelta a mano resta, nessuna relazione cambia subito e all'«Avanza» l'effetto pesa una
+//    volta sola. Non si diffida del contrario («va bene» sotto «RIFIUTATO»). Le parole si leggono con una lista corta di parole italiane (sezione 3b, 44 frasi).
 // Le attese sono scritte qui, a mano; i valori delle relazioni vengono dalla tavola dei messaggi riscritta qui e non letta dalla pagina.
 const { launch, check, summary } = require('./harness');
 
@@ -267,6 +270,203 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('e se la nazione conclude all\'opposto la nota dice «ma» e la scelta resta quella a mano', (await m1()).decision === 'accept' && !(await m1()).auto && (await bolle()).length === n + 3
     && (await bolle()).at(-1) === 'Il colloquio si è concluso con «rifiutato», ma il messaggio di Pakistan resta come l\'hai deciso tu: accettato.', [await m1(), (await bolle()).at(-1)]);
   await cambia();
+
+  // =============================================================== 3b. la riga «ACCETTATO» sopra parole che rifiutano (versione 39)
+  console.log('— come si leggono le parole di una risposta (serve solo a diffidare di una riga «ACCETTATO»)');
+  const LEGGI = [
+    // [frase, come si legge]: il rifiuto
+    ['Il Pakistan rifiuta questo accordo: i termini non sono accettabili per noi.', 'refuse'],
+    ['Dopo attenta valutazione, non possiamo firmare l\'accordo alle condizioni proposte. Tornate con una nuova offerta.', 'refuse'],
+    ['Non possiamo accettare questi termini. Rifiutiamo l\'accordo.', 'refuse'],
+    ['Respingiamo l\'offerta.', 'refuse'],
+    ['No. Non se ne parla.', 'refuse'],
+    ['Niente da fare: la proposta è inaccettabile.', 'refuse'],
+    ['È impossibile accettare una simile clausola.', 'refuse'],
+    ['Mai accetteremo uno scambio simile.', 'refuse'],
+    ['RIFIUTIAMO!', 'refuse'],
+    ['Declineremo l\'invito.', 'refuse'],
+    ['La vostra proposta è stata bocciata dal consiglio.', 'refuse'],
+    ['Rifiutiamo l’accordo.', 'refuse'],
+    ['Non l\'accettiamo.', 'refuse'],
+    ['Impensabile accettare una cosa simile.', 'refuse'],
+    ['Non possiamo nemmeno discuterne. Neppure accettare una trattativa.', 'refuse'],
+    // espressioni di rifiuto senza nessuna parola di rifiuto dentro: le riconosce solo l'elenco delle espressioni
+    ['Niente da fare, davvero.', 'refuse'],
+    ['Non se ne fa nulla.', 'refuse'],
+    ['NON SE NE PARLA!', 'refuse'],
+    // il consenso
+    ['Accettiamo con piacere questo termine e la vostra proposta.', 'accept'],
+    ['Siamo d\'accordo: firmeremo entro la settimana.', 'accept'],
+    ['Siamo d’accordo.', 'accept'],
+    ['Va bene, procediamo con i tecnici svizzeri.', 'accept'],
+    ['Accettiamo, ma se l\'accordo non esce in tre mesi, ci tireremo indietro.', 'accept'],
+    ['Non è un problema, accettiamo.', 'accept'],
+    ['Affare fatto.', 'accept'],
+    ['Approviamo l\'intesa e la sottoscriviamo.', 'accept'],
+    ['ACCETTIAMO L\'ACCORDO!', 'accept'],
+    // le negazioni girano il senso (anche due volte)
+    ['Non rifiutiamo la proposta, anzi: la accogliamo.', 'accept'],
+    ['Non rifiutiamo la vostra mano tesa.', 'accept'],
+    ['Non possiamo non accettare un\'offerta così generosa.', 'accept'],
+    ['Non solo accettiamo, ma ringraziamo.', 'accept'],
+    // le parole non decidono: niente di tutto ciò, o tutte e due le cose
+    ['Accettiamo il principio, ma dobbiamo rifiutare le condizioni economiche.', ''],
+    ['Accettiamo l\'incontro, ma rifiutiamo la scadenza.', ''],
+    ['Rifiutare sarebbe stolto: accettiamo.', ''],
+    ['No, nessun problema: accettiamo.', ''],
+    ['Ci pensiamo e ne riparliamo domani.', ''],
+    ['Il Pakistan prende atto della vostra lettera.', ''],
+    ['Vedremo.', ''],
+    ['', ''],
+    // parole che somigliano a quelle del consenso o del rifiuto e non lo sono
+    ['Il declino dell\'economia ci preoccupa, ma l\'approvvigionamento energetico va garantito.', ''],
+    ['Smaltimento dei rifiuti nucleari: ne parleremo.', ''],
+    ['Seguiremo la procedura prevista dal trattato.', ''],
+    ['Il procedimento è in corso.', ''],
+    ['Per le procedure del caso, sì, siamo disposti.', '']
+  ];
+  const lettura = await ev(L => L.map(([t]) => window.__t.talkLean(t)), LEGGI);
+  const male = LEGGI.map(([t, atteso], i) => (lettura[i] === atteso ? null : { t, atteso, letto: lettura[i] })).filter(Boolean);
+  check(`${LEGGI.length} frasi (rifiuti, consensi, negazioni, frasi miste, parole che somigliano, apostrofi dritti e curvi, maiuscole): nessuna letta male`, male.length === 0, male);
+  const strani = await ev(() => [null, undefined, 42, {}, [], true].map(v => window.__t.talkLean(v)));
+  check('ciò che non è un testo (nullo, assente, un numero, un oggetto, un elenco, vero) non si legge in nessun senso e non dà errore', strani.every(x => x === ''), strani);
+  const flag = await ev(() => [true, 'clash', false, 'sì', 'CLASH', ' clash', 'true', 1, 0, null, undefined, {}, ['clash']].map(v => window.__t.verdictFlag(v)));
+  check('il segno «noVerdict» ha tre valori: vero, «clash» o falso; qualunque altra cosa vale falso', JSON.stringify(flag) === JSON.stringify([true, 'clash', false, false, false, false, false, false, false, false, false, false, false]), flag);
+
+  console.log('— il caso del Pakistan: il testo rifiuta l\'accordo, la riga dice «ACCETTATO»');
+  const TESTO_PAK = 'Il Pakistan rifiuta questo accordo: i termini non sono accettabili per noi.';
+  const NOTA_CLASH = 'La riga di esito di Pakistan dice «accettato», ma nelle sue parole c\'è un rifiuto: non conta come esito. Il messaggio di Pakistan resta in trattativa: decidi tu con «Accetta» o «Rifiuta» nella posta.';
+  const NOTA_CLASH_TORNA = NOTA_CLASH.replace('resta in trattativa', 'torna in trattativa');
+  const STATO_CLASH = 'La risposta di Pakistan e la sua riga di esito non concordano: non conta come esito. In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.';
+  const bottoni = p => p.buttons.filter(b => b.act !== 'reply').map(b => b.pressed).join();
+  await conMessaggi();
+  const P0 = { PAK: await relOf(PL, 'PAK'), FRA: await relOf(PL, 'FRA'), GBR: await relOf(PL, 'GBR') };
+  await tabAzioni(); await clicca('m1', 'reply');
+  n = (await bolle()).length;
+  await dici(TESTO_PAK + '\nESITO: ACCETTATO', 'Accettiamo il patto, con una scadenza al 1962');
+  a = await m1();
+  check('il testo rifiuta e la riga dice «ACCETTATO»: il messaggio non si accetta da solo (nessuna decisione) ma il colloquio c\'è stato, quindi non è «ignorato»', a.decision === '' && !a.auto && a.talk === true, a);
+  check('…la bolla mostra le parole del Pakistan senza la riga, e subito dopo la nota: la riga non conta come esito, la decisione è tua', (await bolle()).length === n + 3 && (await bolle()).at(-2) === TESTO_PAK && (await bolle()).at(-1) === NOTA_CLASH, (await bolle()).slice(-3));
+  check('…la riga di stato sotto la chat dice che risposta e riga non concordano, e che il messaggio è in trattativa; il segno nel colloquio è «clash»', (await esito()) === STATO_CLASH && (await diplo()).noVerdict === 'clash' && await esitoVisibile(), [await esito(), (await diplo()).noVerdict]);
+  const pannelloP = (await pannello())[0];
+  check('…nella posta il messaggio è «in trattativa», senza effetto automatico, e nessuno dei due pulsanti è premuto', pannelloP.status === 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni.' && bottoni(pannelloP) === 'false,false', pannelloP);
+  check('…e le relazioni non si muovono (prima dell\'«Avanza» non si muovono mai)', (await relOf(PL, 'PAK')) === P0.PAK && (await relOf(PL, 'FRA')) === P0.FRA && (await relOf(PL, 'GBR')) === P0.GBR);
+  check('…la nota non va nella storia mandata alla nazione, e quella della bolla non porta la riga d\'esito', !JSON.stringify((await diplo()).history).includes('La riga di esito di') && !(await bolle()).some(b => b.includes('ESITO:')), (await diplo()).history.map(m => m.content.slice(-60)));
+  const salvato = await salva();
+  check('nel salvataggio il colloquio porta «noVerdict: clash» e il messaggio non ha decisione né segno «auto»', salvato.game.diplo.noVerdict === 'clash' && salvato.game.inbox[0].decision === '' && !('auto' in salvato.game.inbox[0]), [salvato.game.diplo.noVerdict, salvato.game.inbox[0]]);
+  await restart(PL); await carica(JSON.parse(JSON.stringify(salvato))); await tabDiplo();
+  check('ricaricando, il colloquio ha ancora il segno e la riga di stato dice la stessa cosa', (await diplo()).noVerdict === 'clash' && (await esito()) === STATO_CLASH && (await m1()).decision === '', [await esito(), await diplo()]);
+  await tabAzioni(); await queueJson(TURN({ nuovo_anno: 'luglio 1961' })); await advance();
+  const sottoP = (await prompts()).filter(x => typeof x === 'string').at(-1);
+  check('all\'«Avanza» il motore legge il messaggio del Pakistan come «in trattativa (colloquio)», non come accettato, e il colloquio con le sue parole senza la riga', sottoP.includes(`- Pakistan (PAK), proposta di accordo, peso 3/5: IN TRATTATIVA (COLLOQUIO). Testo: «${TESTO1}»`) && sottoP.includes(TESTO_PAK) && !sottoP.includes('ESITO: ACCETTATO') && !sottoP.includes('ACCETTATO NEL COLLOQUIO'), sottoP.slice(sottoP.indexOf('Messaggi che il giocatore aveva ricevuto'), sottoP.indexOf('Messaggi che il giocatore aveva ricevuto') + 600));
+  check('…e le relazioni con il Pakistan non cambiano per quel messaggio: né l\'accettazione del segno né un rifiuto', (await relOf(PL, 'PAK')) === P0.PAK && (await logLines('m')).flat().some(l => l === 'Messaggio di Pakistan (proposta di accordo, peso 3): in trattativa (colloquio)'), [await relOf(PL, 'PAK'), P0.PAK, (await logLines('m')).flat()]);
+  const dopoClash = await stato();
+  check('dopo l\'«Avanza» il segno «clash» è tolto: i colloqui non sono legati a nessun messaggio', [dopoClash.diplo, ...Object.values(dopoClash.threads)].every(x => x.noVerdict === false && x.msgId === ''), dopoClash.diplo);
+
+  console.log('— un esito dato prima dal colloquio viene ritirato; la scelta a mano mai');
+  await conMessaggi();
+  await tabAzioni(); await clicca('m1', 'reply');
+  await dici('Firmiamo senza indugio.\nESITO: ACCETTATO', 'Accetto');
+  check('prima: una riga «ACCETTATO» che concorda con le parole decide da sola (accettato nel colloquio)', (await m1()).decision === 'accept' && (await m1()).auto === true && (await diplo()).noVerdict === false, [await m1(), await diplo()]);
+  n = (await bolle()).length;
+  await dici('Dopo averci riflettuto, rifiutiamo l\'accordo.\nESITO: ACCETTATO', 'Vorrei cambiare una clausola');
+  a = await m1();
+  check('poi una riga «ACCETTATO» sopra parole che rifiutano ritira la decisione del colloquio: il messaggio torna in trattativa, non è né accettato né rifiutato', a.decision === '' && !a.auto && a.talk === true && (await diplo()).noVerdict === 'clash', [a, await diplo()]);
+  check('…la nota dice che il messaggio «torna» in trattativa (non «resta»), e la posta lo mostra in trattativa', (await bolle()).length === n + 3 && (await bolle()).at(-1) === NOTA_CLASH_TORNA && (await esito()) === STATO_CLASH && (await pannello())[0].status.startsWith('In trattativa:') && bottoni((await pannello())[0]) === 'false,false', [(await bolle()).at(-1), await esito()]);
+  n = (await bolle()).length;
+  await dici('Ancora una volta: rifiutiamo.\nESITO: ACCETTATO', 'E se riducessi la richiesta?');
+  check('una seconda contraddizione di fila: il messaggio «resta» in trattativa e la nota lo dice con «resta»', (await m1()).decision === '' && (await bolle()).length === n + 3 && (await bolle()).at(-1) === NOTA_CLASH, (await bolle()).at(-1));
+  await dici('Va bene, firmiamo.\nESITO: ACCETTATO', 'Allora firmiamo');
+  check('dopo la contraddizione una riga che concorda decide di nuovo: accettato nel colloquio, e il segno «clash» sparisce', (await m1()).decision === 'accept' && (await m1()).auto === true && (await diplo()).noVerdict === false && (await esito()).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.'), [await m1(), await esito()]);
+
+  console.log('— la scelta a mano ha la precedenza, e l\'effetto sulle relazioni si applica una volta sola');
+  await conMessaggi();
+  const Q0 = await relOf(PL, 'PAK');
+  await tabAzioni(); await clicca('m1', 'refuse'); await clicca('m1', 'reply');
+  n = (await bolle()).length;
+  await dici('Non se ne parla: rifiutiamo l\'accordo.\nESITO: ACCETTATO', 'Rifiuto la vostra proposta');
+  a = await m1();
+  check('scelta a mano «rifiuta» e riga «ACCETTATO» sopra parole di rifiuto: il messaggio resta rifiutato, a mano, e la nota lo dice (la riga non conta)', a.decision === 'refuse' && !a.auto && (await bolle()).length === n + 3
+    && (await bolle()).at(-1) === 'La riga di esito di Pakistan dice «accettato», ma nelle sue parole c\'è un rifiuto: non conta come esito. Resta la tua scelta: il messaggio di Pakistan è rifiutato.', [a, (await bolle()).at(-1)]);
+  check('…la riga di stato dice «Scelta tua», come sempre per una decisione a mano', (await esito()) === 'Scelta tua: il messaggio di Pakistan è rifiutato. Avrà effetto quando fai avanzare il tempo.', await esito());
+  await tabAzioni(); await queueJson(TURN({ nuovo_anno: 'luglio 1961' })); await advance();
+  check('all\'«Avanza» il rifiuto a mano pesa una volta sola: accordo rifiutato, peso 3, −6', (await relOf(PL, 'PAK')) === Q0 + effetto('accordo', 'rifiuta', 3) && (await logLines('m')).flat().filter(l => l.startsWith('Messaggio di Pakistan (proposta di accordo, peso 3)')).length === 1
+    && (await logLines('m')).flat().includes('Messaggio di Pakistan (proposta di accordo, peso 3): rifiutato'), [await relOf(PL, 'PAK'), Q0, (await logLines('m')).flat()]);
+  const dopoUno = await relOf(PL, 'PAK');
+  await turn({ nuovo_anno: 'gennaio 1962' });
+  check('al turno dopo non pesa di nuovo: il messaggio è chiuso, nessun secondo effetto e nessuna seconda riga in cronaca', (await relOf(PL, 'PAK')) >= dopoUno && (await logLines('m')).flat().filter(l => l.startsWith('Messaggio di Pakistan (proposta di accordo, peso 3)')).length === 1, [await relOf(PL, 'PAK'), dopoUno]);
+
+  console.log('— la stessa scelta a mano «accetta», con una riga e parole che si contraddicono');
+  await conMessaggi();
+  const Q1 = await relOf(PL, 'PAK');
+  await tabAzioni(); await clicca('m1', 'accept'); await clicca('m1', 'reply');
+  await dici('Respingiamo l\'accordo.\nESITO: ACCETTATO', 'Allora ci siamo?');
+  check('accettato a mano e riga «ACCETTATO» sopra parole di rifiuto: resta accettato, a mano, con la nota «Resta la tua scelta»', (await m1()).decision === 'accept' && !(await m1()).auto && (await bolle()).at(-1).endsWith('Resta la tua scelta: il messaggio di Pakistan è accettato.'), [await m1(), (await bolle()).at(-1)]);
+  await tabAzioni(); await queueJson(TURN({ nuovo_anno: 'luglio 1961' })); await advance();
+  check('…e all\'«Avanza» l\'accordo accettato pesa una volta sola: +12', (await relOf(PL, 'PAK')) === Q1 + effetto('accordo', 'accetta', 3), [await relOf(PL, 'PAK'), Q1]);
+
+  console.log('— una storia con tutte le mosse: nessun effetto doppio, né quello vecchio del colloquio né quello della scelta');
+  await conMessaggi();
+  const Q2 = await relOf(PL, 'PAK');
+  await tabAzioni(); await clicca('m1', 'reply');
+  await dici('Firmiamo.\nESITO: ACCETTATO', 'Accetto');                                          // decide da solo: accettato nel colloquio (sarebbe +12)
+  await dici('Rifiutiamo i termini.\nESITO: ACCETTATO', 'Con una scadenza');                       // contraddizione: la decisione del colloquio si ritira
+  await tabAzioni(); await clicca('m1', 'refuse'); await tabDiplo();                                // scelta a mano: rifiuta (−6)
+  await dici('Firmiamo l\'accordo.\nESITO: ACCETTATO', 'Ma io rifiuto');                           // la nazione conclude diversamente: la scelta a mano resta
+  await dici('Non se ne parla.\nESITO: ACCETTATO', 'Non cambio idea');                              // e ancora una contraddizione: la scelta a mano resta
+  check('la scelta a mano è rimasta «rifiuta» per tutta la storia', (await m1()).decision === 'refuse' && !(await m1()).auto, await m1());
+  await cambia(); await tabAzioni(); await queueJson(TURN({ nuovo_anno: 'luglio 1961' })); await advance();
+  check('all\'«Avanza» conta solo la scelta a mano, una volta: −6 (non +12, non +12−6, non −12)', (await relOf(PL, 'PAK')) === Q2 + effetto('accordo', 'rifiuta', 3) && (await logLines('m')).flat().filter(l => l.startsWith('Messaggio di Pakistan (proposta di accordo, peso 3)')).length === 1, [await relOf(PL, 'PAK'), Q2]);
+
+  console.log('— nessun falso allarme: consensi con riserve, «in trattativa», cortesie dopo un rifiuto');
+  await conMessaggi();
+  await tabAzioni(); await clicca('m1', 'reply');
+  n = (await bolle()).length;
+  await dici('Accettiamo il principio, ma dobbiamo rifiutare le condizioni economiche.\nESITO: ACCETTATO', 'Accetto, ma con una scadenza');
+  check('parole miste (consenso e rifiuto insieme) non bastano per diffidare: la riga «ACCETTATO» vale, senza avviso', (await m1()).decision === 'accept' && (await m1()).auto === true && (await diplo()).noVerdict === false && (await bolle()).length === n + 3
+    && (await bolle()).at(-1).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.'), [await m1(), await diplo(), (await bolle()).at(-1)]);
+  await dici('Rifiutiamo questi termini, ma restiamo al tavolo.\nESITO: IN TRATTATIVA', 'Cosa propone?');
+  check('una riga «IN TRATTATIVA» non è mai una contraddizione, anche con parole di rifiuto: ritira l\'esito di prima e basta', (await m1()).decision === '' && (await diplo()).noVerdict === false && (await bolle()).at(-1) === 'Il colloquio torna in trattativa: il messaggio di Pakistan non è più deciso.', [await m1(), (await bolle()).at(-1)]);
+  await dici('Va bene, come volete.\nESITO: RIFIUTATO', 'Allora rifiuto');
+  check('«Va bene, come volete» sotto «RIFIUTATO» è la cortesia di chi prende atto del tuo rifiuto, non una contraddizione: il messaggio è rifiutato nel colloquio, senza avviso', (await m1()).decision === 'refuse' && (await m1()).auto === true && (await diplo()).noVerdict === false
+    && (await bolle()).at(-1).startsWith('Esito del colloquio: il messaggio di Pakistan è rifiutato.'), [await m1(), await diplo(), (await bolle()).at(-1)]);
+  n = (await bolle()).length;
+  await dici('Accettiamo la vostra decisione.\nESITO: RIFIUTATO', 'Confermo il rifiuto');
+  check('«Accettiamo la vostra decisione» sotto «RIFIUTATO»: lo stesso (nessun avviso, e nessuna nota in più per lo stesso esito)', (await m1()).decision === 'refuse' && (await diplo()).noVerdict === false && (await bolle()).length === n + 2 && (await esito()).startsWith('Esito del colloquio: il messaggio di Pakistan è rifiutato.'), [await m1(), await diplo(), await esito()]);
+  await dici('Non se ne parla.\nESITO: RIFIUTATO', 'Davvero?');
+  check('un rifiuto a parole e nella riga concorda: nessun avviso', (await m1()).decision === 'refuse' && (await diplo()).noVerdict === false);
+  await dici('Ci tornerà utile.', 'Bene');
+  check('una risposta senza riga resta quella di sempre: «non ha detto come stanno le cose» e non «non concordano»', (await diplo()).noVerdict === true && (await esito()).startsWith('Pakistan non ha ripetuto l\'esito nell\'ultima risposta'), [await diplo(), await esito()]);
+
+  console.log('— il segno «clash» nei colloqui messi da parte e nei salvataggi manomessi');
+  await conMessaggi();
+  await tabAzioni(); await clicca('m1', 'reply');
+  await dici(TESTO_PAK + '\nESITO: ACCETTATO', 'Accettiamo il patto');
+  await cambia();
+  const DA_PARTE = await salva();                                                       // il colloquio con il Pakistan è tra quelli messi da parte, il messaggio m1 è ancora nella posta
+  check('un colloquio con il segno «clash» messo da parte lo conserva (nell\'elenco dei colloqui, e salvato con il colloquio)', (await threads()).pakistan.noVerdict === 'clash' && DA_PARTE.game.threads[0].noVerdict === 'clash' && DA_PARTE.game.threads[0].msgId === 'm1', (await threads()).pakistan && (await threads()).pakistan.noVerdict);
+  await tabDiplo(); await riprendi('Pakistan');
+  check('riprendendolo il segno e la riga di stato tornano come erano', (await diplo()).noVerdict === 'clash' && (await esito()) === STATO_CLASH, [await diplo(), await esito()]);
+  const BASE_C = await salva();
+  const IMBROGLI = [['«CLASH» in maiuscole', 'CLASH'], ['«clash » con uno spazio', 'clash '], ['il testo «true»', 'true'], ['il numero 1', 1], ['un elenco', ['clash']], ['un oggetto', { clash: true }], ['nullo', null], ['il testo «sì»', 'sì']];
+  for (const [nome, valore] of IMBROGLI) {
+    const D = JSON.parse(JSON.stringify(BASE_C)); D.game.diplo.noVerdict = valore;
+    await restart(PL); await carica(D);
+    check(`salvataggio manomesso (segno del colloquio aperto: ${nome}): si carica e il segno vale falso`, (await diplo()).noVerdict === false, (await diplo()).noVerdict);
+  }
+  await restart(PL); await carica(JSON.parse(JSON.stringify(DA_PARTE)));
+  check('un colloquio da parte legato a un messaggio e con «clash» si ricarica con il segno', (await threads()).pakistan && (await threads()).pakistan.noVerdict === 'clash', await threads());
+  for (const [nome, valore] of IMBROGLI) {
+    const D = JSON.parse(JSON.stringify(DA_PARTE)); D.game.threads[0].noVerdict = valore;
+    await restart(PL); await carica(D);
+    check(`salvataggio manomesso (segno di un colloquio da parte: ${nome}): si carica e il segno vale falso`, (await threads()).pakistan && (await threads()).pakistan.noVerdict === false, (await threads()).pakistan);
+  }
+  const D_senza = JSON.parse(JSON.stringify(DA_PARTE)); D_senza.game.threads[0].msgId = 'm99';
+  await restart(PL); await carica(D_senza);
+  check('un colloquio da parte con «clash» ma legato a un messaggio che non c\'è perde legame e segno', (await threads()).pakistan.msgId === '' && (await threads()).pakistan.noVerdict === false, (await threads()).pakistan);
+  await restart(PL); await carica(JSON.parse(JSON.stringify(BASE_C)));
+  await tabAzioni(); await advance();
+  check('ricaricato un colloquio con «clash» e fatto passare il tempo: il segno è tolto ovunque', [(await diplo()), ...Object.values(await threads())].every(x => x.noVerdict === false), await diplo());
 
   // =============================================================== 4. all'«Avanza»: gli effetti, il motore, il Consigliere, il quaderno
   console.log('— all\'«Avanza» l\'esito del colloquio vale come una risposta data a mano');
