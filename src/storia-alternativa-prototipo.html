@@ -338,7 +338,7 @@
     <header class="panel" id="appHead">
       <h1 id="appTitle" tabindex="-1"><span aria-hidden="true">🗺️ </span>Storia Alternativa</h1>
       <p class="sub">Prototipo ispirato al funzionamento di Pax Historia: scegli lo scenario fisso della Guerra Fredda o crea un tuo scenario libero.</p>
-      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 38</p>
+      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 39</p>
     </header>
 
     <div class="panel hidden" id="resumeBanner">
@@ -7915,7 +7915,9 @@ window.MAP_SVG = {
   }
   // seen: the number of times the time had advanced when the nation was last given the context (the first message of a talk, or a note that brings it up to date)
   // news: the message of its own that a talk taken up again is now about, told to the nation with the next message; when: the date of the last exchange;
-  // noVerdict: the last answer of the other side, in a talk about a message, did not say how the matter stands
+  // noVerdict: the last answer of the other side, in a talk about a message, did not say how the matter stands (true), or said it in a line that its own words
+  // contradict ('clash': «rifiutiamo l'accordo… ESITO: ACCETTATO»); false otherwise
+  const verdictFlag = v => (v === true || v === 'clash' ? v : false);
   function newDiplo(target, intro, msgId) { return { target: target || '', history: [], bubbles: [], intro: intro || '', news: '', msgId: msgId || '', seen: 0, when: '', noVerdict: false }; }
   const messageIntro = (m, again) => `Poco fa hai scritto tu al giocatore ${again ? 'un nuovo messaggio' : 'questo messaggio'} (${msgTypeName(m)}, peso ${m.weight} su 5): «${m.text}». Ora il giocatore ti risponde.`;
   // What the nation is asked while its talk is about a message of its own that is still to be settled: to end every answer with a line of its own, «ESITO: ACCETTATO»,
@@ -7953,6 +7955,45 @@ window.MAP_SVG = {
     if (m.decision === outcome) return 'same';
     m.decision = outcome; m.auto = true;
     return 'set';
+  }
+  // Which way the words of an answer lean, so that a line «ESITO: ACCETTATO» over words that refuse is not taken at its word: 'accept', 'refuse', or '' when the words do not
+  // decide (they say nothing of the kind, or both: «accettiamo, ma se non ci state ci ritiriamo» is not read). Only a refusal is held against an acceptance: under
+  // «RIFIUTATO» the courtesies of a nation that takes note of the player's refusal («va bene», «accettiamo la tua decisione») would read as acceptances. It reads the clauses of the text (cut at punctuation) and counts
+  // a word of acceptance or of refusal, turned round by a negation before it in the same clause: «non possiamo firmare» and «i termini non sono accettabili» refuse,
+  // «non rifiutiamo» accepts. Italian only, and a short list of words rather than a reading of the text: it is there to catch a plain contradiction, not to judge the answer.
+  const LEAN_ACCEPT = ['accett', 'accogl', 'accolt', 'concord', 'approv', 'sottoscriv', 'firmiam', 'firmer', 'firmar', 'firmat', 'aderi', 'acconsent', 'conced', 'proced', 'volentier'];
+  const LEAN_REFUSE = ['rifiut', 'respin', 'decliniam', 'declinat', 'declinar', 'declinan', 'declinerem', 'bocci', 'inaccettabil'];
+  const LEAN_NOT = ['approvvig', 'procedu', 'procedim'];             // look like the stems above and are not (supplies, procedure, proceedings)
+  const LEAN_ACCEPT_PHRASES = ['d accordo', 'daccordo', 'va bene', 'ci stiamo', 'con piacere', 'affare fatto', 'intesa raggiunta', 'sia cosi'].map(p => p.split(' '));
+  const LEAN_REFUSE_PHRASES = ['non se ne fa nulla', 'non se ne parla', 'niente da fare'].map(p => p.split(' '));
+  const LEAN_NEGATORS = new Set(['non', 'mai', 'impossibile', 'impensabile', 'neppure', 'nemmeno', 'neanche']);
+  const LEAN_NOT_NEGATING = new Set(['solo', 'soltanto', 'solamente', 'appena', 'tanto']);        // «non solo accettiamo, ma…»
+  function talkLean(text) {
+    let accept = 0, refuse = 0, first = true;
+    for (const clause of String(text == null ? '' : text).split(/[.,;:!?…—–()[\]«»"“”\n]+/)) {
+      const w = foldName(clause.replace(/['’‘ʻʼ`´]/g, ' ')).split(' ').filter(Boolean);        // «l'accordo» is two words here, not one
+      if (!w.length) continue;
+      if (first && w[0] === 'no') refuse++;                                      // a bare «No.» at the start
+      first = false;
+      const negated = i => {
+        let n = 0;
+        for (let j = Math.max(0, i - 6); j < i; j++) if (LEAN_NEGATORS.has(w[j]) && !(w[j] === 'non' && LEAN_NOT_NEGATING.has(w[j + 1]))) n++;
+        return n % 2 === 1;                                                      // «non possiamo non accettare» (twice) is an acceptance
+      };
+      for (let i = 0; i < w.length; i++) {
+        const t = w[i];
+        if (LEAN_REFUSE_PHRASES.some(p => p.every((x, k) => w[i + k] === x))) { refuse++; continue; }
+        let kind = '';
+        if (!LEAN_NOT.some(s => t.startsWith(s))) {
+          if (LEAN_ACCEPT.some(s => t.startsWith(s))) kind = 'accept';
+          else if (t !== 'rifiuti' && LEAN_REFUSE.some(s => t.startsWith(s))) kind = 'refuse';      // «rifiuti» are also waste
+        }
+        if (!kind && LEAN_ACCEPT_PHRASES.some(p => p.every((x, k) => w[i + k] === x))) kind = 'accept';
+        if (!kind) continue;
+        if ((kind === 'accept') !== negated(i)) accept++; else refuse++;
+      }
+    }
+    return accept && !refuse ? 'accept' : refuse && !accept ? 'refuse' : '';
   }
   // «Rispondi»: a talk with the sender opens in the tab Diplomazia, starting from their message. A talk already open for this message is kept; if the player has
   // talked with the sender before, that talk is taken up again (with everything that was said) and goes on about the new message.
@@ -8051,6 +8092,16 @@ ${msgBlock}${talkBlock}${others}
 Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto, di tutto ciò che avviene in questo periodo (${coversText}) e aggiorna le statistiche in modo coerente.${careText} Rispondi SOLO con un oggetto JSON: {"evento_titolo": "titolo giornalistico breve, max 6 parole", "narrativa": "3-5 frasi in italiano su cosa succede", "mosse_altre_nazioni": [{"nazione": "nome della nazione", "mossa": "una frase su cosa fa"}], "riepilogo_mondo": "1-2 frasi che aggiornano lo stato del mondo per il turno successivo", "nuovo_anno": "l'anno risultante dopo il salto, come testo breve", "stabilita": numero 0-100, "economia": numero 0-100, "esercito": numero 0-100, "prestigio": numero 0-100${schemaExtra}, ${memorySchema(mapMode)}}`;
   }
 
+  // What is wrong with the engine's answer to a turn, or '' when it can be played: it has to be an object with the story of the period («narrativa», a text that is not
+  // empty). An empty object or one that carries only other fields is not a turn: playing it would pass the time, use up the orders and close the messages as ignored
+  // for a period of which nothing is known.
+  function turnAnswerProblem(r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return 'la risposta del motore non è nel formato atteso';
+    if (!Object.keys(r).length) return 'la risposta del motore è vuota';
+    if (typeof r.narrativa !== 'string' || !r.narrativa.trim()) return 'nella risposta del motore manca la narrativa del turno';
+    return '';
+  }
+
   advanceBtn.onclick = async () => {
     if (turnBusy() || !sample || gameOver || !gameMode) return;
     if (diploBusy()) {                          // the answer in a talk is still on its way: it has to count for this period, so the turn waits for it
@@ -8080,8 +8131,9 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     try {
       const r = await sample.json(prompt, { cache: false });
       if (requestSession !== gameSession) return;               // the game was replaced meanwhile
-      // an answer that is not an object (null, a list, a text) is a failed turn: nothing is changed, the orders stay queued
-      if (!r || typeof r !== 'object' || Array.isArray(r)) throw new Error("la risposta del motore non è nel formato atteso");
+      // an answer that is not an object (null, a list, a text), an empty one («{}») or one with no story of the period is a failed turn: nothing is changed, the orders stay queued
+      const problem = turnAnswerProblem(r);
+      if (problem) throw new Error(problem);
       state.pending = [];                                       // carried out: the orders enter the story
       state.turn += 1;
       actions.forEach(a => addLog({ k: 'a', text: a }));
@@ -8093,7 +8145,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       s.esercito = clampStat(r.esercito, s.esercito);
       s.prestigio = clampStat(r.prestigio, s.prestigio);
       renderStats();
-      addLog({ k: 't', year: state.year, headline: r.evento_titolo || '', narr: r.narrativa || '(nessuna risposta)' });
+      addLog({ k: 't', year: state.year, headline: r.evento_titolo || '', narr: r.narrativa });
       const moves = otherMoveLines(r.mosse_altre_nazioni);
       if (moves.length) addLog({ k: 'n', lines: moves });
       rememberMoves(otherMoveItems(r.mosse_altre_nazioni));     // each nation remembers its own move (the notebook)
@@ -8213,8 +8265,8 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     const d = state.diplo, m = linkedMessage(d), name = m ? countries[m.from].name : '';
     let text = '';
     if (m && m.decision && !m.auto) text = `Scelta tua: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo.`;
-    else if (m && m.decision) text = (d.noVerdict ? `${name} non ha ripetuto l'esito nell'ultima risposta: resta quello di prima. ` : '') + `Esito del colloquio: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.`;
-    else if (m && m.talk) text = (d.noVerdict ? `${name} non ha detto come stanno le cose. ` : '') + 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.';
+    else if (m && m.decision) text = (d.noVerdict === true ? `${name} non ha ripetuto l'esito nell'ultima risposta: resta quello di prima. ` : '') + `Esito del colloquio: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.`;
+    else if (m && m.talk) text = (d.noVerdict === 'clash' ? `La risposta di ${name} e la sua riga di esito non concordano: non conta come esito. ` : d.noVerdict ? `${name} non ha detto come stanno le cose. ` : '') + 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.';
     setTextIf('diploOutcome', text);
     el('diploOutcome').classList.toggle('hidden', !text);
   }
@@ -8237,7 +8289,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     const d = state.diplo, k = threadKey(d.target), history = settledHistory(d.history);
     if (!k || !history.length) return false;
     state.threads[k] = { target: cleanText(d.target, MEM_NAME_LEN), history: capHistory(history), bubbles: cleanBubbles(d.bubbles).slice(-MAX_BUBBLES), intro: d.intro || '', news: d.news || '',
-      msgId: d.msgId || '', seen: Number.isInteger(d.seen) ? d.seen : state.turn, when: d.when || '', noVerdict: d.noVerdict === true, n: ++state.threadSeq };
+      msgId: d.msgId || '', seen: Number.isInteger(d.seen) ? d.seen : state.turn, when: d.when || '', noVerdict: verdictFlag(d.noVerdict), n: ++state.threadSeq };
     const keys = Object.keys(state.threads);
     while (keys.length > MAX_THREADS) {
       const old = keys.reduce((a, x) => (state.threads[x].n < state.threads[a].n ? x : a));
@@ -8249,7 +8301,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
   function takeTalk(k) {
     const t = state.threads[k];
     delete state.threads[k];
-    return Object.assign(newDiplo(t.target, t.intro, t.msgId), { history: t.history, bubbles: t.bubbles, news: t.news, seen: t.seen, when: t.when, noVerdict: t.noVerdict === true });
+    return Object.assign(newDiplo(t.target, t.intro, t.msgId), { history: t.history, bubbles: t.bubbles, news: t.news, seen: t.seen, when: t.when, noVerdict: verdictFlag(t.noVerdict) });
   }
   // The open talk on the screen: the name, the bubbles (silently, like a loaded game) and, for one taken up again, a note of the game about it.
   function showTalk(resumed) {
@@ -8409,8 +8461,18 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       recordTalk(state.diplo.target, msg, said);           // what was said counts for the period: the engine reads it when the time advances
       if (about) {
         about.talk = true;                                  // a message answered with a talk is no longer «ignored»
-        state.diplo.noVerdict = !end.outcome;               // an answer with no line, or one that cannot be read, leaves the matter as it was: the player is told
-        if (end.outcome) {                                  // the other side said how the matter stands: a verdict settles the message, like an answer given by hand
+        // an acceptance whose own words refuse («rifiutiamo l'accordo… ESITO: ACCETTATO») is not taken at its word: it settles nothing. Only this way round: under
+        // «RIFIUTATO» a nation may well write «va bene» or «accettiamo la tua decisione» (the player has refused, and it takes note), which says nothing about the deal
+        const clash = end.outcome === 'accept' && talkLean(end.text) === 'refuse';
+        state.diplo.noVerdict = clash ? 'clash' : !end.outcome;     // an answer with no line, or one that cannot be read, leaves the matter as it was: the player is told
+        if (clash) {
+          // a verdict the talk had given before is taken back (the matter is in doubt), the player's own choice never
+          const was = settleTalk(about, 'open'), from = countries[about.from].name;
+          const head = `La riga di esito di ${from} dice «accettato», ma nelle sue parole c'è un rifiuto: non conta come esito.`;
+          addBubble({ w: 's', t: was === 'hand'
+            ? `${head} Resta la tua scelta: il messaggio di ${from} è ${about.decision === 'accept' ? 'accettato' : 'rifiutato'}.`
+            : `${head} Il messaggio di ${from} ${was === 'reopen' ? 'torna' : 'resta'} in trattativa: decidi tu con «Accetta» o «Rifiuta» nella posta.` });
+        } else if (end.outcome) {                           // the other side said how the matter stands: a verdict settles the message, like an answer given by hand
           const was = settleTalk(about, end.outcome), word = end.outcome === 'accept' ? 'accettato' : 'rifiutato', from = countries[about.from].name;
           if (was === 'set') addBubble({ w: 's', t: `Esito del colloquio: il messaggio di ${from} è ${word}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.` });
           else if (was === 'reopen') addBubble({ w: 's', t: `Il colloquio torna in trattativa: il messaggio di ${from} non è più deciso.` });
@@ -8444,7 +8506,11 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
      One document holds the territorial state and, if a game is running,
      the whole game (nation, date, stats, story log, diplomacy).          */
   const SAVE_PATH = 'save/state';
-  let saving = false, dirty = false;
+  // The writes of the save go one at a time, and «saved» is said only for a document that has really been written. Every request has a number; a write that starts
+  // after request n carries everything asked up to n (the document is built from the game as it is when the write starts), and only when it has succeeded is n done.
+  // Requests made while a write is on its way are folded into the next one and their callers wait for it. If a write fails, everyone waiting is told so and nothing is
+  // lost: the game itself is the latest state, and the next request (the player's, or the next automatic one) writes it as it is then.
+  let saving = false, saveAsked = 0, saveWritten = 0, saveWaiting = [];
 
   // The earlier talks as they are saved: a list, the newest first (the numbers are given again on loading).
   function threadsForSave() {
@@ -8454,7 +8520,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       if (t.news) o.news = t.news;
       if (t.msgId) o.msgId = t.msgId;
       if (t.when) o.when = t.when;
-      if (t.noVerdict) o.noVerdict = true;
+      if (t.noVerdict) o.noVerdict = verdictFlag(t.noVerdict);
       return o;
     });
   }
@@ -8485,7 +8551,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       if (state.diplo.msgId) payload.game.diplo.msgId = state.diplo.msgId;
       if (state.diplo.news) payload.game.diplo.news = state.diplo.news;           // a talk taken up again, about a new message the nation has not been told of
       if (state.diplo.when) payload.game.diplo.when = state.diplo.when;
-      if (state.diplo.noVerdict) payload.game.diplo.noVerdict = true;             // the other side did not say how the matter of the talk stands
+      if (state.diplo.noVerdict) payload.game.diplo.noVerdict = verdictFlag(state.diplo.noVerdict);      // the other side did not say how the matter of the talk stands, or said it against its own words
       const earlier = threadsForSave();
       if (earlier.length) payload.game.threads = earlier;                         // the earlier talks, newest first
       if (state.talks.length) payload.game.talks = state.talks.slice(-MAX_TALKS);  // the talks the engine has not read yet
@@ -8502,20 +8568,37 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     }
     return payload;
   }
-  // One write at a time; writes requested meanwhile are folded into one more.
-  async function writeSave() {
-    if (!dbCap) return false;
-    if (saving) { dirty = true; return true; }
+  // Tells the callers waiting for a write: when it succeeded, the ones it covers (requests up to upTo); when it failed, all of them.
+  function settleSaves(upTo, ok) {
+    saveWaiting = saveWaiting.filter(w => { if (ok && w.n > upTo) return true; w.done(ok); return false; });
+  }
+  async function pumpSaves() {
+    if (saving) return;
     saving = true;
     try {
-      do { dirty = false; await dbCap.doc(SAVE_PATH).set(buildSavePayload()); } while (dirty);
-      return true;
-    } catch (e) { return false; }
-    finally { saving = false; }
+      while (saveWritten < saveAsked) {
+        const upTo = saveAsked;                // the document built now has everything asked so far (it is built before the first wait)
+        try { await dbCap.doc(SAVE_PATH).set(buildSavePayload()); }
+        catch (e) { settleSaves(upTo, false); return; }
+        saveWritten = upTo;
+        settleSaves(upTo, true);
+      }
+    } finally { saving = false; }
   }
+  // Resolves with true only once a write that carries this request (or a later one) has succeeded, with false if the write failed.
+  function writeSave() {
+    if (!dbCap) return Promise.resolve(false);
+    const n = ++saveAsked;
+    return new Promise(done => { saveWaiting.push({ n, done }); pumpSaves(); });
+  }
+  const saveFailedHint = () => (storageKind === 'claude' ? '' : ' Usa «Esporta» per conservare la partita.');
+  let manualSaves = 0;                             // the «Salva partita» presses still waiting for their write: while there is one, the status line is its own
   function autoSave() {
     if (!dbCap || !gameMode) return;
-    writeSave().then(ok => { if (ok) el('saveStatus').textContent = 'Salvata automaticamente.'; });
+    writeSave().then(ok => {
+      if (manualSaves) return;                     // an older automatic write ending must not say «saved» (or «not saved») over a manual save that is still waiting
+      el('saveStatus').textContent = ok ? 'Salvata automaticamente.' : 'Salvataggio automatico non riuscito: riprova con «Salva partita».' + saveFailedHint();
+    });
   }
   async function readSave() {
     if (!dbCap) return null;
@@ -8524,8 +8607,12 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
   }
 
   async function saveGame() {
-    const ok = await writeSave();
-    el('saveStatus').textContent = !dbCap ? 'Salvataggio non disponibile in questa vista.' : ok ? 'Partita salvata.' : 'Salvataggio non riuscito.' + (storageKind === 'claude' ? '' : ' Usa «Esporta» per conservare la partita.');
+    if (dbCap) el('saveStatus').textContent = 'Salvataggio in corso…';           // a write on its way, or a slow one, is not yet «saved»
+    manualSaves += 1;
+    let ok = false;
+    try { ok = await writeSave(); } finally { manualSaves -= 1; }
+    if (dbCap && manualSaves > 0) return ok;       // a later press is still waiting for its write (it asks for a newer version): it will say how it went
+    el('saveStatus').textContent = !dbCap ? 'Salvataggio non disponibile in questa vista.' : ok ? 'Partita salvata.' : 'Salvataggio non riuscito.' + saveFailedHint();
     return ok;
   }
 
@@ -8602,7 +8689,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       msgId: typeof t.msgId === 'string' && /^m\d{1,7}$/.test(t.msgId) ? t.msgId : '',
       seen: Number.isInteger(t.seen) && t.seen >= 0 && t.seen <= 1000000 ? t.seen : null,      // null: a save from before it (the game's own turn is taken)
       when: plain(t.when, MEM_DATE_LEN),
-      noVerdict: t.noVerdict === true
+      noVerdict: verdictFlag(t.noVerdict)
     };
   }
   // The earlier talks of a save, newest first: each with a name that is not empty, at least one answered exchange, one for each interlocutor (the first of them
@@ -8664,7 +8751,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       history: Array.isArray(g.diplo.history) ? g.diplo.history : [],
       bubbles: Array.isArray(g.diplo.bubbles) ? g.diplo.bubbles : [],
       intro: String(g.diplo.intro || ''), news: String(g.diplo.news || ''), msgId: String(g.diplo.msgId || ''),
-      seen: Number.isInteger(g.diplo.seen) ? g.diplo.seen : state.turn, when: String(g.diplo.when || ''), noVerdict: g.diplo.noVerdict === true
+      seen: Number.isInteger(g.diplo.seen) ? g.diplo.seen : state.turn, when: String(g.diplo.when || ''), noVerdict: verdictFlag(g.diplo.noVerdict)
     };
     (g.threads || []).slice().reverse().forEach(t => {          // saved newest first: the oldest gets the lowest number
       state.threads[threadKey(t.target)] = { target: t.target, history: t.history, bubbles: t.bubbles.slice(-MAX_BUBBLES), intro: t.intro, news: t.news, msgId: t.msgId,

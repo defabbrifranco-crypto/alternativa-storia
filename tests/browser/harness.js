@@ -56,7 +56,9 @@ function instrument(html) {
     chatRefresh, memoryForAdvisor, memoryForSave, cleanMemorySave, cleanNotesSave, renderMemory, renderDiploMem, prepareDiploSetup, otherMoveItems });
   if (typeof splitOutcome !== 'undefined') Object.assign(window.__t, { MAX_THREADS, THREAD_LAST, MAX_BUBBLES, THREAD_MSG_LEN, THREAD_FIRST_LEN, THREAD_INTRO_LEN, TALK_OPEN,
     splitOutcome, talkOutcomeOf, settleTalk, talkNote, messageIntro, threadKey, stateOfName, linkedMessage, settledHistory, capHistory, cleanBubbles, stashTalk, takeTalk, renderThreads,
-    resumeThread, deleteThread, renderDiploOutcome, refreshDiploStart, threadsForSave, cleanTalkSave, cleanThreadsSave });
+    resumeThread, deleteThread, renderDiploOutcome, refreshDiploStart, threadsForSave, cleanTalkSave, cleanThreadsSave, talkLean, verdictFlag });
+  if (typeof turnAnswerProblem !== 'undefined') Object.assign(window.__t, { turnAnswerProblem });
+  if (typeof pumpSaves !== 'undefined') Object.assign(window.__t, { writeSave, autoSave, getSaveCounters: () => ({ saving, asked: saveAsked, written: saveWritten, waiting: saveWaiting.length, manual: manualSaves }) });
 })();`;
   return html.replace(tail, hook);
 }
