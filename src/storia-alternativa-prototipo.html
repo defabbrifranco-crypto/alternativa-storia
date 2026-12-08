@@ -145,6 +145,13 @@
   .msg-actions button.ghost.small { margin-top:0; }
   .msg-actions button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
   .msg-empty { color:var(--muted); font-size:.82rem; line-height:1.35; margin:6px 0 0; }
+  /* open negotiations (a talk that goes on over several turns, with a deadline) and the player's own proposals: the same cards as the messages, with a dashed border to tell them apart */
+  .msg-item.neg-item { border-style:dashed; }
+  .neg-left { font-size:.8rem; font-weight:700; margin:4px 0; color:var(--ink); }
+  .prop-box { margin:0 0 10px; padding:6px 10px 2px; border:1px dashed var(--border); border-radius:8px; }
+  .prop-box .mk-toggle { margin:2px 0 6px; }
+  .prop-kind select { max-width:100%; }
+  .prop-note { color:var(--muted); font-size:.8rem; line-height:1.35; margin:0 0 8px; }
   /* the notebook of the nations: a block for each state, with what it remembers, one entry per line (date and source first) */
   .mem-list { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
   .mem-item { border-bottom:1px dashed var(--border); padding:0 0 8px; }
@@ -576,6 +583,11 @@
         <ul class="msg-list" id="msgList" aria-labelledby="msgTitle"></ul>
         <details class="pp-det" id="msgHow"><summary>Come funzionano i messaggi</summary><p class="pp-note" id="msgNote"></p></details>
       </section>
+      <section class="panel hidden" id="negPanel" aria-labelledby="negTitle">
+        <h3 id="negTitle">Trattative aperte</h3>
+        <p class="msg-empty" id="negIntro">Restano aperte finché non si concludono o scadono: il tempo che passa le consuma. Qui scegli come chiuderle; nel colloquio la nazione può accettare o rifiutare da sola.</p>
+        <ul class="msg-list" id="negList" aria-labelledby="negTitle"></ul>
+      </section>
       <div class="panel">
         <label for="actionInput">Cosa fai?</label>
         <textarea id="actionInput" rows="2" aria-describedby="actionNote" placeholder="es. Mobilita le riserve al confine orientale"></textarea>
@@ -632,6 +644,18 @@
         <div class="panel log" id="diploLog" role="log" aria-label="Colloquio diplomatico" tabindex="0"></div>
         <div class="panel">
           <textarea id="diploInput" rows="2" placeholder="Scrivi cosa vuoi dire..." aria-label="Il tuo messaggio"></textarea>
+          <div class="prop-box hidden" id="propBox">
+            <label class="mk-toggle" for="propCheck"><input type="checkbox" id="propCheck" aria-describedby="propNote"> Questo messaggio è una proposta formale</label>
+            <div class="prop-kind hidden" id="propKindBox">
+              <label for="propKind">Che proposta è</label>
+              <select id="propKind">
+                <option value="accordo">Accordo: un patto, un'alleanza, un aiuto</option>
+                <option value="richiesta">Richiesta: chiedi qualcosa</option>
+                <option value="ultimatum">Ultimatum: intimi di fare o smettere di fare qualcosa</option>
+              </select>
+            </div>
+            <p class="prop-note" id="propNote"></p>
+          </div>
           <button class="primary" id="diploSendBtn">Invia</button>
           <p class="thinking hidden" id="diploThinking">In attesa di risposta...</p>
         </div>
@@ -6631,6 +6655,8 @@ window.MAP_SVG = {
       relClock: 0,                      // months of time passed but not yet counted for the slow return of the relations (a fraction of a month)
       inbox: [],                        // the messages the other states wrote to the player, waiting to be answered (see «messages from the other nations»)
       msgSeq: 0,                        // the last number given to a message: ids are m1, m2, …
+      neg: [],                          // the negotiations still open after the time advanced: a message answered with a talk that has no end yet, or a proposal of the player (see «negotiations»)
+      negSeq: 0,                        // the last number given to a proposal of the player: ids are n1, n2, …
       talks: [],                        // what was said in the talks (tab Diplomazia) since the time last advanced: [{to, you, they}]
       memory: {},                       // the notebook of the nations: {key: {n: name, e: [{n, w, s, x}]}} (see «the notebook of the nations»)
       memSeq: 0,                        // the last number given to an entry of the notebook (the higher, the newer)
@@ -7410,7 +7436,11 @@ window.MAP_SVG = {
   const MSG_DEFAULT_WEIGHT = 2;                                                    // when the engine gives none that can be read
   const MAX_NEW_MESSAGES = 3, MAX_INBOX = 6, MAX_MSG_LEN = 360, MAX_MSG_READ = 20;     // new ones per turn / kept in a save / their text / entries read
   const MAX_TALKS = 12, MAX_TALKS_PROMPT = 5, TALK_YOU_LEN = 200, TALK_THEY_LEN = 240;  // talks kept / told to the engine / the length of each side
-  const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)' };
+  // negotiations (see below): open at the same time / weeks that one lasts when the nation fixes no deadline (six months) / the longest deadline (two years) / the weight of the player's proposals
+  const MAX_NEG = 3, NEG_DEFAULT_WEEKS = 24, NEG_MAX_WEEKS = 96, NEG_WEIGHT = 2;
+  const NEG_KINDS = ['accordo', 'richiesta', 'ultimatum'];                   // what the player may propose (he is already in a talk, so «colloquio» is not one of them)
+  const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)', expire: 'scaduto senza esito' };
+  const PROP_CHOICE_TEXT = { accept: 'accettata', refuse: 'rifiutata', ignore: 'senza risposta', talk: 'ancora in trattativa', expire: 'scaduta senza esito' };      // the same for a proposal of the player (feminine)
   const MSG_STATUS_TEXT = {
     nuovo: 'Senza risposta: se fai avanzare il tempo conta come ignorato.',
     accettato: 'Accettato: avrà effetto quando fai avanzare il tempo.',
@@ -7423,7 +7453,7 @@ window.MAP_SVG = {
     rifiutato: 'Rifiutato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Accetta»; premendo di nuovo «Rifiuta» lo annulli.'
   };
   const talkSettled = m => m.auto === true && (m.decision === 'accept' || m.decision === 'refuse');       // decided by the talk, not by hand
-  const choiceText = m => MSG_CHOICE_TEXT[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');
+  const choiceText = m => (m.origin === 'player' ? PROP_CHOICE_TEXT : MSG_CHOICE_TEXT)[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');
   const msgTypeOf = v => { const t = typeof v === 'string' ? foldName(v) : ''; return own(MSG_TYPES, t) ? t : own(MSG_ALIASES, t) ? MSG_ALIASES[t] : ''; };   // only a text is a kind: a list holding «accordo» is not
   function msgWeight(v) {                                                          // a whole number from 1 to 5; what cannot be read counts as «Medio»
     if (typeof v === 'string') v = v.trim() === '' ? NaN : Number(v.replace(',', '.'));
@@ -7431,12 +7461,19 @@ window.MAP_SVG = {
   }
   const msgTypeName = m => MSG_TYPES[m.type].label.toLowerCase();
   const messageStatus = m => (m.decision === 'accept' ? 'accettato' : m.decision === 'refuse' ? 'rifiutato' : m.talk ? 'trattativa' : 'nuovo');
-  const messageChoice = m => m.decision || (m.talk ? 'talk' : 'ignore');
-  // What an answer does to the relations with the sender: the value of the kind of message and of the answer, times the weight.
-  const messageEffect = (m, choice) => (choice === 'accept' || choice === 'refuse' || choice === 'ignore' ? MSG_TYPES[m.type][choice] * m.weight : 0);
+  const messageChoice = m => (m.expired ? 'expire' : m.decision || (m.talk ? 'talk' : 'ignore'));
+  // What an answer does to the relations with the sender: the value of the kind of message and of the answer, times the weight. A negotiation that ran out of time
+  // counts for a message like one left unanswered; a proposal of the player that nobody answered just lapses.
+  const messageEffect = (m, choice) => (choice === 'expire' ? (m.origin === 'player' ? 0 : MSG_TYPES[m.type].ignore * m.weight)
+    : choice === 'accept' || choice === 'refuse' || choice === 'ignore' ? MSG_TYPES[m.type][choice] * m.weight : 0);
+  // How a message is named in what the player reads: «messaggio di Francia (richiesta, peso 2)», «tua proposta a Francia (accordo, peso 2)»
+  const msgWhat = m => `${m.origin === 'player' ? 'tua proposta a' : 'messaggio di'} ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight})`;
+  const upFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
   const msgTableText = () => Object.keys(MSG_TYPES).map(k => { const t = MSG_TYPES[k]; return `${t.label}: accettare ${fmtRel(t.accept)}, rifiutare ${fmtRel(t.refuse)}, ignorare ${fmtRel(t.ignore)}`; }).join('; ');
   const msgNoteText = () => 'Ogni messaggio ha un peso da 1 a 5, scelto dal motore: più è alto, più pesa la tua risposta sulle relazioni con chi lo scrive. '
     + 'Le risposte contano quando fai avanzare il tempo. Un messaggio senza risposta conta come ignorato. «Rispondi» apre un colloquio nella scheda Diplomazia: se alla fine chi ti scrive accetta o rifiuta, il messaggio conta come accettato o rifiutato (lo puoi cambiare con i pulsanti); finché la trattativa è aperta non c\'è un effetto automatico e il motore legge il colloquio. '
+    + 'Una trattativa che non si conclude resta aperta anche dopo «Avanza» e passa in «Trattative aperte»: ha una scadenza (la fissa la nazione nel colloquio, altrimenti sono 6 mesi), ogni «Avanza» la consuma e, se scade senza esito, un messaggio conta come ignorato. Le trattative aperte sono al massimo ' + MAX_NEG + ', una per Stato. '
+    + 'Nel colloquio con uno Stato puoi anche fare una tua proposta formale (accordo, richiesta o ultimatum, sempre di peso ' + NEG_WEIGHT + '): se lo Stato accetta o rifiuta vale la stessa tabella, se scade cade senza effetto. '
     + 'Per ogni punto di peso le relazioni cambiano così — ' + msgTableText() + '. Sono regole del gioco, non dati storici.';
 
   // The engine's new messages: [{da, tipo, peso, testo}]. Each one is checked (a sender that is a state of the map, still exists and is not the player;
@@ -7940,8 +7977,8 @@ window.MAP_SVG = {
     let before = '', m = /^[\s*_>\-–—•(\[]*ESITO\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/i.exec(last);       // the whole last line, in any case
     if (m) before = lines.slice(0, -1).join('\n');
     else if ((m = /(?:^|[\s(\[*_])ESITO\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/.exec(last))) before = lines.slice(0, -1).concat(last.slice(0, m.index)).join('\n');   // at the end of the line, in capitals
-    if (!m) return { text: t, outcome: '' };
-    return { text: before.replace(/[\s*_>(\[]+$/, '').trim(), outcome: talkOutcomeOf(m[1]) };
+    if (!m) return { text: t, outcome: '', value: '' };
+    return { text: before.replace(/[\s*_>(\[]+$/, '').trim(), outcome: talkOutcomeOf(m[1]), value: m[1] };       // value: what is written after «ESITO:» (it may also carry a deadline)
   }
   // The verdict of a talk on a message. It counts like the player's own answer (the relation changes when the time advances) unless he has already answered by hand
   // (then the message stays as he decided); a later verdict of the same talk replaces an earlier one, and «open» takes it back. Returns 'set', 'same', 'reopen' or 'hand'.
