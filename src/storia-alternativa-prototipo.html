@@ -7512,13 +7512,95 @@ window.MAP_SVG = {
     });
     return res;
   }
-  const newMessageLines = (added, refused) => added.map(m => `Nuovo messaggio da ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}): «${m.text}»`)
-    .concat(refused ? [`⚠️ Messaggi scartati: ${refused} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, oppure oltre il massimo di ${MAX_NEW_MESSAGES} per periodo)`] : []);
+  const newMessageLines = (added, refused, busy) => added.map(m => `Nuovo messaggio da ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}): «${m.text}»`)
+    .concat(refused ? [`⚠️ Messaggi scartati: ${refused} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, ${busy ? 'uno Stato con cui hai già una trattativa aperta, ' : ''}oppure oltre il massimo di ${MAX_NEW_MESSAGES} per periodo)`] : []);
+
+  /* ---- negotiations -------------------------------------------------------------------------------------------------
+     A message answered with a talk that has not ended (the other side wrote «ESITO: IN TRATTATIVA», or nothing that can be read) used to be closed at «Avanza» with no effect.
+     Now it stays open: it moves to state.neg and goes on over the next turns. It has a deadline, counted in weeks (a week is the unit that the time jumps and the deadlines share:
+     1 month = 4 weeks): the nation may fix it with a line «SCADENZA: 3 mesi» before its «ESITO» line, otherwise it is six months; the time runs from the moment of the talk, and each «Avanza»
+     takes the jump off it. While it is open the player can go on talking, accept or refuse by hand, or leave it; the talk can still settle it (the answer counts at the next «Avanza», once),
+     and when the time is up it counts, for a message, as one left unanswered («ignorare» times the weight). The player may also make a proposal of his own in a talk (accordo, richiesta or
+     ultimatum, always of weight NEG_WEIGHT): the other side settles it in the talk with the same table, and if nobody answers by the deadline it lapses with no effect. At most MAX_NEG
+     negotiations at a time, and one open item (a message or a negotiation) for each state. Everything is in the saved game.                                                              */
+  const jumpWeeks = jump => (own(JUMP_MONTHS, jump) ? Math.round(JUMP_MONTHS[jump] * 4) : 4);          // as the slow return of the relations: a jump that is not known counts as a month
+  function fmtWeeks(w) {
+    w = Math.max(0, Math.round(Number(w) || 0));
+    if (w >= 48 && w % 48 === 0) return w === 48 ? '1 anno' : `${w / 48} anni`;
+    if (w < 4) return w === 1 ? '1 settimana' : `${w} settimane`;
+    const months = Math.floor(w / 4), weeks = w % 4, mo = months === 1 ? '1 mese' : `${months} mesi`;
+    return weeks ? `${mo} e ${weeks === 1 ? '1 settimana' : weeks + ' settimane'}` : mo;
+  }
+  // The deadline the nation writes: a number (in digits or in words) and a unit; in weeks, a week at least and NEG_MAX_WEEKS at most; 0 when there is none that can be read.
+  const NUM_WORDS = { mezzo: 0.5, mezza: 0.5, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,
+    quindici: 15, diciotto: 18, venti: 20, ventiquattro: 24, trenta: 30, trentasei: 36 };
+  function deadlineWeeks(v) {
+    const t = foldName(v == null ? '' : v), m = /(?:^| )(\d{1,3}|[a-z]+) (settimana|settimane|mese|mesi|anno|anni|giorno|giorni)(?: |$)/.exec(t);
+    if (!m) return 0;
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : own(NUM_WORDS, m[1]) ? NUM_WORDS[m[1]] : 0;
+    const unit = m[2].startsWith('settiman') ? 1 : m[2].startsWith('mes') ? 4 : m[2].startsWith('ann') ? 48 : 1 / 7;
+    const w = Math.round(n * unit);
+    return n > 0 && w >= 1 ? Math.min(NEG_MAX_WEEKS, w) : 0;
+  }
+  // A line «SCADENZA: 3 mesi» at the end of a text (the nation writes it before its «ESITO» line): taken out of the text, with the deadline it fixes (0: none that can be read).
+  function takeDeadline(text) {
+    const t = String(text == null ? '' : text).replace(/\s+$/, ''), lines = t.split(/\r?\n/);
+    const m = /^[\s*_>\-–—•(\[]*SCADENZA\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/i.exec(lines[lines.length - 1]);
+    if (!m) return { text: t, weeks: 0 };
+    return { text: lines.slice(0, -1).join('\n').replace(/[\s*_>(\[]+$/, '').trim(), weeks: deadlineWeeks(m[1]) };
+  }
+  // The answer of a nation in a talk about a message or a negotiation, taken apart: the words that are shown, the verdict of its «ESITO» line, and the deadline that it fixes (only
+  // when the matter stays open): in a line «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»).
+  function splitReply(raw) {
+    const after = takeDeadline(raw), end = splitOutcome(after.text), before = takeDeadline(end.text);
+    const weeks = after.weeks || before.weeks || (end.outcome === 'open' ? deadlineWeeks(end.value) : 0);
+    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' ? weeks : 0 };
+  }
+  const findMsg = id => state.inbox.find(x => x.id === id) || state.neg.find(x => x.id === id) || null;      // a message of the inbox or an open negotiation
+  const openItemOf = code => state.inbox.find(m => m.from === code) || state.neg.find(m => m.from === code) || null;
+  const inNeg = m => !!m && state.neg.includes(m);
+  const negLeft = m => (Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS);              // weeks to the deadline (the usual six months while none was fixed)
+  // What becomes of the negotiations when the time advances by `weeks`, worked out before anything changes (the engine is told, and then this same plan is carried out). One entry
+  // for each negotiation held and for each message of the inbox that is in a talk with no end: {m, fate, left} where fate is 'settle' (an answer is in: it counts now), 'expire' (the
+  // time is up), 'go' (it stays open, `left` weeks to go; isNew for a message that becomes a negotiation now) or 'drop' (a message that cannot be kept open, there is no room: it closes
+  // as «in trattativa» with no effect). A message with an answer, or with none, is not in the plan: it settles as it always did.
+  function negotiationPlan(weeks) {
+    const plan = [];
+    let room = MAX_NEG;
+    state.neg.forEach(m => {
+      if (m.decision) { plan.push({ m, fate: 'settle', left: 0 }); return; }
+      const left = negLeft(m) - weeks;
+      if (left > 0) room--;
+      plan.push(left > 0 ? { m, fate: 'go', left } : { m, fate: 'expire', left: 0 });
+    });
+    state.inbox.forEach(m => {
+      if (m.decision || !m.talk || !own(countries, m.from)) return;
+      const left = negLeft(m) - weeks;
+      if (left <= 0) plan.push({ m, fate: 'expire', left: 0 });
+      else if (room > 0) { room--; plan.push({ m, fate: 'go', left, isNew: true }); }
+      else plan.push({ m, fate: 'drop', left: 0 });
+    });
+    return plan;
+  }
+  // The negotiations as the engine reads them: what becomes of each one in this period (told as the plan has it), and what to leave to the game.
+  function negotiationsContext(plan) {
+    if (!mapGameStarted || !selectedCountryId) return '';
+    const rows = (plan || []).filter(p => own(countries, p.m.from) && (p.fate === 'go' || p.fate === 'settle' || (p.fate === 'expire' && inNeg(p.m)))).map(p => {
+      const m = p.m, mine = m.origin === 'player';
+      const how = p.fate === 'settle' ? `${choiceText(m).toUpperCase()} (l'effetto conta in questo periodo)`
+        : p.fate === 'expire' ? `SCADE in questo periodo senza esito (${mine ? 'la proposta cade senza effetto' : 'conta come ignorata'})`
+        : `${p.isNew ? 'si apre ora e ' : ''}resta aperta, dopo questo periodo restano ${fmtWeeks(p.left)}`;
+      return `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5, ${mine ? 'proposta del giocatore' : 'scritta da loro'}: ${how}. Testo: «${m.text}»`;
+    });
+    return rows.length ? `Trattative aperte del giocatore (le tiene il gioco, che ne applica da solo l'effetto sulle relazioni quando si chiudono: non ripeterlo in "relazioni" e non decidere tu l'esito; racconta invece cosa succede nel frattempo, le attese e le pressioni):\n${rows.join('\n')}\n` : '';
+  }
 
   // What the engine is told: the answers to the messages of the last period (map games), the talks of this one, and how to write new messages.
-  function messagesContext() {
+  // plan: what becomes of the negotiations (see negotiationPlan); a message of the inbox whose time is up is told as expired.
+  function messagesContext(plan) {
     if (!mapGameStarted || !selectedCountryId || !state.inbox.length) return '';
-    const rows = state.inbox.filter(m => own(countries, m.from)).map(m => `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5: ${choiceText(m).toUpperCase()}. Testo: «${m.text}»`);
+    const gone = new Set((plan || []).filter(p => p.fate === 'expire').map(p => p.m));
+    const rows = state.inbox.filter(m => own(countries, m.from)).map(m => `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5: ${choiceText(gone.has(m) ? Object.assign({}, m, { expired: true }) : m).toUpperCase()}. Testo: «${m.text}»`);
     return `Messaggi che il giocatore aveva ricevuto e come ha risposto (il gioco applica da solo l'effetto sulle relazioni: non ripeterlo in "relazioni"; racconta invece le conseguenze di ciò che ha accettato, rifiutato o lasciato cadere, anche con statistiche e territori se valgono):\n${rows.join('\n')}\n`;
   }
   function talksContext(mapMode) {
