@@ -42,7 +42,7 @@ const stakes = (da, tipo, peso) => { const v = base(PL, da); return `Relazioni c
 const etichetta = (act, da, tipo, peso) => { const quale = `messaggio di ${NOME[da]} (${minuscolo(tipo)}, peso ${peso})`;
   return act === 'accept' ? `Accetta il ${quale}` : act === 'refuse' ? `Rifiuta il ${quale}` : `Rispondi al ${quale} con un colloquio nella scheda Diplomazia`; };
 const STATUS = { nuovo: 'Senza risposta: se fai avanzare il tempo conta come ignorato.', accettato: 'Accettato: avrà effetto quando fai avanzare il tempo.',
-  rifiutato: 'Rifiutato: avrà effetto quando fai avanzare il tempo.', trattativa: 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni.' };
+  rifiutato: 'Rifiutato: avrà effetto quando fai avanzare il tempo.', trattativa: 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni. Se non si conclude, resta aperta anche dopo «Avanza» (scadenza: 6 mesi).' };
 const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, oppure oltre il massimo di 3 per periodo)`;
 
 const TURN = (extra = {}) => Object.assign({ evento_titolo: 'Titolo di prova', narrativa: 'Narrativa di prova.', riepilogo_mondo: 'Riepilogo di prova.',
@@ -62,6 +62,7 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   const turn = async extra => { await queueJson(TURN(extra)); await advance(); };
   const conMessaggi = async (list = M3, extra = {}) => { await restart(PL); await turn(Object.assign({ messaggi: list }, extra)); };
   const inbox = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().inbox)));
+  const neg = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().neg)));
   const talks = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().talks)));
   const relOf = (a, b) => ev(([a, b]) => window.__t.relGet(a, b), [a, b]);
   const kinds = () => ev(() => window.__t.getState().log.map(e => e.k).join());
@@ -363,12 +364,14 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   check('il colloquio sta nella richiesta fra gli ordini e le mosse delle altre nazioni (non prima del tempo che avanza)', pc.indexOf('Il tempo avanza di') < pc.indexOf('Colloqui avuti') && pc.indexOf('Colloqui avuti') < pc.indexOf('Genera le conseguenze'), [pc.indexOf('Il tempo avanza di'), pc.indexOf('Colloqui avuti'), pc.indexOf('Genera le conseguenze')]);
   check('con le risposte e i colloqui insieme: prima le risposte ai messaggi, poi i colloqui, poi le mosse delle altre nazioni; l\'ultima frase nomina anche i colloqui',
     pc.indexOf('Il tempo avanza di') < pc.indexOf('Messaggi che il giocatore aveva ricevuto') && pc.indexOf('Messaggi che il giocatore aveva ricevuto') < pc.indexOf('Colloqui avuti') && pc.indexOf('Colloqui avuti') < pc.indexOf('Nello stesso periodo anche le altre nazioni')
-    && pc.includes('(gli ordini del giocatore, le sue risposte ai messaggi, i suoi colloqui e le mosse delle altre nazioni) e aggiorna le statistiche in modo coerente. Nella narrativa e nel riepilogo del mondo tieni conto di come il giocatore ha risposto ai messaggi (chi ha avuto un sì, un no o nessuna risposta reagisce di conseguenza) e di ciò che si è detto nei colloqui e di ciò che le nazioni ricordano (quaderno). Rispondi SOLO'), pc.slice(pc.indexOf('Genera le conseguenze'), pc.indexOf('Genera le conseguenze') + 700));
+    && pc.indexOf('Messaggi che il giocatore aveva ricevuto') < pc.indexOf('Trattative aperte del giocatore') && pc.indexOf('Trattative aperte del giocatore') < pc.indexOf('Colloqui avuti')
+    && pc.includes('(gli ordini del giocatore, le sue risposte ai messaggi, le sue trattative aperte, i suoi colloqui e le mosse delle altre nazioni) e aggiorna le statistiche in modo coerente. Nella narrativa e nel riepilogo del mondo tieni conto di come il giocatore ha risposto ai messaggi (chi ha avuto un sì, un no o nessuna risposta reagisce di conseguenza) e delle trattative aperte (raccontane l\'evolversi, senza decidere tu l\'esito) e di ciò che si è detto nei colloqui e di ciò che le nazioni ricordano (quaderno). Rispondi SOLO'), pc.slice(pc.indexOf('Genera le conseguenze'), pc.indexOf('Genera le conseguenze') + 900));
   check('un messaggio in trattativa non cambia le relazioni da solo (Regno Unito resta +35), gli altri sì (Francia +51, Unione Sovietica −85); la cronaca dice «in trattativa (colloquio)»',
     (await relOf(PL, 'GBR')) === 35 && (await relOf(PL, 'FRA')) === 51 && (await relOf(PL, 'URSS')) === -85 && (await logLines('m'))[1].includes('Messaggio di Regno Unito (richiesta di colloquio, peso 2): in trattativa (colloquio)')
     && !(await logLines('r'))[0].some(x => /Regno Unito/.test(x)), await logLines('m'));
   check('dopo il turno i colloqui letti dal motore sono cancellati: non tornano né nel turno dopo né nel salvataggio', (await talks()).length === 0 && !('talks' in (await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())).game))));
-  check('la conversazione aperta resta (le battute si possono ancora leggere) ma non è più legata a un messaggio chiuso: il legame cade già al cambio di turno', (await ev(() => window.__t.getState().diplo.msgId)) === '' && (await bolle()).length === 3);
+  check('la conversazione aperta resta (le battute si possono ancora leggere) e, dato che il messaggio è andato avanti come trattativa aperta (restano 20 settimane: 24 meno il mese passato), resta legata a lui',
+    (await ev(() => window.__t.getState().diplo.msgId)) === 'm3' && (await bolle()).length === 3 && (await neg()).length === 1 && (await neg())[0].id === 'm3' && (await neg())[0].left === 20 && (await inbox()).length === 0, [await neg(), await inbox()]);
 
   console.log('— un turno che fallisce non perde risposte né colloqui');
   await conMessaggi();
