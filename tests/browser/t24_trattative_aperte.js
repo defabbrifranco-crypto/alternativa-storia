@@ -8,6 +8,11 @@
 //    (accetta: effetto della tavola; rifiuta: idem), se nessuno risponde entro la scadenza cade senza effetto. Prima della risposta si può ritirare.
 // 4) Tutto sta nel salvataggio (anche letto da un file manomesso), nella cronaca, nel quaderno delle nazioni, nella richiesta al motore e nell'avviso accanto ad «Avanza».
 // Le attese sono scritte qui, a mano; i valori delle relazioni vengono dalla tavola dei messaggi riscritta qui e non letta dalla pagina.
+// Le parti: 1) le costanti, le settimane, la riga SCADENZA e la lettura della risposta; 2) il piano delle trattative, il testo per il motore e la pulizia del salvataggio;
+// 3) un messaggio in colloquio che diventa trattativa (cronaca, schede, avvisi, richiesta al motore); 4) il tempo che scorre (scadenze in settimane, decisioni a mano, trattativa che
+// scade, salto lungo); 5) la trattativa che si conclude nel colloquio e la scelta a mano che vince; 6) il tetto di tre e uno Stato che sparisce; 7-8) le proposte del giocatore (la scatola,
+// l'apertura, accettata, rifiutata, ultimatum, scaduta, ritirata, risposta che manca o colloquio lasciato); 9) il salvataggio (giro completo, manomesso, versione 39, partita libera);
+// 10) accessibilità: titoli, annunci e cursore.
 const fs = require('fs');
 const path = require('path');
 const { launch, check, summary } = require('./harness');
@@ -760,7 +765,41 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const dLib = JSON.parse(JSON.stringify(SL)); dLib.game.neg = [TRN('m1', 'FRA')]; dLib.game.inbox = [IBX('m2', 'FRA')];
   check('…e se un documento ne mette comunque, in una partita libera si scartano', (await carica(dLib)) === true && (await neg()).length === 0 && (await inbox()).length === 0, [await neg(), await inbox()]);
 
-  // === il resto della prova è nelle parti seguenti ===
+  // =============================================================== 10. accessibilità: titoli, annunci e cursore
+  console.log('— accessibilità: titoli, annunci e cursore');
+  const stat = () => ev(() => document.getElementById('a11yStatus').textContent.replace(/ /g, ' ').trim());
+  const attivo = () => ev(() => { const a = document.activeElement; return a ? [a.id, a.dataset.id || '', a.dataset.act || ''].join('|') : ''; });
+  await conMessaggi();
+  await clicca('m1', 'reply'); await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
+  await turn({});
+  const A = await ev(() => { const g = id => document.getElementById(id); const ids = [...document.querySelectorAll('[id]')].map(n => n.id);
+    return { panel: g('negPanel').tagName, lab: g('negPanel').getAttribute('aria-labelledby'), list: g('negList').tagName, listLab: g('negList').getAttribute('aria-labelledby'), head: g('negTitle').tagName,
+      adv: g('advanceBtn').getAttribute('aria-describedby'), chk: document.querySelector('label[for="propCheck"]').textContent.trim(), kind: document.querySelector('label[for="propKind"]').textContent.trim(),
+      chkDesc: g('propCheck').getAttribute('aria-describedby'), noteThere: !!g('propNote'), dup: ids.length - new Set(ids).size }; });
+  check('il pannello è una sezione con il suo titolo, la lista è una lista con lo stesso titolo, «Avanza» è descritto dalla sua nota e dall\'avviso; nessun id doppio',
+    A.panel === 'SECTION' && A.lab === 'negTitle' && A.list === 'UL' && A.listLab === 'negTitle' && A.head === 'H3' && A.adv === 'advanceNote msgWarn' && A.dup === 0, A);
+  check('la casella della proposta ha il suo nome ed è descritta dalla nota; la scelta del tipo ha la sua etichetta', A.chk === 'Questo messaggio è una proposta formale' && A.chkDesc === 'propNote' && A.noteThere && A.kind === 'Che proposta è', A);
+  await cliccaN('m1', 'accept');
+  check('«Accetta» annuncia la scelta e il cursore resta su quel pulsante', (await stat()) === `Messaggio di ${NOME.PAK}: accettato. Avrà effetto quando fai avanzare il tempo.` && (await attivo()) === '|m1|accept', [await stat(), await attivo()]);
+  await cliccaN('m1', 'accept');
+  check('premuto di nuovo annuncia che la risposta è annullata, e il cursore resta lì', (await stat()) === `Messaggio di ${NOME.PAK}: risposta annullata.` && (await attivo()) === '|m1|accept', [await stat(), await attivo()]);
+  await cliccaN('m1', 'reply');
+  check('«Continua il colloquio» porta al colloquio, con il cursore nella casella del messaggio, e lo annuncia', (await stat()) === `Colloquio con ${NOME.PAK} aperto: scrivi la tua risposta.` && (await attivo()) === 'diploInput||', [await stat(), await attivo()]);
+
+  await conMessaggi([]);
+  await tabDiplo(); await apri(NOME.AUT);
+  await page.check('#propCheck');
+  await dici('Valutiamo.\nESITO: IN TRATTATIVA', TXT);
+  await cambia(); await apri(NOME.FRG);
+  await page.check('#propCheck');
+  await dici('Valutiamo.\nESITO: IN TRATTATIVA', TXT2);
+  check('due proposte, a due Stati: due trattative (n1 e n2), con il titolo «Trattative aperte (2)»', uguali((await neg()).map(m => m.id), ['n1', 'n2']) && (await panNeg()).title === 'Trattative aperte (2)', [await neg(), await panNeg()]);
+  await cliccaN('n2', 'reply');
+  check('«Continua il colloquio» su una proposta annuncia che si scrive il proprio messaggio', (await stat()) === `Colloquio con ${NOME.FRG} sulla tua proposta: scrivi il tuo messaggio.` && (await attivo()) === 'diploInput||', [await stat(), await attivo()]);
+  await cliccaN('n1', 'withdraw');
+  check('«Ritira la proposta» annuncia il ritiro e il cursore passa al primo pulsante che resta (la proposta che segue)', (await stat()) === `Proposta a ${NOME.AUT} ritirata.` && (await attivo()) === '|n2|reply', [await stat(), await attivo()]);
+  check('resta la sola trattativa con la Germania Ovest e il titolo si aggiorna: «Trattative aperte (1)»', uguali((await neg()).map(m => m.from), ['FRG']) && (await panNeg()).title === 'Trattative aperte (1)', [await neg(), await panNeg()]);
+
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
   process.exit(summary() ? 1 : 0);
