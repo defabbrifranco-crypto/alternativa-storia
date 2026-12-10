@@ -687,6 +687,79 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   sc = await scatola();
   check('con tre trattative aperte, anche con uno Stato libero: spenta, «Ci sono già 3 trattative aperte…»', sc.off === true && sc.note === 'Ci sono già 3 trattative aperte: concludine o ritirane una prima di farne un\'altra.', sc);
 
+  // =============================================================== 9. il salvataggio
+  console.log('— il salvataggio conserva trattative, proposte, scadenze e colloqui legati');
+  await conMessaggi();
+  await clicca('m1', 'reply'); await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
+  await clicca('m2', 'reply'); await dici('Vediamo.\nESITO: IN TRATTATIVA', 'Che ne dite?');
+  await turn({ messaggi: [MSG('URSS', 'ultimatum', 2, 'Ritiratevi.')] });
+  await tabDiplo(); await cambia(); await apri(NOME.AUT);
+  await page.check('#propCheck'); await page.selectOption('#propKind', 'richiesta');
+  await dici('Valutiamo.\nSCADENZA: 5 settimane\nESITO: IN TRATTATIVA', TXT);
+  await clicca('m4', 'reply'); await dici('Ne discutiamo.\nSCADENZA: 2 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
+  await cliccaN('m1', 'accept');
+  const S1 = await salva();
+  const cards1 = await lista('#negList');
+  const NEG_S = [
+    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: 'accept', left: 8, since: 'gennaio 1961' },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', left: 20, since: 'gennaio 1961' },
+    { id: 'n1', from: 'AUT', origin: 'player', type: 'richiesta', weight: 2, text: TXT, decision: '', left: 5, since: 'gennaio 1961' }];
+  check('il salvataggio ha le tre trattative (origine, scadenza, data d\'apertura, la scelta a mano senza «auto»)', uguali(S1.game.neg, NEG_S), S1.game.neg);
+  check('…il messaggio in colloquio con la sua scadenza, i numeri progressivi di messaggi e proposte, e i colloqui con il messaggio o la proposta cui si riferiscono',
+    uguali(S1.game.inbox, [{ id: 'm4', from: 'URSS', type: 'ultimatum', weight: 2, text: 'Ritiratevi.', decision: '', talk: true, left: 8 }]) && S1.game.msgSeq === 4 && S1.game.negSeq === 1 && S1.game.diplo.msgId === 'm4'
+    && uguali((S1.game.threads || []).map(t => [t.target, t.msgId]), [[NOME.AUT, 'n1'], [NOME.FRA, 'm2'], [NOME.PAK, 'm1']]), [S1.game.inbox, S1.game.msgSeq, S1.game.negSeq, S1.game.diplo.msgId, (S1.game.threads || []).map(t => [t.target, t.msgId])]);
+  check('il Consigliere sa dei messaggi e delle trattative (anche della tua proposta e della scelta già fatta)',
+    (await ev(() => window.__t.messagesSummary())) === ` Messaggi ricevuti dalle altre nazioni, ai quali risponde prima di avanzare: ${NOME.URSS} (ultimatum, peso 2/5; in colloquio). Trattative aperte (restano aperte anche dopo «Avanza» e hanno una scadenza): ${NOME.PAK} (proposta di accordo, peso 3/5; accettato); ${NOME.FRA} (richiesta, peso 2/5; restano 5 mesi); ${NOME.AUT} (tua proposta, richiesta, peso 2/5; restano 1 mese e 1 settimana).`, await ev(() => window.__t.messagesSummary()));
+  await restart(PL);
+  check('una partita nuova riparte senza trattative', (await neg()).length === 0 && (await panNeg()).hidden === true && (await ev(() => window.__t.messagesSummary())) === '');
+  check('il salvataggio si carica', (await carica(S1)) === true);
+  const S2 = await salva();
+  check('ricaricato e salvato di nuovo è lo stesso documento (a parte l\'ora)', uguali(Object.assign({}, S2, { savedAt: '' }), Object.assign({}, S1, { savedAt: '' })),
+    Object.keys(S1.game).filter(k => !uguali(S1.game[k], S2.game[k])));
+  check('le trattative tornano com\'erano, schede e titolo compresi', uguali(await lista('#negList'), cards1) && (await panNeg()).title === 'Trattative aperte (3)', [await panNeg()]);
+  check('il colloquio aperto è legato al messaggio m4, gli altri tre alle loro trattative', (await diplo()).msgId === 'm4' && uguali(Object.entries(await threads()).map(([k, t]) => [t.target, t.msgId]).sort(), [[NOME.AUT, 'n1'], [NOME.FRA, 'm2'], [NOME.PAK, 'm1']].sort()), [await diplo(), await threads()]);
+  const stato1 = await stato();
+  check('i numeri progressivi sono quelli di prima (i prossimi non ripetono nessun id)', stato1.msgSeq === 4 && stato1.negSeq === 1, [stato1.msgSeq, stato1.negSeq]);
+  check('sotto il colloquio aperto (m4, ancora nella posta): in trattativa, i pulsanti sono nella posta', (await esito()).trim() === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.', await esito());
+  await turn({}, '1 settimana');
+  check('la partita caricata va avanti come l\'altra: il Pakistan «accettato» a mano, le trattative scalano una settimana, il messaggio dell\'Unione Sovietica si apre come trattativa (1 mese e 3 settimane)', uguali((await logLines('m')).at(-1), [
+    `Messaggio di ${NOME.URSS} (ultimatum, peso 2): in trattativa (colloquio)`, `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): accettato`,
+    `Trattativa con ${NOME.FRA} (richiesta): restano 4 mesi e 3 settimane.`, `Trattativa con ${NOME.AUT} (richiesta): restano 1 mese.`, `Trattativa aperta con ${NOME.URSS} (ultimatum, peso 2): restano 1 mese e 3 settimane.`]) && uguali((await neg()).map(m => [m.id, m.left]), [['m2', 19], ['n1', 4], ['m4', 7]])
+    && (await relOf(PL, 'PAK')) === limita(base(PL, 'PAK') + 12), [(await logLines('m')).at(-1), await neg()]);
+
+  console.log('— salvataggi manomessi o di versioni precedenti');
+  await restart(PL);
+  await turn({});
+  const SB = await salva();
+  const mk = (negL, inboxL, extra = {}) => { const d = JSON.parse(JSON.stringify(SB)); d.game.neg = negL; d.game.inbox = inboxL; Object.assign(d.game, extra); return d; };
+  const TRN = (id, from, extra = {}) => Object.assign({ id, from, origin: 'nation', type: 'accordo', weight: 3, text: 'Un patto.', decision: '', left: 12, since: 'gennaio 1961' }, extra);
+  const PRP = (id, from, extra = {}) => Object.assign({ id, from, origin: 'player', type: 'richiesta', weight: 2, text: 'Una proposta.', decision: '', left: 12, since: 'gennaio 1961' }, extra);
+  const IBX = (id, from, extra = {}) => Object.assign({ id, from, type: 'richiesta', weight: 2, text: 'Un testo.', decision: '', talk: false }, extra);
+  check('un messaggio della posta con lo stesso numero di una trattativa, o dello stesso Stato, si scarta; il numero progressivo segue quelli che restano',
+    (await carica(mk([TRN('m1', 'PAK')], [IBX('m1', 'GBR'), IBX('m9', 'PAK'), IBX('m7', 'AUT')]))) === true && uguali((await inbox()).map(m => m.id), ['m7']) && uguali((await neg()).map(m => m.id), ['m1']) && (await stato()).msgSeq === 7, [await inbox(), await neg(), (await stato()).msgSeq]);
+  check('una trattativa con il proprio Stato non esiste', (await carica(mk([TRN('m1', 'ITA'), TRN('m2', 'FRA')], []))) === true && uguali((await neg()).map(m => m.from), ['FRA']), await neg());
+  check('al massimo tre trattative, anche se il documento ne dice di più', (await carica(mk([TRN('m1', 'FRA'), TRN('m2', 'GBR'), TRN('m3', 'URSS'), TRN('m4', 'AUT'), TRN('m5', 'FRG')], []))) === true && uguali((await neg()).map(m => m.id), ['m1', 'm2', 'm3']), await neg());
+  await carica(mk([PRP('n3', 'AUT'), PRP('n4', 'FRG', { weight: 5, decision: 'refuse' })], []));
+  const np = await neg();
+  check('le proposte del giocatore hanno sempre peso 2 e la risposta data è «del colloquio»; il numero progressivo delle proposte riparte da quelle trovate (n4)', np.length === 2 && np.every(m => m.weight === 2 && m.origin === 'player') && np[1].decision === 'refuse' && np[1].auto === true && (await stato()).negSeq === 4, [np, (await stato()).negSeq]);
+  const talkOf = (target, msgId) => ({ target, history: [], bubbles: [], intro: 'x', msgId });
+  await carica(mk([], [], { diplo: talkOf(NOME.AUT, 'n1') }));
+  check('un colloquio che rimanda a una trattativa che non c\'è più si scollega (e perde l\'introduzione)', (await diplo()).msgId === '' && (await diplo()).intro === '', await diplo());
+  await carica(mk([TRN('m1', 'PAK')], [], { diplo: talkOf(NOME.FRA, 'm1') }));
+  check('…e così uno che rimanda a una trattativa di un altro Stato', (await diplo()).msgId === '', await diplo());
+  await carica(mk([TRN('m1', 'PAK')], [], { diplo: talkOf(NOME.PAK, 'm1') }));
+  check('…mentre uno che rimanda a quella giusta resta legato', (await diplo()).msgId === 'm1', await diplo());
+  for (const brutto of ['boh', null, { a: 1 }, 7, [null, 5, 'x', { id: 'm1' }]]) {
+    check(`un elenco di trattative storto (${JSON.stringify(brutto)}) non rompe il caricamento: nessuna trattativa`, (await carica(mk(brutto, []))) === true && (await neg()).length === 0, await neg());
+  }
+  const d39 = JSON.parse(JSON.stringify(SB)); delete d39.game.neg; delete d39.game.negSeq; d39.game.inbox = [IBX('m2', 'FRA', { talk: true })]; d39.game.msgSeq = 2;
+  check('un salvataggio della versione 39 (senza trattative né scadenze) si carica: il messaggio in colloquio resta nella posta, con i sei mesi di tempo', (await carica(d39)) === true && (await neg()).length === 0 && uguali((await inbox()).map(m => [m.id, m.talk]), [['m2', true]]) && (await stato()).negSeq === 0, [await inbox(), await neg()]);
+  await restartLibera();
+  const SL = await salva();
+  check('una partita libera non ha trattative nel salvataggio', SL.game.mode === 'free' && !('neg' in SL.game) && !('negSeq' in SL.game), Object.keys(SL.game));
+  const dLib = JSON.parse(JSON.stringify(SL)); dLib.game.neg = [TRN('m1', 'FRA')]; dLib.game.inbox = [IBX('m2', 'FRA')];
+  check('…e se un documento ne mette comunque, in una partita libera si scartano', (await carica(dLib)) === true && (await neg()).length === 0 && (await inbox()).length === 0, [await neg(), await inbox()]);
+
   // === il resto della prova è nelle parti seguenti ===
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
