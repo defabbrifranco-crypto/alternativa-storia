@@ -8622,7 +8622,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       announce(`Colloquio con ${d.target} ripreso.`);
     }
     renderDiploMem();                            // whose notebook this talk uses
-    el('propCheck').checked = false;             // the box of the proposal is ticked afresh for each talk
+    el('propCheck').checked = false; el('propKind').value = NEG_KINDS[0];      // the box of the proposal is ticked afresh for each talk, and the kind is the mildest again
     renderDiploOutcome();
     renderThreads();
     refreshDiploStart();
@@ -8744,7 +8744,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       state.neg.push(made);
       state.diplo.msgId = made.id;
     }
-    const undo = () => { const i = made ? state.neg.indexOf(made) : -1; if (i >= 0) { state.neg.splice(i, 1); unlinkTalks(); } };
+    const undo = () => { const i = made ? state.neg.indexOf(made) : -1; if (i >= 0) { state.neg.splice(i, 1); unlinkTalks(); renderMessages(); } };      // the card goes too, even if the talk it came from was left
     diploPending = requestDiplo;                 // «Avanza» waits for this answer, so that the talk counts for the period
     btn.disabled = true;
     renderMessages();                            // and «Rispondi» is off until it arrives
@@ -8813,7 +8813,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       if (live()) {
         diploPending = -1;
         input.value = '';
-        el('propCheck').checked = false;     // one proposal for each press: the box is ticked again for the next one
+        el('propCheck').checked = false; el('propKind').value = NEG_KINDS[0];      // one proposal for each press: the box is ticked again for the next one (and an ultimatum is not remembered)
         el('diploThinking').classList.add('hidden');
         btn.disabled = gameOver || turnBusy();
         renderMessages();
