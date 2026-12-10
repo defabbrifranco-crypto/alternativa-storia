@@ -318,6 +318,173 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('i colloqui restano legati alle loro trattative (gli id non cambiano passando dalla posta alle trattative)', (await diplo()).msgId === 'm2' && (await threads()).pakistan.msgId === 'm1', [await diplo(), await threads()]);
   check('sotto il colloquio con la Francia: In trattativa, i pulsanti stanno nelle «Trattative aperte» e dice quanto resta', (await esito()).trim() === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nelle «Trattative aperte». Restano 5 mesi alla scadenza.', await esito());
 
+  // =============================================================== 4. il tempo scorre: scadenze, decisioni a mano, una trattativa che scade
+  // (salti di una settimana: in tre settimane le relazioni non hanno ancora la deriva lenta verso i valori di partenza, e i numeri sono esatti)
+  console.log('— il tempo scorre: la scadenza, le decisioni a mano, la trattativa che scade');
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 3 settimane\nESITO: IN TRATTATIVA', 'Parliamone');
+  await clicca('m2', 'reply');
+  await dici('Vediamo.\nSCADENZA: 2 settimane\nESITO: IN TRATTATIVA', 'Che ne dite?');
+  check('una scadenza in settimane: la nota dice «2 settimane» e il messaggio la tiene', uguali(await bolle(), [TESTO2, 'Che ne dite?', 'Vediamo.', `${NOME.FRA} fissa un termine: 2 settimane.`]) && (await inbox())[1].left === 2, await bolle());
+  await turn({ messaggi: [MSG('URSS', 'ultimatum', 2, 'Ritiratevi.')] }, '1 settimana');
+  check('un salto di una settimana toglie una settimana: restano 2 (3 − 1) e 1 (2 − 1)', uguali(await neg(), [
+    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 2, since: 'gennaio 1961' },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 1, since: 'gennaio 1961' }]), await neg());
+  const LW = (await logLines('m')).at(-1);
+  check('la cronaca dice le settimane che restano, al singolare quando è una sola', uguali(LW.slice(3, 5), [`Trattativa aperta con ${NOME.PAK} (proposta di accordo, peso 3): restano 2 settimane.`, `Trattativa aperta con ${NOME.FRA} (richiesta, peso 2): restano 1 settimana.`]), LW);
+  check('le schede dicono «Restano 2 settimane» e «Restano 1 settimana»', uguali((await lista('#negList')).map(c => c.left), ['Restano 2 settimane alla scadenza. Aperta da: gennaio 1961.', 'Restano 1 settimana alla scadenza. Aperta da: gennaio 1961.']), (await lista('#negList')).map(c => c.left));
+  check('il messaggio ignorato (Regno Unito, richiesta di colloquio, peso 2) costa −2, esatto', (await relOf(PL, 'GBR')) === limita(base(PL, 'GBR') - 2), await relOf(PL, 'GBR'));
+
+  const ULTIM = 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.';
+  check('l\'avviso accanto ad «Avanza» con un mese di salto: scadono tutte e due le trattative (restano 2 e 1 settimana)', (await avviso()) === `${ULTIM} Le trattative con ${NOME.PAK} e ${NOME.FRA} scadono con questo salto di tempo: contano come ignorate.`, await avviso());
+  await page.selectOption('#jump', '1 settimana');
+  check('…con una settimana scade solo quella della Francia (1 − 1 = 0): l\'avviso cambia scegliendo il salto', (await avviso()) === `${ULTIM} La trattativa con ${NOME.FRA} scade con questo salto di tempo: conta come ignorata.`, await avviso());
+  await page.selectOption('#jump', '1 mese');
+  await page.selectOption('#jump', '1 settimana');
+
+  // decidere a mano nelle trattative: «Accetta» e «Rifiuta» si possono premere e riprendere, e la risposta conta subito, qualunque sia il tempo che resta
+  await cliccaN('m1', 'accept');
+  let cp = (await lista('#negList'))[0];
+  check('«Accetta» nella trattativa: la scheda dice «Accettato», il pulsante è premuto, non si parla più di scadenza', cp.status === 'Accettato: avrà effetto quando fai avanzare il tempo.' && cp.left === '' && cp.buttons[0].pressed === 'true' && cp.buttons[1].pressed === 'false', cp);
+  check('…e l\'avviso non nomina più il Pakistan (la sua risposta conta, non scade)', (await avviso()) === `${ULTIM} La trattativa con ${NOME.FRA} scade con questo salto di tempo: conta come ignorata.`, await avviso());
+  await cliccaN('m1', 'accept');
+  cp = (await lista('#negList'))[0];
+  check('premuto di nuovo, «Accetta» toglie la risposta: la trattativa torna aperta con il suo tempo', cp.status === STATO_TRATT && cp.left === 'Restano 2 settimane alla scadenza. Aperta da: gennaio 1961.' && cp.buttons[0].pressed === 'false', cp);
+  await cliccaN('m1', 'refuse');
+  cp = (await lista('#negList'))[0];
+  const n1 = (await neg())[0];
+  check('«Rifiuta» a mano: «Rifiutato», pulsante premuto; la risposta è «sua» (non del colloquio)', cp.status === 'Rifiutato: avrà effetto quando fai avanzare il tempo.' && cp.buttons[1].pressed === 'true' && cp.buttons[0].pressed === 'false'
+    && n1.decision === 'refuse' && n1.auto === false, [cp, n1]);
+
+  await turn({}, '1 settimana');
+  const L3 = (await logLines('m')).at(-1);
+  check('la cronaca: l\'ultimatum ignorato, l\'accordo rifiutato a mano, la richiesta scaduta senza esito; nessuna trattativa va avanti', uguali(L3, [
+    `Messaggio di ${NOME.URSS} (ultimatum, peso 2): ignorato (senza risposta)`,
+    `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): rifiutato`,
+    `Messaggio di ${NOME.FRA} (richiesta, peso 2): scaduto senza esito`]), L3);
+  const R3 = { PAK: await relOf(PL, 'PAK'), FRA: await relOf(PL, 'FRA'), GBR: await relOf(PL, 'GBR'), URSS: await relOf(PL, 'URSS') };
+  check('le relazioni: Unione Sovietica −10 (ultimatum ignorato, peso 2), Pakistan −6 (accordo rifiutato, peso 3), Francia −4 (richiesta scaduta = ignorata, peso 2); le altre non si muovono',
+    R3.URSS === limita(base(PL, 'URSS') - 10) && R3.PAK === limita(base(PL, 'PAK') - 6) && R3.FRA === limita(base(PL, 'FRA') - 4) && R3.GBR === limita(base(PL, 'GBR') - 2), R3);
+  check('finite le trattative: il pannello sparisce, la posta è vuota e i colloqui non sono più legati a nulla', (await panNeg()).hidden === true && (await neg()).length === 0 && (await inbox()).length === 0
+    && (await diplo()).msgId === '' && (await threads()).pakistan.msgId === '', [await panNeg(), await diplo(), await threads()]);
+  const P3 = await ultimoTurno();
+  check('il motore ha letto che cosa ne era: il Pakistan «rifiutato» (conta ora), la Francia «scade senza esito», l\'Unione Sovietica «ignorato»; e nessuna trattativa resta aperta (nessuna regola sugli Stati occupati)',
+    P3.includes(`- ${NOME.PAK} (PAK), proposta di accordo, peso 3/5, scritta da loro: RIFIUTATO (l'effetto conta in questo periodo). Testo: «${TESTO1}»`)
+    && P3.includes(`- ${NOME.FRA} (FRA), richiesta, peso 2/5, scritta da loro: SCADE in questo periodo senza esito (conta come ignorata). Testo: «${TESTO2}»`)
+    && P3.includes(`- ${NOME.URSS} (URSS), ultimatum, peso 2/5: IGNORATO (SENZA RISPOSTA). Testo: «Ritiratevi.»`) && !P3.includes('Non scrivere a nome di uno Stato con cui'));
+  const MEMW = await ev(() => { const M = window.__t.getState().memory, last = c => (M[c] && M[c].e.length ? M[c].e[M[c].e.length - 1] : null); return { PAK: last('PAK'), FRA: last('FRA'), URSS: last('URSS') }; });
+  check('i quaderni delle nazioni: il Pakistan ricorda il rifiuto, la Francia che il giocatore non ha concluso entro la scadenza, l\'Unione Sovietica che non ha risposto',
+    MEMW.PAK && MEMW.PAK.s === 'm' && MEMW.PAK.x === `Proposta di accordo al giocatore (peso 3); il giocatore ha rifiutato — «${TESTO1}»`
+    && MEMW.FRA && MEMW.FRA.s === 'm' && MEMW.FRA.x === `Richiesta al giocatore (peso 2); il giocatore non ha concluso la trattativa entro la scadenza — «${TESTO2}»`
+    && MEMW.URSS && MEMW.URSS.s === 'm' && MEMW.URSS.x === 'Ultimatum al giocatore (peso 2); il giocatore non ha risposto — «Ritiratevi.»', MEMW);
+
+  // un messaggio in colloquio senza scadenza fissata, con un salto lungo: scade prima ancora di aprirsi come trattativa
+  console.log('— un salto lungo fa scadere un messaggio in colloquio');
+  await conMessaggi();
+  await clicca('m2', 'reply');
+  await dici('Vediamo.\nESITO: IN TRATTATIVA', 'Che ne dite?');
+  await tabAzioni();
+  await page.selectOption('#jump', '6 mesi');
+  check('con sei mesi di salto l\'avviso dice che la trattativa con la Francia scade (24 − 24 = 0), oltre ai due messaggi senza risposta',
+    (await avviso()) === `Hai 2 messaggi senza risposta: se premi «Avanza» contano come ignorati. La trattativa con ${NOME.FRA} scade con questo salto di tempo: conta come ignorata.`, await avviso());
+  await page.selectOption('#jump', '1 mese');
+  await turn({}, '6 mesi');
+  const L4 = (await logLines('m')).at(-1);
+  check('la cronaca: il Pakistan e il Regno Unito ignorati, la Francia «scaduto senza esito»; nessuna trattativa si apre', uguali(L4, [
+    `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): ignorato (senza risposta)`,
+    `Messaggio di ${NOME.FRA} (richiesta, peso 2): scaduto senza esito`,
+    `Messaggio di ${NOME.GBR} (richiesta di colloquio, peso 2): ignorato (senza risposta)`]) && (await neg()).length === 0, L4);
+  check('le relazioni: Pakistan −3, Francia −4 (come un messaggio ignorato: richiesta, ignorare −2 per punto, peso 2), Regno Unito −2',
+    (await relOf(PL, 'PAK')) === limita(base(PL, 'PAK') - 3) && (await relOf(PL, 'FRA')) === limita(base(PL, 'FRA') - 4) && (await relOf(PL, 'GBR')) === limita(base(PL, 'GBR') - 2),
+    [await relOf(PL, 'PAK'), await relOf(PL, 'FRA'), await relOf(PL, 'GBR')]);
+  const P4 = await ultimoTurno();
+  check('il motore legge la richiesta della Francia «scaduto senza esito» tra i messaggi, e non c\'è un blocco di trattative aperte', P4.includes(`- ${NOME.FRA} (FRA), richiesta, peso 2/5: SCADUTO SENZA ESITO. Testo: «${TESTO2}»`) && !P4.includes('Trattative aperte del giocatore'));
+
+  // =============================================================== 5. la trattativa si conclude nel colloquio; la scelta a mano vince
+  console.log('— una trattativa aperta si conclude nel colloquio, e la scelta a mano vince');
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 3 settimane\nESITO: IN TRATTATIVA', 'Parliamone');
+  await clicca('m2', 'reply');
+  await dici('Vediamo.\nSCADENZA: 3 settimane\nESITO: IN TRATTATIVA', 'Che ne dite?');
+  await turn({}, '1 settimana');
+  await cliccaN('m1', 'reply');
+  check('«Continua il colloquio» dalla trattativa riprende quello con il Pakistan, con tutto ciò che vi eravate detti e una nota che lo dice',
+    uguali(await bolle(), [TESTO1, 'Parliamone', 'Ne parliamo.', `${NOME.PAK} fissa un termine: 3 settimane.`, `Colloquio ripreso (ultimo scambio: gennaio 1961): ${NOME.PAK} rilegge ciò che vi siete detti.`]), await bolle());
+  check('sotto il colloquio: ancora in trattativa, con i pulsanti nelle «Trattative aperte» e le settimane che restano (3 − 1 = 2)', (await esito()).trim() === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nelle «Trattative aperte». Restano 2 settimane alla scadenza.', await esito());
+  await dici('Accordo fatto.\nESITO: ACCETTATO', 'Accetto la vostra proposta');
+  check('alla nazione la richiesta porta ancora la nota del gioco anche se la lettera è ormai una trattativa', ultimaRichiesta.at(-1).content.startsWith(`[Nota del gioco, non citarla: la tua lettera al giocatore («${TESTO1}») è ancora da regolare.`), ultimaRichiesta.at(-1).content.slice(0, 200));
+  const ACC = `Esito del colloquio: il messaggio di ${NOME.PAK} è accettato. Avrà effetto quando fai avanzare il tempo; i pulsanti nelle «Trattative aperte» lo cambiano.`;
+  check('la nazione chiude con «ACCETTATO»: nel colloquio la sua battuta (senza la riga) e la nota dell\'esito', uguali((await bolle()).slice(-2), ['Accordo fatto.', ACC]), (await bolle()).slice(-3));
+  let nz = (await neg())[0], cz = (await lista('#negList'))[0];
+  check('la trattativa è decisa «dal colloquio» (auto): la scheda lo dice, il pulsante «Accetta» è premuto, non si parla più di scadenza',
+    nz.decision === 'accept' && nz.auto === true && cz.status === 'Accettato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Rifiuta»; premendo di nuovo «Accetta» lo annulli.'
+    && cz.left === '' && cz.buttons[0].pressed === 'true', [nz, cz]);
+  check('sotto il colloquio: l\'esito del colloquio', (await esito()).trim() === ACC, await esito());
+
+  await cliccaN('m1', 'refuse');
+  nz = (await neg())[0]; cz = (await lista('#negList'))[0];
+  check('«Rifiuta» a mano vince sul colloquio: «Rifiutato», non più «del colloquio»; sotto il colloquio: «Scelta tua»', nz.decision === 'refuse' && nz.auto === false && cz.status === 'Rifiutato: avrà effetto quando fai avanzare il tempo.'
+    && (await esito()).trim() === `Scelta tua: il messaggio di ${NOME.PAK} è rifiutato. Avrà effetto quando fai avanzare il tempo.`, [nz, cz, await esito()]);
+  await cliccaN('m1', 'reply');
+  await dici('Insistiamo.\nESITO: ACCETTATO', 'Ripensateci');
+  nz = (await neg())[0];
+  check('se il colloquio si conclude in modo diverso dalla scelta a mano, questa resta, e una nota lo dice', nz.decision === 'refuse' && nz.auto === false
+    && (await bolle()).at(-1) === `Il colloquio si è concluso con «accettato», ma il messaggio di ${NOME.PAK} resta come l'hai deciso tu: rifiutato.`, [nz, (await bolle()).at(-1)]);
+  await cliccaN('m1', 'refuse');
+  nz = (await neg())[0]; cz = (await lista('#negList'))[0];
+  check('premuto di nuovo, «Rifiuta» toglie la scelta: la trattativa torna aperta, con il suo tempo', nz.decision === '' && cz.status === STATO_TRATT && cz.left === 'Restano 2 settimane alla scadenza. Aperta da: gennaio 1961.', [nz, cz]);
+  await cliccaN('m1', 'reply');
+  await dici('Va bene, accettiamo.\nESITO: ACCETTATO', 'Allora?');
+  nz = (await neg())[0];
+  check('senza scelta a mano il colloquio decide di nuovo (accettato, del colloquio)', nz.decision === 'accept' && nz.auto === true && (await bolle()).at(-1) === ACC, [nz, (await bolle()).at(-1)]);
+  await cliccaN('m2', 'refuse');
+
+  await turn({}, '1 settimana');
+  const L5 = (await logLines('m')).at(-1);
+  check('la cronaca: il Pakistan «accettato nel colloquio», la Francia «rifiutato» (a mano); nessuna trattativa resta', uguali(L5, [
+    `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): accettato nel colloquio`, `Messaggio di ${NOME.FRA} (richiesta, peso 2): rifiutato`]) && (await neg()).length === 0, L5);
+  check('l\'effetto conta una volta sola: Pakistan +12 (accordo accettato, peso 3), Francia −6 (richiesta rifiutata, peso 2)',
+    (await relOf(PL, 'PAK')) === limita(base(PL, 'PAK') + 12) && (await relOf(PL, 'FRA')) === limita(base(PL, 'FRA') - 6), [await relOf(PL, 'PAK'), await relOf(PL, 'FRA')]);
+  const P5 = await ultimoTurno();
+  check('il motore lo ha letto: il Pakistan «ACCETTATO NEL COLLOQUIO», la Francia «RIFIUTATO», e l\'effetto conta in questo periodo',
+    P5.includes(`- ${NOME.PAK} (PAK), proposta di accordo, peso 3/5, scritta da loro: ACCETTATO NEL COLLOQUIO (l'effetto conta in questo periodo).`) && P5.includes(`- ${NOME.FRA} (FRA), richiesta, peso 2/5, scritta da loro: RIFIUTATO (l'effetto conta in questo periodo).`));
+  const MEM5 = await ev(() => { const M = window.__t.getState().memory; return M.PAK.e[M.PAK.e.length - 1].x; });
+  check('il Pakistan ricorda che il giocatore ha accettato nel colloquio', MEM5 === `Proposta di accordo al giocatore (peso 3); il giocatore ha accettato nel colloquio — «${TESTO1}»`, MEM5);
+
+  // =============================================================== 6. al massimo tre trattative; uno Stato che non esiste più
+  console.log('— al massimo tre trattative e uno Stato che non esiste più');
+  await conMessaggi();
+  for (const [id, frase] of [['m1', 'Parliamone'], ['m2', 'Che ne dite?'], ['m3', 'Ci vediamo?']]) {
+    await clicca(id, 'reply');
+    await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', frase);
+  }
+  await turn({ messaggi: [MSG('URSS', 'ultimatum', 2, 'Ritiratevi.')] });
+  check('tre trattative aperte (le tre del colloquio, 8 settimane ciascuna) e il messaggio nuovo nella posta', uguali((await neg()).map(m => [m.id, m.from, m.left]), [['m1', 'PAK', 8], ['m2', 'FRA', 8], ['m3', 'GBR', 8]]) && uguali((await inbox()).map(m => m.id), ['m4']), [await neg(), await inbox()]);
+  await clicca('m4', 'reply');
+  await dici('Ne discutiamo.\nESITO: IN TRATTATIVA', 'Parliamone');
+  await tabAzioni();
+  check('l\'avviso dice che la quarta trattativa non può restare aperta (ce ne sono già 3) e si chiude senza effetto',
+    (await avviso()) === `La trattativa con ${NOME.URSS} non può restare aperta (ce ne sono già 3): si chiude senza effetto.`, await avviso());
+  await turn({});
+  const L6 = (await logLines('m')).at(-1);
+  check('la cronaca: il messaggio dell\'Unione Sovietica si chiude «in trattativa», le tre trattative vanno avanti (restano 4 settimane = 1 mese), la quarta «non tenuta aperta»', uguali(L6, [
+    `Messaggio di ${NOME.URSS} (ultimatum, peso 2): in trattativa (colloquio)`,
+    `Trattativa con ${NOME.PAK} (proposta di accordo): restano 1 mese.`, `Trattativa con ${NOME.FRA} (richiesta): restano 1 mese.`, `Trattativa con ${NOME.GBR} (richiesta di colloquio): restano 1 mese.`,
+    `Trattativa con ${NOME.URSS} non tenuta aperta: ce ne sono già 3.`]), L6);
+  check('la quarta chiusa non cambia nulla nelle relazioni e il suo colloquio non è più legato a un messaggio', (await relOf(PL, 'URSS')) === base(PL, 'URSS') && (await neg()).length === 3 && (await inbox()).length === 0 && (await diplo()).msgId === '', [await relOf(PL, 'URSS'), await diplo()]);
+  const P6 = await ultimoTurno();
+  check('il motore non ha letto la quarta tra le trattative aperte (non resta aperta): è nei messaggi, «in trattativa (colloquio)»', !P6.includes('Unione Sovietica (URSS), ultimatum, peso 2/5, scritta da loro')
+    && P6.includes(`- ${NOME.URSS} (URSS), ultimatum, peso 2/5: IN TRATTATIVA (COLLOQUIO). Testo: «Ritiratevi.»`), P6.slice(0, 100));
+  await ev(() => { const T = window.__t; for (const id of T.getCountryProvinces('FRA')) { T.changeProvinceOwner(id, 'GBR'); T.changeProvinceController(id, 'GBR'); } });
+  await turn({}, '1 settimana');
+  const L7 = (await logLines('m')).at(-1);
+  check('uno Stato che non esiste più: la sua trattativa si chiude senza effetto, le altre vanno avanti (restano 3 settimane)', uguali(L7, [
+    `Trattativa con ${NOME.PAK} (proposta di accordo): restano 3 settimane.`, `Trattativa con ${NOME.FRA} chiusa: lo Stato non esiste più.`, `Trattativa con ${NOME.GBR} (richiesta di colloquio): restano 3 settimane.`])
+    && uguali((await neg()).map(m => m.from), ['PAK', 'GBR']), L7);
+  check('…e la relazione con quello Stato non cambia per questo', (await relOf(PL, 'FRA')) === base(PL, 'FRA'), await relOf(PL, 'FRA'));
+
   // === il resto della prova è nelle parti seguenti ===
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
