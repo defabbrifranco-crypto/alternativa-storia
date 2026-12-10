@@ -8,11 +8,44 @@
 //    (accetta: effetto della tavola; rifiuta: idem), se nessuno risponde entro la scadenza cade senza effetto. Prima della risposta si può ritirare.
 // 4) Tutto sta nel salvataggio (anche letto da un file manomesso), nella cronaca, nel quaderno delle nazioni, nella richiesta al motore e nell'avviso accanto ad «Avanza».
 // Le attese sono scritte qui, a mano; i valori delle relazioni vengono dalla tavola dei messaggi riscritta qui e non letta dalla pagina.
+const fs = require('fs');
+const path = require('path');
 const { launch, check, summary } = require('./harness');
+
+// i valori di partenza delle relazioni, calcolati qui dal file dei dati (come nella prova dei messaggi) e non letti dalla pagina
+const FILE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'data', 'states_1960.json'), 'utf8'));
+const REL = FILE.meta.relations;
+const STATO = Object.fromEntries(FILE.states.map(s => [s.id, s]));
+const NOME = Object.fromEntries(FILE.states.map(s => [s.id, s.name]));
+const BLOCCO = {};
+for (const [id, b] of Object.entries(REL.blocs)) for (const a of b.alliances) BLOCCO[a] = id;
+function base(a, b) {
+  if (a === b) return 0;
+  for (const g of REL.groups) if (g.members.includes(a) && g.members.includes(b)) return g.value;
+  const A = STATO[a].alliance, B = STATO[b].alliance;
+  if (REL.metropoles[A] === b || REL.metropoles[B] === a) return REL.metropole_value;
+  return REL.bloc_values[[BLOCCO[A], BLOCCO[B]].sort().join('|')];
+}
+const BANDE = [[-100, -76, 'Ostilità aperta'], [-75, -51, 'Ostili'], [-50, -26, 'Tese'], [-25, 0, 'Fredde'], [1, 25, 'Cordiali'], [26, 50, 'Amichevoli'], [51, 75, 'Strette'], [76, 100, 'Molto strette']];
+const banda = v => (BANDE.find(([lo, hi]) => v >= lo && v <= hi) || [0, 0, ''])[2];
+const segno = v => (v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0');
+const limita = v => Math.max(-100, Math.min(100, v));
 
 const PL = 'ITA';
 const TAVOLA = { colloquio: { accetta: 2, rifiuta: -1, ignora: -1 }, accordo: { accetta: 4, rifiuta: -2, ignora: -1 }, richiesta: { accetta: 3, rifiuta: -3, ignora: -2 }, ultimatum: { accetta: 0, rifiuta: -5, ignora: -5 } };
 const effetto = (tipo, scelta, peso) => TAVOLA[tipo][scelta] * peso;
+const NOME_TIPO = { colloquio: 'Richiesta di colloquio', accordo: 'Proposta di accordo', richiesta: 'Richiesta', ultimatum: 'Ultimatum' };
+const minuscolo = tipo => NOME_TIPO[tipo].toLowerCase();
+// la riga delle poste sotto un messaggio (v = la relazione di ora; scade = la scheda è nelle trattative aperte) e sotto una proposta del giocatore (peso 2)
+const poste = (da, tipo, peso, v, scade) => `Relazioni con ${NOME[da]} ora ${segno(v)} (${banda(v)}). Se accetti ${segno(effetto(tipo, 'accetta', peso))}, se rifiuti ${segno(effetto(tipo, 'rifiuta', peso))}, se non rispondi ${segno(effetto(tipo, 'ignora', peso))}; una trattativa ancora aperta vale 0.${scade ? ' Se scade senza esito vale come non rispondere.' : ''}`;
+const posteProp = (da, tipo, v) => `Relazioni con ${NOME[da]} ora ${segno(v)} (${banda(v)}). Se ${NOME[da]} accetta ${segno(effetto(tipo, 'accetta', 2))}, se rifiuta ${segno(effetto(tipo, 'rifiuta', 2))}; se la proposta scade senza risposta non cambia nulla.`;
+// il nome che ogni pulsante dà alla sua questione
+const etichetta = (act, da, tipo, peso, neg) => { const quale = `messaggio di ${NOME[da]} (${minuscolo(tipo)}, peso ${peso})`;
+  return act === 'accept' ? `Accetta il ${quale}` : act === 'refuse' ? `Rifiuta il ${quale}` : neg ? `Continua il colloquio sul ${quale}` : `Rispondi al ${quale} con un colloquio nella scheda Diplomazia`; };
+const etichettaProp = (act, da, tipo) => { const quale = `tua proposta a ${NOME[da]} (${minuscolo(tipo)}, peso 2)`; return act === 'reply' ? `Continua il colloquio sulla ${quale}` : `Ritira la ${quale}`; };
+const PULSANTI = (da, tipo, peso, neg, premuto = {}) => [{ act: 'accept', label: 'Accetta', name: etichetta('accept', da, tipo, peso), pressed: String(premuto.accept === true), off: false },
+  { act: 'refuse', label: 'Rifiuta', name: etichetta('refuse', da, tipo, peso), pressed: String(premuto.refuse === true), off: false },
+  { act: 'reply', label: neg ? 'Continua il colloquio' : 'Rispondi', name: etichetta('reply', da, tipo, peso, neg), pressed: null, off: false }];
 const TURN = (extra = {}) => Object.assign({ evento_titolo: 'Titolo di prova', narrativa: 'Narrativa di prova.', riepilogo_mondo: 'Riepilogo di prova.',
   nuovo_anno: 'gennaio 1961', stabilita: 55, economia: 55, esercito: 55, prestigio: 55, cambi_territoriali: [], cambi_controllo: [], segnaposto: [] }, extra);
 const MSG = (da, tipo, peso, testo) => ({ da, tipo, peso, testo });
@@ -30,7 +63,7 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const queueText = t => ev(t => { window.__textQueue.push({ text: t }); }, t);
   const spinnerOff = () => page.waitForFunction(() => document.getElementById('thinking').classList.contains('hidden'));
   const advance = async () => { await page.click('#advanceBtn'); await spinnerOff(); };
-  const turn = async (extra, salto) => { if (salto) await page.selectOption('#jump', salto); await queueJson(TURN(extra)); await advance(); if (salto) await page.selectOption('#jump', '1 mese'); };
+  const turn = async (extra, salto) => { await page.click('#tabActions'); if (salto) await page.selectOption('#jump', salto); await queueJson(TURN(extra)); await advance(); if (salto) await page.selectOption('#jump', '1 mese'); };
   const conMessaggi = async (list = M3) => { await restart(PL); await turn({ messaggi: list }); };
   const inbox = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().inbox)));
   const neg = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().neg)));
@@ -213,6 +246,77 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('la data d\'inizio si legge solo se è un testo, e si taglia', await ev(() => { const T = window.__t, base = { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: 'x' };
     const a = T.cleanNegSave([Object.assign({}, base, { since: 'x'.repeat(100) })])[0], b = T.cleanNegSave([Object.assign({}, base, { since: 7 })])[0], c = T.cleanNegSave([Object.assign({}, base, { since: '<i>' })])[0];
     return a.since.length <= T.MEM_DATE_LEN && !('since' in b) && !/[<>]/.test(c.since || ''); }));
+
+  // =============================================================== 3. un messaggio con cui si parla e che non si conclude resta aperto come trattativa
+  console.log('— un messaggio in colloquio che non si conclude diventa una trattativa aperta');
+  await conMessaggi();
+  const R0 = { PAK: await relOf(PL, 'PAK'), FRA: await relOf(PL, 'FRA'), GBR: await relOf(PL, 'GBR'), URSS: await relOf(PL, 'URSS') };
+  check('le relazioni di partenza sono i valori del file dei dati', ['PAK', 'FRA', 'GBR', 'URSS'].every(c => R0[c] === base(PL, c)), R0);
+  check('prima di rispondere: tre messaggi nella posta, nessuna trattativa e il pannello delle trattative non si vede', uguali((await inbox()).map(m => m.id), ['m1', 'm2', 'm3']) && (await neg()).length === 0 && (await panNeg()).hidden === true);
+
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
+  check('la nazione fissa un termine: nel colloquio c\'è la sua battuta senza le righe del gioco, poi una nota con la scadenza',
+    uguali(await bolle(), [TESTO1, 'Parliamone', 'Ne parliamo.', `${NOME.PAK} fissa un termine: 3 mesi.`]), await bolle());
+  const h1 = (await ev(() => window.__t.getState().diplo.history)).at(-1);
+  check('la storia del colloquio tiene la risposta com\'è arrivata, con le righe (la nazione ricorda di aver concluso)', h1.role === 'assistant' && h1.content === 'Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', h1);
+  const r1 = ultimaRichiesta.at(-1).content;
+  check('alla nazione la richiesta porta la nota del gioco: la sua lettera è da regolare, le parole d\'esito, come fissare la scadenza (da una settimana a due anni, sei mesi se tace)',
+    r1.startsWith(`[Nota del gioco, non citarla: la tua lettera al giocatore («${TESTO1}») è ancora da regolare. Chiudi ogni tua risposta con una riga a sé: ESITO: ACCETTATO se il giocatore ha accettato`)
+    && r1.includes('ESITO: IN TRATTATIVA se resta qualcosa da concordare') && r1.includes('scrivi prima, in una riga a sé, SCADENZA: 3 mesi (da una settimana a due anni; senza termine restano 6 mesi).'), r1.slice(0, 900));
+  const m1 = (await inbox())[0];
+  check('il messaggio resta nella posta, in colloquio, con la scadenza fissata (12 settimane) e senza una decisione', m1.id === 'm1' && m1.talk === true && m1.left === 12 && m1.decision === '', m1);
+  check('sotto il colloquio: «In trattativa» e dove si decide (finché sta nella posta, «nella posta»)', (await esito()).trim() === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.', await esito());
+  await tabAzioni();
+  const c1 = (await lista('#msgList'))[0];
+  check('la scheda dice che, se non si conclude, il messaggio resta aperto anche dopo «Avanza», con la scadenza fissata dalla nazione (3 mesi)',
+    c1.status === 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni. Se non si conclude, resta aperta anche dopo «Avanza» (scadenza: 3 mesi).', c1.status);
+  check('il pannello delle trattative non c\'è ancora: la trattativa si apre con «Avanza»', (await panNeg()).hidden === true);
+
+  await clicca('m2', 'reply');
+  await dici('Vediamo.\nESITO: IN TRATTATIVA', 'Che ne dite?');
+  check('senza scadenza scritta dalla nazione non c\'è la nota sul termine e valgono i sei mesi', uguali(await bolle(), [TESTO2, 'Che ne dite?', 'Vediamo.']) && !('left' in (await inbox())[1]), [await bolle(), (await inbox())[1]]);
+  check('la scheda dice «scadenza: 6 mesi»', (await lista('#msgList'))[1].status.endsWith('(scadenza: 6 mesi).'), (await lista('#msgList'))[1].status);
+  check('il colloquio con il Pakistan è messo da parte (con il suo messaggio m1), quello con la Francia è aperto (m2)', (await diplo()).msgId === 'm2' && (await threads()).pakistan.msgId === 'm1', [await diplo(), await threads()]);
+
+  await turn({ messaggi: [MSG('PAK', 'colloquio', 1, 'Ancora noi.'), MSG('URSS', 'ultimatum', 2, 'Ritiratevi.')] });
+  const P2 = await ultimoTurno();
+  check('il motore legge le due trattative che si aprono, con il tempo che resta, e non deve far scrivere gli Stati con cui c\'è una trattativa aperta',
+    P2.includes('Trattative aperte del giocatore (le tiene il gioco')
+    && P2.includes(`- ${NOME.PAK} (PAK), proposta di accordo, peso 3/5, scritta da loro: si apre ora e resta aperta, dopo questo periodo restano 2 mesi. Testo: «${TESTO1}»\n`)
+    && P2.includes(`- ${NOME.FRA} (FRA), richiesta, peso 2/5, scritta da loro: si apre ora e resta aperta, dopo questo periodo restano 5 mesi. Testo: «${TESTO2}»\n`)
+    && P2.includes(`Non scrivere a nome di uno Stato con cui il giocatore ha una trattativa aperta (${NOME.PAK} (PAK), ${NOME.FRA} (FRA)).`)
+    && P2.includes('le sue trattative aperte') && P2.includes('delle trattative aperte (raccontane l\'evolversi, senza decidere tu l\'esito)'), P2.slice(0, 200));
+  check('…e i messaggi: quelli in colloquio sono «in trattativa (colloquio)», quello senza risposta «ignorato»',
+    P2.includes(`- ${NOME.PAK} (PAK), proposta di accordo, peso 3/5: IN TRATTATIVA (COLLOQUIO). Testo: «${TESTO1}»`) && P2.includes(`- ${NOME.GBR} (GBR), richiesta di colloquio, peso 2/5: IGNORATO (SENZA RISPOSTA). Testo: «${TESTO3}»`));
+  const NEG1 = [{ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 8, since: 'gennaio 1961' },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 20, since: 'gennaio 1961' }];
+  check('all\'«Avanza» i due messaggi in colloquio passano alle trattative, con le settimane che restano (12 − 4 = 8 e 24 − 4 = 20) e la data d\'apertura', uguali(await neg(), NEG1), await neg());
+  check('nella posta resta solo il nuovo messaggio dell\'Unione Sovietica (id m4: gli id non si riusano); quello del Pakistan è scartato, ha già una trattativa aperta',
+    uguali(await inbox(), [{ id: 'm4', from: 'URSS', type: 'ultimatum', weight: 2, text: 'Ritiratevi.', decision: '', talk: false }]), await inbox());
+  const L2 = (await logLines('m')).at(-1);
+  check('la cronaca: come si sono chiusi i messaggi (in trattativa, ignorato), le trattative aperte e il tempo che resta, il nuovo messaggio e lo scarto', uguali(L2, [
+    `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): in trattativa (colloquio)`,
+    `Messaggio di ${NOME.FRA} (richiesta, peso 2): in trattativa (colloquio)`,
+    `Messaggio di ${NOME.GBR} (richiesta di colloquio, peso 2): ignorato (senza risposta)`,
+    `Trattativa aperta con ${NOME.PAK} (proposta di accordo, peso 3): restano 2 mesi.`,
+    `Trattativa aperta con ${NOME.FRA} (richiesta, peso 2): restano 5 mesi.`,
+    `Nuovo messaggio da ${NOME.URSS} (ultimatum, peso 2): «Ritiratevi.»`,
+    AVVISO_SCARTI(1)]), L2);
+  const R2 = { PAK: await relOf(PL, 'PAK'), FRA: await relOf(PL, 'FRA'), GBR: await relOf(PL, 'GBR'), URSS: await relOf(PL, 'URSS') };
+  check('le relazioni non cambiano per i messaggi che restano aperti (valgono 0) e calano di 2 per quello ignorato (richiesta di colloquio, peso 2, ignorare −1 per punto)',
+    R2.PAK === R0.PAK && R2.FRA === R0.FRA && R2.GBR === limita(R0.GBR - 2) && R2.URSS === R0.URSS, [R0, R2]);
+  const pn = await panNeg();
+  check('compare il pannello «Trattative aperte (2)» e la posta dice «Messaggi in arrivo (1)»', pn.hidden === false && pn.title === 'Trattative aperte (2)' && (await page.textContent('#msgTitle')) === 'Messaggi in arrivo (1)', [pn, await page.textContent('#msgTitle')]);
+  const LN = await lista('#negList'), LM = await lista('#msgList');
+  check('le schede delle trattative: chi, che cosa, quanto resta e da quando, il testo, le poste, lo stato, i tre pulsanti con il loro nome', uguali(LN, [
+    { id: 'm1', from: NOME.PAK, type: 'Proposta di accordo', left: 'Restano 2 mesi alla scadenza. Aperta da: gennaio 1961.', text: `«${TESTO1}»`, stakes: poste('PAK', 'accordo', 3, R0.PAK, true), status: STATO_TRATT, cls: 'msg-item neg-item', buttons: PULSANTI('PAK', 'accordo', 3, true) },
+    { id: 'm2', from: NOME.FRA, type: 'Richiesta', left: 'Restano 5 mesi alla scadenza. Aperta da: gennaio 1961.', text: `«${TESTO2}»`, stakes: poste('FRA', 'richiesta', 2, R0.FRA, true), status: STATO_TRATT, cls: 'msg-item neg-item', buttons: PULSANTI('FRA', 'richiesta', 2, true) }]), LN);
+  check('la scheda del messaggio nuovo nella posta è come sempre (senza scadenza), con «Rispondi»', uguali(LM, [
+    { id: 'm4', from: NOME.URSS, type: 'Ultimatum', left: '', text: '«Ritiratevi.»', stakes: poste('URSS', 'ultimatum', 2, R0.URSS, false), status: 'Senza risposta: se fai avanzare il tempo conta come ignorato.', cls: 'msg-item', buttons: PULSANTI('URSS', 'ultimatum', 2, false) }]), LM);
+  check('accanto ad «Avanza» c\'è solo l\'avviso del messaggio senza risposta (con questo salto nessuna trattativa scade)', (await avviso()) === 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.', await avviso());
+  check('i colloqui restano legati alle loro trattative (gli id non cambiano passando dalla posta alle trattative)', (await diplo()).msgId === 'm2' && (await threads()).pakistan.msgId === 'm1', [await diplo(), await threads()]);
+  check('sotto il colloquio con la Francia: In trattativa, i pulsanti stanno nelle «Trattative aperte» e dice quanto resta', (await esito()).trim() === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nelle «Trattative aperte». Restano 5 mesi alla scadenza.', await esito());
 
   // === il resto della prova è nelle parti seguenti ===
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
