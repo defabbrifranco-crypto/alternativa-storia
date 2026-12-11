@@ -879,6 +879,52 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('«Ritira la proposta» annuncia il ritiro e il cursore passa al primo pulsante che resta (la proposta che segue)', (await stat()) === `Proposta a ${NOME.AUT} ritirata.` && (await attivo()) === '|n2|reply', [await stat(), await attivo()]);
   check('resta la sola trattativa con la Germania Ovest e il titolo si aggiorna: «Trattative aperte (1)»', uguali((await neg()).map(m => m.from), ['FRG']) && (await panNeg()).title === 'Trattative aperte (1)', [await neg(), await panNeg()]);
 
+  // =============================================================== 11. aspetto: contrasto, dimensioni dei comandi, colori forzati, schermo stretto
+  console.log('— aspetto: contrasto, dimensioni dei comandi, colori forzati e schermo stretto');
+  await conMessaggi();
+  await clicca('m1', 'reply'); await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
+  await turn({});                                                            // il messaggio del Pakistan è una trattativa
+  await tabDiplo(); await cambia(); await apri(NOME.AUT); await page.check('#propCheck');             // il colloquio con il Pakistan è ancora aperto: si cambia interlocutore
+  await dici('Valutiamo.\nESITO: IN TRATTATIVA', TXT);                       // e questa è una proposta tua all'Austria
+  await cliccaN('m1', 'accept');                                             // un pulsante premuto
+  await tabDiplo(); await cambia(); await apri(NOME.FRG); await page.check('#propCheck');       // la scatola della proposta, aperta, con la scelta del tipo
+  const contrastiDi = sel => ev(sel => {
+    const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+    const lum = ({ r, g, b }) => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const fondo = n => { for (let e = n; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0.99) return c; } return { r: 255, g: 255, b: 255, a: 1 }; };
+    const rap = n => { const t = parse(getComputedStyle(n).color), s = fondo(n), a = lum(t), b = lum(s); return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100; };
+    const out = {}; for (const s of sel) { const n = document.querySelector(s); out[s] = n ? rap(n) : null; } return out;
+  }, sel);
+  const SEL_NEG = ['#negTitle', '#negIntro', '#negList .msg-from', '#negList .msg-type', '#negList .msg-weight', '#negList .msg-text', '#negList .msg-stakes', '#negList .msg-status', '#negList .neg-left',
+    '#negList .msg-actions button[aria-pressed="true"]', '#negList .msg-actions button[aria-pressed="false"]', '#negList .msg-actions button:not([aria-pressed])'];
+  const SEL_PROP = ['#propBox label.mk-toggle', '#propKindBox label', '#propKind', '#propNote'];
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await tabAzioni(); const cA = await contrastiDi(SEL_NEG);
+    await tabDiplo(); const cB = await contrastiDi(SEL_PROP);
+    const bassi = Object.entries(Object.assign({}, cA, cB)).filter(([s, v]) => v === null || v < 4.5);
+    check('contrasto del testo del pannello delle trattative e della scatola della proposta nel tema ' + (scheme === 'light' ? 'chiaro' : 'scuro') + ': almeno 4,5 a 1 (pulsante premuto compreso)', bassi.length === 0, bassi);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+  await tabAzioni();
+  const misure = await ev(() => [...document.querySelectorAll('#negList .msg-actions button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  check('i pulsanti delle trattative (tre sulla trattativa del Pakistan, due sulla proposta all\'Austria) sono abbastanza grandi da toccare: almeno 24 × 24 pixel', misure.length === 5 && misure.every(([w, h]) => w >= 24 && h >= 24), misure);
+  await tabDiplo();
+  const misure2 = await ev(() => ['propCheck', 'propKind'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  check('la casella «proposta formale» e la scelta del tipo sono abbastanza grandi: almeno 24 × 24 pixel', misure2.every(([w, h]) => w >= 24 && h >= 24), misure2);
+  await tabAzioni();
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forzati = await ev(() => [...document.querySelectorAll('#negList li:first-child .msg-actions button')].map(b => [b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor, getComputedStyle(b).color]));
+  check('con i colori forzati (alto contrasto) il pulsante premuto di una trattativa si distingue da quelli non premuti (sfondo evidenziato e testo di contrasto)',
+    forzati.length === 3 && forzati[0][0] === 'true' && forzati[0][1] !== forzati[1][1] && forzati[0][2] !== forzati[1][2], forzati);
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await ev(() => { const S = window.__t.getState(); S.neg.forEach(n => { n.text = 'y'.repeat(300); }); window.__t.renderMessages(); });
+  const largo = () => ev(() => ({ pagina: document.documentElement.scrollWidth, finestra: document.documentElement.clientWidth }));
+  const STR1 = await largo(); await tabDiplo(); const STR2 = await largo();
+  check('a 320 px la pagina non scorre di lato, nemmeno con una parola lunghissima senza spazi nelle trattative e con la scatola della proposta aperta', STR1.pagina <= STR1.finestra && STR2.pagina <= STR2.finestra, [STR1, STR2]);
+  await page.setViewportSize({ width: 640, height: 1100 });
+
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
   process.exit(summary() ? 1 : 0);
