@@ -238,6 +238,22 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('…un messaggio della posta il cui tempo scade non è nel blocco delle trattative ma in quello dei messaggi, come «scaduto senza esito»; uno che va avanti resta «in trattativa (colloquio)» lì e si apre come trattativa nell\'altro',
     !CTX.neg.includes('FRG') && CTX.msg.includes(`- ${CTX.nome[1]} (FRG), richiesta, peso 2/5: SCADUTO SENZA ESITO. Testo: «testo m6»`) && CTX.msg.includes(`- ${CTX.nome[0]} (AUT), richiesta, peso 2/5: IN TRATTATIVA (COLLOQUIO). Testo: «testo m5»`), CTX.msg);
   check('senza trattative il blocco non c\'è', CTX.none === '');
+  // quanto pesa: ogni trattativa aggiunge una riga alla richiesta (il testo è tagliato come per i messaggi), senza trattative la richiesta non cambia
+  const PESO = await ev(() => {
+    const T = window.__t, S = T.getState(), x = 'x'.repeat(360);                                  // il testo più lungo che una trattativa può avere (come i messaggi)
+    const n = (id, from, origin, type, weight, left) => ({ id, from, origin, type, weight, text: x, decision: '', talk: true, left });
+    const prima = JSON.stringify({ neg: S.neg, inbox: S.inbox });
+    S.inbox = []; S.neg = [];
+    const nessuna = T.turnPrompt([], '1 mese', true).length;
+    S.neg = [n('m1', 'FRA', 'nation', 'accordo', 3, 10)];
+    const una = T.turnPrompt([], '1 mese', true).length;
+    S.neg = [n('m1', 'FRA', 'nation', 'accordo', 3, 10), n('m2', 'GBR', 'nation', 'richiesta', 2, 3), n('n1', 'PAK', 'player', 'ultimatum', 2, 24)];
+    const tre = T.turnPrompt([], '1 mese', true).length;
+    const dopo = JSON.parse(prima); S.neg = dopo.neg; S.inbox = dopo.inbox;                     // il resto della prova ritrova lo stato com'era
+    return { nessuna, una, tre };
+  });
+  check('quanto pesa la richiesta: senza trattative è di meno di 12.000 caratteri (come prima), con una trattativa dal testo più lungo possibile (360 caratteri) ne ha meno di 1.100 in più e con tre meno di 2.200 in più',
+    PESO.nessuna < 12000 && PESO.una - PESO.nessuna > 0 && PESO.una - PESO.nessuna < 1100 && PESO.tre - PESO.nessuna > PESO.una - PESO.nessuna && PESO.tre - PESO.nessuna < 2200, PESO);
 
   console.log('— la lettura sicura delle trattative nei salvataggi');
   const NG = (extra = {}) => Object.assign({ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: 'Un patto.', decision: '', left: 12, since: 'gennaio 1961' }, extra);
@@ -362,6 +378,13 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('…con una settimana scade solo quella della Francia (1 − 1 = 0): l\'avviso cambia scegliendo il salto', (await avviso()) === `${ULTIM} La trattativa con ${NOME.FRA} scade con questo salto di tempo: conta come ignorata.`, await avviso());
   await page.selectOption('#jump', '1 mese');
   await page.selectOption('#jump', '1 settimana');
+
+  // un «Avanza» che non riesce non cambia niente: il tempo non passa, le settimane restano quelle di prima e la posta non cambia
+  const prima = await stato();
+  await ev(() => { window.__queue.push(new Error('rete assente')); });
+  await advance();
+  const dopo = await stato();
+  check('un «Avanza» che non riesce lascia le trattative come erano (2 e 1 settimane), la posta, il turno e la data', uguali(dopo.neg, prima.neg) && uguali(dopo.inbox, prima.inbox) && dopo.turn === prima.turn && dopo.year === prima.year && dopo.neg[0].left === 2 && dopo.neg[1].left === 1, [prima.neg, dopo.neg, prima.turn, dopo.turn]);
 
   // decidere a mano nelle trattative: «Accetta» e «Rifiuta» si possono premere e riprendere, e la risposta conta subito, qualunque sia il tempo che resta
   await cliccaN('m1', 'accept');
