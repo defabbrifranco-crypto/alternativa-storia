@@ -202,6 +202,13 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     uguali(await piano(4, [N('m1', 'PAK', 'nation', 'accordo', 3, { left: 30 }), N('m2', 'FRA', 'nation', 'richiesta', 2, { left: 3 }), N('n1', 'GBR', 'player', 'accordo', 2, { decision: 'accept', auto: true })],
       [N('m5', 'URSS', 'nation', 'richiesta', 2), N('m6', 'AUT', 'nation', 'colloquio', 1)]),
       [['m1', 'go', 26, false], ['m2', 'expire', 0, false], ['n1', 'settle', 0, false], ['m5', 'go', 20, true], ['m6', 'go', 20, true]]));
+  check('i posti se li contendono anche i messaggi: con due trattative che restano e due messaggi in colloquio il primo trova l\'ultimo posto, il secondo no («drop»)',
+    uguali(await piano(4, [N('m1', 'PAK', 'nation', 'accordo', 3, { left: 30 }), N('m2', 'FRA', 'nation', 'richiesta', 2, { left: 30 })],
+      [N('m5', 'URSS', 'nation', 'richiesta', 2), N('m6', 'AUT', 'nation', 'richiesta', 2)]),
+      [['m1', 'go', 26, false], ['m2', 'go', 26, false], ['m5', 'go', 20, true], ['m6', 'drop', 0, false]]));
+  check('senza trattative aperte e con quattro messaggi in colloquio se ne tengono tre (i primi della posta) e il quarto no',
+    uguali(await piano(4, VUOTO, [N('m5', 'URSS', 'nation', 'richiesta', 2), N('m6', 'AUT', 'nation', 'richiesta', 2), N('m7', 'FRG', 'nation', 'colloquio', 1), N('m8', 'GBR', 'nation', 'accordo', 2)]),
+      [['m5', 'go', 20, true], ['m6', 'go', 20, true], ['m7', 'go', 20, true], ['m8', 'drop', 0, false]]));
   await restart(PL);
 
   console.log('— che cosa legge il motore');
@@ -572,6 +579,9 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('sotto il colloquio: «ha accettato la tua proposta»', (await esito()).trim() === `${NOME.AUT} ha accettato la tua proposta. Avrà effetto quando fai avanzare il tempo.`, await esito());
   const cA = (await lista('#negList'))[0];
   check('la scheda: «Accettata», nessuna scadenza, e solo «Continua il colloquio» (una proposta già risposta non si ritira)', cA.status === 'Accettata: avrà effetto quando fai avanzare il tempo.' && cA.left === '' && uguali(cA.buttons.map(b => b.act), ['reply']), cA);
+  const dir = await ev(() => { const T = window.__t, S = T.getState(), prima = S.neg.map(m => m.id + ':' + m.decision);
+    return { rit: T.withdrawProposal('n1'), dec: T.decideMessage('n1', 'refuse'), prima, dopo: S.neg.map(m => m.id + ':' + m.decision) }; });
+  check('anche con le funzioni (senza i pulsanti) una proposta già risposta non si ritira e il giocatore non può cambiarne l\'esito: risponde l\'altra parte', dir.rit === false && dir.dec === false && dir.dopo.length === 1 && uguali(dir.prima, dir.dopo), dir);
   await turn({});
   const L9 = (await logLines('m')).at(-1);
   check('la cronaca: «Tua proposta a Austria (richiesta, peso 2): accettata nel colloquio»', uguali(L9, [`Tua proposta a ${NOME.AUT} (richiesta, peso 2): accettata nel colloquio`]), L9);
@@ -647,6 +657,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   await page.waitForFunction(() => window.__t.getDiploBusy());
   const dur = await lista('#negList');
   check('mentre la risposta è in arrivo la proposta è già tra le trattative, ma i suoi pulsanti sono spenti (non si ritira ciò che la nazione sta ancora leggendo)', dur.length === 1 && dur[0].buttons.length === 2 && dur[0].buttons.every(b => b.off), dur);
+  const durF = await ev(() => { const T = window.__t, S = T.getState(); return { rit: T.withdrawProposal('n1'), dec: T.decideMessage('n1', 'accept'), n: S.neg.length, d: S.neg[0] && S.neg[0].decision }; });
+  check('con la risposta in arrivo nemmeno le funzioni ritirano o decidono: la proposta resta com\'è', durF.rit === false && durF.dec === false && durF.n === 1 && durF.d === '', durF);
   await ev(() => { window.__d.res({ text: 'Valutiamo.\nESITO: IN TRATTATIVA' }); });
   await page.waitForFunction(() => document.getElementById('diploThinking').classList.contains('hidden') && !window.__t.getDiploBusy());
   check('arrivata la risposta i pulsanti si riaccendono', (await lista('#negList'))[0].buttons.every(b => !b.off), await lista('#negList'));
