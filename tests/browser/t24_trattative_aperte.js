@@ -60,9 +60,11 @@ const STATO_TRATT = 'In trattativa: resta aperta anche dopo «Avanza», finché 
 const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, uno Stato con cui hai già una trattativa aperta, oppure oltre il massimo di 3 per periodo)`;
 
 (async () => {
-  const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false });
+  const store = {};                                                // ciò che la pagina scrive nel «database» finto: store['save/state'] è l'ultimo salvataggio
+  const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store });
   page.setDefaultTimeout(8000);
   const ev = (fn, arg) => page.evaluate(fn, arg);
+  const salvato = async () => { await page.waitForTimeout(150); return JSON.parse(JSON.stringify(store['save/state'] || null)); };      // l'ultimo salvataggio scritto (dopo che la scrittura è finita)
   const restart = c => ev(c => { window.__queue.length = 0; window.__textQueue.length = 0; window.__prompts.length = 0; window.__t.resetGame(); window.__t.startFixedScenarioGame(c); }, c);
   const restartLibera = async () => { await ev(() => { window.__queue.length = 0; window.__textQueue.length = 0; window.__prompts.length = 0; window.__t.resetGame(); });
     await page.fill('#nation', 'Impero Romano'); await page.fill('#startYear', '400 d.C.'); await page.click('#startBtn'); };
@@ -229,6 +231,10 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     && CTX.neg.includes('- Unione Sovietica (URSS), ultimatum, peso 2/5, proposta del giocatore: RIFIUTATA NEL COLLOQUIO (l\'effetto conta in questo periodo). Testo: «testo n2»\n')
     && CTX.neg.includes('- Austria (AUT), richiesta, peso 2/5, scritta da loro: si apre ora e resta aperta, dopo questo periodo restano 5 mesi. Testo: «testo m5»\n')
     && CTX.neg.endsWith('Testo: «testo m5»\n') && CTX.neg.split('\n- ').length === 6, CTX.neg);
+  const diretta = await ev(() => window.__t.turnPrompt(['Costruire una scuola.'], '1 mese', true));
+  check('turnPrompt chiamata senza il piano se lo calcola da sola, con il salto scelto: le trattative sono raccontate lo stesso',
+    diretta.includes('Trattative aperte del giocatore (') && diretta.includes('- Pakistan (PAK), proposta di accordo, peso 3/5, scritta da loro: resta aperta, dopo questo periodo restano 1 mese e 2 settimane. Testo: «testo m1»\n')
+    && diretta.includes('- Austria (AUT), richiesta, peso 2/5, scritta da loro: si apre ora e resta aperta, dopo questo periodo restano 5 mesi.'), diretta.slice(0, 160));
   check('…un messaggio della posta il cui tempo scade non è nel blocco delle trattative ma in quello dei messaggi, come «scaduto senza esito»; uno che va avanti resta «in trattativa (colloquio)» lì e si apre come trattativa nell\'altro',
     !CTX.neg.includes('FRG') && CTX.msg.includes(`- ${CTX.nome[1]} (FRG), richiesta, peso 2/5: SCADUTO SENZA ESITO. Testo: «testo m6»`) && CTX.msg.includes(`- ${CTX.nome[0]} (AUT), richiesta, peso 2/5: IN TRATTATIVA (COLLOQUIO). Testo: «testo m5»`), CTX.msg);
   check('senza trattative il blocco non c\'è', CTX.none === '');
@@ -370,6 +376,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const n1 = (await neg())[0];
   check('«Rifiuta» a mano: «Rifiutato», pulsante premuto; la risposta è «sua» (non del colloquio)', cp.status === 'Rifiutato: avrà effetto quando fai avanzare il tempo.' && cp.buttons[1].pressed === 'true' && cp.buttons[0].pressed === 'false'
     && n1.decision === 'refuse' && n1.auto === false, [cp, n1]);
+  const dopoRifiuto = await salvato();
+  check('«Rifiuta» a mano si salva subito (non solo all\'«Avanza»): nel salvataggio la trattativa ha la risposta «refuse»', !!dopoRifiuto && (dopoRifiuto.game.neg || []).some(m => m.id === n1.id && m.decision === 'refuse'), dopoRifiuto && dopoRifiuto.game.neg);
 
   await turn({}, '1 settimana');
   const L3 = (await logLines('m')).at(-1);
@@ -436,6 +444,10 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     nz.decision === 'accept' && nz.auto === true && cz.status === 'Accettato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Rifiuta»; premendo di nuovo «Accetta» lo annulli.'
     && cz.left === '' && cz.buttons[0].pressed === 'true', [nz, cz]);
   check('sotto il colloquio: l\'esito del colloquio', (await esito()).trim() === ACC, await esito());
+  await dici('Aspettate, prima una cosa.\nESITO: IN TRATTATIVA', 'Cioè?');
+  nz = (await neg())[0];
+  check('se la nazione riapre la questione («in trattativa») l\'esito dato dal colloquio si ritira: la trattativa torna aperta e una nota lo dice', nz.decision === '' && nz.auto === false && (await bolle()).at(-1) === `Il colloquio torna in trattativa: il messaggio di ${NOME.PAK} non è più deciso.`, [nz, (await bolle()).at(-1)]);
+  await dici('Va bene, accordo fatto.\nESITO: ACCETTATO', 'Ok');
 
   await cliccaN('m1', 'refuse');
   nz = (await neg())[0]; cz = (await lista('#negList'))[0];
@@ -446,10 +458,18 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   nz = (await neg())[0];
   check('se il colloquio si conclude in modo diverso dalla scelta a mano, questa resta, e una nota lo dice', nz.decision === 'refuse' && nz.auto === false
     && (await bolle()).at(-1) === `Il colloquio si è concluso con «accettato», ma il messaggio di ${NOME.PAK} resta come l'hai deciso tu: rifiutato.`, [nz, (await bolle()).at(-1)]);
+  const left5 = (await neg())[0].left, nB5 = (await bolle()).length;
+  await dici('Ci pensiamo.\nSCADENZA: 10 settimane\nESITO: IN TRATTATIVA', 'E allora?');
+  nz = (await neg())[0];
+  check('con la scelta a mano fatta, un «in trattativa» con un nuovo termine non sposta nulla: la scelta resta, le settimane sono quelle di prima e la nota «fissa un termine» non c\'è',
+    nz.decision === 'refuse' && nz.auto === false && nz.left === left5 && left5 === 2 && !(await bolle()).slice(nB5).some(x => /fissa un termine/.test(x)), [nz, left5, (await bolle()).slice(nB5)]);
   await cliccaN('m1', 'refuse');
   nz = (await neg())[0]; cz = (await lista('#negList'))[0];
   check('premuto di nuovo, «Rifiuta» toglie la scelta: la trattativa torna aperta, con il suo tempo', nz.decision === '' && cz.status === STATO_TRATT && cz.left === 'Restano 2 settimane alla scadenza. Aperta da: gennaio 1961.', [nz, cz]);
   await cliccaN('m1', 'reply');
+  const nC5 = (await bolle()).length;
+  await dici('Ci pensiamo.\nSCADENZA: 2 settimane\nESITO: IN TRATTATIVA', 'E allora?');
+  check('lo stesso termine ripetuto non si annuncia di nuovo: restano 2 settimane e la nota «fissa un termine» non c\'è', (await neg())[0].left === 2 && !(await bolle()).slice(nC5).some(x => /fissa un termine/.test(x)), [(await neg())[0], (await bolle()).slice(nC5)]);
   await dici('Va bene, accettiamo.\nESITO: ACCETTATO', 'Allora?');
   nz = (await neg())[0];
   check('senza scelta a mano il colloquio decide di nuovo (accettato, del colloquio)', nz.decision === 'accept' && nz.auto === true && (await bolle()).at(-1) === ACC, [nz, (await bolle()).at(-1)]);
@@ -586,6 +606,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const L9 = (await logLines('m')).at(-1);
   check('la cronaca: «Tua proposta a Austria (richiesta, peso 2): accettata nel colloquio»', uguali(L9, [`Tua proposta a ${NOME.AUT} (richiesta, peso 2): accettata nel colloquio`]), L9);
   check('l\'effetto è quello della tavola per il peso 2: richiesta accettata +6, una volta sola', (await relOf(PL, 'AUT')) === limita(base(PL, 'AUT') + 6) && (await neg()).length === 0 && (await panNeg()).hidden === true, [await relOf(PL, 'AUT'), await neg()]);
+  const RL9 = (await logLines('r')).at(-1);
+  check('la voce «Relazioni» dice che è una tua proposta: «tua proposta, richiesta (peso 2): accettata nel colloquio»', RL9.length === 1 && RL9[0].startsWith(`Italia – ${NOME.AUT}:`) && RL9[0].endsWith('— tua proposta, richiesta (peso 2): accettata nel colloquio'), RL9);
   const P9 = await ultimoTurno();
   check('il motore l\'ha letta «ACCETTATA NEL COLLOQUIO» (l\'effetto conta in questo periodo)', P9.includes(`- ${NOME.AUT} (AUT), richiesta, peso 2/5, proposta del giocatore: ACCETTATA NEL COLLOQUIO (l'effetto conta in questo periodo). Testo: «${TXT}»`), P9.slice(0, 100));
   const MEM9 = await ev(() => { const M = window.__t.getState().memory.AUT; return M.e[M.e.length - 1]; });
@@ -633,15 +655,26 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const MEM10 = await ev(() => { const M = window.__t.getState().memory.AUT; return M.e[M.e.length - 1].x; });
   check('l\'Austria ricorda di non aver risposto entro la scadenza', MEM10 === `Proposta di accordo dal giocatore (peso 2); la nazione non ha risposto entro la scadenza — «${TXT2}»`, MEM10);
 
+  console.log('— la spunta si toglie se la scatola si spegne');
+  await conMessaggi([]);
+  await tabDiplo(); await apri(NOME.AUT);
+  await page.check('#propCheck');
+  await ev(() => { const T = window.__t; T.getState().inbox.push({ id: 'm9', from: 'AUT', type: 'richiesta', weight: 2, text: 'Una richiesta.', decision: '', talk: false }); T.renderProposalBox(); });
+  const scSp = await scatola();
+  check('se con la casella spuntata lo Stato ti scrive, la scatola si spegne e la spunta si toglie', scSp.off === true && scSp.checked === false, scSp);
+
   console.log('— ritirare una proposta');
   await conMessaggi([]);
   await tabDiplo(); await apri(NOME.AUT);
   await page.check('#propCheck');
   await dici('Valutiamo.\nESITO: IN TRATTATIVA', TXT2);
   const nLog0 = (await logLines('m')).length;
+  const primaRitiro = await salvato();
   await cliccaN('n1', 'withdraw');
   check('«Ritira la proposta»: la trattativa sparisce, il pannello si chiude, il colloquio non è legato a nulla e dice che l\'hai ritirata',
     (await neg()).length === 0 && (await panNeg()).hidden === true && (await diplo()).msgId === '' && (await bolle()).at(-1) === `Hai ritirato la tua proposta a ${NOME.AUT}.`, [await neg(), await diplo(), (await bolle()).at(-1)]);
+  const dopoRitiro = await salvato();
+  check('il ritiro si salva subito: nel salvataggio la proposta c\'era e ora non c\'è più', !!primaRitiro && (primaRitiro.game.neg || []).some(m => m.id === 'n1') && !!dopoRitiro && !(dopoRitiro.game.neg || []).some(m => m.id === 'n1'), [primaRitiro && primaRitiro.game.neg, dopoRitiro && dopoRitiro.game.neg]);
   check('il cursore va ad «Avanza» (non resta su un pulsante che non c\'è più)', (await ev(() => document.activeElement && document.activeElement.id)) === 'advanceBtn', await ev(() => document.activeElement && document.activeElement.id));
   await tabDiplo();
   check('la scatola si riaccende per lo stesso Stato', (await scatola()).off === false, await scatola());
@@ -756,9 +789,18 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     (await carica(mk([TRN('m1', 'PAK')], [IBX('m1', 'GBR'), IBX('m9', 'PAK'), IBX('m7', 'AUT')]))) === true && uguali((await inbox()).map(m => m.id), ['m7']) && uguali((await neg()).map(m => m.id), ['m1']) && (await stato()).msgSeq === 7, [await inbox(), await neg(), (await stato()).msgSeq]);
   check('una trattativa con il proprio Stato non esiste', (await carica(mk([TRN('m1', 'ITA'), TRN('m2', 'FRA')], []))) === true && uguali((await neg()).map(m => m.from), ['FRA']), await neg());
   check('al massimo tre trattative, anche se il documento ne dice di più', (await carica(mk([TRN('m1', 'FRA'), TRN('m2', 'GBR'), TRN('m3', 'URSS'), TRN('m4', 'AUT'), TRN('m5', 'FRG')], []))) === true && uguali((await neg()).map(m => m.id), ['m1', 'm2', 'm3']), await neg());
+  await carica(mk([], [IBX('m1', 'FRA', { talk: true, left: 97 }), IBX('m2', 'GBR', { talk: true, left: 0 }), IBX('m3', 'URSS', { talk: true, left: 7 })]));
+  check('nella posta una scadenza che non è tra 1 e 96 settimane non si legge (restano i sei mesi); una giusta sì', uguali((await inbox()).map(m => [m.id, m.left]), [['m1', undefined], ['m2', undefined], ['m3', 7]]), await inbox());
   await carica(mk([PRP('n3', 'AUT'), PRP('n4', 'FRG', { weight: 5, decision: 'refuse' })], []));
   const np = await neg();
   check('le proposte del giocatore hanno sempre peso 2 e la risposta data è «del colloquio»; il numero progressivo delle proposte riparte da quelle trovate (n4)', np.length === 2 && np.every(m => m.weight === 2 && m.origin === 'player') && np[1].decision === 'refuse' && np[1].auto === true && (await stato()).negSeq === 4, [np, (await stato()).negSeq]);
+  await carica(mk([PRP('n3', 'AUT')], []));
+  await tabAzioni(); await cliccaN('n3', 'reply');
+  const dP = await diplo();
+  const INTRO_P = 'Poco fa il giocatore ti ha fatto una proposta formale (richiesta, peso 2 su 5): «Una proposta.». Ora il colloquio riprende.';
+  check('«Continua il colloquio» di una proposta che non ha un colloquio salvato ne apre uno nuovo: sa a quale proposta risponde e ha la presentazione', dP.msgId === 'n3' && dP.target === NOME.AUT && dP.history.length === 0 && dP.intro === INTRO_P, dP);
+  await dici('Ci pensiamo.\nESITO: IN TRATTATIVA', 'Allora?');
+  check('…e la prima richiesta alla nazione la porta', ultimaRichiesta[0].content.includes(INTRO_P), ultimaRichiesta[0].content.slice(0, 240));
   const talkOf = (target, msgId) => ({ target, history: [], bubbles: [], intro: 'x', msgId });
   await carica(mk([], [], { diplo: talkOf(NOME.AUT, 'n1') }));
   check('un colloquio che rimanda a una trattativa che non c\'è più si scollega (e perde l\'introduzione)', (await diplo()).msgId === '' && (await diplo()).intro === '', await diplo());
@@ -776,6 +818,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('una partita libera non ha trattative nel salvataggio', SL.game.mode === 'free' && !('neg' in SL.game) && !('negSeq' in SL.game), Object.keys(SL.game));
   const dLib = JSON.parse(JSON.stringify(SL)); dLib.game.neg = [TRN('m1', 'FRA')]; dLib.game.inbox = [IBX('m2', 'FRA')];
   check('…e se un documento ne mette comunque, in una partita libera si scartano', (await carica(dLib)) === true && (await neg()).length === 0 && (await inbox()).length === 0, [await neg(), await inbox()]);
+  const pulito = await ev(g => { const o = window.__t.cleanSavedGame(g); return { mode: o.mode, neg: o.neg, inbox: o.inbox }; }, dLib.game);
+  check('…già alla pulizia del documento (prima del caricamento): in una partita libera trattative e posta escono vuote', pulito.mode === 'free' && uguali(pulito.neg, []) && uguali(pulito.inbox, []), pulito);
 
   // =============================================================== 10. accessibilità: titoli, annunci e cursore
   console.log('— accessibilità: titoli, annunci e cursore');
