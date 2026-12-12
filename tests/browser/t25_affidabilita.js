@@ -3,6 +3,9 @@
 // 1) La scadenza che la nazione scrive («SCADENZA: 1,5 mesi»): decimali con virgola e con punto, durate composte («1 mese e 2 settimane», «un anno e mezzo»), numeri in lettere
 //    («ventuno giorni»), e nessuna lettura arbitraria di ciò che è ambiguo (segno meno, «non 3 mesi ma 6 mesi», intervalli, limiti): in quei casi la scadenza non si applica.
 //    Il gioco deve leggere anche ciò che scrive lui stesso («1 mese e 2 settimane» per sei settimane): per ogni numero di settimane da 1 a 96, scritto e riletto, torna lo stesso.
+// 3) Gli esiti che si contraddicono: la riga «ESITO» e le parole della nazione. Sotto «ACCETTATO» si diffida di un rifiuto, di «non abbiamo ancora deciso» e di un'accettazione
+//    solo parziale; sotto «RIFIUTATO» di un'accettazione netta («Accettiamo integralmente», «Accettiamo la vostra proposta di scambio»), mai di una nazione che prende atto della
+//    decisione del giocatore («Accettiamo il vostro rifiuto»). In caso di contraddizione la trattativa resta aperta e il giocatore è avvisato; la sua scelta a mano non si tocca.
 // Le attese sono scritte qui, a mano, e non lette dalla pagina.
 const fs = require('fs');
 const path = require('path');
@@ -43,6 +46,8 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     await page.waitForFunction(() => document.getElementById('diploThinking').classList.contains('hidden') && !window.__t.getDiploBusy());
   };
   const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const esito = () => page.textContent('#diploOutcome');
+  const diploState = () => ev(() => JSON.parse(JSON.stringify(window.__t.getState().diplo)));
   // una tabella di scadenze: ogni riga è [testo scritto dalla nazione, settimane attese]; si dice quali righe non tornano
   const letto = casi => ev(c => c.map(([v]) => window.__t.deadlineWeeks(v)), casi);
   const tabella = async (nome, casi) => {
@@ -171,6 +176,113 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   await dici('Ne parliamo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Parliamone');
   await dici('Cambio idea.\nSCADENZA: -2 mesi\nESITO: IN TRATTATIVA', 'Davvero?');
   check('una scadenza ambigua in un colloquio che ha già un termine non lo cambia (restano le 12 settimane di prima)', (await inbox())[0].left === 12, (await inbox())[0]);
+
+  // =============================================================== 3. la riga d'esito e le parole che si contraddicono
+  console.log('— gli esiti che si contraddicono: la riga dice una cosa, le parole un\'altra');
+  const MOTIVO = { refuse: 'c\'è un rifiuto', accept: 'c\'è un\'accettazione', defer: 'la decisione non è ancora presa', mixed: 'l\'accettazione è solo parziale o con delle riserve' };
+  const NOTA = (riga, motivo, verbo = 'resta') => `La riga di esito di Pakistan dice «${riga === 'ACCETTATO' ? 'accettato' : 'rifiutato'}», ma nelle sue parole ${MOTIVO[motivo]}: non conta come esito. Il messaggio di Pakistan ${verbo} in trattativa: decidi tu con «Accetta» o «Rifiuta» nella posta.`;
+  const STATO_CLASH = 'La risposta di Pakistan e la sua riga di esito non concordano: non conta come esito. In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.';
+  const NOTA_ESITO = parola => `Esito del colloquio: il messaggio di Pakistan è ${parola}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.`;
+  const caso = async (riga, testo) => {                 // una partita nuova, un colloquio sul messaggio del Pakistan, la risposta «testo» con la riga «ESITO: riga»
+    await conMessaggi();
+    await clicca('m1', 'reply');
+    await dici(`${testo}\nESITO: ${riga}`, 'Allora?');
+    const a = (await inbox())[0], b = await bolle();
+    return { decision: a.decision, auto: !!a.auto, noVerdict: (await diploState()).noVerdict, parole: b.at(-2), nota: b.at(-1), stato: await esito() };
+  };
+  // i quattro casi della revisione e i due controlli: le parole e la riga si contraddicono, il messaggio non si decide da solo e il giocatore lo sa
+  const SEGNALATI = [
+    ['ACCETTATO', 'Non intendiamo dare seguito alla richiesta.', 'refuse', 'revisione: «non intendiamo dare seguito» sotto «ACCETTATO»'],
+    ['ACCETTATO', 'Non abbiamo ancora deciso.', 'defer', 'revisione: «non abbiamo ancora deciso» sotto «ACCETTATO»'],
+    ['ACCETTATO', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'mixed', 'revisione: accettazione condizionata sotto «ACCETTATO»'],
+    ['RIFIUTATO', 'Accettiamo integralmente.', 'accept', 'revisione: «accettiamo integralmente» sotto «RIFIUTATO»'],
+    ['RIFIUTATO', 'Accettiamo la vostra proposta di scambio.', 'accept', 'controllo: accettazione netta di una proposta sotto «RIFIUTATO»'],
+  ];
+  for (const [riga, testo, motivo, perche] of SEGNALATI) {
+    const c = await caso(riga, testo);
+    check(`${perche}: «${testo}» + «ESITO: ${riga}» non decide il messaggio (resta in trattativa), il colloquio porta il segno «clash» e il giocatore legge la nota`,
+      c.decision === '' && !c.auto && c.noVerdict === 'clash' && c.parole === testo && c.nota === NOTA(riga, motivo) && c.stato === STATO_CLASH, c);
+  }
+  // i falsi positivi da evitare: una nazione che prende atto della decisione del giocatore, un'accettazione con una clausola d'uscita, un modo di dire
+  const VALGONO = [
+    ['RIFIUTATO', 'Accettiamo il vostro rifiuto.', 'refuse', 'controllo: la nazione accetta il rifiuto del giocatore'],
+    ['RIFIUTATO', 'Accettiamo la vostra decisione.', 'refuse', 'la nazione accetta la decisione del giocatore'],
+    ['RIFIUTATO', 'Prendiamo atto della vostra decisione.', 'refuse', 'la nazione prende atto'],
+    ['RIFIUTATO', 'Va bene, ne prendiamo atto.', 'refuse', 'un «va bene» di cortesia'],
+    ['RIFIUTATO', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'refuse', 'parole miste che, in fondo, rifiutano: la riga «RIFIUTATO» regge'],
+    ['ACCETTATO', 'Accettiamo, ma se l\'accordo non esce in tre mesi, ci tireremo indietro.', 'accept', 'il caso vero del Pakistan: accetta e dice come uscire'],
+    ['ACCETTATO', 'Perfetto, ci pensiamo noi alla logistica.', 'accept', '«ci pensiamo noi» non è un rinvio'],
+    ['ACCETTATO', 'Accettiamo la proposta alle condizioni indicate.', 'accept', '«alle condizioni indicate» non è una riserva'],
+  ];
+  for (const [riga, testo, scelta, perche] of VALGONO) {
+    const c = await caso(riga, testo);
+    check(`${perche}: «${testo}» + «ESITO: ${riga}» vale come ha scritto la nazione (${scelta === 'accept' ? 'accettato' : 'rifiutato'}), senza nota di contraddizione`,
+      c.decision === scelta && c.auto === true && c.noVerdict === false && c.parole === testo && c.nota === NOTA_ESITO(scelta === 'accept' ? 'accettato' : 'rifiutato'), c);
+  }
+  // un esito già dato dal colloquio e poi contraddetto torna in trattativa; la scelta a mano del giocatore non si tocca
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Accettiamo.\nESITO: ACCETTATO', 'Allora?');
+  check('prima, un «ACCETTATO» pulito fa accettare il messaggio (a nome del colloquio)', (await inbox())[0].decision === 'accept' && (await inbox())[0].auto === true, (await inbox())[0]);
+  await dici('Ci ripensiamo: non abbiamo ancora deciso.\nESITO: ACCETTATO', 'Davvero?');
+  check('poi «non abbiamo ancora deciso» sotto «ACCETTATO» toglie quell\'esito: il messaggio «torna» in trattativa e la nota lo dice', (await inbox())[0].decision === '' && (await bolle()).at(-1) === NOTA('ACCETTATO', 'defer', 'torna'), [(await inbox())[0], (await bolle()).at(-1)]);
+  await conMessaggi();
+  await clicca('m1', 'accept');
+  await clicca('m1', 'reply');
+  await dici('Non abbiamo ancora deciso.\nESITO: RIFIUTATO', 'E allora?');
+  const mano = (await inbox())[0];
+  check('se il giocatore ha già accettato a mano, la contraddizione non cambia la sua scelta e la nota dice «Resta la tua scelta»', mano.decision === 'accept' && !mano.auto
+    && (await bolle()).at(-1) === `La riga di esito di Pakistan dice «rifiutato», ma nelle sue parole la decisione non è ancora presa: non conta come esito. Resta la tua scelta: il messaggio di Pakistan è accettato.`, [mano, (await bolle()).at(-1)]);
+
+  // la tabella della lettura (la funzione che decide): [dove la riga dice, parole della nazione, ciò che si segnala] — 'refuse', 'accept', 'defer', 'mixed' o '' (niente da segnalare)
+  const CL = [
+    // ACCETTATO su parole che rifiutano
+    ['accept', 'Non intendiamo dare seguito alla richiesta.', 'refuse'], ['accept', 'Non daremo seguito alla vostra proposta.', 'refuse'], ['accept', 'Il Pakistan rifiuta questo accordo: i termini non sono accettabili per noi.', 'refuse'],
+    ['accept', 'Dopo attenta valutazione, non possiamo firmare l\'accordo alle condizioni proposte.', 'refuse'], ['accept', 'Non siamo interessati.', 'refuse'], ['accept', 'No. Non se ne parla.', 'refuse'],
+    ['accept', 'Non ci interessa la vostra offerta.', 'refuse'], ['accept', 'Respingiamo l\'offerta.', 'refuse'], ['accept', 'Non possiamo accettare questi termini.', 'refuse'],
+    // ACCETTATO su parole che rimandano
+    ['accept', 'Non abbiamo ancora deciso.', 'defer'], ['accept', 'Dobbiamo ancora valutare la vostra offerta.', 'defer'], ['accept', 'Stiamo ancora valutando.', 'defer'], ['accept', 'Ci pensiamo e ne riparliamo domani.', 'defer'],
+    ['accept', 'Non ci siamo ancora espressi.', 'defer'], ['accept', 'Non siamo in grado di rispondere adesso.', 'defer'], ['accept', 'Ci riserviamo di rispondere.', 'defer'], ['accept', 'La questione resta aperta.', 'defer'],
+    ['accept', 'Vi risponderemo più avanti.', 'defer'], ['accept', 'Siamo ancora in fase di valutazione.', 'defer'], ['accept', 'Ci pensiamo bene.', 'defer'], ['accept', 'Prendiamo tempo.', 'defer'],
+    // ACCETTATO su un\'accettazione solo parziale o con una parte rifiutata
+    ['accept', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'mixed'], ['accept', 'Accettiamo il principio, ma dobbiamo rifiutare le condizioni economiche.', 'mixed'],
+    ['accept', 'Accettiamo l\'incontro, ma rifiutiamo la scadenza.', 'mixed'], ['accept', 'Accettiamo in parte la proposta.', 'mixed'], ['accept', 'Accettiamo parzialmente.', 'mixed'],
+    ['accept', 'Accettiamo con riserva.', 'mixed'], ['accept', 'Accettiamo con alcune riserve.', 'mixed'], ['accept', 'Accettiamo in linea di principio.', 'mixed'],
+    ['accept', 'Rifiutiamo le clausole militari, però accettiamo il resto.', 'mixed'], ['accept', 'Accettiamo, ma non possiamo firmare entro lunedì.', 'mixed'],
+    ['accept', 'Non abbiamo ancora deciso, ma accettiamo il principio.', 'mixed'], ['accept', 'Accettiamo; rifiutiamo però la clausola segreta.', 'mixed'],
+    // ACCETTATO su parole che accettano, anche con una clausola d'uscita, un modo di dire o una parola che somiglia: niente da segnalare
+    ['accept', 'Accettiamo.', ''], ['accept', 'Accettiamo la proposta.', ''], ['accept', 'Accettiamo integralmente.', ''], ['accept', 'Accettiamo l\'accordo senza riserve.', ''], ['accept', 'Accettiamo senza condizioni.', ''],
+    ['accept', 'Accettiamo la proposta alle condizioni indicate.', ''], ['accept', 'Va bene, procediamo.', ''], ['accept', 'Siamo d\'accordo: firmeremo entro la settimana.', ''], ['accept', 'Affare fatto.', ''],
+    ['accept', 'ACCETTIAMO L\'ACCORDO!', ''], ['accept', 'Accettiamo, ma se l\'accordo non esce in tre mesi, ci tireremo indietro.', ''], ['accept', 'Non è un problema, accettiamo.', ''],
+    ['accept', 'Non rifiutiamo la proposta, anzi: la accogliamo.', ''], ['accept', 'Non possiamo non accettare un\'offerta così generosa.', ''], ['accept', 'Non solo accettiamo, ma ringraziamo.', ''],
+    ['accept', 'No, nessun problema: accettiamo.', ''], ['accept', 'Rifiutare sarebbe stolto: accettiamo.', ''], ['accept', 'Perfetto, ci pensiamo noi alla logistica.', ''],
+    ['accept', 'Perfetto. Ne riparliamo domani per i dettagli.', ''], ['accept', 'Accettiamo; ne riparleremo per i dettagli.', ''], ['accept', 'Accettiamo. Stiamo valutando i dettagli tecnici.', ''],
+    ['accept', 'Ottimo. Vi faremo sapere i dettagli.', ''], ['accept', 'Accettiamo; vi chiediamo solo di non tardare.', ''], ['accept', 'Il Pakistan prende atto della vostra lettera.', ''], ['accept', 'Vedremo.', ''],
+    ['accept', 'Smaltimento dei rifiuti nucleari: ne parleremo.', ''], ['accept', 'Seguiremo la procedura prevista dal trattato.', ''], ['accept', 'Il declino dell\'economia ci preoccupa, ma l\'approvvigionamento energetico va garantito.', ''],
+    ['accept', 'Accettiamo, purché ritiriate le truppe.', ''], ['accept', '', ''],
+    // RIFIUTATO su un\'accettazione netta
+    ['refuse', 'Accettiamo integralmente.', 'accept'], ['refuse', 'Accettiamo la vostra proposta di scambio.', 'accept'], ['refuse', 'Accettiamo l\'accordo e lo firmiamo.', 'accept'], ['refuse', 'Approviamo l\'intesa e la sottoscriviamo.', 'accept'],
+    ['refuse', 'ACCETTIAMO L\'ACCORDO!', 'accept'], ['refuse', 'Affare fatto.', 'accept'], ['refuse', 'Intesa raggiunta.', 'accept'], ['refuse', 'Accettiamo con piacere questo termine e la vostra proposta.', 'accept'],
+    ['refuse', 'Accettiamo volentieri.', 'accept'], ['refuse', 'Accettiamo tutto.', 'accept'], ['refuse', 'Daremo seguito alla vostra richiesta.', 'accept'], ['refuse', 'Accettiamo senza riserve.', 'accept'],
+    ['refuse', 'Accettiamo pienamente le vostre condizioni.', 'accept'], ['refuse', 'Accordo raggiunto, firmiamo.', 'accept'],
+    // RIFIUTATO su parole che rimandano
+    ['refuse', 'Non abbiamo ancora deciso.', 'defer'], ['refuse', 'Ci pensiamo.', 'defer'], ['refuse', 'Stiamo valutando la proposta.', 'defer'],
+    // RIFIUTATO e la nazione prende atto, rifiuta anch'essa o dice qualcosa che non è un'accettazione: niente da segnalare
+    ['refuse', 'Accettiamo il vostro rifiuto.', ''], ['refuse', 'Accettiamo la vostra decisione.', ''], ['refuse', 'Accettiamo la vostra scelta di non procedere.', ''], ['refuse', 'Prendiamo atto della vostra decisione.', ''],
+    ['refuse', 'Rispettiamo la vostra scelta.', ''], ['refuse', 'Va bene, ne prendiamo atto.', ''], ['refuse', 'D\'accordo, come volete.', ''], ['refuse', 'D\'accordo, pazienza per l\'accordo.', ''],
+    ['refuse', 'Siamo d\'accordo con la vostra decisione.', ''], ['refuse', 'Accettiamo.', ''], ['refuse', 'Capiamo, pazienza.', ''], ['refuse', 'Il Pakistan prende atto della vostra lettera.', ''],
+    ['refuse', 'Non possiamo accettare questi termini.', ''], ['refuse', 'Rifiutiamo l\'accordo.', ''], ['refuse', 'No. Non se ne parla.', ''], ['refuse', 'Accettiamo il principio, ma rifiutiamo le condizioni.', ''],
+    ['refuse', 'Ne prendiamo atto. Ne riparleremo in futuro.', ''], ['refuse', 'Accettiamo che non vogliate la nostra proposta.', ''], ['refuse', 'Ne prendiamo atto, ci pensiamo noi.', ''],
+    ['refuse', 'Accettiamo la vostra decisione e speriamo in una nuova proposta.', ''], ['refuse', 'Rispettiamo la vostra scelta, anche se la proposta era vantaggiosa.', ''], ['refuse', '', ''],
+    // le altre righe (in trattativa, mancante) e ciò che non è un testo non si segnalano mai
+    ['open', 'Rifiutiamo l\'accordo.', ''], ['open', 'Accettiamo integralmente.', ''], ['', 'Rifiutiamo l\'accordo.', ''], [undefined, 'Accettiamo integralmente.', ''], ['accept', null, ''], ['accept', undefined, ''], ['accept', 42, ''],
+    ['refuse', {}, ''], ['accept', [], ''], ['refuse', true, ''],
+  ];
+  const lettoCL = await ev(c => c.map(([o, t]) => window.__t.replyClash(o, t)), CL);
+  const maleCL = CL.map(([o, t, att], i) => ({ riga: o, testo: t, atteso: att, letto: lettoCL[i] })).filter((x, i) => lettoCL[i] !== CL[i][2]);
+  check(`la lettura delle contraddizioni: ${CL.length} casi (rifiuto, rinvio e accettazione parziale sotto «ACCETTATO»; accettazione netta e rinvio sotto «RIFIUTATO»; e ciò che non va segnalato)`, maleCL.length === 0, maleCL);
+  check('la lettura vecchia (solo rifiuto e consenso) non cambia: «talkLean» dà ancora «refuse» per le parole di rifiuto, «accept» per quelle di consenso e «» per le altre', await ev(() => ['Respingiamo l\'offerta.', 'Non intendiamo dare seguito alla richiesta.', 'Accettiamo integralmente.', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'Non abbiamo ancora deciso.']
+    .map(t => window.__t.talkLean(t)).join() === 'refuse,refuse,accept,,'));
 
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
