@@ -97,8 +97,8 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     ['Non 3 mesi ma 6 mesi', 0], ['non 3 mesi', 0], ['6 mesi, non 3', 0], ['non prima di 3 mesi', 0], ['non oltre 3 mesi', 0], ['-3 mesi', 0], ['−3 mesi', 0], ['–3 mesi', 0], ['(-3 mesi)', 0], ['-tre mesi', 0],
     ['tra 3 e 6 mesi', 0], ['3-6 mesi', 0], ['3 – 6 mesi', 0], ['3 o 4 mesi', 0], ['3 mesi o 6 mesi', 0], ['3 mesi / 6 mesi', 0], ['3 mesi - 6 mesi', 0], ['almeno 3 mesi', 0], ['oltre 3 mesi', 0],
     ['più di 3 mesi', 0], ['meno di 3 mesi', 0], ['minimo 3 mesi', 0], ['ogni 3 mesi', 0], ['entro il 12 marzo', 0], ['3 mesi (entro il 12 marzo)', 0], ['anno 1962', 0], ['3 mesi, ma si può rivedere', 0]]);
-  await tabella('due modi di dire la stessa durata non sono un conflitto; due durate diverse sì', [
-    ['6 mesi (24 settimane)', 24], ['6 mesi, cioè 24 settimane', 24], ['1 mese e 2 settimane (6 settimane)', 6], ['1 anno (12 mesi)', 48], ['6 mesi (20 settimane)', 0], ['1 anno (52 settimane)', 0], ['3 mesi, 14 settimane', 0], ['3 mesi, 12 settimane', 12]]);
+  await tabella('due modi di dire la stessa durata fra parentesi o con «cioè» non sono un conflitto; due durate diverse sì, e una durata più piccola attaccata a una più grande senza stare nell\'unità non è una somma', [
+    ['6 mesi (24 settimane)', 24], ['6 mesi, cioè 24 settimane', 24], ['1 mese e 2 settimane (6 settimane)', 6], ['1 anno (12 mesi)', 48], ['6 mesi (20 settimane)', 0], ['1 anno (52 settimane)', 0], ['3 mesi, 14 settimane', 0], ['3 mesi, 12 settimane', 0]]);
   await tabella('la scadenza dentro la riga d\'esito, con trattini e virgole di mezzo, si legge come prima', [
     ['in trattativa, 3 mesi', 12], ['IN TRATTATIVA - 3 mesi', 12], ['IN TRATTATIVA — 3 mesi', 12], ['IN TRATTATIVA (3 mesi)', 12], ['in trattativa,3 mesi', 12], ['in trattativa fino a 3 mesi', 12], ['in trattativa', 0]]);
   await tabella('le forme di prima non cambiano: cifre e parole, maiuscole e spazi, «entro», «circa», tetto di due anni, giorni arrotondati, valori che non sono scadenze', [

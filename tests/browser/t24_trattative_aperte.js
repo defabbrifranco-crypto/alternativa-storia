@@ -129,9 +129,9 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const SETT = [0, 1, 3, 4, 5, 6, 12, 20, 24, 47, 48, 52, 96, -3, 'x', 2.6];
   check('le settimane si dicono in settimane, mesi (4 settimane) e anni (48)', uguali(await ev(s => s.map(x => window.__t.fmtWeeks(x)), SETT),
     ['0 settimane', '1 settimana', '3 settimane', '1 mese', '1 mese e 1 settimana', '1 mese e 2 settimane', '3 mesi', '5 mesi', '6 mesi', '11 mesi e 3 settimane', '1 anno', '13 mesi', '2 anni', '0 settimane', '0 settimane', '3 settimane']), await ev(s => s.map(x => window.__t.fmtWeeks(x)), SETT));
-  const DL = [['3 mesi', 12], ['tre mesi', 12], ['TRE MESI', 12], ['  Tre   Mesi  ', 12], ['tre mesi?', 12], ['entro 3 mesi', 12], ['tra tre mesi circa', 12], ['3 mesi e mezzo', 12], ['1 anno', 48], ['un anno', 48], ['12 mesi', 48],
+  const DL = [['3 mesi', 12], ['tre mesi', 12], ['TRE MESI', 12], ['  Tre   Mesi  ', 12], ['tre mesi?', 12], ['entro 3 mesi', 12], ['tra tre mesi circa', 12], ['3 mesi e mezzo', 14], ['1 anno', 48], ['un anno', 48], ['12 mesi', 48],
     ['due anni', 96], ['tre anni', 96], ['200 mesi', 96], ['100 settimane', 96], ['48 settimane', 48], ['2 settimane', 2], ['una settimana', 1], ['otto settimane', 8], ['un mese', 4], ['mezzo anno', 24], ['6 mesi', 24],
-    ['sei mesi', 24], ['ventiquattro mesi', 96], ['10 giorni', 1], ['3 giorni', 0], ['0 mesi', 0], ['domani', 0], ['venticinque mesi', 0], ['', 0], [null, 0], [undefined, 0], [42, 0], [{}, 0]];
+    ['sei mesi', 24], ['ventiquattro mesi', 96], ['10 giorni', 1], ['3 giorni', 0], ['0 mesi', 0], ['domani', 0], ['venticinque mesi', 96], ['', 0], [null, 0], [undefined, 0], [42, 0], [{}, 0]];
   const dl = await ev(c => c.map(([v]) => window.__t.deadlineWeeks(v)), DL);
   check(`la scadenza scritta dalla nazione si legge in cifre e in parole, in settimane, mesi, anni e giorni, da una settimana a due anni (${DL.length} casi)`, uguali(dl, DL.map(x => x[1])), DL.filter((x, i) => dl[i] !== x[1]).map(x => [x[0], dl[DL.indexOf(x)]]));
 
