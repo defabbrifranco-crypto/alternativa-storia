@@ -7573,7 +7573,7 @@ window.MAP_SVG = {
   const SPAN_UNITS = { settimana: [2, 1], settimane: [2, 1], mese: [3, 4], mesi: [3, 4], anno: [4, 48], anni: [4, 48], giorno: [1, 1 / 7], giorni: [1, 1 / 7] };      // [bigger or smaller, weeks]
   const SPAN_DOUBTS = ['non', 'ma', 'pero', 'tuttavia', 'invece', 'anziche', 'piuttosto', 'almeno', 'minimo', 'oltre', 'piu', 'meno', 'superiore', 'inferiore', 'ogni'];       // words that leave a span uncertain
   function deadlineWeeks(v) {
-    const raw = String(v == null ? '' : v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const raw = String(v == null ? '' : v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\bpiu o meno\b(?! di\b)/g, 'circa');       // «più o meno 3 mesi» is «circa 3 mesi» («più o meno di 3 mesi» is not)
     if (/(^|[^a-z\d])[-−–—](?=[a-z\d])/.test(raw) || /(^|[\s(\[:;])[.,]\d/.test(raw)) return 0;       // «-3 mesi» (a minus sign) and «,5 mesi» (a point with no digit before it)
     const tok = raw.replace(/['’`´]/g, ' ').match(/\d+(?:[.,]\d+)?|[a-z]+|[^\s\da-z]/g) || [];
     if (tok.some(t => SPAN_DOUBTS.includes(t))) return 0;

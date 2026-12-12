@@ -29,6 +29,7 @@ const SUITES = [
   ['t22_trattative.js', 'Colloqui che si concludono da soli e cronologia per interlocutore: riga d\'esito, riga e parole che si contraddicono, nota a ogni battuta, accetto/rifiuto/trattativa, effetti all\'«Avanza», elenco dei colloqui, limiti, salvataggi manomessi, aspetto'],
   ['t23_salvataggio.js', 'Salvataggio: scritture una alla volta, «Partita salvata.» solo a scrittura avvenuta, errori e nuovo tentativo con lo stato più recente'],
   ['t24_trattative_aperte.js', 'Trattative aperte su più turni, scadenze e proposte del giocatore: settimane e scadenza scritta dalla nazione, messaggio in colloquio che resta aperto, scadenza, decisioni a mano e del colloquio, tetto di tre, proposte (scatola, esiti, ritiro, risposta che manca), richiesta al motore, cronaca, quaderno, avvisi, salvataggio anche manomesso, accessibilità'],
+  ['t25_affidabilita.js', 'Affidabilità (versione 41): lettura delle scadenze scritte dalla nazione (decimali, durate composte, numeri in lettere, casi ambigui non applicati), riprodotte sulla versione 40']
 ];
 if (process.argv.includes('--perf')) SUITES.push(['t6_perf.js', 'Prestazioni (soglie dipendenti dalla macchina)']);
 

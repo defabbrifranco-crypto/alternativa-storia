@@ -74,7 +74,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   console.log('— le scadenze: decimali, composte, in lettere, ambigue');
   await tabella('i decimali, con la virgola e con il punto, si moltiplicano per l\'unità e si arrotondano alla settimana', [
     ['2,5 mesi', 10], ['2.5 mesi', 10], ['0,25 anni', 12], ['1,25 anni', 60], ['1,5 anni', 72], ['0,5 anni', 24], ['0,5 settimane', 1], ['2,5 settimane', 3], ['1,50 mesi', 6], ['3,5 mesi', 14],
-    ['0,1 mesi', 0], ['0,2 mesi', 1], ['1,5 giorni', 0], ['10,5 giorni', 2], ['1,5 mesi circa', 6], ['entro 1,5 mesi', 6], ['IN TRATTATIVA, 1,5 mesi', 6], ['in trattativa 0,5 mesi', 2]]);
+    ['0,1 mesi', 0], ['0,2 mesi', 1], ['1,5 giorni', 0], ['10,5 giorni', 2], ['1,5 mesi circa', 6], ['più o meno 3 mesi', 12], ['piu o meno tre mesi e mezzo', 14], ['PIÙ O MENO 1,5 mesi', 6], ['entro 1,5 mesi', 6], ['IN TRATTATIVA, 1,5 mesi', 6], ['in trattativa 0,5 mesi', 2]]);
   await tabella('i decimali che non si capiscono non si applicano (punto senza cifra prima, migliaia, troppe cifre)', [
     [',5 mesi', 0], ['.5 mesi', 0], ['1,500 mesi', 0], ['1.000 giorni', 0], ['2,000 settimane', 0], ['1,5,3 mesi', 0], ['1,125 anni', 0]]);
   await tabella('le durate composte si sommano nelle loro unità (anno 48, mese 4, settimana 1, giorno 1/7), una volta sola, arrotondate in fondo', [
@@ -96,7 +96,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   await tabella('ciò che è ambiguo non si applica: negazioni, segno meno, intervalli, alternative, limiti, date, ripetizioni', [
     ['Non 3 mesi ma 6 mesi', 0], ['non 3 mesi', 0], ['6 mesi, non 3', 0], ['non prima di 3 mesi', 0], ['non oltre 3 mesi', 0], ['-3 mesi', 0], ['−3 mesi', 0], ['–3 mesi', 0], ['(-3 mesi)', 0], ['-tre mesi', 0],
     ['tra 3 e 6 mesi', 0], ['3-6 mesi', 0], ['3 – 6 mesi', 0], ['3 o 4 mesi', 0], ['3 mesi o 6 mesi', 0], ['3 mesi / 6 mesi', 0], ['3 mesi - 6 mesi', 0], ['almeno 3 mesi', 0], ['oltre 3 mesi', 0],
-    ['più di 3 mesi', 0], ['meno di 3 mesi', 0], ['minimo 3 mesi', 0], ['ogni 3 mesi', 0], ['entro il 12 marzo', 0], ['3 mesi (entro il 12 marzo)', 0], ['anno 1962', 0], ['3 mesi, ma si può rivedere', 0]]);
+    ['più di 3 mesi', 0], ['meno di 3 mesi', 0], ['più o meno di 3 mesi', 0], ['poco più di 3 mesi', 0], ['minimo 3 mesi', 0], ['ogni 3 mesi', 0], ['entro il 12 marzo', 0], ['3 mesi (entro il 12 marzo)', 0], ['anno 1962', 0], ['3 mesi, ma si può rivedere', 0]]);
   await tabella('due modi di dire la stessa durata fra parentesi o con «cioè» non sono un conflitto; due durate diverse sì, e una durata più piccola attaccata a una più grande senza stare nell\'unità non è una somma', [
     ['6 mesi (24 settimane)', 24], ['6 mesi, cioè 24 settimane', 24], ['1 mese e 2 settimane (6 settimane)', 6], ['1 anno (12 mesi)', 48], ['6 mesi (20 settimane)', 0], ['1 anno (52 settimane)', 0], ['3 mesi, 14 settimane', 0], ['3 mesi, 12 settimane', 0]]);
   await tabella('la scadenza dentro la riga d\'esito, con trattini e virgole di mezzo, si legge come prima', [
