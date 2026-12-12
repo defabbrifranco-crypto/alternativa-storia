@@ -57,6 +57,10 @@ function instrument(html) {
   if (typeof splitOutcome !== 'undefined') Object.assign(window.__t, { MAX_THREADS, THREAD_LAST, MAX_BUBBLES, THREAD_MSG_LEN, THREAD_FIRST_LEN, THREAD_INTRO_LEN, TALK_OPEN,
     splitOutcome, talkOutcomeOf, settleTalk, talkNote, messageIntro, threadKey, stateOfName, linkedMessage, settledHistory, capHistory, cleanBubbles, stashTalk, takeTalk, renderThreads,
     resumeThread, deleteThread, renderDiploOutcome, refreshDiploStart, threadsForSave, cleanTalkSave, cleanThreadsSave, talkLean, verdictFlag });
+  if (typeof negotiationPlan !== 'undefined') Object.assign(window.__t, { MAX_NEG, NEG_DEFAULT_WEEKS, NEG_MAX_WEEKS, NEG_WEIGHT, NEG_KINDS, NEG_LABELS, PROP_CHOICE_TEXT, PROP_STATUS_TEXT,
+    MSG_CHOICE_TEXT, NEG_STATUS_OPEN, MSG_NATION_DID, jumpWeeks, fmtWeeks, deadlineWeeks, takeDeadline, splitReply, findMsg, openItemOf, inNeg, negLeft, negotiationPlan,
+    negotiationsContext, cleanNegSave, statusText, proposalState, renderProposalBox, withdrawProposal, lapseWarnings, unlinkTalks, messageItem, msgWhat, msgRef, answerWord,
+    buttonsWhere, andList, nationDid, upFirst });
   if (typeof turnAnswerProblem !== 'undefined') Object.assign(window.__t, { turnAnswerProblem });
   if (typeof pumpSaves !== 'undefined') Object.assign(window.__t, { writeSave, autoSave, getSaveCounters: () => ({ saving, asked: saveAsked, written: saveWritten, waiting: saveWaiting.length, manual: manualSaves }) });
 })();`;

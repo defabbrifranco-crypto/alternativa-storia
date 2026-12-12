@@ -24,6 +24,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
 const STATUS_COLLOQUIO = { accettato: 'Accettato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Rifiuta»; premendo di nuovo «Accetta» lo annulli.',
   rifiutato: 'Rifiutato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Accetta»; premendo di nuovo «Rifiuta» lo annulli.' };
 const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
+const STATO_TRATTATIVA = 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni. Se non si conclude, resta aperta anche dopo «Avanza» (scadenza: 6 mesi).';
 
 (async () => {
   const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false });
@@ -132,7 +133,8 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   const NOTA = await ev(() => window.__t.talkNote({ text: 'Vi proponiamo un patto.' }));
   check('la nota cita la lettera, dice le tre righe e come comportarsi, e non è lunga', NOTA.startsWith('[Nota del gioco, non citarla: la tua lettera al giocatore («Vi proponiamo un patto.») è ancora da regolare.')
     && NOTA.includes('ESITO: ACCETTATO se il giocatore ha accettato') && NOTA.includes('ESITO: RIFIUTATO se lo ha rifiutato') && NOTA.includes('ESITO: IN TRATTATIVA se resta qualcosa da concordare')
-    && NOTA.endsWith('La riga non fa parte di ciò che dici: prima la tua battuta, in character.]\n\n') && NOTA.length < 800, NOTA.length);
+    && NOTA.includes('SCADENZA: 3 mesi (da una settimana a due anni; senza termine restano 6 mesi)')
+    && NOTA.endsWith('Le righe non fanno parte di ciò che dici: prima la tua battuta, in character.]\n\n') && NOTA.length < 1000, NOTA.length);
   await conMessaggi();
   await tabAzioni(); await clicca('m1', 'reply');
   await dici('Volentieri.\nESITO: IN TRATTATIVA', 'Ci vediamo?');
@@ -183,7 +185,7 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   await dici('Parliamone.\nESITO: IN TRATTATIVA', 'Proposta?');
   let a = await m1();
   check('«in trattativa» dalla prima battuta: nessuna decisione, il messaggio non è più «ignorato», nessuna nota in più; la riga di stato lo dice', a.decision === '' && !a.auto && a.talk === true && (await bolle()).length === n + 2
-    && (await esito()) === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.' && (await pannello())[0].status === 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni.', [a, await esito()]);
+    && (await esito()) === 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.' && (await pannello())[0].status === STATO_TRATTATIVA, [a, await esito()]);
   n = (await bolle()).length;
   await dici('Va bene.\nESITO: ACCETTATO', 'Accetto');
   a = await m1();
@@ -349,7 +351,7 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('…la bolla mostra le parole del Pakistan senza la riga, e subito dopo la nota: la riga non conta come esito, la decisione è tua', (await bolle()).length === n + 3 && (await bolle()).at(-2) === TESTO_PAK && (await bolle()).at(-1) === NOTA_CLASH, (await bolle()).slice(-3));
   check('…la riga di stato sotto la chat dice che risposta e riga non concordano, e che il messaggio è in trattativa; il segno nel colloquio è «clash»', (await esito()) === STATO_CLASH && (await diplo()).noVerdict === 'clash' && await esitoVisibile(), [await esito(), (await diplo()).noVerdict]);
   const pannelloP = (await pannello())[0];
-  check('…nella posta il messaggio è «in trattativa», senza effetto automatico, e nessuno dei due pulsanti è premuto', pannelloP.status === 'In trattativa: il colloquio conta per questo periodo, senza effetto automatico sulle relazioni.' && bottoni(pannelloP) === 'false,false', pannelloP);
+  check('…nella posta il messaggio è «in trattativa», senza effetto automatico, e nessuno dei due pulsanti è premuto', pannelloP.status === STATO_TRATTATIVA && bottoni(pannelloP) === 'false,false', pannelloP);
   check('…e le relazioni non si muovono (prima dell\'«Avanza» non si muovono mai)', (await relOf(PL, 'PAK')) === P0.PAK && (await relOf(PL, 'FRA')) === P0.FRA && (await relOf(PL, 'GBR')) === P0.GBR);
   check('…la nota non va nella storia mandata alla nazione, e quella della bolla non porta la riga d\'esito', !JSON.stringify((await diplo()).history).includes('La riga di esito di') && !(await bolle()).some(b => b.includes('ESITO:')), (await diplo()).history.map(m => m.content.slice(-60)));
   const salvato = await salva();
@@ -361,7 +363,8 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('all\'«Avanza» il motore legge il messaggio del Pakistan come «in trattativa (colloquio)», non come accettato, e il colloquio con le sue parole senza la riga', sottoP.includes(`- Pakistan (PAK), proposta di accordo, peso 3/5: IN TRATTATIVA (COLLOQUIO). Testo: «${TESTO1}»`) && sottoP.includes(TESTO_PAK) && !sottoP.includes('ESITO: ACCETTATO') && !sottoP.includes('ACCETTATO NEL COLLOQUIO'), sottoP.slice(sottoP.indexOf('Messaggi che il giocatore aveva ricevuto'), sottoP.indexOf('Messaggi che il giocatore aveva ricevuto') + 600));
   check('…e le relazioni con il Pakistan non cambiano per quel messaggio: né l\'accettazione del segno né un rifiuto', (await relOf(PL, 'PAK')) === P0.PAK && (await logLines('m')).flat().some(l => l === 'Messaggio di Pakistan (proposta di accordo, peso 3): in trattativa (colloquio)'), [await relOf(PL, 'PAK'), P0.PAK, (await logLines('m')).flat()]);
   const dopoClash = await stato();
-  check('dopo l\'«Avanza» il segno «clash» è tolto: i colloqui non sono legati a nessun messaggio', [dopoClash.diplo, ...Object.values(dopoClash.threads)].every(x => x.noVerdict === false && x.msgId === ''), dopoClash.diplo);
+  check('dopo l\'«Avanza» il messaggio del Pakistan, rimasto in trattativa, è una trattativa aperta e il colloquio resta legato a lui, con il suo segno «clash» (l\'ultima risposta della nazione è la stessa)',
+    dopoClash.neg.length === 1 && dopoClash.neg[0].id === 'm1' && dopoClash.inbox.length === 0 && dopoClash.diplo.msgId === 'm1' && dopoClash.diplo.noVerdict === 'clash', [dopoClash.neg, dopoClash.diplo.msgId, dopoClash.diplo.noVerdict]);
 
   console.log('— un esito dato prima dal colloquio viene ritirato; la scelta a mano mai');
   await conMessaggi();
@@ -466,7 +469,10 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
   check('un colloquio da parte con «clash» ma legato a un messaggio che non c\'è perde legame e segno', (await threads()).pakistan.msgId === '' && (await threads()).pakistan.noVerdict === false, (await threads()).pakistan);
   await restart(PL); await carica(JSON.parse(JSON.stringify(BASE_C)));
   await tabAzioni(); await advance();
-  check('ricaricato un colloquio con «clash» e fatto passare il tempo: il segno è tolto ovunque', [(await diplo()), ...Object.values(await threads())].every(x => x.noVerdict === false), await diplo());
+  check('ricaricato un colloquio con «clash» e fatto passare il tempo senza decidere: il messaggio va avanti come trattativa e il colloquio tiene il legame e il segno', (await diplo()).msgId === 'm1' && (await diplo()).noVerdict === 'clash' && (await stato()).neg.length === 1, [await diplo(), (await stato()).neg]);
+  await restart(PL); await carica(JSON.parse(JSON.stringify(BASE_C)));
+  await tabAzioni(); await clicca('m1', 'refuse'); await advance();
+  check('…se invece il giocatore decide («Rifiuta») il messaggio si chiude all\'«Avanza»: il segno «clash» è tolto ovunque e nessun colloquio è legato a un messaggio', [(await diplo()), ...Object.values(await threads())].every(x => x.noVerdict === false && x.msgId === '') && (await stato()).neg.length === 0, await diplo());
 
   // =============================================================== 4. all'«Avanza»: gli effetti, il motore, il Consigliere, il quaderno
   console.log('— all\'«Avanza» l\'esito del colloquio vale come una risposta data a mano');
@@ -561,7 +567,7 @@ const NOTA_SALVATA = '(parte precedente della conversazione omessa)';
 
   console.log('— una novità non ancora raccontata resta con il colloquio messo da parte');
   await conMessaggi();
-  await tabAzioni(); await clicca('m1', 'reply'); await dici('Parliamo.\nESITO: IN TRATTATIVA', 'Sentiamo'); await cambia();
+  await tabAzioni(); await clicca('m1', 'reply'); await dici('Parliamo.\nESITO: ACCETTATO', 'Sentiamo'); await cambia();      // chiuso con un sì: con una trattativa ancora aperta il Pakistan non scriverebbe
   await tabAzioni(); await queueJson(TURN({ nuovo_anno: 'luglio 1961', messaggi: [MSG('PAK', 'richiesta', 1, 'E ora un incontro.')] })); await advance();
   const nuovo = (await inbox())[0].id;
   await clicca(nuovo, 'reply');

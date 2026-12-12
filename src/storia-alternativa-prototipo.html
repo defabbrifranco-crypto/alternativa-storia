@@ -145,6 +145,13 @@
   .msg-actions button.ghost.small { margin-top:0; }
   .msg-actions button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
   .msg-empty { color:var(--muted); font-size:.82rem; line-height:1.35; margin:6px 0 0; }
+  /* open negotiations (a talk that goes on over several turns, with a deadline) and the player's own proposals: the same cards as the messages, with a dashed border to tell them apart */
+  .msg-item.neg-item { border-style:dashed; }
+  .neg-left { font-size:.8rem; font-weight:700; margin:4px 0; color:var(--ink); }
+  .prop-box { margin:0 0 10px; padding:6px 10px 2px; border:1px dashed var(--border); border-radius:8px; }
+  .prop-box .mk-toggle { margin:2px 0 6px; }
+  .prop-kind select { max-width:100%; }
+  .prop-note { color:var(--muted); font-size:.8rem; line-height:1.35; margin:0 0 8px; }
   /* the notebook of the nations: a block for each state, with what it remembers, one entry per line (date and source first) */
   .mem-list { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
   .mem-item { border-bottom:1px dashed var(--border); padding:0 0 8px; }
@@ -338,7 +345,7 @@
     <header class="panel" id="appHead">
       <h1 id="appTitle" tabindex="-1"><span aria-hidden="true">🗺️ </span>Storia Alternativa</h1>
       <p class="sub">Prototipo ispirato al funzionamento di Pax Historia: scegli lo scenario fisso della Guerra Fredda o crea un tuo scenario libero.</p>
-      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 39</p>
+      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 40</p>
     </header>
 
     <div class="panel hidden" id="resumeBanner">
@@ -576,6 +583,11 @@
         <ul class="msg-list" id="msgList" aria-labelledby="msgTitle"></ul>
         <details class="pp-det" id="msgHow"><summary>Come funzionano i messaggi</summary><p class="pp-note" id="msgNote"></p></details>
       </section>
+      <section class="panel hidden" id="negPanel" aria-labelledby="negTitle">
+        <h3 id="negTitle">Trattative aperte</h3>
+        <p class="msg-empty" id="negIntro">Restano aperte finché non si concludono o scadono: il tempo che passa le consuma. Qui scegli come chiuderle; nel colloquio la nazione può accettare o rifiutare da sola.</p>
+        <ul class="msg-list" id="negList" aria-labelledby="negTitle"></ul>
+      </section>
       <div class="panel">
         <label for="actionInput">Cosa fai?</label>
         <textarea id="actionInput" rows="2" aria-describedby="actionNote" placeholder="es. Mobilita le riserve al confine orientale"></textarea>
@@ -632,6 +644,18 @@
         <div class="panel log" id="diploLog" role="log" aria-label="Colloquio diplomatico" tabindex="0"></div>
         <div class="panel">
           <textarea id="diploInput" rows="2" placeholder="Scrivi cosa vuoi dire..." aria-label="Il tuo messaggio"></textarea>
+          <div class="prop-box hidden" id="propBox">
+            <label class="mk-toggle" for="propCheck"><input type="checkbox" id="propCheck" aria-describedby="propNote"> Questo messaggio è una proposta formale</label>
+            <div class="prop-kind hidden" id="propKindBox">
+              <label for="propKind">Che proposta è</label>
+              <select id="propKind">
+                <option value="accordo">Accordo: un patto, un'alleanza, un aiuto</option>
+                <option value="richiesta">Richiesta: chiedi qualcosa</option>
+                <option value="ultimatum">Ultimatum: intimi di fare o smettere di fare qualcosa</option>
+              </select>
+            </div>
+            <p class="prop-note" id="propNote"></p>
+          </div>
           <button class="primary" id="diploSendBtn">Invia</button>
           <p class="thinking hidden" id="diploThinking">In attesa di risposta...</p>
         </div>
@@ -6631,6 +6655,8 @@ window.MAP_SVG = {
       relClock: 0,                      // months of time passed but not yet counted for the slow return of the relations (a fraction of a month)
       inbox: [],                        // the messages the other states wrote to the player, waiting to be answered (see «messages from the other nations»)
       msgSeq: 0,                        // the last number given to a message: ids are m1, m2, …
+      neg: [],                          // the negotiations still open after the time advanced: a message answered with a talk that has no end yet, or a proposal of the player (see «negotiations»)
+      negSeq: 0,                        // the last number given to a proposal of the player: ids are n1, n2, …
       talks: [],                        // what was said in the talks (tab Diplomazia) since the time last advanced: [{to, you, they}]
       memory: {},                       // the notebook of the nations: {key: {n: name, e: [{n, w, s, x}]}} (see «the notebook of the nations»)
       memSeq: 0,                        // the last number given to an entry of the notebook (the higher, the newer)
@@ -6695,6 +6721,7 @@ window.MAP_SVG = {
     sendBtn.disabled = !on; advanceBtn.disabled = !on;
     el('queueList').querySelectorAll('button').forEach(b => { b.disabled = !on; });
     el('msgList').querySelectorAll('button').forEach(b => { b.disabled = !on; });
+    el('negList').querySelectorAll('button').forEach(b => { b.disabled = !on; });
     el('diploSendBtn').disabled = !on;
   }
   function setGameButtons(enabled) {
@@ -7410,7 +7437,11 @@ window.MAP_SVG = {
   const MSG_DEFAULT_WEIGHT = 2;                                                    // when the engine gives none that can be read
   const MAX_NEW_MESSAGES = 3, MAX_INBOX = 6, MAX_MSG_LEN = 360, MAX_MSG_READ = 20;     // new ones per turn / kept in a save / their text / entries read
   const MAX_TALKS = 12, MAX_TALKS_PROMPT = 5, TALK_YOU_LEN = 200, TALK_THEY_LEN = 240;  // talks kept / told to the engine / the length of each side
-  const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)' };
+  // negotiations (see below): open at the same time / weeks that one lasts when the nation fixes no deadline (six months) / the longest deadline (two years) / the weight of the player's proposals
+  const MAX_NEG = 3, NEG_DEFAULT_WEEKS = 24, NEG_MAX_WEEKS = 96, NEG_WEIGHT = 2;
+  const NEG_KINDS = ['accordo', 'richiesta', 'ultimatum'];                   // what the player may propose (he is already in a talk, so «colloquio» is not one of them)
+  const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)', expire: 'scaduto senza esito' };
+  const PROP_CHOICE_TEXT = { accept: 'accettata', refuse: 'rifiutata', ignore: 'senza risposta', talk: 'ancora in trattativa', expire: 'scaduta senza esito' };      // the same for a proposal of the player (feminine)
   const MSG_STATUS_TEXT = {
     nuovo: 'Senza risposta: se fai avanzare il tempo conta come ignorato.',
     accettato: 'Accettato: avrà effetto quando fai avanzare il tempo.',
@@ -7423,7 +7454,28 @@ window.MAP_SVG = {
     rifiutato: 'Rifiutato nel colloquio: avrà effetto quando fai avanzare il tempo. Per cambiarlo premi «Accetta»; premendo di nuovo «Rifiuta» lo annulli.'
   };
   const talkSettled = m => m.auto === true && (m.decision === 'accept' || m.decision === 'refuse');       // decided by the talk, not by hand
-  const choiceText = m => MSG_CHOICE_TEXT[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');
+  const choiceText = m => (m.origin === 'player' ? PROP_CHOICE_TEXT : MSG_CHOICE_TEXT)[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');
+  // A proposal of the player (the other side answers it: there is no «Accetta» or «Rifiuta» for it) and a negotiation that is open have their own lines; what a proposal is called in the panel
+  const PROP_STATUS_TEXT = {
+    trattativa: 'In attesa della risposta: resta aperta anche dopo «Avanza», finché non scade o la ritiri.',
+    accettato: 'Accettata: avrà effetto quando fai avanzare il tempo.',
+    rifiutato: 'Rifiutata: avrà effetto quando fai avanzare il tempo.'
+  };
+  const NEG_STATUS_OPEN = 'In trattativa: resta aperta anche dopo «Avanza», finché non scade o la concludi.';
+  const NEG_LABELS = { accordo: 'Accordo', richiesta: 'Richiesta', ultimatum: 'Ultimatum' };
+  // The line under a message or a negotiation: where it stands and what comes next. A message in a talk says that it stays open after «Avanza», and for how long.
+  function statusText(m) {
+    const st = messageStatus(m);
+    if (m.origin === 'player') return PROP_STATUS_TEXT[st];
+    if (talkSettled(m)) return MSG_STATUS_TALK[st];
+    if (st !== 'trattativa') return MSG_STATUS_TEXT[st];
+    return inNeg(m) ? NEG_STATUS_OPEN : `${MSG_STATUS_TEXT.trattativa} Se non si conclude, resta aperta anche dopo «Avanza» (scadenza: ${fmtWeeks(negLeft(m))}).`;
+  }
+  // How the matter of a talk is called in the notes of the game («il messaggio di Francia», «la tua proposta a Francia»), and the words for its answer (feminine for a proposal)
+  const msgRef = m => (m.origin === 'player' ? 'la tua proposta a ' : 'il messaggio di ') + countries[m.from].name;
+  const answerWord = (m, o) => (o === 'accept' ? 'accettat' : 'rifiutat') + (m.origin === 'player' ? 'a' : 'o');
+  const buttonsWhere = m => (inNeg(m) ? 'nelle «Trattative aperte»' : 'nella posta');            // where the buttons of the matter are
+  const andList = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a.join(''));
   const msgTypeOf = v => { const t = typeof v === 'string' ? foldName(v) : ''; return own(MSG_TYPES, t) ? t : own(MSG_ALIASES, t) ? MSG_ALIASES[t] : ''; };   // only a text is a kind: a list holding «accordo» is not
   function msgWeight(v) {                                                          // a whole number from 1 to 5; what cannot be read counts as «Medio»
     if (typeof v === 'string') v = v.trim() === '' ? NaN : Number(v.replace(',', '.'));
@@ -7431,21 +7483,29 @@ window.MAP_SVG = {
   }
   const msgTypeName = m => MSG_TYPES[m.type].label.toLowerCase();
   const messageStatus = m => (m.decision === 'accept' ? 'accettato' : m.decision === 'refuse' ? 'rifiutato' : m.talk ? 'trattativa' : 'nuovo');
-  const messageChoice = m => m.decision || (m.talk ? 'talk' : 'ignore');
-  // What an answer does to the relations with the sender: the value of the kind of message and of the answer, times the weight.
-  const messageEffect = (m, choice) => (choice === 'accept' || choice === 'refuse' || choice === 'ignore' ? MSG_TYPES[m.type][choice] * m.weight : 0);
+  const messageChoice = m => (m.expired ? 'expire' : m.decision || (m.talk ? 'talk' : 'ignore'));
+  // What an answer does to the relations with the sender: the value of the kind of message and of the answer, times the weight. A negotiation that ran out of time
+  // counts for a message like one left unanswered; a proposal of the player that nobody answered just lapses.
+  const messageEffect = (m, choice) => (choice === 'expire' ? (m.origin === 'player' ? 0 : MSG_TYPES[m.type].ignore * m.weight)
+    : choice === 'accept' || choice === 'refuse' || choice === 'ignore' ? MSG_TYPES[m.type][choice] * m.weight : 0);
+  // How a message is named in what the player reads: «messaggio di Francia (richiesta, peso 2)», «tua proposta a Francia (accordo, peso 2)»
+  const msgWhat = m => `${m.origin === 'player' ? 'tua proposta a' : 'messaggio di'} ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight})`;
+  const upFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
   const msgTableText = () => Object.keys(MSG_TYPES).map(k => { const t = MSG_TYPES[k]; return `${t.label}: accettare ${fmtRel(t.accept)}, rifiutare ${fmtRel(t.refuse)}, ignorare ${fmtRel(t.ignore)}`; }).join('; ');
   const msgNoteText = () => 'Ogni messaggio ha un peso da 1 a 5, scelto dal motore: più è alto, più pesa la tua risposta sulle relazioni con chi lo scrive. '
     + 'Le risposte contano quando fai avanzare il tempo. Un messaggio senza risposta conta come ignorato. «Rispondi» apre un colloquio nella scheda Diplomazia: se alla fine chi ti scrive accetta o rifiuta, il messaggio conta come accettato o rifiutato (lo puoi cambiare con i pulsanti); finché la trattativa è aperta non c\'è un effetto automatico e il motore legge il colloquio. '
+    + 'Una trattativa che non si conclude resta aperta anche dopo «Avanza» e passa in «Trattative aperte»: ha una scadenza (la fissa la nazione nel colloquio, altrimenti sono 6 mesi), ogni «Avanza» la consuma e, se scade senza esito, un messaggio conta come ignorato. Le trattative aperte sono al massimo ' + MAX_NEG + ', una per Stato. '
+    + 'Nel colloquio con uno Stato puoi anche fare una tua proposta formale (accordo, richiesta o ultimatum, sempre di peso ' + NEG_WEIGHT + '): se lo Stato accetta o rifiuta vale la stessa tabella, se scade cade senza effetto. '
     + 'Per ogni punto di peso le relazioni cambiano così — ' + msgTableText() + '. Sono regole del gioco, non dati storici.';
 
   // The engine's new messages: [{da, tipo, peso, testo}]. Each one is checked (a sender that is a state of the map, still exists and is not the player;
-  // a known kind; a text) and what is not valid, or comes after the third, is left out and counted. At most one message from each state.
+  // a known kind; a text) and what is not valid, or comes after the third, is left out and counted. At most one message from each state, and none from a state
+  // that is in `busy` (the states with which the player has a negotiation open: there is already one thing open with each of them).
   // Returns the messages to keep (not yet in the inbox) and how many were refused.
-  function receiveMessages(list) {
+  function receiveMessages(list, busy) {
     const res = { added: [], refused: 0 };
     if (!Array.isArray(list)) return res;
-    const alive = provinceCounts(), seen = new Set();
+    const alive = provinceCounts(), seen = new Set(busy || []);
     list.slice(0, MAX_MSG_READ).forEach(item => {
       if (res.added.length >= MAX_NEW_MESSAGES) { res.refused++; return; }
       const ok = !!item && typeof item === 'object' && !Array.isArray(item);
@@ -7467,21 +7527,103 @@ window.MAP_SVG = {
     list.forEach(m => {
       if (!own(countries, m.from)) return;
       const choice = messageChoice(m), d = messageEffect(m, choice);
-      res.lines.push(`Messaggio di ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}): ${choiceText(m)}`);
+      res.lines.push(`${upFirst(msgWhat(m))}: ${choiceText(m)}`);
       if (d) {
         relAdd(selectedCountryId, m.from, d);
-        res.events.push({ a: selectedCountryId, b: m.from, why: `${msgTypeName(m)} (peso ${m.weight}): ${choiceText(m)}` });
+        res.events.push({ a: selectedCountryId, b: m.from, why: `${m.origin === 'player' ? 'tua proposta, ' : ''}${msgTypeName(m)} (peso ${m.weight}): ${choiceText(m)}` });
       }
     });
     return res;
   }
-  const newMessageLines = (added, refused) => added.map(m => `Nuovo messaggio da ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}): «${m.text}»`)
-    .concat(refused ? [`⚠️ Messaggi scartati: ${refused} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, oppure oltre il massimo di ${MAX_NEW_MESSAGES} per periodo)`] : []);
+  const newMessageLines = (added, refused, busy) => added.map(m => `Nuovo messaggio da ${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}): «${m.text}»`)
+    .concat(refused ? [`⚠️ Messaggi scartati: ${refused} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, ${busy ? 'uno Stato con cui hai già una trattativa aperta, ' : ''}oppure oltre il massimo di ${MAX_NEW_MESSAGES} per periodo)`] : []);
+
+  /* ---- negotiations -------------------------------------------------------------------------------------------------
+     A message answered with a talk that has not ended (the other side wrote «ESITO: IN TRATTATIVA», or nothing that can be read) used to be closed at «Avanza» with no effect.
+     Now it stays open: it moves to state.neg and goes on over the next turns. It has a deadline, counted in weeks (a week is the unit that the time jumps and the deadlines share:
+     1 month = 4 weeks): the nation may fix it with a line «SCADENZA: 3 mesi» before its «ESITO» line, otherwise it is six months; the time runs from the moment of the talk, and each «Avanza»
+     takes the jump off it. While it is open the player can go on talking, accept or refuse by hand, or leave it; the talk can still settle it (the answer counts at the next «Avanza», once),
+     and when the time is up it counts, for a message, as one left unanswered («ignorare» times the weight). The player may also make a proposal of his own in a talk (accordo, richiesta or
+     ultimatum, always of weight NEG_WEIGHT): the other side settles it in the talk with the same table, and if nobody answers by the deadline it lapses with no effect. At most MAX_NEG
+     negotiations at a time, and one open item (a message or a negotiation) for each state. Everything is in the saved game.                                                              */
+  const jumpWeeks = jump => (own(JUMP_MONTHS, jump) ? Math.round(JUMP_MONTHS[jump] * 4) : 4);          // as the slow return of the relations: a jump that is not known counts as a month
+  function fmtWeeks(w) {
+    w = Math.max(0, Math.round(Number(w) || 0));
+    if (w >= 48 && w % 48 === 0) return w === 48 ? '1 anno' : `${w / 48} anni`;
+    if (w < 4) return w === 1 ? '1 settimana' : `${w} settimane`;
+    const months = Math.floor(w / 4), weeks = w % 4, mo = months === 1 ? '1 mese' : `${months} mesi`;
+    return weeks ? `${mo} e ${weeks === 1 ? '1 settimana' : weeks + ' settimane'}` : mo;
+  }
+  // The deadline the nation writes: a number (in digits or in words) and a unit; in weeks, a week at least and NEG_MAX_WEEKS at most; 0 when there is none that can be read.
+  const NUM_WORDS = { mezzo: 0.5, mezza: 0.5, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,
+    quindici: 15, diciotto: 18, venti: 20, ventiquattro: 24, trenta: 30, trentasei: 36 };
+  function deadlineWeeks(v) {
+    const t = foldName(v == null ? '' : v), m = /(?:^| )(\d{1,3}|[a-z]+) (settimana|settimane|mese|mesi|anno|anni|giorno|giorni)(?: |$)/.exec(t);
+    if (!m) return 0;
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : own(NUM_WORDS, m[1]) ? NUM_WORDS[m[1]] : 0;
+    const unit = m[2].startsWith('settiman') ? 1 : m[2].startsWith('mes') ? 4 : m[2].startsWith('ann') ? 48 : 1 / 7;
+    const w = Math.round(n * unit);
+    return n > 0 && w >= 1 ? Math.min(NEG_MAX_WEEKS, w) : 0;
+  }
+  // A line «SCADENZA: 3 mesi» at the end of a text (the nation writes it before its «ESITO» line): taken out of the text, with the deadline it fixes (0: none that can be read).
+  function takeDeadline(text) {
+    const t = String(text == null ? '' : text).replace(/\s+$/, ''), lines = t.split(/\r?\n/);
+    const m = /^[\s*_>\-–—•(\[]*SCADENZA\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/i.exec(lines[lines.length - 1]);
+    if (!m) return { text: t, weeks: 0 };
+    return { text: lines.slice(0, -1).join('\n').replace(/[\s*_>(\[]+$/, '').trim(), weeks: deadlineWeeks(m[1]) };
+  }
+  // The answer of a nation in a talk about a message or a negotiation, taken apart: the words that are shown, the verdict of its «ESITO» line, and the deadline that it fixes (only
+  // when the matter stays open): in a line «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»).
+  function splitReply(raw) {
+    const after = takeDeadline(raw), end = splitOutcome(after.text), before = takeDeadline(end.text);
+    const weeks = after.weeks || before.weeks || (end.outcome === 'open' ? deadlineWeeks(end.value) : 0);
+    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' ? weeks : 0 };
+  }
+  const findMsg = id => state.inbox.find(x => x.id === id) || state.neg.find(x => x.id === id) || null;      // a message of the inbox or an open negotiation
+  const openItemOf = code => state.inbox.find(m => m.from === code) || state.neg.find(m => m.from === code) || null;
+  const inNeg = m => !!m && state.neg.includes(m);
+  const negLeft = m => (Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS);              // weeks to the deadline (the usual six months while none was fixed)
+  // What becomes of the negotiations when the time advances by `weeks`, worked out before anything changes (the engine is told, and then this same plan is carried out). One entry
+  // for each negotiation held and for each message of the inbox that is in a talk with no end: {m, fate, left} where fate is 'settle' (an answer is in: it counts now), 'expire' (the
+  // time is up), 'go' (it stays open, `left` weeks to go; isNew for a message that becomes a negotiation now) or 'drop' (a message that cannot be kept open, there is no room: it closes
+  // as «in trattativa» with no effect). A message with an answer, or with none, is not in the plan: it settles as it always did.
+  function negotiationPlan(weeks) {
+    const plan = [];
+    let room = MAX_NEG;
+    state.neg.forEach(m => {
+      if (m.decision) { plan.push({ m, fate: 'settle', left: 0 }); return; }
+      const left = negLeft(m) - weeks;
+      if (left > 0) room--;
+      plan.push(left > 0 ? { m, fate: 'go', left } : { m, fate: 'expire', left: 0 });
+    });
+    state.inbox.forEach(m => {
+      if (m.decision || !m.talk || !own(countries, m.from)) return;
+      const left = negLeft(m) - weeks;
+      if (left <= 0) plan.push({ m, fate: 'expire', left: 0 });
+      else if (room > 0) { room--; plan.push({ m, fate: 'go', left, isNew: true }); }
+      else plan.push({ m, fate: 'drop', left: 0 });
+    });
+    return plan;
+  }
+  // The negotiations as the engine reads them: what becomes of each one in this period (told as the plan has it), and what to leave to the game.
+  function negotiationsContext(plan) {
+    if (!mapGameStarted || !selectedCountryId) return '';
+    const rows = (plan || []).filter(p => own(countries, p.m.from) && (p.fate === 'go' || p.fate === 'settle' || (p.fate === 'expire' && inNeg(p.m)))).map(p => {
+      const m = p.m, mine = m.origin === 'player';
+      const how = p.fate === 'settle' ? `${choiceText(m).toUpperCase()} (l'effetto conta in questo periodo)`
+        : p.fate === 'expire' ? `SCADE in questo periodo senza esito (${mine ? 'la proposta cade senza effetto' : 'conta come ignorata'})`
+        : `${p.isNew ? 'si apre ora e ' : ''}resta aperta, dopo questo periodo restano ${fmtWeeks(p.left)}`;
+      return `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5, ${mine ? 'proposta del giocatore' : 'scritta da loro'}: ${how}. Testo: «${m.text}»`;
+    });
+    return rows.length ? `Trattative aperte del giocatore (le tiene il gioco, che ne applica da solo l'effetto sulle relazioni quando si chiudono: non ripeterlo in "relazioni" e non decidere tu l'esito; racconta invece cosa succede nel frattempo, le attese e le pressioni):\n${rows.join('\n')}\n` : '';
+  }
 
   // What the engine is told: the answers to the messages of the last period (map games), the talks of this one, and how to write new messages.
-  function messagesContext() {
+  // plan: what becomes of the negotiations (see negotiationPlan); a message of the inbox whose time is up is told as expired.
+  function messagesContext(plan) {
     if (!mapGameStarted || !selectedCountryId || !state.inbox.length) return '';
-    const rows = state.inbox.filter(m => own(countries, m.from)).map(m => `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5: ${choiceText(m).toUpperCase()}. Testo: «${m.text}»`);
+    const gone = new Set((plan || []).filter(p => p.fate === 'expire').map(p => p.m));
+    const rows = state.inbox.filter(m => own(countries, m.from)).map(m => `- ${countries[m.from].name} (${m.from}), ${msgTypeName(m)}, peso ${m.weight}/5: ${choiceText(gone.has(m) ? Object.assign({}, m, { expired: true }) : m).toUpperCase()}. Testo: «${m.text}»`);
     return `Messaggi che il giocatore aveva ricevuto e come ha risposto (il gioco applica da solo l'effetto sulle relazioni: non ripeterlo in "relazioni"; racconta invece le conseguenze di ciò che ha accettato, rifiutato o lasciato cadere, anche con statistiche e territori se valgono):\n${rows.join('\n')}\n`;
   }
   function talksContext(mapMode) {
@@ -7489,17 +7631,21 @@ window.MAP_SVG = {
     if (!talks.length) return '';
     return `Colloqui avuti dal giocatore in questo periodo (scheda Diplomazia; sono parole, non fatti compiuti):\n${talks.map(t => `- con ${t.to}: il giocatore dice «${t.you}»; risposta: «${t.they}»`).join('\n')}\nTienine conto nelle conseguenze: promesse, minacce, intese o offese possono cambiare i rapporti${mapMode ? ' (campo "relazioni")' : ''} e gli eventi, ma un'intesa vale solo se la narrazione la realizza.\n`;
   }
-  function messagesRules() {
+  // busy: the names of the states that are in a negotiation that stays open (they do not write: there is already one thing open with each of them)
+  function messagesRules(busy) {
     return `Messaggi: alla fine del periodo da 0 a ${MAX_NEW_MESSAGES} altre nazioni (diverse fra loro, mai il giocatore) possono scrivergli: elencali in "messaggi" come {"da":"CODICE","tipo":"colloquio" | "accordo" | "richiesta" | "ultimatum","peso":intero da 1 a 5,"testo":"il messaggio in prima persona, 1-3 frasi"}. `
       + `Tipi: colloquio = chiede un incontro; accordo = propone un patto, un'alleanza o un aiuto; richiesta = chiede qualcosa al giocatore; ultimatum = intima di fare o smettere di fare qualcosa sotto minaccia. `
       + `Il peso dice quanto il messaggio conta (1 minore, 2 medio, 3 rilevante, 4 alto, 5 cruciale: 4 e 5 solo per svolte gravi) e deve seguire i fatti del periodo e le relazioni (gli amici propongono, gli ostili minacciano). `
+      + (busy && busy.length ? `Non scrivere a nome di uno Stato con cui il giocatore ha una trattativa aperta (${busy.join(', ')}). ` : '')
       + `Non decidere tu la risposta del giocatore. Se nessuna nazione scrive, "messaggi" è un array vuoto.\n`;
   }
-  // A few words for the advisor: the messages the player still has in front of him.
+  // A few words for the advisor: the messages the player still has in front of him, and the negotiations that are open (they stay open when the time advances).
   function messagesSummary() {
-    if (!mapGameStarted || !selectedCountryId || !state.inbox.length) return '';
+    if (!mapGameStarted || !selectedCountryId || !(state.inbox.length || state.neg.length)) return '';
     const rows = state.inbox.filter(m => own(countries, m.from)).map(m => `${countries[m.from].name} (${msgTypeName(m)}, peso ${m.weight}/5${m.decision ? '; già deciso' + (talkSettled(m) ? ' nel colloquio' : '') + ': ' + (m.decision === 'accept' ? 'accettare' : 'rifiutare') : m.talk ? '; in colloquio' : ''})`);
-    return ` Messaggi ricevuti dalle altre nazioni, ai quali risponde prima di avanzare: ${rows.join('; ')}.`;
+    const open = state.neg.filter(m => own(countries, m.from)).map(m => `${countries[m.from].name} (${m.origin === 'player' ? 'tua proposta, ' : ''}${msgTypeName(m)}, peso ${m.weight}/5${m.decision ? '; ' + choiceText(m) : '; restano ' + fmtWeeks(negLeft(m))})`);
+    return (rows.length ? ` Messaggi ricevuti dalle altre nazioni, ai quali risponde prima di avanzare: ${rows.join('; ')}.` : '')
+      + (open.length ? ` Trattative aperte (restano aperte anche dopo «Avanza» e hanno una scadenza): ${open.join('; ')}.` : '');
   }
   // What was said in a talk, kept until the time advances: the engine reads it (the last MAX_TALKS_PROMPT of them) and then the list is emptied.
   function recordTalk(to, you, they) {
@@ -7526,7 +7672,34 @@ window.MAP_SVG = {
       ids.add(id);
       const msg = { id, from, type, weight: m.weight, text, decision: m.decision === 'accept' || m.decision === 'refuse' ? m.decision : '', talk: m.talk === true };
       if (m.auto === true && msg.decision) msg.auto = true;                       // settled by the talk (only meaningful with an answer)
+      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) msg.left = m.left;      // the deadline the nation fixed in the talk, in weeks
       out.push(msg);
+    }
+    return out;
+  }
+  // In a save: the negotiations open, whatever the document says. The same checks as the messages, with these differences: an id like m12 (a message that went on) or n3 (a proposal
+  // of the player), the origin («nation» or «player»), for a proposal only the kinds that can be proposed and always the weight NEG_WEIGHT, the weeks left (a whole number
+  // from 1 to NEG_MAX_WEEKS) and the date it began; one for each state, at most MAX_NEG of them.
+  function cleanNegSave(raw) {
+    const out = [], ids = new Set(), states = new Set();
+    if (!Array.isArray(raw)) return out;
+    for (const m of raw) {
+      if (out.length >= MAX_NEG) break;
+      if (!m || typeof m !== 'object' || Array.isArray(m)) continue;
+      const origin = m.origin === 'player' ? 'player' : 'nation';
+      const id = typeof m.id === 'string' && (origin === 'player' ? /^n\d{1,7}$/ : /^m\d{1,7}$/).test(m.id) ? m.id : '';
+      const from = typeof m.from === 'string' && own(countries, m.from) ? m.from : '';
+      const type = typeof m.type === 'string' && (origin === 'player' ? NEG_KINDS.includes(m.type) : own(MSG_TYPES, m.type)) ? m.type : '';
+      const text = cleanText(m.text, MAX_MSG_LEN);
+      const weight = origin === 'player' ? NEG_WEIGHT : (typeof m.weight === 'number' && Number.isInteger(m.weight) && m.weight >= 1 && m.weight <= 5 ? m.weight : 0);
+      if (!id || ids.has(id) || !from || states.has(from) || !type || !text || !weight) continue;
+      ids.add(id); states.add(from);
+      const neg = { id, from, origin, type, weight, text, decision: m.decision === 'accept' || m.decision === 'refuse' ? m.decision : '', talk: true };
+      if (neg.decision && (origin === 'player' || m.auto === true)) neg.auto = true;       // a proposal is always settled by the other side
+      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) neg.left = m.left;
+      const since = typeof m.since === 'string' ? cleanText(m.since, MEM_DATE_LEN) : '';
+      if (since) neg.since = since;
+      out.push(neg);
     }
     return out;
   }
@@ -7610,8 +7783,11 @@ window.MAP_SVG = {
   const MAX_ORDERS_KEPT = 8, MAX_ORDERS_PROMPT = 4, ORDER_MEM_LEN = 100;                       // the orders carried out: kept / told to the engine and the Consigliere / their length
   const MAX_ADVICE_KEPT = 3, ADVICE_MEM_LEN = 220;                                             // the advice given: kept (and told to the Consigliere) / its length
   const MEM_TAGS = { m: 'messaggio', c: 'contatto', t: 'colloquio', o: 'mossa', e: 'nota' };    // where an entry comes from
-  const MSG_PLAYER_DID = { accept: 'ha accettato', refuse: 'ha rifiutato', ignore: 'non ha risposto', talk: 'ha risposto con un colloquio' };
+  const MSG_PLAYER_DID = { accept: 'ha accettato', refuse: 'ha rifiutato', ignore: 'non ha risposto', talk: 'ha risposto con un colloquio', expire: 'non ha concluso la trattativa entro la scadenza' };
   const playerDid = m => MSG_PLAYER_DID[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');     // «ha accettato nel colloquio»: the talk settled it
+  // the same for a proposal of the player: what the nation did with it
+  const MSG_NATION_DID = { accept: 'ha accettato', refuse: 'ha rifiutato', ignore: 'non ha risposto', talk: 'ha lasciato la trattativa aperta', expire: 'non ha risposto entro la scadenza' };
+  const nationDid = m => MSG_NATION_DID[messageChoice(m)] + (talkSettled(m) ? ' nel colloquio' : '');
   const memLow = e => e.s === 'o' || e.s === 't';                                               // moves and talks give way first when a notebook is full
   const memGame = () => mapGameStarted && !!selectedCountryId;
   const memDate = () => cleanText(state.year, MEM_DATE_LEN);
@@ -7670,7 +7846,9 @@ window.MAP_SVG = {
   // A message that was settled: its sender remembers what the player did with it.
   function rememberMessages(list) {
     list.forEach(m => {
-      if (own(countries, m.from)) memAdd(m.from, 'm', memLine(`${MSG_TYPES[m.type].label} al giocatore (peso ${m.weight}); il giocatore ${playerDid(m)}`, m.text));
+      if (!own(countries, m.from)) return;
+      memAdd(m.from, 'm', m.origin === 'player' ? memLine(`${MSG_TYPES[m.type].label} dal giocatore (peso ${m.weight}); la nazione ${nationDid(m)}`, m.text)
+        : memLine(`${MSG_TYPES[m.type].label} al giocatore (peso ${m.weight}); il giocatore ${playerDid(m)}`, m.text));
     });
   }
   // A contact between two other nations (the result of applyContacts): both remember it.
@@ -7852,60 +8030,83 @@ window.MAP_SVG = {
 
   // ---- what the player sees: the panel «Messaggi in arrivo», and the line next to «Avanza» ----
   const textNode =(tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; n.textContent = text; return n; };
+  // A message of the inbox, or an open negotiation (a message that went on, or a proposal of the player), as a card with its buttons. The negotiations are in the panel «Trattative
+  // aperte»: the card says how long they have left, and a proposal of the player has «Continua il colloquio» and «Ritira la proposta» (it is the other side that answers it).
   function messageItem(m, off) {
-    const c = countries[m.from], T = MSG_TYPES[m.type], st = messageStatus(m), name = c.name;
+    const c = countries[m.from], T = MSG_TYPES[m.type], name = c.name, neg = inNeg(m), mine = m.origin === 'player';
     const li = document.createElement('li');
-    li.className = 'msg-item'; li.dataset.id = m.id;
+    li.className = neg ? 'msg-item neg-item' : 'msg-item'; li.dataset.id = m.id;
     const head = document.createElement('div'); head.className = 'msg-head';
-    head.append(textNode('span', 'msg-from', name), textNode('span', 'msg-type', T.label));
+    head.append(textNode('span', 'msg-from', name), textNode('span', 'msg-type', mine ? `Tua proposta · ${NEG_LABELS[m.type]}` : T.label));
     const weight = document.createElement('p'); weight.className = 'msg-weight';
     const dots = textNode('span', 'msg-dots', '●'.repeat(m.weight) + '○'.repeat(5 - m.weight)); dots.setAttribute('aria-hidden', 'true');
     weight.append(dots, ` Peso ${m.weight} su 5 · ${MSG_WEIGHTS[m.weight - 1]}`);
-    const v = relGet(selectedCountryId, m.from);
-    const stakes = `Relazioni con ${name} ora ${fmtRel(v)} (${relBand(v)}). Se accetti ${fmtRel(messageEffect(m, 'accept'))}, se rifiuti ${fmtRel(messageEffect(m, 'refuse'))}, se non rispondi ${fmtRel(messageEffect(m, 'ignore'))}; una trattativa ancora aperta vale 0.`;
+    const v = relGet(selectedCountryId, m.from), now = `Relazioni con ${name} ora ${fmtRel(v)} (${relBand(v)}).`;
+    const stakes = mine ? `${now} Se ${name} accetta ${fmtRel(messageEffect(m, 'accept'))}, se rifiuta ${fmtRel(messageEffect(m, 'refuse'))}; se la proposta scade senza risposta non cambia nulla.`
+      : `${now} Se accetti ${fmtRel(messageEffect(m, 'accept'))}, se rifiuti ${fmtRel(messageEffect(m, 'refuse'))}, se non rispondi ${fmtRel(messageEffect(m, 'ignore'))}; una trattativa ancora aperta vale 0.${neg ? ' Se scade senza esito vale come non rispondere.' : ''}`;
     const acts = document.createElement('div'); acts.className = 'msg-actions';
     const btn = (act, label, aria, pressed) => {
       const b = textNode('button', 'ghost small', label);
       b.type = 'button'; b.dataset.id = m.id; b.dataset.act = act;
       b.setAttribute('aria-label', aria);
       if (pressed !== null) b.setAttribute('aria-pressed', String(pressed));
-      b.disabled = off || (act === 'reply' && diploBusy());
+      b.disabled = off || ((act === 'reply' || act === 'withdraw') && diploBusy());
       return b;
     };
-    const what = `messaggio di ${name} (${T.label.toLowerCase()}, peso ${m.weight})`;       // each button names its message: «Accetta il messaggio di Francia (…)»
-    acts.append(btn('accept', 'Accetta', `Accetta il ${what}`, m.decision === 'accept'), btn('refuse', 'Rifiuta', `Rifiuta il ${what}`, m.decision === 'refuse'),
-      btn('reply', 'Rispondi', `Rispondi al ${what} con un colloquio nella scheda Diplomazia`, null));
-    li.append(head, weight, textNode('p', 'msg-text', '«' + m.text + '»'), textNode('p', 'msg-stakes', stakes), textNode('p', 'msg-status', talkSettled(m) ? MSG_STATUS_TALK[st] : MSG_STATUS_TEXT[st]), acts);
+    const what = msgWhat(m);       // each button names its matter: «Accetta il messaggio di Francia (…)», «Ritira la tua proposta a Francia (…)»
+    if (mine) {
+      acts.append(btn('reply', 'Continua il colloquio', `Continua il colloquio sulla ${what}`, null));
+      if (!m.decision) acts.append(btn('withdraw', 'Ritira la proposta', `Ritira la ${what}`, null));      // once the other side has answered, the answer stands (it counts at «Avanza»)
+    } else {
+      acts.append(btn('accept', 'Accetta', `Accetta il ${what}`, m.decision === 'accept'), btn('refuse', 'Rifiuta', `Rifiuta il ${what}`, m.decision === 'refuse'),
+        neg ? btn('reply', 'Continua il colloquio', `Continua il colloquio sul ${what}`, null) : btn('reply', 'Rispondi', `Rispondi al ${what} con un colloquio nella scheda Diplomazia`, null));
+    }
+    const parts = [head, weight];
+    if (neg && !m.decision) parts.push(textNode('p', 'neg-left', `Restano ${fmtWeeks(negLeft(m))} alla scadenza.` + (m.since ? ` Aperta da: ${m.since}.` : '')));      // an answer that is in counts now, whatever time is left
+    parts.push(textNode('p', 'msg-text', (mine ? 'Hai scritto: «' : '«') + m.text + '»'), textNode('p', 'msg-stakes', stakes), textNode('p', 'msg-status', statusText(m)), acts);
+    li.append(...parts);
     return li;
   }
-  // focus = {id, act}: the control to give the cursor back to after the list is drawn again.
+  // What the time chosen next to «Avanza» would do to the negotiations: the ones that run out (a message counts as ignored, a proposal lapses) and the one that cannot stay open.
+  function lapseWarnings() {
+    const plan = negotiationPlan(jumpWeeks(el('jump').value)).filter(p => own(countries, p.m.from)), name = p => countries[p.m.from].name;
+    const theirs = plan.filter(p => p.fate === 'expire' && p.m.origin !== 'player').map(name), mine = plan.filter(p => p.fate === 'expire' && p.m.origin === 'player').map(name);
+    const drop = plan.filter(p => p.fate === 'drop').map(name), out = [];
+    if (theirs.length) out.push(theirs.length === 1 ? `La trattativa con ${theirs[0]} scade con questo salto di tempo: conta come ignorata.` : `Le trattative con ${andList(theirs)} scadono con questo salto di tempo: contano come ignorate.`);
+    if (mine.length) out.push(mine.length === 1 ? `La tua proposta a ${mine[0]} scade con questo salto di tempo: cade senza effetto.` : `Le tue proposte a ${andList(mine)} scadono con questo salto di tempo: cadono senza effetto.`);
+    if (drop.length) out.push(drop.length === 1 ? `La trattativa con ${drop[0]} non può restare aperta (ce ne sono già ${MAX_NEG}): si chiude senza effetto.` : `Le trattative con ${andList(drop)} non possono restare aperte (ce ne sono già ${MAX_NEG}): si chiudono senza effetto.`);
+    return out;
+  }
+  // focus = {id, act}: the control to give the cursor back to after the lists are drawn again.
   function renderMessages(focus) {
     renderDiploOutcome();
     const on = relVisible() && !gameOver;
     el('msgPanel').classList.toggle('hidden', !on);
     const open = on ? state.inbox.filter(m => messageStatus(m) === 'nuovo').length : 0;
-    setTextIf('msgWarn', open ? (open === 1 ? 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.' : `Hai ${open} messaggi senza risposta: se premi «Avanza» contano come ignorati.`) : '');
-    el('msgWarn').classList.toggle('hidden', !open);
-    const list = el('msgList');
-    if (!on) { list.textContent = ''; return; }
-    const n = state.inbox.filter(m => own(countries, m.from)).length, off = turnBusy() || !sample;
-    setTextIf('msgTitle', n ? `Messaggi in arrivo (${n})` : 'Messaggi in arrivo');
+    const warn = (open ? [open === 1 ? 'Hai 1 messaggio senza risposta: se premi «Avanza» conta come ignorato.' : `Hai ${open} messaggi senza risposta: se premi «Avanza» contano come ignorati.`] : []).concat(on ? lapseWarnings() : []);
+    setTextIf('msgWarn', warn.join(' '));
+    el('msgWarn').classList.toggle('hidden', !warn.length);
+    const list = el('msgList'), negList = el('negList');
+    if (!on) { list.textContent = ''; negList.textContent = ''; el('negPanel').classList.add('hidden'); return; }
+    const inbox = state.inbox.filter(m => own(countries, m.from)), held = state.neg.filter(m => own(countries, m.from)), off = turnBusy() || !sample;
+    const fill = (ul, items) => { const frag = document.createDocumentFragment(); items.forEach(m => frag.appendChild(messageItem(m, off))); ul.textContent = ''; ul.appendChild(frag); };
+    setTextIf('msgTitle', inbox.length ? `Messaggi in arrivo (${inbox.length})` : 'Messaggi in arrivo');
     setTextIf('msgNote', msgNoteText());
-    el('msgEmpty').classList.toggle('hidden', n > 0);
-    list.classList.toggle('hidden', !n);
-    const frag = document.createDocumentFragment();
-    state.inbox.filter(m => own(countries, m.from)).forEach(m => frag.appendChild(messageItem(m, off)));
-    list.textContent = '';
-    list.appendChild(frag);
+    el('msgEmpty').classList.toggle('hidden', inbox.length > 0);
+    list.classList.toggle('hidden', !inbox.length);
+    fill(list, inbox);
+    el('negPanel').classList.toggle('hidden', !held.length);          // the panel is there only while there is a negotiation open
+    setTextIf('negTitle', held.length ? `Trattative aperte (${held.length})` : 'Trattative aperte');
+    fill(negList, held);
     if (focus) {
-      const b = list.querySelector(`button[data-id="${focus.id}"][data-act="${focus.act}"]`);
+      const b = document.querySelector(`#msgList button[data-id="${focus.id}"][data-act="${focus.act}"], #negList button[data-id="${focus.id}"][data-act="${focus.act}"]`);
       if (b && !b.disabled) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
     }
   }
   // Accept / refuse: the answer is only written down, it counts when the time advances. The same button again takes it back.
   function decideMessage(id, act) {
-    const m = state.inbox.find(x => x.id === id);
-    if (!m || (act !== 'accept' && act !== 'refuse') || turnBusy() || gameOver || !gameMode || !sample || !own(countries, m.from)) return false;
+    const m = findMsg(id);                           // a message of the inbox or an open negotiation; a proposal of the player is answered by the other side, not by him
+    if (!m || m.origin === 'player' || (act !== 'accept' && act !== 'refuse') || turnBusy() || gameOver || !gameMode || !sample || !own(countries, m.from)) return false;
     m.decision = m.decision === act ? '' : act;
     m.auto = false;                                  // from now on the answer is the player's own: a talk no longer changes it
     renderMessages({ id, act });
@@ -7919,10 +8120,19 @@ window.MAP_SVG = {
   // contradict ('clash': «rifiutiamo l'accordo… ESITO: ACCETTATO»); false otherwise
   const verdictFlag = v => (v === true || v === 'clash' ? v : false);
   function newDiplo(target, intro, msgId) { return { target: target || '', history: [], bubbles: [], intro: intro || '', news: '', msgId: msgId || '', seen: 0, when: '', noVerdict: false }; }
-  const messageIntro = (m, again) => `Poco fa hai scritto tu al giocatore ${again ? 'un nuovo messaggio' : 'questo messaggio'} (${msgTypeName(m)}, peso ${m.weight} su 5): «${m.text}». Ora il giocatore ti risponde.`;
-  // What the nation is asked while its talk is about a message of its own that is still to be settled: to end every answer with a line of its own, «ESITO: ACCETTATO»,
-  // «ESITO: RIFIUTATO» or «ESITO: IN TRATTATIVA» (see splitOutcome). The note goes in front of the player's message in the request each time, and is not kept in the history.
-  const talkNote = m => `[Nota del gioco, non citarla: la tua lettera al giocatore («${m.text}») è ancora da regolare. Chiudi ogni tua risposta con una riga a sé: ESITO: ACCETTATO se il giocatore ha accettato ciò che hai proposto o chiesto (anche con condizioni che approvi, come una scadenza), ESITO: RIFIUTATO se lo ha rifiutato o se per le condizioni poste non se ne fa nulla, ESITO: IN TRATTATIVA se resta qualcosa da concordare o se state solo discutendo. La riga non fa parte di ciò che dici: prima la tua battuta, in character.]\n\n`;
+  const messageIntro = (m, again) => (m.origin === 'player'
+    ? `Poco fa il giocatore ti ha fatto ${again ? "un'altra proposta formale" : 'una proposta formale'} (${msgTypeName(m)}, peso ${m.weight} su 5): «${m.text}». Ora il colloquio riprende.`
+    : `Poco fa hai scritto tu al giocatore ${again ? 'un nuovo messaggio' : 'questo messaggio'} (${msgTypeName(m)}, peso ${m.weight} su 5): «${m.text}». Ora il giocatore ti risponde.`);
+  // What the nation is asked while its talk is about a matter that is still to be settled, a message of its own or a proposal of the player: to end every answer with a line of its
+  // own, «ESITO: ACCETTATO», «ESITO: RIFIUTATO» or «ESITO: IN TRATTATIVA» (see splitOutcome), and, when the matter stays open with a time limit, to write before it a line «SCADENZA: 3 mesi»
+  // (see splitReply). The note goes in front of the player's message in the request each time, and is not kept in the history.
+  const talkNote = m => `[Nota del gioco, non citarla: ${m.origin === 'player'
+    ? `il giocatore ti ha fatto una proposta formale (${msgTypeName(m)}${m.type === 'ultimatum' ? ': ACCETTATO vuol dire che cedi' : ''}): «${m.text}». È ancora da regolare.`
+    : `la tua lettera al giocatore («${m.text}») è ancora da regolare.`} Chiudi ogni tua risposta con una riga a sé: `
+    + (m.origin === 'player'
+      ? 'ESITO: ACCETTATO se accetti ciò che propone o chiede (anche con condizioni che approvi, come una scadenza), ESITO: RIFIUTATO se la rifiuti o se per le condizioni poste non se ne fa nulla, '
+      : 'ESITO: ACCETTATO se il giocatore ha accettato ciò che hai proposto o chiesto (anche con condizioni che approvi, come una scadenza), ESITO: RIFIUTATO se lo ha rifiutato o se per le condizioni poste non se ne fa nulla, ')
+    + `ESITO: IN TRATTATIVA se resta qualcosa da concordare o se state solo discutendo. Se la questione resta aperta e c'è un termine entro cui rispondere o concludere, scrivi prima, in una riga a sé, SCADENZA: 3 mesi (da una settimana a due anni; senza termine restano ${fmtWeeks(NEG_DEFAULT_WEEKS)}). Le righe non fanno parte di ciò che dici: prima la tua battuta, in character.]\n\n`;
   // The word after «ESITO:»: an acceptance or a refusal (the words of the contacts, «non accettato» is not an acceptance), or «in trattativa» and its kin (the matter is open);
   // the verdict may be followed by other words. Anything else cannot be read.
   const TALK_OPEN = ['in trattativa', 'in corso', 'aperto', 'aperta', 'in sospeso', 'in discussione', 'da definire'];
@@ -7940,8 +8150,8 @@ window.MAP_SVG = {
     let before = '', m = /^[\s*_>\-–—•(\[]*ESITO\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/i.exec(last);       // the whole last line, in any case
     if (m) before = lines.slice(0, -1).join('\n');
     else if ((m = /(?:^|[\s(\[*_])ESITO\s*[:：]\s*(.{0,60}?)[\s*_.!»”"')\]]*$/.exec(last))) before = lines.slice(0, -1).concat(last.slice(0, m.index)).join('\n');   // at the end of the line, in capitals
-    if (!m) return { text: t, outcome: '' };
-    return { text: before.replace(/[\s*_>(\[]+$/, '').trim(), outcome: talkOutcomeOf(m[1]) };
+    if (!m) return { text: t, outcome: '', value: '' };
+    return { text: before.replace(/[\s*_>(\[]+$/, '').trim(), outcome: talkOutcomeOf(m[1]), value: m[1] };       // value: what is written after «ESITO:» (it may also carry a deadline)
   }
   // The verdict of a talk on a message. It counts like the player's own answer (the relation changes when the time advances) unless he has already answered by hand
   // (then the message stays as he decided); a later verdict of the same talk replaces an earlier one, and «open» takes it back. Returns 'set', 'same', 'reopen' or 'hand'.
@@ -7998,7 +8208,7 @@ window.MAP_SVG = {
   // «Rispondi»: a talk with the sender opens in the tab Diplomazia, starting from their message. A talk already open for this message is kept; if the player has
   // talked with the sender before, that talk is taken up again (with everything that was said) and goes on about the new message.
   function replyToMessage(id) {
-    const m = state.inbox.find(x => x.id === id);
+    const m = findMsg(id);                                           // a message of the inbox or an open negotiation (a proposal of the player too: the talk goes on about it)
     if (!m || turnBusy() || diploBusy() || gameOver || !gameMode || !sample || !own(countries, m.from)) return false;
     const name = countries[m.from].name, key = threadKey(name);
     if (!state.diplo.target || state.diplo.msgId !== m.id) {
@@ -8019,21 +8229,30 @@ window.MAP_SVG = {
       }
       if (!talking) showTalk(resumed);
       if (!known) {
-        if (t.history.length) addBubble({ w: 's', t: `Nuovo messaggio di ${name}: ${msgTypeName(m)}, peso ${m.weight} su 5.` });
-        addBubble({ w: 'o', t: m.text });
+        if (m.origin === 'player') addBubble({ w: 's', t: `Tua proposta a ${name} (${msgTypeName(m)}, peso ${m.weight} su 5): «${m.text}»` });
+        else {
+          if (t.history.length) addBubble({ w: 's', t: `Nuovo messaggio di ${name}: ${msgTypeName(m)}, peso ${m.weight} su 5.` });
+          addBubble({ w: 'o', t: m.text });
+        }
       }
     }
     selectTab('diplo', true);
     focusEl('diploInput');
-    announce(`Colloquio con ${name} aperto: scrivi la tua risposta.`);
+    announce(m.origin === 'player' ? `Colloquio con ${name} sulla tua proposta: scrivi il tuo messaggio.` : `Colloquio con ${name} aperto: scrivi la tua risposta.`);
     autoSave();
     return true;
   }
-  el('msgList').addEventListener('click', e => {
+  // The buttons of the cards, in the inbox and in the panel of the negotiations: «Rispondi» / «Continua il colloquio», «Ritira la proposta», «Accetta», «Rifiuta».
+  const cardClick = e => {
     const b = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
     if (!b || b.disabled) return;
-    if (b.dataset.act === 'reply') replyToMessage(b.dataset.id); else decideMessage(b.dataset.id, b.dataset.act);
-  });
+    if (b.dataset.act === 'reply') replyToMessage(b.dataset.id);
+    else if (b.dataset.act === 'withdraw') withdrawProposal(b.dataset.id);
+    else decideMessage(b.dataset.id, b.dataset.act);
+  };
+  el('msgList').addEventListener('click', cardClick);
+  el('negList').addEventListener('click', cardClick);
+  el('jump').addEventListener('change', () => renderMessages());       // the warning next to «Avanza» depends on the time chosen (what runs out with it)
 
   // The nations the engine is asked to give room to this time, so that the smaller states act too and not only the big
   // powers. The list rotates with the turn number and uses no randomness: the same game always gives the same list.
@@ -8064,11 +8283,15 @@ window.MAP_SVG = {
   const otherMoveLines = list => otherMoveItems(list).map(m => (m.who ? `${m.who}: ${m.what}` : m.what));
   // The text the engine receives when the time advances: the state of the world, the player's orders (if any), how the player answered the
   // messages and what was said in the talks, the invitation to the other nations to act freely, and the shape of the answer.
-  function turnPrompt(actions, jump, mapMode) {
+  // plan: what becomes of the negotiations at this jump (negotiationPlan); worked out here when it is not given
+  function turnPrompt(actions, jump, mapMode, plan) {
     const s = state.stats;
+    plan = plan || (mapMode ? negotiationPlan(jumpWeeks(jump)) : []);
+    const heldNames = plan.filter(p => p.fate === 'go' && own(countries, p.m.from)).map(p => `${countries[p.m.from].name} (${p.m.from})`);     // the states that are still in a negotiation after this period
+    const senders = state.inbox.concat(state.neg).map(m => m.from);        // the nations whose notebooks matter now: the ones that wrote and the ones in a negotiation
     const spotCodes = mapMode ? spotlightCodes(3) : [];
     const extraText = actions.join(' ') + ' ' + (state.worldSummary || '');
-    const mapPart = mapMode ? territoryContext() + "\n" + territoryRules(extraText) + relationsContext(extraText, spotCodes.concat(state.inbox.map(m => m.from))) + relationsRules() + messagesRules() + contactsRules() + markerRules() : "";
+    const mapPart = mapMode ? territoryContext() + "\n" + territoryRules(extraText) + relationsContext(extraText, spotCodes.concat(senders)) + relationsRules() + messagesRules(heldNames) + contactsRules() + markerRules() : "";
     const schemaExtra = mapMode ? ', "cambi_territoriali": [{"provincia": "ID", "nuovo_proprietario": "CODICE"}], "cambi_controllo": [{"provincia": "ID", "nuovo_controllore": "CODICE"}], "relazioni": [{"nazione_a": "CODICE", "nazione_b": "CODICE", "variazione": numero intero da -' + REL_STEP_MAX + ' a ' + REL_STEP_MAX + ', "motivo": "frase breve"}], "messaggi": [{"da": "CODICE", "tipo": "colloquio, accordo, richiesta o ultimatum", "peso": numero intero da 1 a 5, "testo": "il messaggio, 1-3 frasi"}], "contatti": [{"da": "CODICE", "a": "CODICE", "tipo": "colloquio, accordo, richiesta o ultimatum", "peso": numero intero da 1 a 5, "esito": "accettato, rifiutato o ignorato", "testo": "cosa succede, una frase"}], ' + markerSchema : '';
     const orders = actions.length
       ? `Nel frattempo il giocatore dà ${actions.length === 1 ? "quest'ordine" : `questi ${actions.length} ordini, uno per riga`}:\n${actions.map((a, i) => `${i + 1}. "${a}"`).join('\n')}\nEsegui ogni ordine con realismo: può riuscire, riuscire solo in parte o fallire, secondo i mezzi del paese e la situazione.`
@@ -8077,18 +8300,18 @@ window.MAP_SVG = {
     const others = `Nello stesso periodo anche le altre nazioni agiscono liberamente, di propria iniziativa e non solo in risposta al giocatore: ognuna segue i propri interessi, le proprie alleanze e rivalità, in modo plausibile per la sua situazione e per la storia alternativa formatasi finora (diplomazia, accordi, crisi, riforme, riarmo, aiuti, colpi di stato, conflitti…). Fai agire da 3 a 6 nazioni diverse, non solo le superpotenze${spot.length ? `; dai spazio anche a: ${spot.join(', ')}` : ''}. Le loro mosse contano davvero: se toccano il giocatore o i suoi vicini devono vedersi nella narrazione e nelle statistiche${mapMode ? ', e se cambiano chi possiede un territorio vanno elencate in "cambi_territoriali" (se ne cambia solo il controllo, per occupazione o restituzione, in "cambi_controllo")' : ''}. Riportale in "mosse_altre_nazioni", una frase ciascuna.`;
     // How the player answered the messages and what was said in the talks comes right after the orders, and the last sentence names it: a model
     // reading only the end of the text still has to tell the consequences in the story and in the summary of the world.
-    const msgBlock = messagesContext(), talkBlock = talksContext(mapMode);
+    const msgBlock = messagesContext(plan), negBlock = negotiationsContext(plan), talkBlock = talksContext(mapMode);
     // the notebook of the nations (what each one remembers) and the last orders, if there are any, then how to read it and how to add to it
-    const memData = memoryBook(extraText, spotCodes.concat(state.inbox.map(m => m.from))), memBlock = memData + memoryOrders() + memoryRules(mapMode);
-    const covers = ['gli ordini del giocatore'].concat(msgBlock ? ['le sue risposte ai messaggi'] : [], talkBlock ? ['i suoi colloqui'] : [], ['le mosse delle altre nazioni']);
+    const memData = memoryBook(extraText, spotCodes.concat(senders)), memBlock = memData + memoryOrders() + memoryRules(mapMode);
+    const covers = ['gli ordini del giocatore'].concat(msgBlock ? ['le sue risposte ai messaggi'] : [], negBlock ? ['le sue trattative aperte'] : [], talkBlock ? ['i suoi colloqui'] : [], ['le mosse delle altre nazioni']);
     const coversText = covers.length > 2 ? covers.slice(0, -1).join(', ') + ' e ' + covers[covers.length - 1] : covers.join(' e ');
-    const care = [msgBlock && 'di come il giocatore ha risposto ai messaggi (chi ha avuto un sì, un no o nessuna risposta reagisce di conseguenza)', talkBlock && 'di ciò che si è detto nei colloqui', memData && 'di ciò che le nazioni ricordano (quaderno)'].filter(Boolean).join(' e ');
+    const care = [msgBlock && 'di come il giocatore ha risposto ai messaggi (chi ha avuto un sì, un no o nessuna risposta reagisce di conseguenza)', negBlock && 'delle trattative aperte (raccontane l\'evolversi, senza decidere tu l\'esito)', talkBlock && 'di ciò che si è detto nei colloqui', memData && 'di ciò che le nazioni ricordano (quaderno)'].filter(Boolean).join(' e ');
     const careText = care ? ` Nella narrativa e nel riepilogo del mondo tieni conto ${care}.` : '';
     return `Sei il motore di gioco di un sandbox di storia alternativa. Il giocatore guida: ${state.nation}. Data attuale: ${state.year}. Premessa: ${state.premise || "nessuna, segui la storia reale finché il giocatore non la devia"}.
 ${mapPart}Stato del mondo finora: ${state.worldSummary || "(inizio partita, nessun evento ancora)"}
 ${memBlock}Statistiche attuali (0-100): Stabilità ${s.stabilita}, Economia ${s.economia}, Esercito ${s.esercito}, Prestigio ${s.prestigio}.
 Il tempo avanza di ${jump}. ${orders}
-${msgBlock}${talkBlock}${others}
+${msgBlock}${negBlock}${talkBlock}${others}
 Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto, di tutto ciò che avviene in questo periodo (${coversText}) e aggiorna le statistiche in modo coerente.${careText} Rispondi SOLO con un oggetto JSON: {"evento_titolo": "titolo giornalistico breve, max 6 parole", "narrativa": "3-5 frasi in italiano su cosa succede", "mosse_altre_nazioni": [{"nazione": "nome della nazione", "mossa": "una frase su cosa fa"}], "riepilogo_mondo": "1-2 frasi che aggiornano lo stato del mondo per il turno successivo", "nuovo_anno": "l'anno risultante dopo il salto, come testo breve", "stabilita": numero 0-100, "economia": numero 0-100, "esercito": numero 0-100, "prestigio": numero 0-100${schemaExtra}, ${memorySchema(mapMode)}}`;
   }
 
@@ -8116,7 +8339,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     }
     setActionMsg('');
     const actions = state.pending.slice();
-    const waiting = state.inbox.slice(), talked = state.talks.slice();         // the messages this turn settles and the talks it hands to the engine
+    const waiting = state.inbox.slice(), held = state.neg.slice(), talked = state.talks.slice();         // the messages and the negotiations this turn deals with and the talks it hands to the engine
     const jump = el('jump').value, when = state.year;                         // when = the date the orders are given
     const requestSession = gameSession;
     busySession = requestSession;
@@ -8126,7 +8349,8 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
 
     const s = state.stats;
     const mapMode = mapGameStarted;
-    const prompt = turnPrompt(actions, jump, mapMode);
+    const plan = mapMode ? negotiationPlan(jumpWeeks(jump)) : [];     // what becomes of each negotiation at this jump: the engine is told, and then the same plan is carried out
+    const prompt = turnPrompt(actions, jump, mapMode, plan);
 
     try {
       const r = await sample.json(prompt, { cache: false });
@@ -8157,8 +8381,12 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         if (lines.length) addLog({ k: 'g', lines });
         // what the answers to the messages cost or gain (a rule of the game), the same for the contacts between two other nations, then what the
         // engine reports in "relazioni", and last what the territories that changed hands cost (the same)
-        const decided = resolveMessages(waiting);
-        rememberMessages(waiting);                              // the senders remember what the player did with their messages
+        // what closes now: every message of the inbox (the ones in a talk that goes on are told as «in trattativa», with no effect, and become negotiations below) and the negotiations
+        // that are answered or whose time is up (a copy marked as expired, so that nothing is left changed if the turn stops here)
+        const fates = new Map(plan.map(p => [p.m, p])), expiring = new Set(plan.filter(p => p.fate === 'expire').map(p => p.m));
+        const closing = waiting.concat(held.filter(m => !fates.has(m) || fates.get(m).fate !== 'go')).map(m => (expiring.has(m) ? Object.assign({}, m, { expired: true }) : m));
+        const decided = resolveMessages(closing);
+        rememberMessages(closing);                              // the senders remember what the player did with their messages and proposals
         const contacts = applyContacts(r.contatti);
         rememberContacts(contacts);                             // and the two nations of each contact remember it
         const asked = applyRelationChanges(r.relazioni);
@@ -8166,10 +8394,27 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         const cLines = contactLines(contacts);
         if (cLines.length) addLog({ k: 'c', lines: cLines });
         if (relLines.length) addLog({ k: 'r', lines: relLines });
-        const got = receiveMessages(r.messaggi);                // the messages that settled are gone, the new ones take their place
+        // the negotiations that go on: a message in a talk becomes one (with the weeks it has left), the others take the weeks of this jump off; a state that no longer exists leaves nothing to negotiate
+        const alive = provinceCounts(), kept = [], negLines = [];
+        plan.filter(p => p.fate === 'go').forEach(p => {
+          const name = countries[p.m.from].name;
+          if (!alive[p.m.from]) { negLines.push(`Trattativa con ${name} chiusa: lo Stato non esiste più.`); return; }
+          if (p.isNew) {
+            kept.push({ id: p.m.id, from: p.m.from, origin: 'nation', type: p.m.type, weight: p.m.weight, text: p.m.text, decision: '', talk: true, left: p.left, since: cleanText(when, MEM_DATE_LEN) });
+            negLines.push(`Trattativa aperta con ${name} (${msgTypeName(p.m)}, peso ${p.m.weight}): restano ${fmtWeeks(p.left)}.`);
+          } else {
+            p.m.left = p.left;
+            kept.push(p.m);
+            negLines.push(`Trattativa con ${name} (${msgTypeName(p.m)}): restano ${fmtWeeks(p.left)}.`);
+          }
+        });
+        plan.filter(p => p.fate === 'drop').forEach(p => negLines.push(`Trattativa con ${countries[p.m.from].name} non tenuta aperta: ce ne sono già ${MAX_NEG}.`));
+        state.neg = kept;
+        const got = receiveMessages(r.messaggi, kept.map(n => n.from));       // the messages that settled are gone, the new ones take their place
         state.inbox = got.added;
-        for (const d of [state.diplo, ...Object.keys(state.threads).map(k => state.threads[k])]) { d.msgId = ''; d.intro = ''; d.news = ''; d.noVerdict = false; }     // the messages are closed: no talk is about one any more
-        const msgLines = decided.lines.concat(newMessageLines(got.added, got.refused));
+        // a message that closed is not the subject of a talk any more; a talk about a negotiation that goes on still is
+        unlinkTalks();
+        const msgLines = decided.lines.concat(negLines, newMessageLines(got.added, got.refused, kept.length));
         if (msgLines.length) addLog({ k: 'm', lines: msgLines });
         if (got.added.length) announce(got.added.length === 1 ? 'Nuovo messaggio da un\'altra nazione.' : `${got.added.length} nuovi messaggi da altre nazioni.`);
         renderRelations();
@@ -8256,19 +8501,77 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     const raw = cleanText(name, MEM_NAME_LEN), c = raw ? stateOfName(raw) : '';
     return foldName(c ? countries[c].name : raw).slice(0, 40).trim();
   }
-  // The message a talk is about: while it is still in the inbox and written by the interlocutor of the talk.
+  // The matter a talk is about: a message still in the inbox or a negotiation that is open (a message that went on, or a proposal of the player), with the interlocutor of the talk.
   function linkedMessage(d) {
-    return d && d.msgId ? state.inbox.find(m => m.id === d.msgId && own(countries, m.from) && threadKey(countries[m.from].name) === threadKey(d.target)) || null : null;
+    const m = d && d.msgId ? findMsg(d.msgId) : null;
+    return m && own(countries, m.from) && threadKey(countries[m.from].name) === threadKey(d.target) ? m : null;
   }
-  // Under the notes of the chat: where the message the talk is about stands now (it changes with the answers of the other side and with the buttons of the inbox).
+  // A talk that is about nothing any more (its message closed, its proposal was withdrawn or never made) forgets it.
+  function unlinkTalks() {
+    for (const d of [state.diplo, ...Object.keys(state.threads).map(k => state.threads[k])]) if (!linkedMessage(d)) { d.msgId = ''; d.intro = ''; d.news = ''; d.noVerdict = false; }
+  }
+  // Under the notes of the chat: where the matter the talk is about stands now (it changes with the answers of the other side and with the buttons of the inbox or of the negotiations),
+  // and the box with which a message of the player becomes a formal proposal.
   function renderDiploOutcome() {
     const d = state.diplo, m = linkedMessage(d), name = m ? countries[m.from].name : '';
     let text = '';
-    if (m && m.decision && !m.auto) text = `Scelta tua: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo.`;
-    else if (m && m.decision) text = (d.noVerdict === true ? `${name} non ha ripetuto l'esito nell'ultima risposta: resta quello di prima. ` : '') + `Esito del colloquio: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.`;
-    else if (m && m.talk) text = (d.noVerdict === 'clash' ? `La risposta di ${name} e la sua riga di esito non concordano: non conta come esito. ` : d.noVerdict ? `${name} non ha detto come stanno le cose. ` : '') + 'In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» nella posta.';
+    const unclear = m ? (d.noVerdict === 'clash' ? `La risposta di ${name} e la sua riga di esito non concordano: non conta come esito. ` : d.noVerdict ? `${name} non ha detto come stanno le cose. ` : '') : '';
+    if (m && m.origin === 'player') {
+      if (m.decision) text = (d.noVerdict === true ? `${name} non ha ripetuto l'esito nell'ultima risposta: resta quello di prima. ` : '') + `${name} ha ${m.decision === 'accept' ? 'accettato' : 'rifiutato'} la tua proposta. Avrà effetto quando fai avanzare il tempo.`;
+      else text = unclear + `La tua proposta a ${name} è in trattativa: restano ${fmtWeeks(negLeft(m))}. Puoi continuare il colloquio o ritirarla dalle «Trattative aperte».`;
+    } else if (m && m.decision && !m.auto) text = `Scelta tua: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo.`;
+    else if (m && m.decision) text = (d.noVerdict === true ? `${name} non ha ripetuto l'esito nell'ultima risposta: resta quello di prima. ` : '') + `Esito del colloquio: il messaggio di ${name} è ${m.decision === 'accept' ? 'accettato' : 'rifiutato'}. Avrà effetto quando fai avanzare il tempo; i pulsanti ${buttonsWhere(m)} lo cambiano.`;
+    else if (m && m.talk) text = unclear + `In trattativa: puoi continuare il colloquio o scegliere «Accetta» o «Rifiuta» ${buttonsWhere(m)}.` + (inNeg(m) ? ` Restano ${fmtWeeks(negLeft(m))} alla scadenza.` : '');
     setTextIf('diploOutcome', text);
     el('diploOutcome').classList.toggle('hidden', !text);
+    renderProposalBox();
+  }
+  // Whether the talk that is open may carry a proposal of the player: {show, can, code, why}. The box is there in a game on the map, in a talk with a state that is not his own;
+  // he can make one if that state still exists, there is nothing open with it (a message of its own to answer, or a negotiation) and there is room among the negotiations.
+  function proposalState() {
+    const d = state.diplo, none = { show: false, can: false, code: '', why: '' };
+    if (!mapGameStarted || !selectedCountryId || gameOver || !d.target) return none;
+    const code = stateOfName(cleanText(d.target, MEM_NAME_LEN));
+    if (!code || code === selectedCountryId || !own(countries, code)) return none;
+    const name = countries[code].name, open = openItemOf(code), no = why => ({ show: true, can: false, code, why });
+    if (!provinceCounts()[code]) return no(`${name} non esiste più: non puoi fargli proposte.`);
+    if (open) return no(inNeg(open) ? `Con ${name} c'è già una trattativa aperta: finché non si chiude non puoi farne un'altra.` : `${name} ti ha già scritto: rispondi prima a quel messaggio, poi potrai fare una tua proposta.`);
+    if (state.neg.length >= MAX_NEG) return no(`Ci sono già ${MAX_NEG} trattative aperte: concludine o ritirane una prima di farne un'altra.`);
+    return { show: true, can: true, code, why: '' };
+  }
+  const propKindValue = () => (NEG_KINDS.includes(el('propKind').value) ? el('propKind').value : 'accordo');
+  // The box under the field of the talk: «Questo messaggio è una proposta formale», what kind, and what it does (the note changes with the kind).
+  function renderProposalBox() {
+    const s = proposalState(), chk = el('propCheck');
+    el('propBox').classList.toggle('hidden', !s.show);
+    if (!s.can) chk.checked = false;
+    chk.disabled = !s.can;
+    el('propKindBox').classList.toggle('hidden', !chk.checked);
+    let note = '';
+    if (s.show && !s.can) note = s.why;
+    else if (s.show) {
+      const T = MSG_TYPES[propKindValue()], name = countries[s.code].name;
+      note = `Una proposta formale resta aperta anche dopo «Avanza»: ha una scadenza (la fissa ${name} nel colloquio, altrimenti ${fmtWeeks(NEG_DEFAULT_WEEKS)}). `
+        + `Se ${name} accetta le relazioni cambiano di ${fmtRel(T.accept * NEG_WEIGHT)}, se rifiuta di ${fmtRel(T.refuse * NEG_WEIGHT)} (peso ${NEG_WEIGHT}, come per i messaggi); se scade senza risposta non cambia nulla.`;
+    }
+    setTextIf('propNote', note);
+  }
+  el('propCheck').addEventListener('change', renderProposalBox);
+  el('propKind').addEventListener('change', renderProposalBox);
+  // The player takes back a proposal that nobody has answered yet: it closes with no effect (once the other side has answered, the answer stands).
+  function withdrawProposal(id) {
+    const m = state.neg.find(x => x.id === id);
+    if (!m || m.origin !== 'player' || m.decision || turnBusy() || diploBusy() || gameOver || !gameMode || !sample) return false;
+    const name = countries[m.from].name;
+    if (state.diplo.msgId === m.id) addBubble({ w: 's', t: `Hai ritirato la tua proposta a ${name}.` });
+    state.neg.splice(state.neg.indexOf(m), 1);
+    unlinkTalks();
+    renderMessages();
+    const next = el('negList').querySelector('button:not([disabled])');
+    if (next) next.focus(); else focusEl('advanceBtn');
+    announce(`Proposta a ${name} ritirata.`);
+    autoSave();
+    return true;
   }
   // The history as it counts: it starts with the player's first message and the turns alternate; a message left without its answer is dropped.
   function settledHistory(list) {
@@ -8319,6 +8622,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       announce(`Colloquio con ${d.target} ripreso.`);
     }
     renderDiploMem();                            // whose notebook this talk uses
+    el('propCheck').checked = false; el('propKind').value = NEG_KINDS[0];      // the box of the proposal is ticked afresh for each talk, and the kind is the mildest again
     renderDiploOutcome();
     renderThreads();
     refreshDiploStart();
@@ -8431,6 +8735,16 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     const btn = el('diploSendBtn');
     const requestGame = gameSession, requestDiplo = diplomacySession;
     const live = () => requestGame === gameSession && requestDiplo === diplomacySession;
+    // A message sent as a formal proposal is a negotiation from now on, linked to the talk (so the nation is asked for the verdict). If its answer does not come (an error, or the
+    // talk was left) the nation never heard it: the proposal is taken back.
+    const ps = el('propCheck').checked ? proposalState() : null;
+    let made = null;
+    if (ps && ps.show && ps.can) {
+      made = { id: 'n' + (++state.negSeq), from: ps.code, origin: 'player', type: propKindValue(), weight: NEG_WEIGHT, text: cleanText(msg, MAX_MSG_LEN) || '(proposta senza testo)', decision: '', talk: true, left: NEG_DEFAULT_WEEKS, since: memDate() };
+      state.neg.push(made);
+      state.diplo.msgId = made.id;
+    }
+    const undo = () => { const i = made ? state.neg.indexOf(made) : -1; if (i >= 0) { state.neg.splice(i, 1); unlinkTalks(); renderMessages(); } };      // the card goes too, even if the talk it came from was left
     diploPending = requestDiplo;                 // «Avanza» waits for this answer, so that the talk counts for the period
     btn.disabled = true;
     renderMessages();                            // and «Rispondi» is off until it arrives
@@ -8451,39 +8765,46 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
 
     try {
       const res = await sample(request, { cache: false });
-      if (!live()) return;
+      if (!live()) { undo(); return; }
       if (isFirst || stale) state.diplo.seen = state.turn;           // the context has reached the nation (not if the answer failed: it is sent again)
       state.diplo.history.push({ role: 'assistant', content: res.text });
-      const end = splitOutcome(res.text), said = end.text || (end.outcome === 'accept' ? 'Accettato.' : end.outcome === 'refuse' ? 'Rifiutato.' : end.outcome === 'open' ? 'In trattativa.' : end.text);
+      const end = splitReply(res.text), said = end.text || (end.outcome === 'accept' ? 'Accettato.' : end.outcome === 'refuse' ? 'Rifiutato.' : end.outcome === 'open' ? 'In trattativa.' : end.text);
       state.diplo.news = '';                                          // the nation has been told of the new message
       state.diplo.when = memDate();
       addBubble({ w: 'o', t: said });
       recordTalk(state.diplo.target, msg, said);           // what was said counts for the period: the engine reads it when the time advances
       if (about) {
         about.talk = true;                                  // a message answered with a talk is no longer «ignored»
+        const ref = msgRef(about), from = countries[about.from].name, mineP = about.origin === 'player';
         // an acceptance whose own words refuse («rifiutiamo l'accordo… ESITO: ACCETTATO») is not taken at its word: it settles nothing. Only this way round: under
         // «RIFIUTATO» a nation may well write «va bene» or «accettiamo la tua decisione» (the player has refused, and it takes note), which says nothing about the deal
         const clash = end.outcome === 'accept' && talkLean(end.text) === 'refuse';
         state.diplo.noVerdict = clash ? 'clash' : !end.outcome;     // an answer with no line, or one that cannot be read, leaves the matter as it was: the player is told
         if (clash) {
           // a verdict the talk had given before is taken back (the matter is in doubt), the player's own choice never
-          const was = settleTalk(about, 'open'), from = countries[about.from].name;
+          const was = settleTalk(about, 'open');
           const head = `La riga di esito di ${from} dice «accettato», ma nelle sue parole c'è un rifiuto: non conta come esito.`;
           addBubble({ w: 's', t: was === 'hand'
-            ? `${head} Resta la tua scelta: il messaggio di ${from} è ${about.decision === 'accept' ? 'accettato' : 'rifiutato'}.`
-            : `${head} Il messaggio di ${from} ${was === 'reopen' ? 'torna' : 'resta'} in trattativa: decidi tu con «Accetta» o «Rifiuta» nella posta.` });
+            ? `${head} Resta la tua scelta: ${ref} è ${answerWord(about, about.decision)}.`
+            : `${head} ${upFirst(ref)} ${was === 'reopen' ? 'torna' : 'resta'} in trattativa${mineP ? '.' : `: decidi tu con «Accetta» o «Rifiuta» ${buttonsWhere(about)}.`}` });
         } else if (end.outcome) {                           // the other side said how the matter stands: a verdict settles the message, like an answer given by hand
-          const was = settleTalk(about, end.outcome), word = end.outcome === 'accept' ? 'accettato' : 'rifiutato', from = countries[about.from].name;
-          if (was === 'set') addBubble({ w: 's', t: `Esito del colloquio: il messaggio di ${from} è ${word}. Avrà effetto quando fai avanzare il tempo; i pulsanti nella posta lo cambiano.` });
-          else if (was === 'reopen') addBubble({ w: 's', t: `Il colloquio torna in trattativa: il messaggio di ${from} non è più deciso.` });
+          const was = settleTalk(about, end.outcome), word = answerWord(about, end.outcome);
+          if (was === 'set') addBubble({ w: 's', t: `Esito del colloquio: ${ref} è ${word}. Avrà effetto quando fai avanzare il tempo${mineP ? '.' : `; i pulsanti ${buttonsWhere(about)} lo cambiano.`}` });
+          else if (was === 'reopen') addBubble({ w: 's', t: `Il colloquio torna in trattativa: ${ref} non è più ${mineP ? 'decisa' : 'deciso'}.` });
           else if (was === 'hand' && end.outcome !== 'open') {      // he had answered by hand: his choice stays; the note says whether the talk ended the same way
             const mine = about.decision === 'accept' ? 'accettato' : 'rifiutato', agree = end.outcome === about.decision;
             const note = agree ? `Il colloquio si è concluso con «${word}», come hai deciso tu: il messaggio di ${from} resta ${mine}.` : `Il colloquio si è concluso con «${word}», ma il messaggio di ${from} resta come l'hai deciso tu: ${mine}.`;
             if (!(agree && state.diplo.bubbles.some(b => b.w === 's' && b.t === note))) addBubble({ w: 's', t: note });      // the same agreement, said again, is not written again
           }
         }
+        if (end.weeks && !about.decision) {                 // the nation fixes (or moves) the time limit, while the matter is open: it runs from now
+          const before = negLeft(about);
+          about.left = end.weeks;
+          if (before !== end.weeks) addBubble({ w: 's', t: `${from} fissa un termine: ${fmtWeeks(end.weeks)}.` });
+        }
       }
     } catch (e) {
+      undo();                               // a proposal the nation never answered is not made
       if (live()) {
         state.diplo.history.pop();          // keep user/assistant turns alternating
         addBubble({ w: 'o', t: e && e.cancelled ? '(Messaggio annullato.)' : '⚠️ Nessuna risposta al momento.' }, false);
@@ -8492,6 +8813,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       if (live()) {
         diploPending = -1;
         input.value = '';
+        el('propCheck').checked = false; el('propKind').value = NEG_KINDS[0];      // one proposal for each press: the box is ticked again for the next one (and an ultimatum is not remembered)
         el('diploThinking').classList.add('hidden');
         btn.disabled = gameOver || turnBusy();
         renderMessages();
@@ -8563,7 +8885,10 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         const rels = relationsForSave();
         if (Object.keys(rels).length) payload.game.relations = rels;
         if (state.relClock > 0) payload.game.relClock = state.relClock;
-        if (state.inbox.length) payload.game.inbox = state.inbox.map(m => Object.assign({ id: m.id, from: m.from, type: m.type, weight: m.weight, text: m.text, decision: m.decision, talk: m.talk }, talkSettled(m) ? { auto: true } : {}));
+        if (state.inbox.length) payload.game.inbox = state.inbox.map(m => Object.assign({ id: m.id, from: m.from, type: m.type, weight: m.weight, text: m.text, decision: m.decision, talk: m.talk }, talkSettled(m) ? { auto: true } : {}, Number.isInteger(m.left) ? { left: m.left } : {}));
+        if (state.neg.length) payload.game.neg = state.neg.map(m => Object.assign({ id: m.id, from: m.from, origin: m.origin, type: m.type, weight: m.weight, text: m.text, decision: m.decision, left: negLeft(m) },
+          talkSettled(m) ? { auto: true } : {}, m.since ? { since: m.since } : {}));
+        if (state.negSeq > 0) payload.game.negSeq = state.negSeq;
       }
     }
     return payload;
@@ -8660,10 +8985,13 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     const clock = Number(g.relClock);
     out.relClock = g.mode === 'fixed' && Number.isFinite(clock) && clock > 0 && clock < 1 ? Math.floor(clock * 4) / 4 : 0;
     // the messages waiting (only in a game on the map), the talks the engine has not read yet, and the last number given to a message
-    out.inbox = g.mode === 'fixed' ? cleanInboxSave(g.inbox) : [];
+    // the negotiations open (in a game on the map): there is one open thing with each state, so a message of the inbox from a state that has a negotiation, or with the number of one, is left out
+    out.neg = g.mode === 'fixed' ? cleanNegSave(g.neg) : [];
+    out.inbox = g.mode === 'fixed' ? cleanInboxSave(g.inbox).filter(m => !out.neg.some(n => n.id === m.id || n.from === m.from)) : [];
     out.talks = cleanTalksSave(g.talks);
-    const seq = Number(g.msgSeq);
-    out.msgSeq = Math.max(Number.isFinite(seq) ? Math.max(0, Math.min(1000000, Math.floor(seq))) : 0, ...out.inbox.map(m => Number(m.id.slice(1))));
+    const seq = Number(g.msgSeq), nseq = Number(g.negSeq), cap = v => (Number.isFinite(v) ? Math.max(0, Math.min(1000000, Math.floor(v))) : 0);
+    out.msgSeq = Math.max(cap(seq), ...out.inbox.map(m => Number(m.id.slice(1))), ...out.neg.filter(n => n.origin === 'nation').map(n => Number(n.id.slice(1))));
+    out.negSeq = Math.max(cap(nseq), ...out.neg.filter(n => n.origin === 'player').map(n => Number(n.id.slice(1))));
     // the notebook of the nations, the last orders carried out and the last advice (saves from before them have none)
     out.memory = cleanMemorySave(g.memory, g.mode === 'fixed');
     out.orders = cleanNotesSave(g.orders, MAX_ORDERS_KEPT, ORDER_MEM_LEN);
@@ -8677,7 +9005,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     return out;
   }
   // A talk from a save, whatever the document says: the history starts with the player and alternates (a message without its answer is dropped), the texts have a
-  // length, the bubbles are the player's, the other side's or a note of the game, the message it is about has an id like m12.
+  // length, the bubbles are the player's, the other side's or a note of the game, the message it is about has an id like m12 (or n3, a proposal of the player).
   function cleanTalkSave(t) {
     const plain = (v, n) => (typeof v === 'string' ? cleanText(v, n) : '');       // only a text is a text (a number or an object in its place is nothing)
     return {
@@ -8686,7 +9014,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       bubbles: cleanBubbles(t.bubbles),
       intro: plain(t.intro, THREAD_INTRO_LEN),
       news: plain(t.news, THREAD_INTRO_LEN),
-      msgId: typeof t.msgId === 'string' && /^m\d{1,7}$/.test(t.msgId) ? t.msgId : '',
+      msgId: typeof t.msgId === 'string' && /^[mn]\d{1,7}$/.test(t.msgId) ? t.msgId : '',
       seen: Number.isInteger(t.seen) && t.seen >= 0 && t.seen <= 1000000 ? t.seen : null,      // null: a save from before it (the game's own turn is taken)
       when: plain(t.when, MEM_DATE_LEN),
       noVerdict: verdictFlag(t.noVerdict)
@@ -8743,7 +9071,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     state.pending = Array.isArray(g.pending) ? g.pending : [];
     state.turn = Number.isFinite(g.turn) ? g.turn : 0;
     state.rel = g.relations || {}; state.relClock = g.relClock || 0;
-    state.msgSeq = g.msgSeq || 0; state.talks = g.talks || [];
+    state.msgSeq = g.msgSeq || 0; state.negSeq = g.negSeq || 0; state.talks = g.talks || [];
     state.memory = g.memory || {}; state.orders = g.orders || []; state.advice = g.advice || [];
     state.memSeq = Object.keys(state.memory).reduce((m, k) => Math.max(m, ...state.memory[k].e.map(e => e.n)), 0);
     if (g.diplo) state.diplo = {
@@ -8761,9 +9089,8 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
     mapGameStarted = g.mode === 'fixed';
     selectedCountryId = (mapGameStarted && own(countries, data.selectedCountryId)) ? data.selectedCountryId : null;
     state.inbox = mapGameStarted ? (g.inbox || []).filter(m => m.from !== selectedCountryId) : [];      // a state does not write to itself
-    for (const d of [state.diplo, ...Object.keys(state.threads).map(k => state.threads[k])]) {           // the message of a talk is gone (or is not from its interlocutor)
-      if (!linkedMessage(d)) { d.msgId = ''; d.intro = ''; d.news = ''; d.noVerdict = false; }
-    }
+    state.neg = mapGameStarted ? (g.neg || []).filter(m => m.from !== selectedCountryId) : [];          // nor is there a negotiation with oneself
+    unlinkTalks();                                                                                       // the message of a talk is gone (or is not from its interlocutor)
     if (selectedCountryId) delete state.memory[selectedCountryId];                                      // the player's own nation has no notebook
 
     [logEl, diploLogEl].forEach(n => n.setAttribute('aria-live', 'off'));       // a loaded game is not read out entry by entry

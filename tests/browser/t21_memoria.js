@@ -83,7 +83,7 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   check('il motore legge al massimo 8 quaderni (3 voci ciascuno, 2.400 caratteri in tutto, 2 nomi che non sono Stati); il colloquio 6 voci; il Consigliere 5 quaderni da 2 voci', uguali(T0.richiesta, [8, 3, 2400, 2]) && uguali(T0.colloquio, [6, 5, 2]), [T0.richiesta, T0.colloquio]);
   check('gli ultimi ordini: se ne tengono 8, al motore e al Consigliere ne arrivano 4, ognuno al massimo di 100 caratteri; i consigli: gli ultimi 3, 220 caratteri', uguali(T0.ordini, [8, 4, 100]) && uguali(T0.consigli, [3, 220]), [T0.ordini, T0.consigli]);
   check('le origini di una voce sono cinque: messaggio, contatto, colloquio, mossa, nota', uguali(T0.tag, TAG), T0.tag);
-  check('che cosa ha fatto il giocatore di un messaggio: ha accettato, ha rifiutato, non ha risposto, ha risposto con un colloquio', uguali(T0.scelte, { accept: 'ha accettato', refuse: 'ha rifiutato', ignore: 'non ha risposto', talk: 'ha risposto con un colloquio' }), T0.scelte);
+  check('che cosa ha fatto il giocatore di un messaggio: ha accettato, ha rifiutato, non ha risposto, ha risposto con un colloquio, non ha concluso la trattativa entro la scadenza', uguali(T0.scelte, { accept: 'ha accettato', refuse: 'ha rifiutato', ignore: 'non ha risposto', talk: 'ha risposto con un colloquio', expire: 'non ha concluso la trattativa entro la scadenza' }), T0.scelte);
   await restart(PL);
   const S0 = await stato();
   check('la partita di prova parte dal 31 dicembre 1960, senza quaderno, senza ordini e senza consigli', S0.year === PARTENZA && S0.turn === 0 && uguali(S0.orders, []) && uguali(S0.advice, []) && S0.memSeq === 0 && (await chiavi()).length === 0, S0);
