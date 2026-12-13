@@ -13,6 +13,8 @@
 //    dal giorno in cui è nata, qualunque sia il numero di proroghe; il giocatore è avvisato quando il termine chiesto è più lungo di quello che resta.
 // 6) Gli effetti sulle relazioni si applicano una volta sola: una trattativa chiusa dal colloquio o a mano, scaduta, una proposta del giocatore, un turno che fallisce e si ripete, i contatti e il
 //    campo «relazioni» del motore. Con un limite che la pagina non può togliere: se il motore ripete da sé in «relazioni» ciò che il gioco ha già applicato, la pagina non può accorgersene.
+// 7) La dimensione della richiesta al motore nel caso peggiore combinato: tre messaggi e tre trattative lunghi quanto si può, e poi tutti i tetti pieni insieme (ordini, riassunto del
+//    mondo, colloqui, quaderni, ordini già eseguiti). Si misura con i numeri veri della pagina e si fissa un soffitto poco sopra: se una modifica futura gonfia la richiesta, la prova lo dice.
 // Le attese sono scritte qui, a mano, e non lette dalla pagina.
 const fs = require('fs');
 const path = require('path');
@@ -545,6 +547,54 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   const PR = await ultimoTurno();
   check('la richiesta al motore dice, per i messaggi con la risposta del giocatore, per le trattative aperte e per i contatti, che il gioco applica da solo l\'effetto e che non va ripetuto in «relazioni»',
     (PR.match(/non ripeterlo in "relazioni"/g) || []).length >= 2 && /Il gioco applica da solo l'effetto sulla coppia: non ripeterlo in "relazioni"/.test(PR), (PR.match(/non ripeterlo in "relazioni"/g) || []).length);
+
+  // =============================================================== 7. la dimensione della richiesta al motore, nel caso peggiore combinato
+  console.log('— la richiesta al motore: il caso peggiore con messaggi e trattative insieme');
+  const RQ = await ev(() => {
+    const T = window.__t;
+    const letters = n => { let s = ''; const w = ['alfa', 'beta', 'gamma', 'delta', 'epsilon', 'zeta']; let i = 0; while (s.length < n) s += w[i++ % w.length] + ' '; return s.slice(0, n - 1) + '.'; };
+    const bases = [];
+    for (const code of Object.keys(T.countries)) {                         // la richiesta del primo turno di ogni nazione che si può guidare
+      try { T.resetGame(); T.startFixedScenarioGame(code); bases.push([code, T.turnPrompt([], '1 mese', true).length]); } catch (e) { /* non si guida */ }
+    }
+    bases.sort((a, b) => b[1] - a[1]);
+    const big = bases[0][0];
+    const misura = (player, parti) => {
+      T.resetGame(); T.startFixedScenarioGame(player);
+      const names = Object.keys(T.countries).filter(c => c !== player && Object.values(T.provinces).some(pr => pr.owner === c));
+      const [a, b, c, d, e, f] = names.slice(0, 6);
+      const payload = JSON.parse(JSON.stringify(T.buildSavePayload())), G = payload.game;
+      const testi = [letters(T.MAX_MSG_LEN), letters(T.MAX_MSG_LEN).replace('alfa', 'ALFA'), letters(T.MAX_MSG_LEN).replace('beta', 'BETA'), letters(T.MAX_MSG_LEN).replace('gamma', 'GAMMA'), letters(T.MAX_MSG_LEN).replace('delta', 'DELTA'), letters(T.MAX_MSG_LEN).replace('zeta', 'ZETA')];
+      const M = (id, from, type, weight, text, extra = {}) => Object.assign({ id, from, type, weight, text, decision: '', talk: false }, extra);
+      if (parti.messaggi) { G.inbox = [M('m7', a, 'ultimatum', 5, testi[0], { decision: 'accept' }), M('m8', b, 'accordo', 5, testi[1], { decision: 'refuse' }), M('m9', c, 'richiesta', 5, testi[2], { talk: true, left: 30 })]; G.msgSeq = 9; }
+      if (parti.trattative) {
+        G.neg = [{ id: 'm4', from: d, origin: 'nation', type: 'accordo', weight: 5, text: testi[3], decision: '', left: 40, since: 'dicembre 1961', age: 20 },
+          { id: 'm5', from: e, origin: 'nation', type: 'ultimatum', weight: 5, text: testi[4], decision: 'accept', auto: true, left: 12, since: 'dicembre 1961', age: 8 },
+          { id: 'n2', from: f, origin: 'player', type: 'richiesta', weight: 2, text: testi[5], decision: '', left: 90, since: 'dicembre 1961' }]; G.negSeq = 2; G.msgSeq = 9;
+      }
+      if (parti.resto) {
+        G.pending = Array.from({ length: T.MAX_PENDING }, (_, i) => `Ordine ${i + 1}: ` + letters(T.MAX_ACTION_LEN - 12));
+        G.worldSummary = letters(1200);
+        G.talks = Array.from({ length: T.MAX_TALKS }, (_, i) => ({ to: T.countries[names[i % names.length]].name, you: letters(T.TALK_YOU_LEN), they: letters(T.TALK_THEY_LEN) }));
+        G.memory = names.slice(0, 12).map((code, i) => ({ k: code, e: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ n: i * 10 + n, w: 'gennaio 1961', s: 'e', x: letters(T.MEM_NOTE_LEN) })) }));
+        G.orders = Array.from({ length: T.MAX_ORDERS_KEPT }, () => ({ w: 'gennaio 1961', x: letters(T.ORDER_MEM_LEN) }));
+      }
+      const ok = T.applySave(payload), st = T.getState();
+      if (parti.resto) names.slice(0, 40).forEach((x, i) => { const y = names[(i + 7) % names.length]; if (x !== y) T.relAdd(x, y, (i % 2 ? 1 : -1) * 35); });         // relazioni lontane dal punto di partenza
+      const P = T.turnPrompt(st.pending.slice(), '1 mese', true, T.negotiationPlan(4));
+      return { ok, len: P.length, tutti: testi.slice(0, (parti.messaggi ? 3 : 0) + (parti.trattative ? 3 : 0)).length === 0 ? true : [parti.messaggi && testi.slice(0, 3), parti.trattative && testi.slice(3)].flat().filter(Boolean).every(x => P.includes(x)),
+        conta: { inbox: st.inbox.length, neg: st.neg.length, pending: st.pending.length, talks: st.talks.length, orders: st.orders.length } };
+    };
+    return { base: bases.map(b => b[1]), big, bigBase: bases[0][1], small: bases[bases.length - 1][1], ita: bases.find(b => b[0] === 'ITA')[1],
+      solo: misura(big, {}), mt: misura(big, { messaggi: true, trattative: true }), tutto: misura(big, { messaggi: true, trattative: true, resto: true }), mtIta: misura('ITA', { messaggi: true, trattative: true }), tuttoIta: misura('ITA', { messaggi: true, trattative: true, resto: true }) };
+  });
+  console.log(`   misure (caratteri): primo turno da ${RQ.small} a ${RQ.bigBase} (${RQ.big}), Italia ${RQ.ita}; con 3 messaggi e 3 trattative di 360: ${RQ.mt.len} (${RQ.big}), ${RQ.mtIta.len} (Italia); tutti i tetti pieni: ${RQ.tutto.len} (${RQ.big}), ${RQ.tuttoIta.len} (Italia)`);
+  check('il primo turno di ogni nazione che si può guidare pesa tra 10.000 e 13.500 caratteri (oggi da 10.601 a 13.215; Italia 11.783)', RQ.small >= 10000 && RQ.bigBase <= 13500, [RQ.small, RQ.bigBase]);
+  check('con tre messaggi e tre trattative, tutti di 360 caratteri (il massimo), la richiesta cresce di meno di 5.000 caratteri sulla nazione più grande e resta sotto i 18.500 (oggi circa 4.800 in più, 18.028)',
+    RQ.mt.ok && RQ.mt.conta.inbox === 3 && RQ.mt.conta.neg === 3 && RQ.mt.len - RQ.solo.len < 5000 && RQ.mt.len < 18500, [RQ.solo.len, RQ.mt.len, RQ.mt.conta]);
+  check('…e tutti e sei i testi, interi, sono nella richiesta: niente viene tagliato di nascosto', RQ.mt.tutti === true && RQ.mtIta.tutti === true);
+  check('con tutti i tetti pieni insieme (12 ordini da 400, riassunto di 1.200, 12 colloqui, 12 quaderni, 8 ordini già eseguiti, relazioni lontane) la richiesta resta sotto i 31.500 caratteri sulla nazione più grande (oggi 30.532) e sotto i 30.000 per l\'Italia (oggi 29.094)',
+    RQ.tutto.ok && RQ.tutto.len < 31500 && RQ.tuttoIta.len < 30000 && RQ.tutto.conta.pending === 12 && RQ.tutto.conta.talks === 12 && RQ.tutto.conta.orders === 8, [RQ.tutto.len, RQ.tuttoIta.len, RQ.tutto.conta]);
 
   // =============================================================== 4. salvataggi delle versioni precedenti (scritti dalle pagine vecchie), caricati su copie
   console.log('— salvataggi delle versioni precedenti: si aprono nella pagina attuale e la partita prosegue');
