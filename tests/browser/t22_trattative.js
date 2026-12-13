@@ -425,8 +425,10 @@ const STATO_TRATTATIVA = 'In trattativa: il colloquio conta per questo periodo, 
   await conMessaggi();
   await tabAzioni(); await clicca('m1', 'reply');
   n = (await bolle()).length;
-  await dici('Accettiamo il principio, ma dobbiamo rifiutare le condizioni economiche.\nESITO: ACCETTATO', 'Accetto, ma con una scadenza');
-  check('parole miste (consenso e rifiuto insieme) non bastano per diffidare: la riga «ACCETTATO» vale, senza avviso', (await m1()).decision === 'accept' && (await m1()).auto === true && (await diplo()).noVerdict === false && (await bolle()).length === n + 3
+  // (la versione 39 teneva per buono anche «Accettiamo il principio, ma dobbiamo rifiutare le condizioni economiche» sotto «ACCETTATO»: dalla 41, su richiesta della revisione, è una
+  // contraddizione e la trattativa resta aperta; la prova è in t25. Qui resta un consenso con una clausola d'uscita, che non è una contraddizione.)
+  await dici('Accettiamo, ma se l\'accordo non esce in tre mesi, ci tireremo indietro.\nESITO: ACCETTATO', 'Accetto, ma con una scadenza');
+  check('un consenso con una clausola d\'uscita («ma se l\'accordo non esce in tre mesi, ci tireremo indietro») non basta per diffidare: la riga «ACCETTATO» vale, senza avviso', (await m1()).decision === 'accept' && (await m1()).auto === true && (await diplo()).noVerdict === false && (await bolle()).length === n + 3
     && (await bolle()).at(-1).startsWith('Esito del colloquio: il messaggio di Pakistan è accettato.'), [await m1(), await diplo(), (await bolle()).at(-1)]);
   await dici('Rifiutiamo questi termini, ma restiamo al tavolo.\nESITO: IN TRATTATIVA', 'Cosa propone?');
   check('una riga «IN TRATTATIVA» non è mai una contraddizione, anche con parole di rifiuto: ritira l\'esito di prima e basta', (await m1()).decision === '' && (await diplo()).noVerdict === false && (await bolle()).at(-1) === 'Il colloquio torna in trattativa: il messaggio di Pakistan non è più deciso.', [await m1(), (await bolle()).at(-1)]);

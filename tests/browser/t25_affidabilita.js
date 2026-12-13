@@ -79,7 +79,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   console.log('— le scadenze: decimali, composte, in lettere, ambigue');
   await tabella('i decimali, con la virgola e con il punto, si moltiplicano per l\'unità e si arrotondano alla settimana', [
     ['2,5 mesi', 10], ['2.5 mesi', 10], ['0,25 anni', 12], ['1,25 anni', 60], ['1,5 anni', 72], ['0,5 anni', 24], ['0,5 settimane', 1], ['2,5 settimane', 3], ['1,50 mesi', 6], ['3,5 mesi', 14],
-    ['0,1 mesi', 0], ['0,2 mesi', 1], ['1,5 giorni', 0], ['10,5 giorni', 2], ['1,5 mesi circa', 6], ['più o meno 3 mesi', 12], ['piu o meno tre mesi e mezzo', 14], ['PIÙ O MENO 1,5 mesi', 6], ['entro 1,5 mesi', 6], ['IN TRATTATIVA, 1,5 mesi', 6], ['in trattativa 0,5 mesi', 2]]);
+    ['0,1 mesi', 0], ['0,2 mesi', 1], ['1,5 giorni', 0], ['10,5 giorni', 2], ['1,5 mesi circa', 6], ['più o meno 3 mesi', 12], ['piu o meno tre mesi e mezzo', 14], ['PIÙ O MENO 1,5 mesi', 6], ['più   o   meno 3 mesi', 12], ['Più  o meno tre mesi', 12], ['più o meno\t3 mesi', 12], ['più o meno\n3 mesi', 12], ['entro 1,5 mesi', 6], ['IN TRATTATIVA, 1,5 mesi', 6], ['in trattativa 0,5 mesi', 2]]);
   await tabella('i decimali che non si capiscono non si applicano (punto senza cifra prima, migliaia, troppe cifre)', [
     [',5 mesi', 0], ['.5 mesi', 0], ['1,500 mesi', 0], ['1.000 giorni', 0], ['2,000 settimane', 0], ['1,5,3 mesi', 0], ['1,125 anni', 0]]);
   await tabella('le durate composte si sommano nelle loro unità (anno 48, mese 4, settimana 1, giorno 1/7), una volta sola, arrotondate in fondo', [
@@ -101,7 +101,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   await tabella('ciò che è ambiguo non si applica: negazioni, segno meno, intervalli, alternative, limiti, date, ripetizioni', [
     ['Non 3 mesi ma 6 mesi', 0], ['non 3 mesi', 0], ['6 mesi, non 3', 0], ['non prima di 3 mesi', 0], ['non oltre 3 mesi', 0], ['-3 mesi', 0], ['−3 mesi', 0], ['–3 mesi', 0], ['(-3 mesi)', 0], ['-tre mesi', 0],
     ['tra 3 e 6 mesi', 0], ['3-6 mesi', 0], ['3 – 6 mesi', 0], ['3 o 4 mesi', 0], ['3 mesi o 6 mesi', 0], ['3 mesi / 6 mesi', 0], ['3 mesi - 6 mesi', 0], ['almeno 3 mesi', 0], ['oltre 3 mesi', 0],
-    ['più di 3 mesi', 0], ['meno di 3 mesi', 0], ['più o meno di 3 mesi', 0], ['poco più di 3 mesi', 0], ['minimo 3 mesi', 0], ['ogni 3 mesi', 0], ['entro il 12 marzo', 0], ['3 mesi (entro il 12 marzo)', 0], ['anno 1962', 0], ['3 mesi, ma si può rivedere', 0]]);
+    ['più di 3 mesi', 0], ['meno di 3 mesi', 0], ['più o meno di 3 mesi', 0], ['più o meno   di 3 mesi', 0], ['più o meno\tdi 3 mesi', 0], ['più   o   meno  di 3 mesi', 0], ['poco più di 3 mesi', 0], ['minimo 3 mesi', 0], ['ogni 3 mesi', 0], ['entro il 12 marzo', 0], ['3 mesi (entro il 12 marzo)', 0], ['anno 1962', 0], ['3 mesi, ma si può rivedere', 0]]);
   await tabella('due modi di dire la stessa durata fra parentesi o con «cioè» non sono un conflitto; due durate diverse sì, e una durata più piccola attaccata a una più grande senza stare nell\'unità non è una somma', [
     ['6 mesi (24 settimane)', 24], ['6 mesi, cioè 24 settimane', 24], ['1 mese e 2 settimane (6 settimane)', 6], ['1 anno (12 mesi)', 48], ['6 mesi (20 settimane)', 0], ['1 anno (52 settimane)', 0], ['3 mesi, 14 settimane', 0], ['3 mesi, 12 settimane', 0]]);
   await tabella('la scadenza dentro la riga d\'esito, con trattini e virgole di mezzo, si legge come prima', [
@@ -260,11 +260,18 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     ['accept', 'Ottimo. Vi faremo sapere i dettagli.', ''], ['accept', 'Accettiamo; vi chiediamo solo di non tardare.', ''], ['accept', 'Il Pakistan prende atto della vostra lettera.', ''], ['accept', 'Vedremo.', ''],
     ['accept', 'Smaltimento dei rifiuti nucleari: ne parleremo.', ''], ['accept', 'Seguiremo la procedura prevista dal trattato.', ''], ['accept', 'Il declino dell\'economia ci preoccupa, ma l\'approvvigionamento energetico va garantito.', ''],
     ['accept', 'Accettiamo, purché ritiriate le truppe.', ''], ['accept', '', ''],
+    ['accept', 'Non possiamo che accettare.', ''], ['accept', 'Non possiamo fare altro che accettare la vostra proposta.', ''], ['accept', 'Non ci resta che accettare.', ''], ['accept', 'Non abbiamo altra scelta che accettare.', ''],
+    ['accept', 'Non possiamo che rifiutare.', 'refuse'], ['accept', 'Non possiamo accettare.', 'refuse'], ['accept', 'Non ci resta che rifiutare.', 'refuse'],
+    ['accept', 'Siamo lieti di accettare la vostra proposta.', ''], ['accept', 'Accettiamo, a condizione che il documento sia firmato entro marzo.', ''], ['accept', 'D\'accordo. Non abbiamo obiezioni.', ''],
+    ['accept', 'Accettiamo il vostro piano: non c\'è nulla da decidere.', ''], ['accept', 'Rifiutare non è un\'opzione: accettiamo.', ''], ['accept', 'Impossibile dire di no: accettiamo.', ''],
+    ['accept', 'Con piacere. Però vorremmo discutere i dettagli.', ''], ['accept', 'Accettiamo, ma ci riserviamo di verificare i dettagli.', ''], ['accept', 'Non abbiamo ancora ricevuto il testo, ma accettiamo con fiducia.', ''],
+    ['accept', 'Non abbiamo ancora ricevuto il testo completo, ma accettiamo in linea di principio.', 'mixed'],
     // RIFIUTATO su un\'accettazione netta
     ['refuse', 'Accettiamo integralmente.', 'accept'], ['refuse', 'Accettiamo la vostra proposta di scambio.', 'accept'], ['refuse', 'Accettiamo l\'accordo e lo firmiamo.', 'accept'], ['refuse', 'Approviamo l\'intesa e la sottoscriviamo.', 'accept'],
     ['refuse', 'ACCETTIAMO L\'ACCORDO!', 'accept'], ['refuse', 'Affare fatto.', 'accept'], ['refuse', 'Intesa raggiunta.', 'accept'], ['refuse', 'Accettiamo con piacere questo termine e la vostra proposta.', 'accept'],
     ['refuse', 'Accettiamo volentieri.', 'accept'], ['refuse', 'Accettiamo tutto.', 'accept'], ['refuse', 'Daremo seguito alla vostra richiesta.', 'accept'], ['refuse', 'Accettiamo senza riserve.', 'accept'],
     ['refuse', 'Accettiamo pienamente le vostre condizioni.', 'accept'], ['refuse', 'Accordo raggiunto, firmiamo.', 'accept'],
+    ['refuse', 'Accettiamo i vostri termini.', 'accept'], ['refuse', 'Perfetto, accordo fatto.', 'accept'],
     // RIFIUTATO su parole che rimandano
     ['refuse', 'Non abbiamo ancora deciso.', 'defer'], ['refuse', 'Ci pensiamo.', 'defer'], ['refuse', 'Stiamo valutando la proposta.', 'defer'],
     // RIFIUTATO e la nazione prende atto, rifiuta anch'essa o dice qualcosa che non è un'accettazione: niente da segnalare
@@ -273,6 +280,9 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     ['refuse', 'Siamo d\'accordo con la vostra decisione.', ''], ['refuse', 'Accettiamo.', ''], ['refuse', 'Capiamo, pazienza.', ''], ['refuse', 'Il Pakistan prende atto della vostra lettera.', ''],
     ['refuse', 'Non possiamo accettare questi termini.', ''], ['refuse', 'Rifiutiamo l\'accordo.', ''], ['refuse', 'No. Non se ne parla.', ''], ['refuse', 'Accettiamo il principio, ma rifiutiamo le condizioni.', ''],
     ['refuse', 'Ne prendiamo atto. Ne riparleremo in futuro.', ''], ['refuse', 'Accettiamo che non vogliate la nostra proposta.', ''], ['refuse', 'Ne prendiamo atto, ci pensiamo noi.', ''],
+    ['refuse', 'Comprendiamo e accettiamo.', ''], ['refuse', 'Accettiamo di buon grado la vostra decisione.', ''], ['refuse', 'Accettiamo, a malincuore, il vostro rifiuto.', ''],
+    ['refuse', 'Accettiamo il vostro no, ma la proposta resta valida.', ''], ['refuse', 'Peccato, ma accettiamo.', ''], ['refuse', 'Accogliamo la vostra risposta e ci ritiriamo.', ''],
+    ['refuse', 'Accettiamo senza riserve la vostra decisione.', ''], ['refuse', 'Va bene, accordo chiuso: non se ne fa niente.', ''],
     ['refuse', 'Accettiamo la vostra decisione e speriamo in una nuova proposta.', ''], ['refuse', 'Rispettiamo la vostra scelta, anche se la proposta era vantaggiosa.', ''], ['refuse', '', ''],
     // le altre righe (in trattativa, mancante) e ciò che non è un testo non si segnalano mai
     ['open', 'Rifiutiamo l\'accordo.', ''], ['open', 'Accettiamo integralmente.', ''], ['', 'Rifiutiamo l\'accordo.', ''], [undefined, 'Accettiamo integralmente.', ''], ['accept', null, ''], ['accept', undefined, ''], ['accept', 42, ''],
