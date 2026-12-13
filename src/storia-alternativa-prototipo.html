@@ -7624,11 +7624,13 @@ window.MAP_SVG = {
     return { text: lines.slice(0, -1).join('\n').replace(/[\s*_>(\[]+$/, '').trim(), weeks: deadlineWeeks(m[1]) };
   }
   // The answer of a nation in a talk about a message or a negotiation, taken apart: the words that are shown, the verdict of its «ESITO» line, and the deadline that it fixes (only
-  // when the matter stays open): in a line «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»).
+  // while the matter is open: «ESITO: IN TRATTATIVA», or no line, or one that cannot be read, which leaves the matter as it was; never under «ACCETTATO» or «RIFIUTATO»): in a line
+  // «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»). A model that writes the deadline and forgets the verdict line is not
+  // ignored; whether the deadline counts is up to the caller, which leaves a decision already taken (by hand or by an earlier verdict) alone.
   function splitReply(raw) {
     const after = takeDeadline(raw), end = splitOutcome(after.text), before = takeDeadline(end.text);
     const weeks = after.weeks || before.weeks || (end.outcome === 'open' ? deadlineWeeks(end.value) : 0);
-    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' ? weeks : 0 };
+    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' || !end.outcome ? weeks : 0 };
   }
   const findMsg = id => state.inbox.find(x => x.id === id) || state.neg.find(x => x.id === id) || null;      // a message of the inbox or an open negotiation
   const openItemOf = code => state.inbox.find(m => m.from === code) || state.neg.find(m => m.from === code) || null;

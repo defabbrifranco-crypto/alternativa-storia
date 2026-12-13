@@ -163,7 +163,7 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     ['in trattativa senza scadenza', 'Parliamone.\nESITO: IN TRATTATIVA', 'Parliamone.', 'open', 0],
     ['una scadenza sopra un esito «accettato» non conta (la riga si toglie lo stesso)', 'Va bene.\nSCADENZA: 3 mesi\nESITO: ACCETTATO', 'Va bene.', 'accept', 0],
     ['una scadenza sopra un esito «rifiutato» non conta', 'No.\nSCADENZA: 3 mesi\nESITO: RIFIUTATO', 'No.', 'refuse', 0],
-    ['la scadenza senza la riga d\'esito non conta: le cose restano come stavano', 'Va bene.\nSCADENZA: 3 mesi', 'Va bene.', '', 0],
+    ['la scadenza senza la riga d\'esito vale (dalla versione 41: la questione resta aperta; le decisioni già prese non si toccano, vedi t25)', 'Va bene.\nSCADENZA: 3 mesi', 'Va bene.', '', 12],
     ['una scadenza che non si legge con l\'esito «in trattativa»', 'Ne parliamo.\nSCADENZA: presto\nESITO: IN TRATTATIVA', 'Ne parliamo.', 'open', 0],
     ['un testo vuoto', '', '', '', 0],
     ['nullo', null, '', '', 0],

@@ -180,6 +180,68 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   await dici('Cambio idea.\nSCADENZA: -2 mesi\nESITO: IN TRATTATIVA', 'Davvero?');
   check('una scadenza ambigua in un colloquio che ha già un termine non lo cambia (restano le 12 settimane di prima)', (await inbox())[0].left === 12, (await inbox())[0]);
 
+  // =============================================================== 2b. la scadenza senza la riga d'esito
+  console.log('— la scadenza scritta senza la riga d\'esito: vale se la questione è ancora aperta');
+  // le attese: senza riga d'esito (o con una riga che non si legge) la questione resta com'è e una scadenza che si legge vale; sotto «ACCETTATO» o «RIFIUTATO» non vale mai;
+  // una scadenza che non si legge o è ambigua non vale in nessun caso
+  const SR2 = [
+    ['senza riga d\'esito, con una scadenza che si legge', 'Va bene.\nSCADENZA: 3 mesi', 'Va bene.', '', 12],
+    ['…con un decimale o una durata composta', 'Va bene.\nSCADENZA: 1,5 mesi', 'Va bene.', '', 6],
+    ['…con la scadenza dopo una riga vuota e la riga in minuscolo', 'Va bene.\n\nscadenza: 2 settimane', 'Va bene.', '', 2],
+    ['una riga d\'esito che non si legge lascia la questione com\'è: la scadenza vale', 'Va bene.\nSCADENZA: 3 mesi\nESITO: boh', 'Va bene.', '', 12],
+    ['…e anche con la scadenza dopo la riga che non si legge', 'Va bene.\nESITO: boh\nSCADENZA: 3 mesi', 'Va bene.', '', 12],
+    ['nella stessa riga delle parole non è una riga a sé: non vale e resta scritta', 'Va bene. SCADENZA: 3 mesi', 'Va bene. SCADENZA: 3 mesi', '', 0],
+    ['senza riga d\'esito e con una scadenza che non si legge: niente', 'Va bene.\nSCADENZA: presto', 'Va bene.', '', 0],
+    ['senza riga d\'esito e con una scadenza ambigua («non 3 mesi ma 6 mesi»): niente', 'Va bene.\nSCADENZA: non 3 mesi ma 6 mesi', 'Va bene.', '', 0],
+    ['senza riga d\'esito e con una scadenza negativa: niente', 'Va bene.\nSCADENZA: -3 mesi', 'Va bene.', '', 0],
+    ['«IN TRATTATIVA» come prima', 'Va bene.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Va bene.', 'open', 12],
+    ['sotto «ACCETTATO» non vale: la questione è chiusa', 'Va bene.\nSCADENZA: 3 mesi\nESITO: ACCETTATO', 'Va bene.', 'accept', 0],
+    ['sotto «RIFIUTATO» non vale: la questione è chiusa', 'No.\nSCADENZA: 3 mesi\nESITO: RIFIUTATO', 'No.', 'refuse', 0],
+    ['solo parole, senza nessuna riga', 'Va bene.', 'Va bene.', '', 0]
+  ];
+  const sr2 = await ev(c => c.map(([, v]) => window.__t.splitReply(v)), SR2);
+  SR2.forEach(([nome, , testo, esitoAtteso, sett], i) => check(`la risposta della nazione si divide in testo, esito e scadenza: ${nome}`, sr2[i].text === testo && sr2[i].outcome === esitoAtteso && sr2[i].weeks === sett, [sr2[i], testo, esitoAtteso, sett]));
+
+  // dentro il gioco: un colloquio su un messaggio, la nazione scrive la scadenza e dimentica la riga d'esito
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 3 mesi', 'Parliamone');
+  const m1sr = (await inbox())[0], bsr = await bolle(), dsr = await diploState();
+  check('senza riga d\'esito la scadenza si applica: 12 settimane, la nota dice «3 mesi», il messaggio non è deciso e il giocatore è avvisato che l\'esito manca', m1sr.left === 12 && m1sr.decision === '' && m1sr.talk === true && bsr.at(-1) === `${NOME.PAK} fissa un termine: 3 mesi.` && bsr.at(-2) === 'Ne parliamo.' && dsr.noVerdict === true, [m1sr, bsr, dsr.noVerdict]);
+  await turn({ messaggi: [] });
+  const nsr = await neg(), Psr = await ultimoTurno();
+  check('…e all\'«Avanza» di un mese è una trattativa aperta con 8 settimane, e il motore legge «restano 2 mesi» (la 40 le dava i sei mesi di sempre: 20 settimane)', nsr.length === 1 && nsr[0].left === 8 && (Psr.match(/dopo questo periodo restano ([^.]*)\./) || [])[1] === '2 mesi', [nsr, (Psr.match(/dopo questo periodo restano ([^.]*)\./) || [])[1]]);
+  // il rinnovo in una trattativa già aperta, ancora senza riga d'esito
+  await cliccaN('m1', 'reply');
+  await dici('Facciamo due mesi.\nSCADENZA: 2 mesi', 'E se servisse di più?');
+  check('in una trattativa già aperta una nuova scadenza senza riga d\'esito la sposta (8 settimane da ora) e lo scrive nel colloquio', (await neg())[0].left === 8 && (await bolle()).at(-1) === 'Facciamo due mesi.', [await neg(), await bolle()]);
+  await dici('Meglio quattro mesi.\nSCADENZA: 4 mesi', 'Davvero?');
+  check('…e se è diversa dalla precedente la nota lo dice: 16 settimane', (await neg())[0].left === 16 && (await bolle()).at(-1) === `${NOME.PAK} fissa un termine: 4 mesi.`, [await neg(), await bolle()]);
+
+  // una scadenza che non si legge, senza riga d'esito: non cambia nulla e non c'è nessuna nota sul termine
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Vediamo.\nSCADENZA: quando sarà il momento', 'Quando?');
+  check('senza riga d\'esito e con una scadenza che non si legge il termine non cambia (restano i sei mesi) e nel colloquio non c\'è la nota del termine', !('left' in (await inbox())[0]) && !(await bolle()).some(x => x.includes('fissa un termine')), [(await inbox())[0], await bolle()]);
+
+  // le decisioni definitive e quelle a mano non si toccano
+  await conMessaggi();
+  await clicca('m1', 'accept');                                    // il giocatore ha accettato a mano
+  await clicca('m1', 'reply');
+  await dici('Ne riparliamo.\nSCADENZA: 3 mesi', 'Allora?');
+  const mHand = (await inbox())[0];
+  check('una decisione presa a mano non si tocca: senza riga d\'esito la scadenza non si applica, il messaggio resta accettato dal giocatore', mHand.decision === 'accept' && !mHand.auto && !('left' in mHand) && !(await bolle()).some(x => x.includes('fissa un termine')), [mHand, await bolle()]);
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Accordo fatto.\nESITO: ACCETTATO', 'Allora?');       // il colloquio ha già concluso: decisione automatica
+  await dici('Ne riparliamo.\nSCADENZA: 3 mesi', 'E il termine?');
+  const mAuto = (await inbox())[0];
+  check('un esito già dato dal colloquio non si riapre con una scadenza senza riga d\'esito: il messaggio resta accettato e senza termine', mAuto.decision === 'accept' && mAuto.auto === true && !('left' in mAuto) && !(await bolle()).some(x => x.includes('fissa un termine')), [mAuto, await bolle()]);
+  await conMessaggi();
+  await clicca('m1', 'reply');
+  await dici('Rifiutiamo.\nSCADENZA: 3 mesi\nESITO: RIFIUTATO', 'Allora?');
+  check('con «RIFIUTATO» la scadenza non si applica (come prima) e il messaggio è rifiutato', (await inbox())[0].decision === 'refuse' && !('left' in (await inbox())[0]), (await inbox())[0]);
+
   // =============================================================== 3. la riga d'esito e le parole che si contraddicono
   console.log('— gli esiti che si contraddicono: la riga dice una cosa, le parole un\'altra');
   const MOTIVO = { refuse: 'c\'è un rifiuto', accept: 'c\'è un\'accettazione', defer: 'la decisione non è ancora presa', mixed: 'l\'accettazione è solo parziale o con delle riserve' };
