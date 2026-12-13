@@ -11,6 +11,8 @@
 //    ricarica identico, e «Avanza» funziona. Le trattative aperte della 40 mantengono le settimane che restano.
 // 5) Le proroghe ripetute: una nazione che sposta il termine a ogni colloquio non tiene aperta una trattativa all'infinito. Una trattativa resta aperta al massimo due anni (96 settimane)
 //    dal giorno in cui è nata, qualunque sia il numero di proroghe; il giocatore è avvisato quando il termine chiesto è più lungo di quello che resta.
+// 6) Gli effetti sulle relazioni si applicano una volta sola: una trattativa chiusa dal colloquio o a mano, scaduta, una proposta del giocatore, un turno che fallisce e si ripete, i contatti e il
+//    campo «relazioni» del motore. Con un limite che la pagina non può togliere: se il motore ripete da sé in «relazioni» ciò che il gioco ha già applicato, la pagina non può accorgersene.
 // Le attese sono scritte qui, a mano, e non lette dalla pagina.
 const fs = require('fs');
 const path = require('path');
@@ -447,6 +449,102 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   check('una trattativa con 2 settimane che restano e 94 di età: dopo una settimana ne resta una (età 95)', uguali((await neg()).map(n => [n.left, n.age]), [[1, 95]]), await neg());
   await turn({ messaggi: [] }, '1 settimana');
   check('…e dopo un\'altra settimana è scaduta: la trattativa non c\'è più', (await neg()).length === 0, await neg());
+
+  // =============================================================== 6. gli effetti sulle relazioni, una volta sola
+  console.log('— gli effetti sulle relazioni si applicano una volta sola');
+  const relOf = (a, b) => ev(([a, b]) => window.__t.relGet(a, b), [a, b]);
+  const limita = v => Math.max(-100, Math.min(100, v));
+  const righeRel = async nome => (await logLines('r')).flat().filter(x => x.includes(nome));           // le righe di cronaca sulle relazioni che nominano uno Stato
+  // la partita parte con le relazioni ai valori di base: i pesi della tabella (accordo accettato +4, rifiutato −2, ignorato −1; richiesta +3, −3, −2; colloquio +2, −1, −1; ultimatum 0, −5, −5) valgono per il peso
+  await conMessaggi([MSG('PAK', 'accordo', 3, TESTO1)]);
+  const rP0 = await relOf(PL, 'PAK');
+  await clicca('m1', 'reply');
+  await dici('Affare fatto.\nESITO: ACCETTATO', 'Accettate?');
+  check('una trattativa chiusa dal colloquio non cambia ancora nulla: l\'effetto arriva con «Avanza»', await relOf(PL, 'PAK') === rP0 && (await righeRel(NOME.PAK)).length === 0, [rP0, await relOf(PL, 'PAK')]);
+  await turn({});
+  const rP1 = await relOf(PL, 'PAK'), nP1 = (await righeRel(NOME.PAK)).length;
+  check('…con «Avanza» si applica una volta: accordo accettato, peso 3, +12; la cronaca ha una riga sul Pakistan', rP1 === limita(rP0 + 12) && nP1 === 1, [rP0, rP1, nP1]);
+  await turn({});
+  check('…e al turno dopo non si applica niente di nuovo (nessuna riga in più sul Pakistan e la trattativa non c\'è più)', (await righeRel(NOME.PAK)).length === 1 && (await neg()).length === 0 && (await inbox()).length === 0, [await righeRel(NOME.PAK), await neg(), await inbox()]);
+
+  // una trattativa che resta aperta, viene prorogata e infine scade: nessun effetto finché è aperta, l'«ignorata» una sola volta alla fine
+  await conMessaggi([MSG('FRA', 'richiesta', 2, TESTO2)]);
+  const rF0 = await relOf(PL, 'FRA');
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 2 mesi\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  await turn({});
+  await cliccaN('m1', 'reply');
+  await dici('Prorogo.\nSCADENZA: 3 mesi\nESITO: IN TRATTATIVA', 'Ancora?');
+  await turn({});
+  check('finché la trattativa è aperta (aperta, prorogata, ancora aperta) le relazioni non si muovono e la cronaca non ha righe sulla Francia', (await neg()).length === 1 && await relOf(PL, 'FRA') === rF0 && (await righeRel(NOME.FRA)).length === 0, [await neg(), rF0, await relOf(PL, 'FRA')]);
+  await turn({}, '6 mesi');
+  check('alla scadenza si applica una volta sola: richiesta ignorata, peso 2, −4', await relOf(PL, 'FRA') === limita(rF0 - 4) && (await righeRel(NOME.FRA)).length === 1 && (await neg()).length === 0, [rF0, await relOf(PL, 'FRA'), await righeRel(NOME.FRA)]);
+  await turn({});
+  check('…e il turno dopo non toglie niente di nuovo', (await righeRel(NOME.FRA)).length === 1, await righeRel(NOME.FRA));
+
+  // la scelta a mano su una trattativa aperta: conta lei, e una volta; se il colloquio aveva dato un esito e poi cambia idea il giocatore, conta solo l'ultima
+  await conMessaggi([MSG('FRA', 'richiesta', 2, TESTO2)]);
+  const rF1 = await relOf(PL, 'FRA');
+  await clicca('m1', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 6 mesi\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  await turn({});
+  await cliccaN('m1', 'accept');
+  await turn({});
+  check('una trattativa aperta accettata a mano: +6 (richiesta accettata, peso 2) una volta, e la trattativa non c\'è più', await relOf(PL, 'FRA') === limita(rF1 + 6) && (await righeRel(NOME.FRA)).length === 1 && (await neg()).length === 0, [rF1, await relOf(PL, 'FRA')]);
+  await conMessaggi([MSG('FRA', 'richiesta', 2, TESTO2)]);
+  const rF2 = await relOf(PL, 'FRA');
+  await clicca('m1', 'reply');
+  await dici('Accettiamo.\nESITO: ACCETTATO', 'Allora?');
+  await clicca('m1', 'refuse');                                   // il giocatore cambia idea: il messaggio è rifiutato a mano
+  await turn({});
+  check('un esito del colloquio ribaltato a mano conta una volta, e solo l\'ultimo: richiesta rifiutata, peso 2, −6', await relOf(PL, 'FRA') === limita(rF2 - 6) && (await righeRel(NOME.FRA)).length === 1, [rF2, await relOf(PL, 'FRA'), await righeRel(NOME.FRA)]);
+
+  // un turno che fallisce non applica niente (e non perde le scelte): ripetuto, gli effetti arrivano una volta sola
+  await conMessaggi([MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)]);
+  const rQ = [await relOf(PL, 'PAK'), await relOf(PL, 'FRA')];
+  await clicca('m1', 'accept');
+  await clicca('m2', 'refuse');
+  await ev(() => { window.__queue.push(new Error('motore non raggiungibile')); });          // il motore non risponde: il campione lancia un errore
+  await page.click('#advanceBtn'); await spinnerOff();
+  check('un turno che fallisce non cambia le relazioni, e le scelte restano (accettato, rifiutato) con i messaggi ancora in posta', uguali([await relOf(PL, 'PAK'), await relOf(PL, 'FRA')], rQ) && uguali((await inbox()).map(m => [m.id, m.decision]), [['m1', 'accept'], ['m2', 'refuse']]), [rQ, await inbox()]);
+  await queueJson({ narrativa: '' });                           // una risposta senza storia non è un turno
+  await page.click('#advanceBtn'); await spinnerOff();
+  check('…e nemmeno una risposta senza narrativa', uguali([await relOf(PL, 'PAK'), await relOf(PL, 'FRA')], rQ) && (await inbox()).length === 2, [rQ, await inbox()]);
+  await turn({});
+  check('ripetuto con una risposta buona, ogni effetto arriva una volta: Pakistan +12, Francia −6', uguali([await relOf(PL, 'PAK'), await relOf(PL, 'FRA')], [limita(rQ[0] + 12), limita(rQ[1] - 6)]), [rQ, await relOf(PL, 'PAK'), await relOf(PL, 'FRA')]);
+
+  // una proposta del giocatore a cui l'altra parte ha già risposto: l'effetto (peso 2) una volta
+  await conTrattative([NP2({ left: 10, decision: 'accept', auto: true })]);
+  const rN = await relOf(PL, 'FRA');
+  await turn({});
+  check('una proposta del giocatore accettata dalla nazione (accordo... qui richiesta, peso 2): +6 una volta, e non c\'è più', await relOf(PL, 'FRA') === limita(rN + 6) && (await neg()).length === 0 && (await righeRel(NOME.FRA)).length === 1, [rN, await relOf(PL, 'FRA'), await neg()]);
+  await turn({});
+  check('…il turno dopo niente di nuovo', (await righeRel(NOME.FRA)).length === 1, await righeRel(NOME.FRA));
+
+  // i contatti fra altre nazioni e il campo «relazioni» del motore: ognuno una volta sola sulla sua coppia
+  await restart(PL);
+  const rC = { FG: await ev(() => window.__t.relGet('FRA', 'GBR')), FU: await ev(() => window.__t.relGet('FRA', 'URSS')) };
+  await turn({ contatti: [{ da: 'FRA', a: 'GBR', tipo: 'accordo', peso: 2, esito: 'accettato', testo: 'Francia e Gran Bretagna firmano un patto.' }],
+    relazioni: [{ nazione_a: 'FRA', nazione_b: 'URSS', variazione: -5, motivo: 'Tensione' }] });
+  const rC1 = { FG: await ev(() => window.__t.relGet('FRA', 'GBR')), FU: await ev(() => window.__t.relGet('FRA', 'URSS')) };
+  check('un contatto (accordo accettato, peso 2: +8) e una variazione del motore su un\'altra coppia (−5) si applicano una volta ciascuno, ognuno sulla sua coppia', rC1.FG === limita(rC.FG + 8) && rC1.FU === limita(rC.FU - 5), [rC, rC1]);
+  // il limite: se il motore ripete da sé in «relazioni» l'effetto che il gioco ha già applicato, la pagina non può accorgersene e lo applica come decisione del motore
+  await conMessaggi([MSG('PAK', 'accordo', 3, TESTO1)]);
+  const rE0 = await relOf(PL, 'PAK');
+  await clicca('m1', 'accept');
+  await turn({ relazioni: [{ nazione_a: PL, nazione_b: 'PAK', variazione: 12, motivo: 'Il patto con il Pakistan' }] });
+  const rE1 = await relOf(PL, 'PAK'), rigaE = await righeRel(NOME.PAK);
+  check('LIMITE NOTO: se il motore ripete in «relazioni» l\'effetto già applicato dal gioco (+12), vale come sua decisione e si somma (+24); la cronaca lo mostra in una sola riga con i due motivi, così il giocatore se ne accorge',
+    rE1 === limita(rE0 + 24) && rigaE.length === 1 && rigaE[0].includes('accordo (peso 3): accettato') && rigaE[0].includes('Il patto con il Pakistan'), [rE0, rE1, rigaE]);
+  // …ma il motore è avvisato, in ogni canale, di non ripeterlo
+  await conMessaggi([MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2), MSG('GBR', 'colloquio', 2, TESTO3)]);
+  await clicca('m2', 'reply');
+  await dici('Ne parliamo.\nSCADENZA: 6 mesi\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  await turn({});
+  await turn({});
+  const PR = await ultimoTurno();
+  check('la richiesta al motore dice, per i messaggi con la risposta del giocatore, per le trattative aperte e per i contatti, che il gioco applica da solo l\'effetto e che non va ripetuto in «relazioni»',
+    (PR.match(/non ripeterlo in "relazioni"/g) || []).length >= 2 && /Il gioco applica da solo l'effetto sulla coppia: non ripeterlo in "relazioni"/.test(PR), (PR.match(/non ripeterlo in "relazioni"/g) || []).length);
 
   // =============================================================== 4. salvataggi delle versioni precedenti (scritti dalle pagine vecchie), caricati su copie
   console.log('— salvataggi delle versioni precedenti: si aprono nella pagina attuale e la partita prosegue');
