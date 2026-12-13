@@ -6,6 +6,9 @@
 // 3) Gli esiti che si contraddicono: la riga «ESITO» e le parole della nazione. Sotto «ACCETTATO» si diffida di un rifiuto, di «non abbiamo ancora deciso» e di un'accettazione
 //    solo parziale; sotto «RIFIUTATO» di un'accettazione netta («Accettiamo integralmente», «Accettiamo la vostra proposta di scambio»), mai di una nazione che prende atto della
 //    decisione del giocatore («Accettiamo il vostro rifiuto»). In caso di contraddizione la trattativa resta aperta e il giocatore è avvisato; la sua scelta a mano non si tocca.
+// 4) I salvataggi delle versioni precedenti: salvataggi VERI, scritti dalle pagine dalla 29 alla 40 (tests/fixtures/salvataggi-versioni-precedenti.json, fatti da
+//    tests/fixtures/genera-salvataggi-vecchi.js). Ognuno si carica nella pagina attuale su una COPIA (il file non si tocca), i campi si ritrovano uguali, il salvataggio riscritto si
+//    ricarica identico, e «Avanza» funziona. Le trattative aperte della 40 mantengono le settimane che restano.
 // Le attese sono scritte qui, a mano, e non lette dalla pagina.
 const fs = require('fs');
 const path = require('path');
@@ -293,6 +296,68 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   check(`la lettura delle contraddizioni: ${CL.length} casi (rifiuto, rinvio e accettazione parziale sotto «ACCETTATO»; accettazione netta e rinvio sotto «RIFIUTATO»; e ciò che non va segnalato)`, maleCL.length === 0, maleCL);
   check('la lettura vecchia (solo rifiuto e consenso) non cambia: «talkLean» dà ancora «refuse» per le parole di rifiuto, «accept» per quelle di consenso e «» per le altre', await ev(() => ['Respingiamo l\'offerta.', 'Non intendiamo dare seguito alla richiesta.', 'Accettiamo integralmente.', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'Non abbiamo ancora deciso.']
     .map(t => window.__t.talkLean(t)).join() === 'refuse,refuse,accept,,'));
+
+  // =============================================================== 4. salvataggi delle versioni precedenti (scritti dalle pagine vecchie), caricati su copie
+  console.log('— salvataggi delle versioni precedenti: si aprono nella pagina attuale e la partita prosegue');
+  const FIX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'salvataggi-versioni-precedenti.json'), 'utf8')).salvataggi;
+  const copia = o => JSON.parse(JSON.stringify(o));
+  const senzaData = o => { const c = copia(o); delete c.savedAt; return c; };
+  check('i salvataggi di prova ci sono: 30, dalle versioni 29, 30, 32, 33, 34, 35, 36, 37, 38, 39 e 40', FIX.length === 30 && [29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40].every(v => FIX.some(f => f.versione === v)), FIX.length);
+  const fixOriginali = copia(FIX);
+  const problemi = [];
+  for (const f of FIX) {
+    const nome = `v${f.versione}/${f.passo}`;
+    const salvato = copia(f.save), g = salvato.game;
+    try {
+      await restart(PL);                                                                    // una partita in corso: il caricamento la sostituisce
+      const ok1 = await ev(d => window.__t.applySave(d), copia(salvato));
+      const st = await ev(() => { const s = window.__t.getState(); return { nation: s.nation, year: s.year, turn: s.turn, inbox: s.inbox.map(m => m.id), neg: JSON.parse(JSON.stringify(s.neg)) }; });
+      const back = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+      const diversi = Object.keys(g).filter(k => k !== 'diplo' && JSON.stringify(g[k]) !== JSON.stringify(back.game[k]));
+      const dipOk = !g.diplo || (back.game.diplo.target === g.diplo.target && JSON.stringify(back.game.diplo.history) === JSON.stringify(g.diplo.history) && JSON.stringify(back.game.diplo.bubbles) === JSON.stringify(g.diplo.bubbles));
+      const ok2 = await ev(d => window.__t.applySave(d), copia(back));
+      const back2 = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+      const stabile = JSON.stringify(senzaData(back)) === JSON.stringify(senzaData(back2));
+      const settPrima = st.neg.map(n => n.left);
+      await turn({ messaggi: [MSG('GBR', 'colloquio', 2, 'Un nuovo messaggio.')] });
+      const dopo = await ev(() => { const s = window.__t.getState(); return { turn: s.turn, neg: JSON.parse(JSON.stringify(s.neg)) }; });
+      const scritto = store['save/state'];
+      const settDopo = dopo.neg.filter(n => st.neg.some(x => x.id === n.id)).map(n => n.left);
+      const trattativeOk = JSON.stringify(settDopo) === JSON.stringify(settPrima.map(w => w - 4));       // un mese = 4 settimane in meno, nessun'altra variazione
+      const ragioni = [];
+      if (!ok1) ragioni.push('non si carica');
+      if (st.nation !== g.nation || st.year !== g.year || st.turn !== (g.turn || 0)) ragioni.push('nazione, anno o turno diversi: ' + JSON.stringify([st.nation, st.year, st.turn]));
+      if (diversi.length) ragioni.push('campi cambiati: ' + diversi.join(','));
+      if (!dipOk) ragioni.push('colloquio cambiato');
+      if (!ok2 || !stabile) ragioni.push('il salvataggio riscritto non si ricarica uguale');
+      if (dopo.turn !== (g.turn || 0) + 1) ragioni.push('«Avanza» non ha fatto passare il turno: ' + dopo.turn);
+      if (!scritto || scritto.v !== 3 || scritto.game.turn !== dopo.turn) ragioni.push('dopo «Avanza» non si è scritto un salvataggio nuovo');
+      if (!trattativeOk) ragioni.push('le settimane delle trattative: ' + JSON.stringify([settPrima, settDopo]));
+      if (ragioni.length) problemi.push(nome + ': ' + ragioni.join('; '));
+    } catch (e) { problemi.push(nome + ': eccezione ' + e.message.split('\n')[0]); }
+  }
+  check(`i ${FIX.length} salvataggi delle versioni 29–40 si caricano su copie, ritrovano gli stessi campi (stato, relazioni, posta, trattative, memoria, cronaca), si riscrivono e si ricaricano uguali, e «Avanza» funziona`, problemi.length === 0, problemi.slice(0, 6));
+  check('i salvataggi di prova non sono stati toccati dalla prova', JSON.stringify(FIX) === JSON.stringify(fixOriginali));
+  const v40 = FIX.find(f => f.versione === 40 && f.passo === 's4_turno2');
+  check('la trattativa aperta della versione 40 resta aperta con le sue settimane: una richiesta della Francia, 8 settimane, che dopo un mese ne conta 4', v40 && v40.save.game.neg.length === 1 && v40.save.game.neg[0].from === 'FRA' && v40.save.game.neg[0].left === 8, v40 && v40.save.game.neg);
+  const colloqui = FIX.filter(f => f.versione >= 33 && f.passo === 's3_colloquio');
+  check('anche un colloquio lasciato a metà dalle versioni 33–39 diventa una trattativa aperta di 24 settimane meno il mese passato, come nella 40', colloqui.length === 8 && await (async () => {
+    const out = [];
+    for (const f of colloqui.filter(x => x.versione <= 39)) { await restart(PL); await ev(d => window.__t.applySave(d), copia(f.save)); await turn({}); out.push(await neg()); }
+    return out.every(n => n.length === 1 && n[0].from === 'FRA' && n[0].left === 20);
+  })());
+  // la strada vera: salvataggio nel «database», banner «Partita salvata», «Continua»
+  for (const f of [FIX.find(x => x.versione === 33 && x.passo === 's3_colloquio'), FIX.find(x => x.versione === 37 && x.passo === 's3_colloquio'), v40]) {
+    const store2 = { 'save/state': copia(f.save) };
+    const L = await launch({ width: 640, height: 1100, mobile: false, store: store2 });
+    L.page.setDefaultTimeout(8000);
+    await L.page.waitForFunction(() => !document.getElementById('resumeBanner').classList.contains('hidden'));
+    const banner = await L.page.textContent('#resumeText');
+    await L.page.click('#resumeBtn');
+    const st2 = await L.page.evaluate(() => { const s = window.__t.getState(); return { nation: s.nation, turn: s.turn, mode: window.__t.getGameMode() }; });
+    check(`v${f.versione}/${f.passo}: il banner dice «${banner}» e «Continua» riapre la partita (turno ${f.save.game.turn})`, banner === `Partita salvata: ${f.save.game.nation}, ${f.save.game.year}.` && st2.nation === f.save.game.nation && st2.turn === f.save.game.turn && L.errors.length === 0, [banner, st2, L.errors]);
+    await L.browser.close();
+  }
 
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);
   await browser.close();
