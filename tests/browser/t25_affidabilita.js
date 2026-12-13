@@ -9,6 +9,8 @@
 // 4) I salvataggi delle versioni precedenti: salvataggi VERI, scritti dalle pagine dalla 29 alla 40 (tests/fixtures/salvataggi-versioni-precedenti.json, fatti da
 //    tests/fixtures/genera-salvataggi-vecchi.js). Ognuno si carica nella pagina attuale su una COPIA (il file non si tocca), i campi si ritrovano uguali, il salvataggio riscritto si
 //    ricarica identico, e «Avanza» funziona. Le trattative aperte della 40 mantengono le settimane che restano.
+// 5) Le proroghe ripetute: una nazione che sposta il termine a ogni colloquio non tiene aperta una trattativa all'infinito. Una trattativa resta aperta al massimo due anni (96 settimane)
+//    dal giorno in cui è nata, qualunque sia il numero di proroghe; il giocatore è avvisato quando il termine chiesto è più lungo di quello che resta.
 // Le attese sono scritte qui, a mano, e non lette dalla pagina.
 const fs = require('fs');
 const path = require('path');
@@ -358,6 +360,93 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   check(`la lettura delle contraddizioni: ${CL.length} casi (rifiuto, rinvio e accettazione parziale sotto «ACCETTATO»; accettazione netta e rinvio sotto «RIFIUTATO»; e ciò che non va segnalato)`, maleCL.length === 0, maleCL);
   check('la lettura vecchia (solo rifiuto e consenso) non cambia: «talkLean» dà ancora «refuse» per le parole di rifiuto, «accept» per quelle di consenso e «» per le altre', await ev(() => ['Respingiamo l\'offerta.', 'Non intendiamo dare seguito alla richiesta.', 'Accettiamo integralmente.', 'Accettiamo il principio, ma rifiutiamo le condizioni.', 'Non abbiamo ancora deciso.']
     .map(t => window.__t.talkLean(t)).join() === 'refuse,refuse,accept,,'));
+
+  // =============================================================== 5. proroghe ripetute
+  console.log('— le proroghe ripetute: una trattativa non resta aperta più di due anni');
+  const logLines = k => ev(k => window.__t.getState().log.filter(e => e.k === k).map(e => e.lines), k);
+  // una trattativa che la nazione prolunga a ogni colloquio («SCADENZA: rinnovo»), con un salto di tempo tra l'uno e l'altro; si dice a che giro sparisce (0 = ancora aperta dopo `massimo` giri)
+  const proroghe = async (salto, rinnovo, massimo) => {
+    await conMessaggi([MSG('PAK', 'accordo', 3, TESTO1)]);
+    await clicca('m1', 'reply');
+    await dici(`Ne parliamo.\nSCADENZA: ${rinnovo}\nESITO: IN TRATTATIVA`, 'Parliamone');
+    const note = [], viste = [];
+    for (let g = 1; g <= massimo; g++) {
+      await turn({ messaggi: [] }, salto);
+      const n = await neg();
+      if (!n.length) return { giro: g, note, viste, log: await logLines('m') };
+      viste.push([n[0].left, n[0].age]);
+      await cliccaN('m1', 'reply');
+      await dici(`Ancora.\nSCADENZA: ${rinnovo}\nESITO: IN TRATTATIVA`, 'E allora?');
+      note.push((await bolle()).filter(x => x.includes('termine')).at(-1) || '');
+    }
+    return { giro: 0, note, viste, log: await logLines('m') };
+  };
+  const lunghe = await proroghe('6 mesi', '1 anno', 10);
+  check(`proroghe di un anno a ogni colloquio, con un salto di sei mesi tra l'uno e l'altro: la trattativa sparisce al quarto giro (due anni dall'apertura), non resta aperta all'infinito (la 40 la teneva aperta oltre ${lunghe.giro === 0 ? 'i 10 giri' : 'il giro ' + lunghe.giro})`,
+    lunghe.giro === 4, lunghe);
+  check('…e alla fine il messaggio conta come «scaduto senza esito» una sola volta', lunghe.giro === 4 && lunghe.log.flat().filter(x => x === `Messaggio di ${NOME.PAK} (proposta di accordo, peso 3): scaduto senza esito`).length === 1, lunghe.log);
+  check('…le settimane che restano (e l\'età della trattativa) a ogni giro: 24 e 24, poi 24 e 48, poi 24 e 72; la somma non supera mai 96', uguali(lunghe.viste, [[24, 24], [24, 48], [24, 72]]), lunghe.viste);
+  check('…al terzo colloquio la nazione chiede un anno ma ne restano 24 settimane: il gioco lo dice («vorrebbe un termine più lungo, ma…») e il termine è di 6 mesi',
+    lunghe.note.at(-1) === `${NOME.PAK} vorrebbe un termine più lungo, ma una trattativa può restare aperta al massimo 2 anni dall'apertura: il termine è 6 mesi.`, lunghe.note);
+  check('…mentre ai primi due colloqui il termine è quello chiesto (un anno) e la nota è quella di sempre o manca', lunghe.note.slice(0, 2).every(x => x === '' || x.endsWith('fissa un termine: 1 anno.')), lunghe.note.slice(0, 2));
+  const brevi = await proroghe('1 mese', '6 mesi', 30);
+  check('proroghe di sei mesi a ogni colloquio, con un salto di un mese: la trattativa sparisce al 24° giro (96 settimane dall\'apertura)', brevi.giro === 24, [brevi.giro, brevi.viste.slice(-4)]);
+  check('…e fino all\'ultimo la somma tra settimane che restano e età non supera 96', brevi.viste.every(([left, age]) => left + age <= 96), brevi.viste.filter(([l, a]) => l + a > 96));
+
+  // l'età nel salvataggio: letta con cura, e il termine non va oltre quello che resta della vita della trattativa
+  const NB = (extra = {}) => Object.assign({ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: 'Un patto.', decision: '', left: 24, since: 'gennaio 1961' }, extra);
+  const NP2 = (extra = {}) => Object.assign({ id: 'n1', from: 'FRA', origin: 'player', type: 'richiesta', weight: 2, text: 'Datemi il passaggio.', decision: '', left: 24, since: 'gennaio 1961' }, extra);
+  const pulita = lista => ev(l => JSON.parse(JSON.stringify(window.__t.cleanNegSave(l))), lista);
+  const ETA = [
+    ['senza età (un salvataggio della versione 40): resta com\'era, senza età', NB({ left: 40 }), { left: 40, age: undefined }],
+    ['un\'età normale si legge', NB({ left: 24, age: 12 }), { left: 24, age: 12 }],
+    ['l\'età non lascia un termine più lungo di quello che resta: 96 − 90 = 6', NB({ left: 40, age: 90 }), { left: 6, age: 90 }],
+    ['un\'età di 96 o più si ferma a 95 (resta una settimana)', NB({ left: 40, age: 200 }), { left: 1, age: 95 }],
+    ['un\'età di 96 esatta si ferma a 95', NB({ left: 3, age: 96 }), { left: 1, age: 95 }],
+    ['senza termine e con l\'età alta il termine non c\'è: lo darà negLeft', NB({ left: undefined, age: 80 }), { left: undefined, age: 80 }],
+    ['un\'età zero non si scrive', NB({ age: 0 }), { left: 24, age: undefined }],
+    ['un\'età negativa non si legge', NB({ age: -3 }), { left: 24, age: undefined }],
+    ['un\'età con la virgola non si legge', NB({ age: 1.5 }), { left: 24, age: undefined }],
+    ['un\'età scritta come testo non si legge', NB({ age: '12' }), { left: 24, age: undefined }],
+    ['un\'età nulla, vera, una lista o un oggetto non si legge', NB({ age: null }), { left: 24, age: undefined }],
+    ['…vera', NB({ age: true }), { left: 24, age: undefined }],
+    ['…una lista', NB({ age: [5] }), { left: 24, age: undefined }],
+    ['una proposta del giocatore ha la stessa regola', NP2({ left: 60, age: 50 }), { left: 46, age: 50 }]
+  ];
+  const lette = await Promise.all(ETA.map(([, n]) => pulita([n])));
+  ETA.forEach(([nome, , att], i) => check(`l'età nel salvataggio: ${nome}`, lette[i].length === 1 && lette[i][0].left === att.left && lette[i][0].age === att.age, [lette[i], att]));
+  check('«negLeft» tiene conto dell\'età: 50 settimane con età 60 sono 36; senza termine con età 80 sono 16; con età 95 è una; senza età è come prima',
+    uguali(await ev(() => [{ left: 50, age: 60 }, { age: 80 }, { age: 95 }, { left: 40 }, {}, { left: 99, age: 10 }, { left: 10, age: 99 }].map(m => window.__t.negLeft(m))), [36, 16, 1, 40, 24, 86, 1]));
+  // il rinnovo con tetto, in una trattativa che ha già passato più della metà della sua vita (nazione e proposta del giocatore)
+  const conTrattative = async lista => {
+    await restart(PL); await turn({ messaggi: [] });
+    const S = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+    S.game.neg = lista; S.game.msgSeq = 5; S.game.negSeq = 5;
+    await ev(d => window.__t.applySave(d), S);
+  };
+  await conTrattative([NB({ left: 6, age: 90 })]);
+  await cliccaN('m1', 'reply');
+  await dici('Un anno, almeno.\nSCADENZA: 1 anno\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  check('una nazione che chiede un anno a una trattativa vecchia di 90 settimane ottiene le 6 che restano, e il gioco lo dice', (await neg())[0].left === 6 && (await bolle()).at(-1) === `${NOME.PAK} vorrebbe un termine più lungo, ma una trattativa può restare aperta al massimo 2 anni dall'apertura: il termine è 1 mese e 2 settimane.`, [await neg(), await bolle()]);
+  await conTrattative([NP2({ left: 6, age: 90 })]);
+  await cliccaN('n1', 'reply');
+  await dici('Un anno, almeno.\nSCADENZA: 1 anno\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  check('lo stesso per una proposta del giocatore: il termine resta di 6 settimane e la nota lo dice', (await neg())[0].left === 6 && (await bolle()).at(-1) === `${NOME.FRA} vorrebbe un termine più lungo, ma una trattativa può restare aperta al massimo 2 anni dall'apertura: il termine è 1 mese e 2 settimane.`, [await neg(), await bolle()]);
+  await conTrattative([NB({ left: 40 })]);                                   // come in un salvataggio della versione 40: nessuna età, quindi nessun tetto già consumato
+  await cliccaN('m1', 'reply');
+  await dici('Facciamo due anni.\nSCADENZA: 2 anni\nESITO: IN TRATTATIVA', 'Quanto tempo?');
+  check('una trattativa senza età (di un salvataggio della versione 40) può avere fino a due anni da ora: 96 settimane e la nota di sempre', (await neg())[0].left === 96 && (await bolle()).at(-1) === `${NOME.PAK} fissa un termine: 2 anni.`, [await neg(), await bolle()]);
+  await turn({ messaggi: [] });
+  check('…e dopo un mese di salto restano 92 settimane e ha 4 settimane di età (il tetto parte da qui)', uguali((await neg()).map(n => [n.left, n.age]), [[92, 4]]), await neg());
+  const salvata = await ev(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+  check('il salvataggio scrive l\'età (e solo quando c\'è): 4 settimane', uguali(salvata.game.neg.map(n => [n.left, n.age]), [[92, 4]]), salvata.game.neg);
+  await ev(d => window.__t.applySave(d), salvata);
+  check('ricaricato, la trattativa ha la stessa età e le stesse settimane', uguali((await neg()).map(n => [n.left, n.age]), [[92, 4]]), await neg());
+  await conTrattative([NB({ left: 2, age: 94 })]);
+  await turn({ messaggi: [] }, '1 settimana');
+  check('una trattativa con 2 settimane che restano e 94 di età: dopo una settimana ne resta una (età 95)', uguali((await neg()).map(n => [n.left, n.age]), [[1, 95]]), await neg());
+  await turn({ messaggi: [] }, '1 settimana');
+  check('…e dopo un\'altra settimana è scaduta: la trattativa non c\'è più', (await neg()).length === 0, await neg());
 
   // =============================================================== 4. salvataggi delle versioni precedenti (scritti dalle pagine vecchie), caricati su copie
   console.log('— salvataggi delle versioni precedenti: si aprono nella pagina attuale e la partita prosegue');

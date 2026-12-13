@@ -7439,6 +7439,7 @@ window.MAP_SVG = {
   const MAX_TALKS = 12, MAX_TALKS_PROMPT = 5, TALK_YOU_LEN = 200, TALK_THEY_LEN = 240;  // talks kept / told to the engine / the length of each side
   // negotiations (see below): open at the same time / weeks that one lasts when the nation fixes no deadline (six months) / the longest deadline (two years) / the weight of the player's proposals
   const MAX_NEG = 3, NEG_DEFAULT_WEEKS = 24, NEG_MAX_WEEKS = 96, NEG_WEIGHT = 2;
+  const NEG_MAX_AGE = 96;               // the most a negotiation may stay open, in weeks from the day it began, however many times the other side moves its deadline
   const NEG_KINDS = ['accordo', 'richiesta', 'ultimatum'];                   // what the player may propose (he is already in a talk, so «colloquio» is not one of them)
   const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)', expire: 'scaduto senza esito' };
   const PROP_CHOICE_TEXT = { accept: 'accettata', refuse: 'rifiutata', ignore: 'senza risposta', talk: 'ancora in trattativa', expire: 'scaduta senza esito' };      // the same for a proposal of the player (feminine)
@@ -7635,7 +7636,9 @@ window.MAP_SVG = {
   const findMsg = id => state.inbox.find(x => x.id === id) || state.neg.find(x => x.id === id) || null;      // a message of the inbox or an open negotiation
   const openItemOf = code => state.inbox.find(m => m.from === code) || state.neg.find(m => m.from === code) || null;
   const inNeg = m => !!m && state.neg.includes(m);
-  const negLeft = m => (Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS);              // weeks to the deadline (the usual six months while none was fixed)
+  const negAge = m => (Number.isInteger(m.age) && m.age > 0 ? Math.min(m.age, NEG_MAX_AGE - 1) : 0);              // weeks since it began (a message that is not a negotiation yet has none)
+  const negLife = m => NEG_MAX_AGE - negAge(m);                                                               // weeks that it may still stay open, whatever deadline it was given
+  const negLeft = m => Math.min(Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS, negLife(m));      // weeks to the deadline (the usual six months while none was fixed)
   // What becomes of the negotiations when the time advances by `weeks`, worked out before anything changes (the engine is told, and then this same plan is carried out). One entry
   // for each negotiation held and for each message of the inbox that is in a talk with no end: {m, fate, left} where fate is 'settle' (an answer is in: it counts now), 'expire' (the
   // time is up), 'go' (it stays open, `left` weeks to go; isNew for a message that becomes a negotiation now) or 'drop' (a message that cannot be kept open, there is no room: it closes
@@ -7749,7 +7752,8 @@ window.MAP_SVG = {
       ids.add(id); states.add(from);
       const neg = { id, from, origin, type, weight, text, decision: m.decision === 'accept' || m.decision === 'refuse' ? m.decision : '', talk: true };
       if (neg.decision && (origin === 'player' || m.auto === true)) neg.auto = true;       // a proposal is always settled by the other side
-      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) neg.left = m.left;
+      if (Number.isInteger(m.age) && m.age >= 1) neg.age = Math.min(m.age, NEG_MAX_AGE - 1);       // how long it has been open: the deadline cannot go past what is left of its life
+      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) neg.left = Math.min(m.left, negLife(neg));
       const since = typeof m.since === 'string' ? cleanText(m.since, MEM_DATE_LEN) : '';
       if (since) neg.since = since;
       out.push(neg);
@@ -8519,14 +8523,16 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         if (relLines.length) addLog({ k: 'r', lines: relLines });
         // the negotiations that go on: a message in a talk becomes one (with the weeks it has left), the others take the weeks of this jump off; a state that no longer exists leaves nothing to negotiate
         const alive = provinceCounts(), kept = [], negLines = [];
+        const passed = jumpWeeks(jump);
         plan.filter(p => p.fate === 'go').forEach(p => {
           const name = countries[p.m.from].name;
           if (!alive[p.m.from]) { negLines.push(`Trattativa con ${name} chiusa: lo Stato non esiste più.`); return; }
           if (p.isNew) {
-            kept.push({ id: p.m.id, from: p.m.from, origin: 'nation', type: p.m.type, weight: p.m.weight, text: p.m.text, decision: '', talk: true, left: p.left, since: cleanText(when, MEM_DATE_LEN) });
+            kept.push({ id: p.m.id, from: p.m.from, origin: 'nation', type: p.m.type, weight: p.m.weight, text: p.m.text, decision: '', talk: true, left: p.left, age: passed, since: cleanText(when, MEM_DATE_LEN) });
             negLines.push(`Trattativa aperta con ${name} (${msgTypeName(p.m)}, peso ${p.m.weight}): restano ${fmtWeeks(p.left)}.`);
           } else {
             p.m.left = p.left;
+            p.m.age = negAge(p.m) + passed;
             kept.push(p.m);
             negLines.push(`Trattativa con ${name} (${msgTypeName(p.m)}): restano ${fmtWeeks(p.left)}.`);
           }
@@ -8921,10 +8927,11 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
             if (!(agree && state.diplo.bubbles.some(b => b.w === 's' && b.t === note))) addBubble({ w: 's', t: note });      // the same agreement, said again, is not written again
           }
         }
-        if (end.weeks && !about.decision) {                 // the nation fixes (or moves) the time limit, while the matter is open: it runs from now
-          const before = negLeft(about);
-          about.left = end.weeks;
-          if (before !== end.weeks) addBubble({ w: 's', t: `${from} fissa un termine: ${fmtWeeks(end.weeks)}.` });
+        if (end.weeks && !about.decision) {                 // the nation fixes (or moves) the time limit, while the matter is open: it runs from now, but never past the most that a negotiation lasts
+          const before = negLeft(about), room = negLife(about), weeks = Math.min(end.weeks, room);
+          about.left = weeks;
+          if (end.weeks > room) addBubble({ w: 's', t: `${from} vorrebbe un termine più lungo, ma una trattativa può restare aperta al massimo ${fmtWeeks(NEG_MAX_AGE)} dall'apertura: il termine è ${fmtWeeks(weeks)}.` });
+          else if (before !== weeks) addBubble({ w: 's', t: `${from} fissa un termine: ${fmtWeeks(weeks)}.` });
         }
       }
     } catch (e) {
@@ -9011,7 +9018,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         if (state.relClock > 0) payload.game.relClock = state.relClock;
         if (state.inbox.length) payload.game.inbox = state.inbox.map(m => Object.assign({ id: m.id, from: m.from, type: m.type, weight: m.weight, text: m.text, decision: m.decision, talk: m.talk }, talkSettled(m) ? { auto: true } : {}, Number.isInteger(m.left) ? { left: m.left } : {}));
         if (state.neg.length) payload.game.neg = state.neg.map(m => Object.assign({ id: m.id, from: m.from, origin: m.origin, type: m.type, weight: m.weight, text: m.text, decision: m.decision, left: negLeft(m) },
-          talkSettled(m) ? { auto: true } : {}, m.since ? { since: m.since } : {}));
+          talkSettled(m) ? { auto: true } : {}, m.since ? { since: m.since } : {}, negAge(m) > 0 ? { age: negAge(m) } : {}));
         if (state.negSeq > 0) payload.game.negSeq = state.negSeq;
       }
     }

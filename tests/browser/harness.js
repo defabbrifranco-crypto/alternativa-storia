@@ -62,6 +62,7 @@ function instrument(html) {
     negotiationsContext, cleanNegSave, statusText, proposalState, renderProposalBox, withdrawProposal, lapseWarnings, unlinkTalks, messageItem, msgWhat, msgRef, answerWord,
     buttonsWhere, andList, nationDid, upFirst });
   if (typeof replyClash !== 'undefined') Object.assign(window.__t, { readTalk, replyClash });
+  if (typeof negLife !== 'undefined') Object.assign(window.__t, { NEG_MAX_AGE, negAge, negLife });
   if (typeof turnAnswerProblem !== 'undefined') Object.assign(window.__t, { turnAnswerProblem });
   if (typeof pumpSaves !== 'undefined') Object.assign(window.__t, { writeSave, autoSave, getSaveCounters: () => ({ saving, asked: saveAsked, written: saveWritten, waiting: saveWaiting.length, manual: manualSaves }) });
 })();`;
