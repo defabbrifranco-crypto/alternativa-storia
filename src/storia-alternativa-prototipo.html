@@ -345,7 +345,7 @@
     <header class="panel" id="appHead">
       <h1 id="appTitle" tabindex="-1"><span aria-hidden="true">🗺️ </span>Storia Alternativa</h1>
       <p class="sub">Prototipo ispirato al funzionamento di Pax Historia: scegli lo scenario fisso della Guerra Fredda o crea un tuo scenario libero.</p>
-      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 40</p>
+      <p class="footnote" id="versionNote" style="text-align:left; margin-top:0;">Versione 41</p>
     </header>
 
     <div class="panel hidden" id="resumeBanner">
@@ -7439,6 +7439,7 @@ window.MAP_SVG = {
   const MAX_TALKS = 12, MAX_TALKS_PROMPT = 5, TALK_YOU_LEN = 200, TALK_THEY_LEN = 240;  // talks kept / told to the engine / the length of each side
   // negotiations (see below): open at the same time / weeks that one lasts when the nation fixes no deadline (six months) / the longest deadline (two years) / the weight of the player's proposals
   const MAX_NEG = 3, NEG_DEFAULT_WEEKS = 24, NEG_MAX_WEEKS = 96, NEG_WEIGHT = 2;
+  const NEG_MAX_AGE = 96;               // the most a negotiation may stay open, in weeks from the day it began, however many times the other side moves its deadline
   const NEG_KINDS = ['accordo', 'richiesta', 'ultimatum'];                   // what the player may propose (he is already in a talk, so «colloquio» is not one of them)
   const MSG_CHOICE_TEXT = { accept: 'accettato', refuse: 'rifiutato', ignore: 'ignorato (senza risposta)', talk: 'in trattativa (colloquio)', expire: 'scaduto senza esito' };
   const PROP_CHOICE_TEXT = { accept: 'accettata', refuse: 'rifiutata', ignore: 'senza risposta', talk: 'ancora in trattativa', expire: 'scaduta senza esito' };      // the same for a proposal of the player (feminine)
@@ -7554,16 +7555,67 @@ window.MAP_SVG = {
     const months = Math.floor(w / 4), weeks = w % 4, mo = months === 1 ? '1 mese' : `${months} mesi`;
     return weeks ? `${mo} e ${weeks === 1 ? '1 settimana' : weeks + ' settimane'}` : mo;
   }
-  // The deadline the nation writes: a number (in digits or in words) and a unit; in weeks, a week at least and NEG_MAX_WEEKS at most; 0 when there is none that can be read.
-  const NUM_WORDS = { mezzo: 0.5, mezza: 0.5, un: 1, uno: 1, una: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,
-    quindici: 15, diciotto: 18, venti: 20, ventiquattro: 24, trenta: 30, trentasei: 36 };
+  // The deadline the nation writes, read as a span of time: «3 mesi», «tre mesi», «1,5 mesi», «un anno e mezzo», «1 mese e 2 settimane», «ventuno giorni». In weeks (1 mese = 4, 1 anno = 48,
+  // a day is a seventh), added up and rounded once at the end, a week at least and NEG_MAX_WEEKS at most. 0 when there is none that can be read, and also when what is written can be
+  // read in more than one way: it is not guessed (a minus sign, a «non», a range, «almeno», two spans that differ, a number that is not a span, a decimal that may be a thousand).
+  const WORD_NUM = (() => {                                                                    // the number words from 1 to 999, without accents: «ventuno», «ventitre», «centoventi»
+    const U = ['', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove'];
+    const T = ['', '', 'venti', 'trenta', 'quaranta', 'cinquanta', 'sessanta', 'settanta', 'ottanta', 'novanta'];
+    const say = n => {
+      if (n >= 100) return (n >= 200 ? U[Math.floor(n / 100)] : '') + 'cento' + (n % 100 ? say(n % 100) : '');
+      if (n < 20) return U[n];
+      const t = T[Math.floor(n / 10)], u = n % 10;
+      return u ? (u === 1 || u === 8 ? t.slice(0, -1) : t) + U[u] : t;                        // «ventuno», «ventotto», but «ventidue»
+    };
+    const words = { un: 1, una: 1 };
+    for (let n = 1; n <= 999; n++) { const w = say(n); words[w] = n; if (w.includes('centoo')) words[w.replace('centoo', 'cento')] = n; }       // «centottanta» too
+    return words;
+  })();
+  const SPAN_UNITS = { settimana: [2, 1], settimane: [2, 1], mese: [3, 4], mesi: [3, 4], anno: [4, 48], anni: [4, 48], giorno: [1, 1 / 7], giorni: [1, 1 / 7] };      // [bigger or smaller, weeks]
+  const SPAN_DOUBTS = ['non', 'ma', 'pero', 'tuttavia', 'invece', 'anziche', 'piuttosto', 'almeno', 'minimo', 'oltre', 'piu', 'meno', 'superiore', 'inferiore', 'ogni'];       // words that leave a span uncertain
   function deadlineWeeks(v) {
-    const t = foldName(v == null ? '' : v), m = /(?:^| )(\d{1,3}|[a-z]+) (settimana|settimane|mese|mesi|anno|anni|giorno|giorni)(?: |$)/.exec(t);
-    if (!m) return 0;
-    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : own(NUM_WORDS, m[1]) ? NUM_WORDS[m[1]] : 0;
-    const unit = m[2].startsWith('settiman') ? 1 : m[2].startsWith('mes') ? 4 : m[2].startsWith('ann') ? 48 : 1 / 7;
-    const w = Math.round(n * unit);
-    return n > 0 && w >= 1 ? Math.min(NEG_MAX_WEEKS, w) : 0;
+    const raw = String(v == null ? '' : v).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\bpiu\s+o\s+meno\b(?!\s+di\b)/g, 'circa');       // «più o meno 3 mesi» is «circa 3 mesi» («più o meno di 3 mesi» is not)
+    if (/(^|[^a-z\d])[-−–—](?=[a-z\d])/.test(raw) || /(^|[\s(\[:;])[.,]\d/.test(raw)) return 0;       // «-3 mesi» (a minus sign) and «,5 mesi» (a point with no digit before it)
+    const tok = raw.replace(/['’`´]/g, ' ').match(/\d+(?:[.,]\d+)?|[a-z]+|[^\s\da-z]/g) || [];
+    if (tok.some(t => SPAN_DOUBTS.includes(t))) return 0;
+    const isHalf = t => t === 'mezzo' || t === 'mezza' || t === 'mezz';
+    const part = i => {                                                                         // «3 mesi», «tre mesi», «1,5 mesi», «mezzo anno» at tok[i]: how many, of which unit
+      const t = tok[i];
+      if (t === undefined || !own(SPAN_UNITS, tok[i + 1])) return null;
+      let n;
+      if (/^\d/.test(t)) { const d = /^(\d+)[.,](\d+)$/.exec(t); n = d ? (d[2].length > 2 ? NaN : Number(d[1] + '.' + d[2])) : Number(t); }      // «1.000» may be a thousand: not read
+      else if (own(WORD_NUM, t)) n = WORD_NUM[t];
+      else if (isHalf(t)) n = 0.5;
+      else return null;
+      const u = SPAN_UNITS[tok[i + 1]];
+      return { n, rank: u[0], per: u[1], whole: Number.isInteger(n) };
+    };
+    const spans = [];
+    for (let k = 0; k < tok.length;) {
+      const p = part(k);
+      if (!p) {
+        if (/^\d/.test(tok[k]) || (own(WORD_NUM, tok[k]) && !['un', 'uno', 'una', 'sei'].includes(tok[k]))) return 0;       // a number that is not a span: a date, a range, «3 o 4 mesi»
+        k++; continue;
+      }
+      if (Number.isNaN(p.n)) return 0;
+      let total = p.n * p.per, last = p;
+      k += 2;
+      for (;;) {                                                                                // «1 mese e 2 settimane», «1 anno, 2 mesi e 3 settimane», «un anno e mezzo»
+        const link = tok[k] === 'e' || tok[k] === 'ed' || tok[k] === ',' || tok[k] === '+' ? 1 : 0;
+        if ((tok[k] === 'e' || tok[k] === 'ed') && (tok[k + 1] === 'mezzo' || tok[k + 1] === 'mezza') && !own(SPAN_UNITS, tok[k + 2])) {
+          if (!last.whole) return 0;                                                            // «1,5 mesi e mezzo»
+          total += last.per / 2; k += 2;
+          break;
+        }
+        const q = part(k + link);
+        if (!q || q.rank >= last.rank) break;                                                   // not a smaller part: this span ends here (a second one may follow)
+        if (Number.isNaN(q.n) || q.n * q.per >= last.per) return 0;                             // «2 mesi e 4 settimane», «3 mesi e 14 settimane»: more than the unit before: two statements, not a sum
+        total += q.n * q.per; last = q; k += link + 2;
+      }
+      spans.push(Math.round(total + 1e-9));
+    }
+    if (!spans.length || spans.some(w => w !== spans[0])) return 0;                             // none, or two that differ («6 mesi (24 settimane)» is one: «6 mesi (20 settimane)» is not)
+    return spans[0] >= 1 ? Math.min(NEG_MAX_WEEKS, spans[0]) : 0;
   }
   // A line «SCADENZA: 3 mesi» at the end of a text (the nation writes it before its «ESITO» line): taken out of the text, with the deadline it fixes (0: none that can be read).
   function takeDeadline(text) {
@@ -7573,16 +7625,20 @@ window.MAP_SVG = {
     return { text: lines.slice(0, -1).join('\n').replace(/[\s*_>(\[]+$/, '').trim(), weeks: deadlineWeeks(m[1]) };
   }
   // The answer of a nation in a talk about a message or a negotiation, taken apart: the words that are shown, the verdict of its «ESITO» line, and the deadline that it fixes (only
-  // when the matter stays open): in a line «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»).
+  // while the matter is open: «ESITO: IN TRATTATIVA», or no line, or one that cannot be read, which leaves the matter as it was; never under «ACCETTATO» or «RIFIUTATO»): in a line
+  // «SCADENZA» just before the verdict, or after it, or in the verdict itself («ESITO: IN TRATTATIVA, 3 mesi»). A model that writes the deadline and forgets the verdict line is not
+  // ignored; whether the deadline counts is up to the caller, which leaves a decision already taken (by hand or by an earlier verdict) alone.
   function splitReply(raw) {
     const after = takeDeadline(raw), end = splitOutcome(after.text), before = takeDeadline(end.text);
     const weeks = after.weeks || before.weeks || (end.outcome === 'open' ? deadlineWeeks(end.value) : 0);
-    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' ? weeks : 0 };
+    return { text: before.text, outcome: end.outcome, weeks: end.outcome === 'open' || !end.outcome ? weeks : 0 };
   }
   const findMsg = id => state.inbox.find(x => x.id === id) || state.neg.find(x => x.id === id) || null;      // a message of the inbox or an open negotiation
   const openItemOf = code => state.inbox.find(m => m.from === code) || state.neg.find(m => m.from === code) || null;
   const inNeg = m => !!m && state.neg.includes(m);
-  const negLeft = m => (Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS);              // weeks to the deadline (the usual six months while none was fixed)
+  const negAge = m => (Number.isInteger(m.age) && m.age > 0 ? Math.min(m.age, NEG_MAX_AGE - 1) : 0);              // weeks since it began (a message that is not a negotiation yet has none)
+  const negLife = m => NEG_MAX_AGE - negAge(m);                                                               // weeks that it may still stay open, whatever deadline it was given
+  const negLeft = m => Math.min(Number.isInteger(m.left) && m.left > 0 ? m.left : NEG_DEFAULT_WEEKS, negLife(m));      // weeks to the deadline (the usual six months while none was fixed)
   // What becomes of the negotiations when the time advances by `weeks`, worked out before anything changes (the engine is told, and then this same plan is carried out). One entry
   // for each negotiation held and for each message of the inbox that is in a talk with no end: {m, fate, left} where fate is 'settle' (an answer is in: it counts now), 'expire' (the
   // time is up), 'go' (it stays open, `left` weeks to go; isNew for a message that becomes a negotiation now) or 'drop' (a message that cannot be kept open, there is no room: it closes
@@ -7696,7 +7752,8 @@ window.MAP_SVG = {
       ids.add(id); states.add(from);
       const neg = { id, from, origin, type, weight, text, decision: m.decision === 'accept' || m.decision === 'refuse' ? m.decision : '', talk: true };
       if (neg.decision && (origin === 'player' || m.auto === true)) neg.auto = true;       // a proposal is always settled by the other side
-      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) neg.left = m.left;
+      if (Number.isInteger(m.age) && m.age >= 1) neg.age = Math.min(m.age, NEG_MAX_AGE - 1);       // how long it has been open: the deadline cannot go past what is left of its life
+      if (Number.isInteger(m.left) && m.left >= 1 && m.left <= NEG_MAX_WEEKS) neg.left = Math.min(m.left, negLife(neg));
       const since = typeof m.since === 'string' ? cleanText(m.since, MEM_DATE_LEN) : '';
       if (since) neg.since = since;
       out.push(neg);
@@ -8166,45 +8223,115 @@ window.MAP_SVG = {
     m.decision = outcome; m.auto = true;
     return 'set';
   }
-  // Which way the words of an answer lean, so that a line «ESITO: ACCETTATO» over words that refuse is not taken at its word: 'accept', 'refuse', or '' when the words do not
-  // decide (they say nothing of the kind, or both: «accettiamo, ma se non ci state ci ritiriamo» is not read). Only a refusal is held against an acceptance: under
-  // «RIFIUTATO» the courtesies of a nation that takes note of the player's refusal («va bene», «accettiamo la tua decisione») would read as acceptances. It reads the clauses of the text (cut at punctuation) and counts
-  // a word of acceptance or of refusal, turned round by a negation before it in the same clause: «non possiamo firmare» and «i termini non sono accettabili» refuse,
-  // «non rifiutiamo» accepts. Italian only, and a short list of words rather than a reading of the text: it is there to catch a plain contradiction, not to judge the answer.
+  // What the words of an answer say about the verdict, so that a line «ESITO: ACCETTATO» over words that refuse, put the decision off or only half accept, or a line
+  // «ESITO: RIFIUTATO» over words that accept outright, is not taken at its word (see replyClash). It reads the sentences of the text (cut at full stops) and, in each, the clauses
+  // (cut at the other punctuation), and counts a word of acceptance or of refusal, turned round by a negation before it in the same clause: «non possiamo firmare» and «i termini
+  // non sono accettabili» refuse, «non rifiutiamo» accepts, «non intendiamo dare seguito» refuses. Italian only, and a short list of words and phrases rather than a reading of
+  // the text: it is there to catch a plain contradiction, and it leans to let an answer through (a miss costs the player a click, and so does a false alarm).
   const LEAN_ACCEPT = ['accett', 'accogl', 'accolt', 'concord', 'approv', 'sottoscriv', 'firmiam', 'firmer', 'firmar', 'firmat', 'aderi', 'acconsent', 'conced', 'proced', 'volentier'];
+  const LEAN_STRONG = ['accett', 'accogl', 'accolt', 'concord', 'approv', 'sottoscriv', 'firmiam', 'firmer', 'firmar', 'firmat', 'aderi', 'acconsent'];       // the verbs that take up a deal
   const LEAN_REFUSE = ['rifiut', 'respin', 'decliniam', 'declinat', 'declinar', 'declinan', 'declinerem', 'bocci', 'inaccettabil'];
   const LEAN_NOT = ['approvvig', 'procedu', 'procedim'];             // look like the stems above and are not (supplies, procedure, proceedings)
-  const LEAN_ACCEPT_PHRASES = ['d accordo', 'daccordo', 'va bene', 'ci stiamo', 'con piacere', 'affare fatto', 'intesa raggiunta', 'sia cosi'].map(p => p.split(' '));
-  const LEAN_REFUSE_PHRASES = ['non se ne fa nulla', 'non se ne parla', 'niente da fare'].map(p => p.split(' '));
+  const LEAN_DARE = ['dare', 'dar', 'diamo', 'daremo', 'dando', 'dara', 'daranno', 'daro', 'dia', 'darete', 'dato'];       // «dare seguito», «dare corso»: to carry a request out
+  const LEAN_DONE = ['affare fatto', 'intesa raggiunta', 'accordo raggiunto', 'accordo concluso', 'accordo fatto'].map(p => p.split(' '));       // a deal that is done: nothing more is needed
+  const LEAN_ACCEPT_PHRASES = ['d accordo', 'daccordo', 'va bene', 'ci stiamo', 'con piacere', 'sia cosi'].map(p => p.split(' '))
+    .concat(LEAN_DONE, LEAN_DARE.flatMap(d => ['seguito', 'corso'].map(x => [d, x])));
+  const LEAN_REFUSE_PHRASES = ['non se ne fa nulla', 'non se ne parla', 'niente da fare', 'non siamo interessati', 'non ci interessa', 'non ci interessano'].map(p => p.split(' '));
   const LEAN_NEGATORS = new Set(['non', 'mai', 'impossibile', 'impensabile', 'neppure', 'nemmeno', 'neanche']);
   const LEAN_NOT_NEGATING = new Set(['solo', 'soltanto', 'solamente', 'appena', 'tanto']);        // «non solo accettiamo, ma…»
-  function talkLean(text) {
-    let accept = 0, refuse = 0, first = true;
-    for (const clause of String(text == null ? '' : text).split(/[.,;:!?…—–()[\]«»"“”\n]+/)) {
-      const w = foldName(clause.replace(/['’‘ʻʼ`´]/g, ' ')).split(' ').filter(Boolean);        // «l'accordo» is two words here, not one
-      if (!w.length) continue;
-      if (first && w[0] === 'no') refuse++;                                      // a bare «No.» at the start
-      first = false;
-      const negated = i => {
-        let n = 0;
-        for (let j = Math.max(0, i - 6); j < i; j++) if (LEAN_NEGATORS.has(w[j]) && !(w[j] === 'non' && LEAN_NOT_NEGATING.has(w[j + 1]))) n++;
-        return n % 2 === 1;                                                      // «non possiamo non accettare» (twice) is an acceptance
-      };
-      for (let i = 0; i < w.length; i++) {
-        const t = w[i];
-        if (LEAN_REFUSE_PHRASES.some(p => p.every((x, k) => w[i + k] === x))) { refuse++; continue; }
-        let kind = '';
-        if (!LEAN_NOT.some(s => t.startsWith(s))) {
-          if (LEAN_ACCEPT.some(s => t.startsWith(s))) kind = 'accept';
-          else if (t !== 'rifiuti' && LEAN_REFUSE.some(s => t.startsWith(s))) kind = 'refuse';      // «rifiuti» are also waste
+  const LEAN_ONLY = ['non possiamo che', 'non possiamo fare altro che', 'non possiamo far altro che', 'non posso che', 'non possono che', 'non resta che', 'non rimane che', 'non ci resta che', 'non ci rimane che',
+    'non abbiamo altra scelta che', 'non abbiamo altra alternativa che', 'non abbiamo alternative che'].map(p => p.split(' '));       // «non possiamo che accettare»: «non… che» is «only», not a negation
+  // What an acceptance is about: a deal («accettiamo la vostra proposta») or the player's own decision («accettiamo la vostra decisione», «il vostro rifiuto»), which a nation that
+  // takes note of a refusal says too; and the words that make an acceptance whole («integralmente», «senza riserve»).
+  const LEAN_DEAL = new Set(['proposta', 'proposte', 'accordo', 'accordi', 'offerta', 'offerte', 'richiesta', 'richieste', 'condizione', 'condizioni', 'termine', 'termini', 'clausola', 'clausole', 'intesa',
+    'patto', 'trattato', 'scambio', 'piano', 'progetto', 'bozza', 'testo', 'invito', 'incontro', 'colloquio', 'ultimatum', 'contenuto', 'contenuti', 'impegni', 'impegno', 'tutto', 'tutti', 'tutte']);
+  const LEAN_ACK = new Set(['decisione', 'decisioni', 'scelta', 'scelte', 'rifiuto', 'diniego', 'no', 'volonta', 'posizione', 'posizioni', 'parere', 'risposta', 'linea', 'ragioni', 'motivi', 'lettera',
+    'comunicazione', 'verdetto', 'giudizio', 'orientamento', 'determinazione']);
+  const LEAN_POWER_WORDS = new Set(['integralmente', 'pienamente', 'completamente', 'interamente', 'totalmente', 'incondizionatamente', 'volentieri', 'entusiasticamente']);
+  const LEAN_POWER_PHRASES = ['senza riserve', 'senza riserva', 'senza condizioni', 'senza esitazioni', 'con piacere', 'di buon grado', 'in toto'].map(p => p.split(' '));
+  const LEAN_PARTIAL = /\b(?:in linea di principio|in via di principio|in principio|il principio|di principio|in parte|parzialmente|parziale|con (?:alcune |delle |qualche |molte |le )?riserv[ae])\b/;
+  const LEAN_ADVERSATIVE = /\b(?:ma|pero|tuttavia|salvo|tranne|eccetto|sebbene|benche|pur|mentre|invece|anche se)\b/;
+  const LEAN_DEFER = [        // the decision is still to be taken (not «ne riparliamo» or «vi faremo sapere», which a nation says after a yes as well)
+    /\b(?:non|ancora non)(?: \w+){0,4}? (?:ancora )?(?:deciso|decidere|decisione|decisioni|valutato|valutare|risposto|rispondere|espresso|espressi|esprimere|esprimerci|pronunciat\w+|pronunciare|pronunciarci|stabilito|stabilire|determinat\w+)\b/,
+    /\bancora (?:da |in corso di )?(?:decid|valut|esamin|riflett|rispond|stabil|studi|discut|defin|pens)\w*/,
+    /\b(?:stiamo|siamo)(?: ancora)? (?:valutando|esaminando|riflettendo|decidendo|studiando|considerando|ponderando|discutendo)\b/,
+    /\b(?:siamo|restiamo)(?: ancora)? in (?:fase di |corso di )?(?:valutazione|esame|studio|riflessione)\b/,
+    /\bci (?:riserviamo|siamo riservati|prendiamo tempo|prenderemo tempo|stiamo pensando)\b/, /\bprendiamo tempo\b/, /\bci (?:pensiamo|penseremo)\b(?! noi\b)/,
+    /\bvi risponderemo (?:in seguito|piu avanti|a breve|presto|domani|dopo|piu tardi)\b/, /\b(?:resta|rimane) (?:ancora )?(?:aperta|aperto|in sospeso)\b/];
+  const LEAN_APOS = /['’‘ʻʼ`´]/g;
+  const matchesAt = (w, i, p) => p.every((x, k) => w[i + k] === x);
+  // How an answer reads: {accept, refuse} the number of words of each kind (a bare «No.» at the start counts as a refusal), {strong} an acceptance that is whole (a verb of acceptance,
+  // not turned round, with a deal or a strengthening word, and no negation or decision of the player's in the sentence), {partial} an acceptance in part («in parte», «con riserva»,
+  // «in linea di principio»), {adversative} a sentence that both accepts and refuses with a «ma» between, {defer} the decision is still to be taken.
+  function readTalk(text) {
+    const r = { accept: 0, refuse: 0, strong: false, partial: false, adversative: false, defer: false };
+    const raw = String(text == null ? '' : text);
+    let first = true;
+    for (const sentence of raw.split(/[.!?…\n]+/)) {
+      const all = foldName(sentence.replace(LEAN_APOS, ' ')).split(' ').filter(Boolean);
+      if (!all.length) continue;
+      let acc = 0, ref = 0, strongVerb = false, whole = false;
+      for (const clause of sentence.split(/[,;:—–()[\]«»"“”]+/)) {
+        const w = foldName(clause.replace(LEAN_APOS, ' ')).split(' ').filter(Boolean);
+        if (!w.length) continue;
+        if (first && w[0] === 'no') ref++;                                       // a bare «No.» at the start
+        first = false;
+        const negated = i => {
+          let n = 0;
+          for (let j = Math.max(0, i - 6); j < i; j++) if (LEAN_NEGATORS.has(w[j]) && !(w[j] === 'non' && (LEAN_NOT_NEGATING.has(w[j + 1]) || LEAN_ONLY.some(p => matchesAt(w, j, p))))) n++;
+          return n % 2 === 1;                                                    // «non possiamo non accettare» (twice) is an acceptance
+        };
+        for (let i = 0; i < w.length; i++) {
+          const t = w[i];
+          if (LEAN_REFUSE_PHRASES.some(p => matchesAt(w, i, p))) { ref++; continue; }
+          let kind = '', verb = false, done = false;
+          if (!LEAN_NOT.some(s => t.startsWith(s))) {
+            if (LEAN_ACCEPT.some(s => t.startsWith(s))) { kind = 'accept'; verb = LEAN_STRONG.some(s => t.startsWith(s)); }
+            else if (t !== 'rifiuti' && LEAN_REFUSE.some(s => t.startsWith(s))) kind = 'refuse';      // «rifiuti» are also waste
+          }
+          if (!kind) {
+            const p = LEAN_ACCEPT_PHRASES.find(q => matchesAt(w, i, q));
+            if (p) { kind = 'accept'; done = LEAN_DONE.includes(p); verb = done || LEAN_DARE.includes(p[0]); }
+          }
+          if (!kind) continue;
+          if ((kind === 'accept') !== negated(i)) { acc++; if (kind === 'accept') { strongVerb = strongVerb || verb; whole = whole || done; } } else ref++;
         }
-        if (!kind && LEAN_ACCEPT_PHRASES.some(p => p.every((x, k) => w[i + k] === x))) kind = 'accept';
-        if (!kind) continue;
-        if ((kind === 'accept') !== negated(i)) accept++; else refuse++;
       }
+      r.accept += acc; r.refuse += ref;
+      if (acc && ref && LEAN_ADVERSATIVE.test(all.join(' '))) r.adversative = true;
+      if (acc && LEAN_PARTIAL.test(all.join(' '))) r.partial = true;
+      const words = all.filter((x, i) => !(x === 'accordo' && all[i - 1] === 'd'));       // «d'accordo» is not a deal
+      if (strongVerb && !all.some(x => LEAN_NEGATORS.has(x) || LEAN_ACK.has(x))
+        && (whole || words.some(x => LEAN_DEAL.has(x) || LEAN_POWER_WORDS.has(x)) || LEAN_POWER_PHRASES.some(p => all.some((x, i) => matchesAt(all, i, p))))) r.strong = true;
     }
-    return accept && !refuse ? 'accept' : refuse && !accept ? 'refuse' : '';
+    const folded = foldName(raw.replace(LEAN_APOS, ' '));
+    r.defer = LEAN_DEFER.some(re => re.test(folded));
+    return r;
   }
+  // Which way the words of an answer lean: 'accept', 'refuse', or '' when they do not decide (they say nothing of the kind, or both).
+  function talkLean(text) {
+    const r = readTalk(text);
+    return r.accept && !r.refuse ? 'accept' : r.refuse && !r.accept ? 'refuse' : '';
+  }
+  // Whether the verdict line of an answer and its words contradict each other, and how: 'refuse' (the line accepts, the words refuse), 'defer' (the words say the decision is not
+  // taken yet), 'mixed' (the line accepts, the words accept in part or with a part refused: «accettiamo il principio, ma rifiutiamo le condizioni»), 'accept' (the line refuses, the
+  // words accept outright: «accettiamo la vostra proposta», «accettiamo integralmente»), or '' (nothing to say). A line that is contradicted settles nothing: the matter stays
+  // open and the player is told. Under «RIFIUTATO» only an acceptance that is whole counts: the courtesies of a nation that takes note of the player's refusal («va bene»,
+  // «accettiamo la tua decisione», «accettiamo il vostro rifiuto») are not one, and neither are words that also refuse.
+  function replyClash(outcome, text) {
+    if (outcome !== 'accept' && outcome !== 'refuse') return '';
+    const r = readTalk(text);
+    if (outcome === 'accept') {
+      if (r.refuse && !r.accept) return 'refuse';
+      if (r.accept && (r.partial || (r.refuse && r.adversative))) return 'mixed';
+      if (r.defer && !r.accept && !r.refuse) return 'defer';
+      return '';
+    }
+    if (r.strong && !r.refuse) return 'accept';
+    if (r.defer && !r.accept && !r.refuse) return 'defer';
+    return '';
+  }
+  const CLASH_WORDS = { refuse: 'c\'è un rifiuto', accept: 'c\'è un\'accettazione', defer: 'la decisione non è ancora presa', mixed: 'l\'accettazione è solo parziale o con delle riserve' };
   // «Rispondi»: a talk with the sender opens in the tab Diplomazia, starting from their message. A talk already open for this message is kept; if the player has
   // talked with the sender before, that talk is taken up again (with everything that was said) and goes on about the new message.
   function replyToMessage(id) {
@@ -8396,14 +8523,16 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         if (relLines.length) addLog({ k: 'r', lines: relLines });
         // the negotiations that go on: a message in a talk becomes one (with the weeks it has left), the others take the weeks of this jump off; a state that no longer exists leaves nothing to negotiate
         const alive = provinceCounts(), kept = [], negLines = [];
+        const passed = jumpWeeks(jump);
         plan.filter(p => p.fate === 'go').forEach(p => {
           const name = countries[p.m.from].name;
           if (!alive[p.m.from]) { negLines.push(`Trattativa con ${name} chiusa: lo Stato non esiste più.`); return; }
           if (p.isNew) {
-            kept.push({ id: p.m.id, from: p.m.from, origin: 'nation', type: p.m.type, weight: p.m.weight, text: p.m.text, decision: '', talk: true, left: p.left, since: cleanText(when, MEM_DATE_LEN) });
+            kept.push({ id: p.m.id, from: p.m.from, origin: 'nation', type: p.m.type, weight: p.m.weight, text: p.m.text, decision: '', talk: true, left: p.left, age: passed, since: cleanText(when, MEM_DATE_LEN) });
             negLines.push(`Trattativa aperta con ${name} (${msgTypeName(p.m)}, peso ${p.m.weight}): restano ${fmtWeeks(p.left)}.`);
           } else {
             p.m.left = p.left;
+            p.m.age = negAge(p.m) + passed;
             kept.push(p.m);
             negLines.push(`Trattativa con ${name} (${msgTypeName(p.m)}): restano ${fmtWeeks(p.left)}.`);
           }
@@ -8776,14 +8905,15 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       if (about) {
         about.talk = true;                                  // a message answered with a talk is no longer «ignored»
         const ref = msgRef(about), from = countries[about.from].name, mineP = about.origin === 'player';
-        // an acceptance whose own words refuse («rifiutiamo l'accordo… ESITO: ACCETTATO») is not taken at its word: it settles nothing. Only this way round: under
-        // «RIFIUTATO» a nation may well write «va bene» or «accettiamo la tua decisione» (the player has refused, and it takes note), which says nothing about the deal
-        const clash = end.outcome === 'accept' && talkLean(end.text) === 'refuse';
+        // a verdict line that its own words contradict («rifiutiamo l'accordo… ESITO: ACCETTATO», «non abbiamo ancora deciso… ESITO: ACCETTATO», «accettiamo integralmente… ESITO:
+        // RIFIUTATO») is not taken at its word: it settles nothing and the matter stays open. A nation that takes note of the player's refusal («va bene», «accettiamo il vostro
+        // rifiuto») is not a contradiction: under «RIFIUTATO» only an acceptance that is whole counts (see replyClash)
+        const clash = replyClash(end.outcome, end.text);
         state.diplo.noVerdict = clash ? 'clash' : !end.outcome;     // an answer with no line, or one that cannot be read, leaves the matter as it was: the player is told
         if (clash) {
           // a verdict the talk had given before is taken back (the matter is in doubt), the player's own choice never
           const was = settleTalk(about, 'open');
-          const head = `La riga di esito di ${from} dice «accettato», ma nelle sue parole c'è un rifiuto: non conta come esito.`;
+          const head = `La riga di esito di ${from} dice «${end.outcome === 'accept' ? 'accettato' : 'rifiutato'}», ma nelle sue parole ${CLASH_WORDS[clash]}: non conta come esito.`;
           addBubble({ w: 's', t: was === 'hand'
             ? `${head} Resta la tua scelta: ${ref} è ${answerWord(about, about.decision)}.`
             : `${head} ${upFirst(ref)} ${was === 'reopen' ? 'torna' : 'resta'} in trattativa${mineP ? '.' : `: decidi tu con «Accetta» o «Rifiuta» ${buttonsWhere(about)}.`}` });
@@ -8797,10 +8927,11 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
             if (!(agree && state.diplo.bubbles.some(b => b.w === 's' && b.t === note))) addBubble({ w: 's', t: note });      // the same agreement, said again, is not written again
           }
         }
-        if (end.weeks && !about.decision) {                 // the nation fixes (or moves) the time limit, while the matter is open: it runs from now
-          const before = negLeft(about);
-          about.left = end.weeks;
-          if (before !== end.weeks) addBubble({ w: 's', t: `${from} fissa un termine: ${fmtWeeks(end.weeks)}.` });
+        if (end.weeks && !about.decision) {                 // the nation fixes (or moves) the time limit, while the matter is open: it runs from now, but never past the most that a negotiation lasts
+          const before = negLeft(about), room = negLife(about), weeks = Math.min(end.weeks, room);
+          about.left = weeks;
+          if (end.weeks > room) addBubble({ w: 's', t: `${from} vorrebbe un termine più lungo, ma una trattativa può restare aperta al massimo ${fmtWeeks(NEG_MAX_AGE)} dall'apertura: il termine è ${fmtWeeks(weeks)}.` });
+          else if (before !== weeks) addBubble({ w: 's', t: `${from} fissa un termine: ${fmtWeeks(weeks)}.` });
         }
       }
     } catch (e) {
@@ -8887,7 +9018,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
         if (state.relClock > 0) payload.game.relClock = state.relClock;
         if (state.inbox.length) payload.game.inbox = state.inbox.map(m => Object.assign({ id: m.id, from: m.from, type: m.type, weight: m.weight, text: m.text, decision: m.decision, talk: m.talk }, talkSettled(m) ? { auto: true } : {}, Number.isInteger(m.left) ? { left: m.left } : {}));
         if (state.neg.length) payload.game.neg = state.neg.map(m => Object.assign({ id: m.id, from: m.from, origin: m.origin, type: m.type, weight: m.weight, text: m.text, decision: m.decision, left: negLeft(m) },
-          talkSettled(m) ? { auto: true } : {}, m.since ? { since: m.since } : {}));
+          talkSettled(m) ? { auto: true } : {}, m.since ? { since: m.since } : {}, negAge(m) > 0 ? { age: negAge(m) } : {}));
         if (state.negSeq > 0) payload.game.negSeq = state.negSeq;
       }
     }

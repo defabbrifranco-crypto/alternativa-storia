@@ -129,9 +129,9 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const SETT = [0, 1, 3, 4, 5, 6, 12, 20, 24, 47, 48, 52, 96, -3, 'x', 2.6];
   check('le settimane si dicono in settimane, mesi (4 settimane) e anni (48)', uguali(await ev(s => s.map(x => window.__t.fmtWeeks(x)), SETT),
     ['0 settimane', '1 settimana', '3 settimane', '1 mese', '1 mese e 1 settimana', '1 mese e 2 settimane', '3 mesi', '5 mesi', '6 mesi', '11 mesi e 3 settimane', '1 anno', '13 mesi', '2 anni', '0 settimane', '0 settimane', '3 settimane']), await ev(s => s.map(x => window.__t.fmtWeeks(x)), SETT));
-  const DL = [['3 mesi', 12], ['tre mesi', 12], ['TRE MESI', 12], ['  Tre   Mesi  ', 12], ['tre mesi?', 12], ['entro 3 mesi', 12], ['tra tre mesi circa', 12], ['3 mesi e mezzo', 12], ['1 anno', 48], ['un anno', 48], ['12 mesi', 48],
+  const DL = [['3 mesi', 12], ['tre mesi', 12], ['TRE MESI', 12], ['  Tre   Mesi  ', 12], ['tre mesi?', 12], ['entro 3 mesi', 12], ['tra tre mesi circa', 12], ['3 mesi e mezzo', 14], ['1 anno', 48], ['un anno', 48], ['12 mesi', 48],
     ['due anni', 96], ['tre anni', 96], ['200 mesi', 96], ['100 settimane', 96], ['48 settimane', 48], ['2 settimane', 2], ['una settimana', 1], ['otto settimane', 8], ['un mese', 4], ['mezzo anno', 24], ['6 mesi', 24],
-    ['sei mesi', 24], ['ventiquattro mesi', 96], ['10 giorni', 1], ['3 giorni', 0], ['0 mesi', 0], ['domani', 0], ['venticinque mesi', 0], ['', 0], [null, 0], [undefined, 0], [42, 0], [{}, 0]];
+    ['sei mesi', 24], ['ventiquattro mesi', 96], ['10 giorni', 1], ['3 giorni', 0], ['0 mesi', 0], ['domani', 0], ['venticinque mesi', 96], ['', 0], [null, 0], [undefined, 0], [42, 0], [{}, 0]];
   const dl = await ev(c => c.map(([v]) => window.__t.deadlineWeeks(v)), DL);
   check(`la scadenza scritta dalla nazione si legge in cifre e in parole, in settimane, mesi, anni e giorni, da una settimana a due anni (${DL.length} casi)`, uguali(dl, DL.map(x => x[1])), DL.filter((x, i) => dl[i] !== x[1]).map(x => [x[0], dl[DL.indexOf(x)]]));
 
@@ -163,7 +163,7 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     ['in trattativa senza scadenza', 'Parliamone.\nESITO: IN TRATTATIVA', 'Parliamone.', 'open', 0],
     ['una scadenza sopra un esito «accettato» non conta (la riga si toglie lo stesso)', 'Va bene.\nSCADENZA: 3 mesi\nESITO: ACCETTATO', 'Va bene.', 'accept', 0],
     ['una scadenza sopra un esito «rifiutato» non conta', 'No.\nSCADENZA: 3 mesi\nESITO: RIFIUTATO', 'No.', 'refuse', 0],
-    ['la scadenza senza la riga d\'esito non conta: le cose restano come stavano', 'Va bene.\nSCADENZA: 3 mesi', 'Va bene.', '', 0],
+    ['la scadenza senza la riga d\'esito vale (dalla versione 41: la questione resta aperta; le decisioni già prese non si toccano, vedi t25)', 'Va bene.\nSCADENZA: 3 mesi', 'Va bene.', '', 12],
     ['una scadenza che non si legge con l\'esito «in trattativa»', 'Ne parliamo.\nSCADENZA: presto\nESITO: IN TRATTATIVA', 'Ne parliamo.', 'open', 0],
     ['un testo vuoto', '', '', '', 0],
     ['nullo', null, '', '', 0],
@@ -325,9 +325,9 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     && P2.includes('le sue trattative aperte') && P2.includes('delle trattative aperte (raccontane l\'evolversi, senza decidere tu l\'esito)'), P2.slice(0, 200));
   check('…e i messaggi: quelli in colloquio sono «in trattativa (colloquio)», quello senza risposta «ignorato»',
     P2.includes(`- ${NOME.PAK} (PAK), proposta di accordo, peso 3/5: IN TRATTATIVA (COLLOQUIO). Testo: «${TESTO1}»`) && P2.includes(`- ${NOME.GBR} (GBR), richiesta di colloquio, peso 2/5: IGNORATO (SENZA RISPOSTA). Testo: «${TESTO3}»`));
-  const NEG1 = [{ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 8, since: 'gennaio 1961' },
-    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 20, since: 'gennaio 1961' }];
-  check('all\'«Avanza» i due messaggi in colloquio passano alle trattative, con le settimane che restano (12 − 4 = 8 e 24 − 4 = 20) e la data d\'apertura', uguali(await neg(), NEG1), await neg());
+  const NEG1 = [{ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 8, age: 4, since: 'gennaio 1961' },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 20, age: 4, since: 'gennaio 1961' }];
+  check('all\'«Avanza» i due messaggi in colloquio passano alle trattative, con le settimane che restano (12 − 4 = 8 e 24 − 4 = 20), la loro età (4 settimane) e la data d\'apertura', uguali(await neg(), NEG1), await neg());
   check('nella posta resta solo il nuovo messaggio dell\'Unione Sovietica (id m4: gli id non si riusano); quello del Pakistan è scartato, ha già una trattativa aperta',
     uguali(await inbox(), [{ id: 'm4', from: 'URSS', type: 'ultimatum', weight: 2, text: 'Ritiratevi.', decision: '', talk: false }]), await inbox());
   const L2 = (await logLines('m')).at(-1);
@@ -365,8 +365,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   check('una scadenza in settimane: la nota dice «2 settimane» e il messaggio la tiene', uguali(await bolle(), [TESTO2, 'Che ne dite?', 'Vediamo.', `${NOME.FRA} fissa un termine: 2 settimane.`]) && (await inbox())[1].left === 2, await bolle());
   await turn({ messaggi: [MSG('URSS', 'ultimatum', 2, 'Ritiratevi.')] }, '1 settimana');
   check('un salto di una settimana toglie una settimana: restano 2 (3 − 1) e 1 (2 − 1)', uguali(await neg(), [
-    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 2, since: 'gennaio 1961' },
-    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 1, since: 'gennaio 1961' }]), await neg());
+    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: '', talk: true, left: 2, age: 1, since: 'gennaio 1961' },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', talk: true, left: 1, age: 1, since: 'gennaio 1961' }]), await neg());
   const LW = (await logLines('m')).at(-1);
   check('la cronaca dice le settimane che restano, al singolare quando è una sola', uguali(LW.slice(3, 5), [`Trattativa aperta con ${NOME.PAK} (proposta di accordo, peso 3): restano 2 settimane.`, `Trattativa aperta con ${NOME.FRA} (richiesta, peso 2): restano 1 settimana.`]), LW);
   check('le schede dicono «Restano 2 settimane» e «Restano 1 settimana»', uguali((await lista('#negList')).map(c => c.left), ['Restano 2 settimane alla scadenza. Aperta da: gennaio 1961.', 'Restano 1 settimana alla scadenza. Aperta da: gennaio 1961.']), (await lista('#negList')).map(c => c.left));
@@ -774,10 +774,10 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
   const S1 = await salva();
   const cards1 = await lista('#negList');
   const NEG_S = [
-    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: 'accept', left: 8, since: 'gennaio 1961' },
-    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', left: 20, since: 'gennaio 1961' },
+    { id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: TESTO1, decision: 'accept', left: 8, since: 'gennaio 1961', age: 4 },
+    { id: 'm2', from: 'FRA', origin: 'nation', type: 'richiesta', weight: 2, text: TESTO2, decision: '', left: 20, since: 'gennaio 1961', age: 4 },
     { id: 'n1', from: 'AUT', origin: 'player', type: 'richiesta', weight: 2, text: TXT, decision: '', left: 5, since: 'gennaio 1961' }];
-  check('il salvataggio ha le tre trattative (origine, scadenza, data d\'apertura, la scelta a mano senza «auto»)', uguali(S1.game.neg, NEG_S), S1.game.neg);
+  check('il salvataggio ha le tre trattative (origine, scadenza, data d\'apertura, età per quelle che hanno passato un «Avanza», la scelta a mano senza «auto»)', uguali(S1.game.neg, NEG_S), S1.game.neg);
   check('…il messaggio in colloquio con la sua scadenza, i numeri progressivi di messaggi e proposte, e i colloqui con il messaggio o la proposta cui si riferiscono',
     uguali(S1.game.inbox, [{ id: 'm4', from: 'URSS', type: 'ultimatum', weight: 2, text: 'Ritiratevi.', decision: '', talk: true, left: 8 }]) && S1.game.msgSeq === 4 && S1.game.negSeq === 1 && S1.game.diplo.msgId === 'm4'
     && uguali((S1.game.threads || []).map(t => [t.target, t.msgId]), [[NOME.AUT, 'n1'], [NOME.FRA, 'm2'], [NOME.PAK, 'm1']]), [S1.game.inbox, S1.game.msgSeq, S1.game.negSeq, S1.game.diplo.msgId, (S1.game.threads || []).map(t => [t.target, t.msgId])]);

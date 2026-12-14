@@ -61,6 +61,8 @@ function instrument(html) {
     MSG_CHOICE_TEXT, NEG_STATUS_OPEN, MSG_NATION_DID, jumpWeeks, fmtWeeks, deadlineWeeks, takeDeadline, splitReply, findMsg, openItemOf, inNeg, negLeft, negotiationPlan,
     negotiationsContext, cleanNegSave, statusText, proposalState, renderProposalBox, withdrawProposal, lapseWarnings, unlinkTalks, messageItem, msgWhat, msgRef, answerWord,
     buttonsWhere, andList, nationDid, upFirst });
+  if (typeof replyClash !== 'undefined') Object.assign(window.__t, { readTalk, replyClash });
+  if (typeof negLife !== 'undefined') Object.assign(window.__t, { NEG_MAX_AGE, negAge, negLife });
   if (typeof turnAnswerProblem !== 'undefined') Object.assign(window.__t, { turnAnswerProblem });
   if (typeof pumpSaves !== 'undefined') Object.assign(window.__t, { writeSave, autoSave, getSaveCounters: () => ({ saving, asked: saveAsked, written: saveWritten, waiting: saveWaiting.length, manual: manualSaves }) });
 })();`;
