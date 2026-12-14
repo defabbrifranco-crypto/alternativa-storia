@@ -3,6 +3,8 @@
 // 1) La scadenza che la nazione scrive («SCADENZA: 1,5 mesi»): decimali con virgola e con punto, durate composte («1 mese e 2 settimane», «un anno e mezzo»), numeri in lettere
 //    («ventuno giorni»), e nessuna lettura arbitraria di ciò che è ambiguo (segno meno, «non 3 mesi ma 6 mesi», intervalli, limiti): in quei casi la scadenza non si applica.
 //    Il gioco deve leggere anche ciò che scrive lui stesso («1 mese e 2 settimane» per sei settimane): per ogni numero di settimane da 1 a 96, scritto e riletto, torna lo stesso.
+// 2) La scadenza dentro il gioco (stesse settimane che restano) e la scadenza senza la riga d'esito: se la riga manca o non si legge, la scadenza vale lo stesso quando la questione è ancora
+//    aperta, mai sotto «ACCETTATO» o «RIFIUTATO», e senza toccare una decisione già presa (a mano o dal colloquio).
 // 3) Gli esiti che si contraddicono: la riga «ESITO» e le parole della nazione. Sotto «ACCETTATO» si diffida di un rifiuto, di «non abbiamo ancora deciso» e di un'accettazione
 //    solo parziale; sotto «RIFIUTATO» di un'accettazione netta («Accettiamo integralmente», «Accettiamo la vostra proposta di scambio»), mai di una nazione che prende atto della
 //    decisione del giocatore («Accettiamo il vostro rifiuto»). In caso di contraddizione la trattativa resta aperta e il giocatore è avvisato; la sua scelta a mano non si tocca.
@@ -10,7 +12,8 @@
 //    tests/fixtures/genera-salvataggi-vecchi.js). Ognuno si carica nella pagina attuale su una COPIA (il file non si tocca), i campi si ritrovano uguali, il salvataggio riscritto si
 //    ricarica identico, e «Avanza» funziona. Le trattative aperte della 40 mantengono le settimane che restano.
 // 5) Le proroghe ripetute: una nazione che sposta il termine a ogni colloquio non tiene aperta una trattativa all'infinito. Una trattativa resta aperta al massimo due anni (96 settimane)
-//    dal giorno in cui è nata, qualunque sia il numero di proroghe; il giocatore è avvisato quando il termine chiesto è più lungo di quello che resta.
+//    dal giorno in cui è nata, qualunque sia il numero di proroghe; il giocatore è avvisato quando il termine chiesto è più lungo di quello che resta. Il tetto vale anche dopo il
+//    salvataggio e la ricarica (per la strada vera: banner «Partita salvata» e «Continua», a ogni giro) e con un salvataggio manomesso.
 // 6) Gli effetti sulle relazioni si applicano una volta sola: una trattativa chiusa dal colloquio o a mano, scaduta, una proposta del giocatore, un turno che fallisce e si ripete, i contatti e il
 //    campo «relazioni» del motore. Con un limite che la pagina non può togliere: se il motore ripete da sé in «relazioni» ciò che il gioco ha già applicato, la pagina non può accorgersene.
 // 7) La dimensione della richiesta al motore nel caso peggiore combinato: tre messaggi e tre trattative lunghi quanto si può, e poi tutti i tetti pieni insieme (ordini, riassunto del
