@@ -331,6 +331,10 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     ['accept', 'Ottimo. Vi faremo sapere i dettagli.', ''], ['accept', 'Accettiamo; vi chiediamo solo di non tardare.', ''], ['accept', 'Il Pakistan prende atto della vostra lettera.', ''], ['accept', 'Vedremo.', ''],
     ['accept', 'Smaltimento dei rifiuti nucleari: ne parleremo.', ''], ['accept', 'Seguiremo la procedura prevista dal trattato.', ''], ['accept', 'Il declino dell\'economia ci preoccupa, ma l\'approvvigionamento energetico va garantito.', ''],
     ['accept', 'Accettiamo, purché ritiriate le truppe.', ''], ['accept', '', ''],
+    // le parole che somigliano a una di accettazione (procedura, procedimento, approvvigionamento) non contano: con un rifiuto vero accanto, resta solo il rifiuto
+    ['accept', 'Rifiutiamo la procedura che proponete.', 'refuse'], ['accept', 'Respingiamo il piano di approvvigionamento.', 'refuse'], ['accept', 'Rifiutiamo il procedimento.', 'refuse'],
+    // una negazione lontana, nella stessa frase senza pause, non rovescia l'accettazione che viene dopo (la negazione vale per le sei parole che la seguono)
+    ['accept', 'Non vi nascondiamo che dopo lunga riflessione e con grande convinzione abbiamo deciso di accettare la vostra proposta.', ''],
     ['accept', 'Non possiamo che accettare.', ''], ['accept', 'Non possiamo fare altro che accettare la vostra proposta.', ''], ['accept', 'Non ci resta che accettare.', ''], ['accept', 'Non abbiamo altra scelta che accettare.', ''],
     ['accept', 'Non possiamo che rifiutare.', 'refuse'], ['accept', 'Non possiamo accettare.', 'refuse'], ['accept', 'Non ci resta che rifiutare.', 'refuse'],
     ['accept', 'Siamo lieti di accettare la vostra proposta.', ''], ['accept', 'Accettiamo, a condizione che il documento sia firmato entro marzo.', ''], ['accept', 'D\'accordo. Non abbiamo obiezioni.', ''],
