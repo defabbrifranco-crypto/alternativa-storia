@@ -543,10 +543,17 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   await clicca('m2', 'reply');
   await dici('Ne parliamo.\nSCADENZA: 6 mesi\nESITO: IN TRATTATIVA', 'Quanto tempo?');
   await turn({});
+  const PR1 = await ultimoTurno();                              // il primo «Avanza»: ci sono i messaggi con la risposta del giocatore
   await turn({});
-  const PR = await ultimoTurno();
-  check('la richiesta al motore dice, per i messaggi con la risposta del giocatore, per le trattative aperte e per i contatti, che il gioco applica da solo l\'effetto e che non va ripetuto in «relazioni»',
-    (PR.match(/non ripeterlo in "relazioni"/g) || []).length >= 2 && /Il gioco applica da solo l'effetto sulla coppia: non ripeterlo in "relazioni"/.test(PR), (PR.match(/non ripeterlo in "relazioni"/g) || []).length);
+  const PR2 = await ultimoTurno();                              // il secondo: resta aperta la trattativa con la Francia
+  const F_MSG = 'Messaggi che il giocatore aveva ricevuto e come ha risposto (il gioco applica da solo l\'effetto sulle relazioni: non ripeterlo in "relazioni"; racconta invece';
+  const F_NEG = 'Trattative aperte del giocatore (le tiene il gioco, che ne applica da solo l\'effetto sulle relazioni quando si chiudono: non ripeterlo in "relazioni" e non decidere tu l\'esito;';
+  const F_CON = 'Il gioco applica da solo l\'effetto sulla coppia: non ripeterlo in "relazioni".';
+  // tre frasi, una per canale, e ciascuna si controlla da sola: una che sparisce non si nasconde dietro le altre due
+  check('la richiesta al motore dice, nel blocco dei messaggi con la risposta del giocatore, che il gioco ne applica da solo l\'effetto e che non va ripetuto in «relazioni»', PR1.includes(F_MSG), PR1.match(/Messaggi che il giocatore aveva ricevuto[^\n]{0,160}/));
+  check('…nel blocco delle trattative aperte: il gioco ne applica da solo l\'effetto quando si chiudono, non va ripetuto in «relazioni» e il motore non decide l\'esito', PR2.includes(F_NEG), PR2.match(/Trattative aperte del giocatore[^\n]{0,200}/));
+  check('…nelle regole dei contatti fra altre nazioni: il gioco applica da solo l\'effetto sulla coppia, non va ripetuto in «relazioni»', PR1.includes(F_CON) && PR2.includes(F_CON), PR2.match(/Il gioco applica da solo[^\n]{0,120}/));
+  check('…il blocco dei messaggi non c\'è più quando la posta è vuota (secondo «Avanza»), e quello delle trattative c\'è già al primo, perché il colloquio lasciato aperto sta per diventarne una', !PR2.includes(F_MSG) && PR1.includes(F_NEG), [PR2.includes(F_MSG), PR1.includes(F_NEG)]);
 
   // =============================================================== 7. la dimensione della richiesta al motore, nel caso peggiore combinato
   console.log('— la richiesta al motore: il caso peggiore con messaggi e trattative insieme');
