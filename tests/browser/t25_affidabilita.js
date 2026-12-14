@@ -335,6 +335,8 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
     ['accept', 'Rifiutiamo la procedura che proponete.', 'refuse'], ['accept', 'Respingiamo il piano di approvvigionamento.', 'refuse'], ['accept', 'Rifiutiamo il procedimento.', 'refuse'],
     // una negazione lontana, nella stessa frase senza pause, non rovescia l'accettazione che viene dopo (la negazione vale per le sei parole che la seguono)
     ['accept', 'Non vi nascondiamo che dopo lunga riflessione e con grande convinzione abbiamo deciso di accettare la vostra proposta.', ''],
+    // un «No.» secco all'inizio è un rifiuto, anche senza altre parole che rifiutino
+    ['accept', 'No.', 'refuse'], ['accept', 'No, grazie.', 'refuse'], ['accept', 'No! Ne riparliamo un\'altra volta.', 'refuse'],
     ['accept', 'Non possiamo che accettare.', ''], ['accept', 'Non possiamo fare altro che accettare la vostra proposta.', ''], ['accept', 'Non ci resta che accettare.', ''], ['accept', 'Non abbiamo altra scelta che accettare.', ''],
     ['accept', 'Non possiamo che rifiutare.', 'refuse'], ['accept', 'Non possiamo accettare.', 'refuse'], ['accept', 'Non ci resta che rifiutare.', 'refuse'],
     ['accept', 'Siamo lieti di accettare la vostra proposta.', ''], ['accept', 'Accettiamo, a condizione che il documento sia firmato entro marzo.', ''], ['accept', 'D\'accordo. Non abbiamo obiezioni.', ''],
