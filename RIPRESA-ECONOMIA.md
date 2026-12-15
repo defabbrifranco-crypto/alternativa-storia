@@ -4,8 +4,17 @@ Ramo: `claude/sperimentale-economia`, partito da `c33c9f3` (v41, poi unita in `m
 Vincoli del brief: `main`, la PR n. 28, la pagina pubblicata e i salvataggi originali non si toccano; niente merge, niente pubblicazione della demo.
 
 ## Fatto finora (aggiornare a ogni commit)
-- Studio della pagina concluso (nessun codice ancora): punti di aggancio noti, vedi sotto.
-- Disegno del motore economico fissato (vedi `docs/ECONOMIA-PROTOTIPO.md` quando esiste).
+- Studio della pagina concluso: punti di aggancio noti, vedi sotto.
+- **Motore economico isolato pronto**: `src/economia/motore.js` (modulo `ECO`, funzioni pure, nessuna dipendenza dalla pagina; dentro i marcatori `/* ECO:START` … `ECO:END */`).
+  Regole: produzione, consumo, scorte e importazioni per ciascuna risorsa a ogni mese; salti e settimane si calcolano un mese alla volta (`advance`);
+  i civili si servono prima dell'industria, l'industria lavora al massimo che ogni ingresso consente (la scorta si esaurisce per prima, poi cala l'attività);
+  accordi solo da catalogo, validati e confermati dal giocatore (`confirm`), una sola volta; la storia può solo proporre codici del catalogo (`propose`);
+  razionamento, investimento (miniera), tesoro con garanzia di 3 mesi, accordi pagati per primi dal tesoro più il reddito fisso;
+  `summary` dà le tre righe corte (manca / regge / perché), `balance` il bilancio completo, `clean` rilegge un salvataggio controllando ogni campo.
+- **Prove in Node eseguite davvero**: `node --test tests/economia.test.js` → 32 prove su 32 passate (comprese 300 partite a decisioni casuali con invarianti,
+  due partite dallo stesso salvataggio accetta/rifiuta, ricarica a ogni settimana da 0 a 26, salto di sei mesi contro sei mesi singoli).
+- **Guasti messi apposta nel motore**: 32 su 32 notati dalle prove (`scratchpad/eco/mut_eco.js`, strumento mio fuori dal repository; usa la variabile `ECO_SRC` letta dalla prova).
+- Non ancora fatto: collegamento alla pagina (nessuna riga della pagina è stata toccata), prove nel browser, documento, build separata.
 
 ## Da fare, in ordine
 1. `src/economia/motore.js`: motore puro (fonte di verità) + `tests/economia.test.js` (Node).
