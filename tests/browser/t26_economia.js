@@ -159,11 +159,12 @@ async function apri(opts = {}) {
     const X = await apri({ store: { 'save/state': copia(SAVE) } });
     await X.ev(() => window.__t.loadGame());
     await X.page.waitForSelector('#ecoPanel:not(.hidden)');
-    if (scelta === 'accetta') await X.clicca('confirm', 'marenna-carbone');
-    if (scelta === 'rifiuta') await X.clicca('refuse', 'marenna-carbone');
-    if (scelta === 'razione') await X.clicca('ration', null);
-    if (scelta === 'razione') await X.page.click('#ecoPanel button[data-eco="ration"][data-level="2"]');
-    if (scelta === 'miniera') await X.clicca('invest', 'miniera-carbone');
+    for (const s of [].concat(scelta)) {
+      if (s === 'accetta') await X.clicca('confirm', 'marenna-carbone');
+      if (s === 'rifiuta') await X.clicca('refuse', 'marenna-carbone');
+      if (s === 'razione') { await X.apriScelta('ecoRat'); await X.page.click('#ecoPanel button[data-eco="ration"][data-level="2"]'); }
+      if (s === 'miniera') await X.clicca('invest', 'miniera-carbone');
+    }
     for (const passo of tempo) {
       if (passo === 'RICARICA') {                                           // si chiude la pagina e si riapre dal salvataggio scritto
         await X.page.waitForTimeout(250);
@@ -200,9 +201,38 @@ async function apri(opts = {}) {
   const miniera = await gioca('miniera', SEI);
   check('RISPOSTA 3, investire: costa subito 300, per sei mesi non dà nulla (attività 25%), poi 62,5% per sempre', miniera.econ.m === 8 && miniera.econ.activity === 25 && miniera.econ.invest['miniera-carbone'].start === 2 && /In corso: darà carbone dal mese 9\./.test(miniera.azioni.statoMiniera), [miniera.econ.activity, miniera.azioni.statoMiniera]);
   const razione = await gioca('razione', SEI);
-  check('RISPOSTA 2, razionare: gratis e subito, ma dà solo tempo: dopo sei mesi il carbone è finito e l\'attività è al 25% come senza fare nulla', razione.econ.ration === 2 && razione.econ.activity === 25 && razione.econ.stock.carbone === 0, [razione.econ.ration, razione.econ.activity]);
-  check('le quattro scelte (accetta, rifiuta, miniera, razione) finiscono in quattro posti diversi per attività o tesoro', new Set([si, no, miniera, razione].map(o => o.econ.activity + '/' + o.econ.treasury)).size === 4, [si, no, miniera, razione].map(o => o.econ.activity + '/' + o.econ.treasury));
+  check('RISPOSTA 2, razionare: subito e senza spendere, ma non crea carbone: dopo sei mesi il carbone è finito e l\'attività è al 25% come senza fare nulla (il carbone in tutto è lo stesso)', razione.econ.ration === 2 && razione.econ.activity === 25 && razione.econ.stock.carbone === 0 && razione.econ.treasury === no.econ.treasury, [razione.econ.ration, razione.econ.activity, razione.econ.treasury]);
+  check('accettare, rifiutare e investire finiscono in tre posti diversi per attività e tesoro (81,25% / 259,02; 25% / 336,5; 25% / 36,5)', uguali([si, no, miniera].map(o => o.econ.activity + '/' + o.econ.treasury), ['81.25/259.02', '25/336.5', '25/36.5']), [si, no, miniera].map(o => o.econ.activity + '/' + o.econ.treasury));
   await Promise.all([miniera, razione].map(o => o.pagina.browser.close()));
+
+  // il percorso mese per mese: razionare non cambia dove si arriva ma cambia quello che succede per strada, e con un accordo in arrivo evita il crollo
+  async function percorso(scelte) {
+    const g = await gioca(scelte, []);
+    const att = [], tes = [], car = [];
+    for (let i = 0; i < 6; i++) { await g.pagina.avanza('1 mese'); const e = await g.pagina.econ(); att.push(e.activity); tes.push(Math.round(e.treasury)); car.push(Math.round(e.stock.carbone)); }
+    await g.pagina.browser.close();
+    return { att, tes, car };
+  }
+  const PERCORSI = { 'niente (rifiuta)': ['rifiuta'], 'accetta': ['accetta'], 'razione severo': ['razione'], 'accetta + razione': ['accetta', 'razione'], 'miniera': ['miniera'] };
+  const ATTESO = {
+    'niente (rifiuta)': { att: [100, 25, 25, 25, 25, 25], tes: [484, 455, 425, 396, 366, 337] },
+    'accetta': { att: [100, 25, 81.25, 81.25, 81.25, 81.25], tes: [484, 455, 406, 357, 308, 259] },
+    'razione severo': { att: [60, 60, 30, 25, 25, 25], tes: [448, 450, 425, 396, 366, 337] },
+    'accetta + razione': { att: [60, 60, 60, 60, 60, 60], tes: [448, 450, 382, 314, 246, 178] },
+    'miniera': { att: [100, 25, 25, 25, 25, 25], tes: [184, 155, 125, 96, 66, 37] }
+  };
+  const perc = {};
+  for (const [nome, sc] of Object.entries(PERCORSI)) perc[nome] = await percorso(sc);
+  console.log(`\n  ┌─ mese per mese dallo stesso salvataggio (attività industriale % / tesoro in scudi) ───────────────────────────────`);
+  console.log(`  │ ${'scelta'.padEnd(18)}${[1, 2, 3, 4, 5, 6].map(k => ('mese ' + (2 + k)).padStart(12)).join('')}`);
+  for (const [nome, v] of Object.entries(perc)) console.log(`  │ ${nome.padEnd(18)}${v.att.map((a, i) => (Math.round(a) + '% / ' + v.tes[i]).padStart(12)).join('')}`);
+  console.log(`  └──────────────────────────────────────────────────────────────────────────────────────────────────────────────\n`);
+  for (const [nome, v] of Object.entries(perc)) check(`percorso «${nome}»: attività e tesoro mese per mese sono quelli attesi dal motore economico`, uguali(v.att, ATTESO[nome].att) && uguali(v.tes, ATTESO[nome].tes), v);
+  check('la pagina e la prova a sé stanti dicono lo stesso: l\'ultimo mese di «accetta» e «niente» è quello delle due partite di prima', perc['accetta'].att[5] === si.econ.activity && perc['niente (rifiuta)'].att[5] === no.econ.activity && perc['accetta'].tes[5] === Math.round(si.econ.treasury) && perc['miniera'].tes[5] === Math.round(miniera.econ.treasury));
+  check('razionare cambia il percorso (60% al primo mese contro 100%) ma non il punto d\'arrivo (25% e 337 scudi dopo sei mesi, come rifiutare): compra tempo, non carbone', perc['razione severo'].att[0] === 60 && perc['niente (rifiuta)'].att[0] === 100 && perc['razione severo'].att[5] === perc['niente (rifiuta)'].att[5] && perc['razione severo'].tes[5] === perc['niente (rifiuta)'].tes[5]);
+  check('accettare e razionare insieme evitano il buco: l\'attività resta al 60% tutti e sei i mesi, mentre accettando e basta scende al 25% nel secondo mese', perc['accetta + razione'].att.every(a => a === 60) && perc['accetta'].att[1] === 25);
+  check('investire costa subito (tesoro 184 al primo mese) e non rende per sei mesi (25%): costi e tempi diversi dalle altre due risposte', perc['miniera'].tes[0] < 200 && perc['miniera'].att.slice(1).every(a => a === 25));
+  check('le cinque scelte danno cinque percorsi diversi: nessuna è solo cronaca', new Set(Object.values(perc).map(v => JSON.stringify([v.att, v.tes]))).size === 5);
 
   // =============================================================== 5. mese per mese, quattro settimane, salto, ricarica
   console.log('— sei mesi in un salto, sei avanzamenti di un mese, quattro settimane, ricarica a metà');
@@ -226,13 +256,14 @@ async function apri(opts = {}) {
   const P = await gioca('niente', []);
   await P.pagina.avanza('1 mese', { economia: 3, accordi_proposti: ['inesistente', { id: 'torvia-carbone', qty: 9999, price: 0 }, 'marenna-grano-2', 'brenna-carbone'], narrativa: 'Marenna offre il doppio del carbone gratis!' });
   const ep = await P.pagina.econ();
-  check('delle quattro proposte solo il codice vero e libero entra: «marenna-grano-2» è sul tavolo, le altre sono ignorate', ep.offers['marenna-grano-2'] && ep.offers['marenna-grano-2'].s === 'aperta' && Object.keys(ep.offers).length === 8 && uguali(ep.offers['brenna-carbone'], { s: 'confermata', da: 1 }), ep.offers);
+  check('delle quattro proposte solo il codice vero e libero entra: «marenna-grano-2» è sul tavolo, le altre sono ignorate', ep.offers['marenna-grano-2'] && ep.offers['marenna-grano-2'].s === 'aperta' && uguali(Object.keys(ep.offers).sort(), ['brenna-carbone', 'marenna-carbone', 'marenna-grano', 'marenna-grano-2', 'torvia-carbone', 'torvia-ferro']) && uguali(ep.offers['brenna-carbone'], { s: 'confermata', da: 1 }), ep.offers);
+  await P.pagina.apriScelta('ecoNeg');
   check('l\'offerta mostra i termini del catalogo (25 di grano, 15 scudi), non quelli scritti nella storia', await P.pagina.ev(() => /grano 25 al mese/.test(document.getElementById('ecoNegBody').innerText) && /15 scudi al mese · comincia dopo 1 mese · dura 12 mesi/.test(document.getElementById('ecoNegBody').innerText)));
   check('il valore «economia» scritto dal motore (3) non conta: la barra segue l\'attività', (await P.pagina.stat()).economia === Math.round(ep.activity));
   await P.pagina.clicca('confirm', 'marenna-grano-2');
   await P.pagina.avanza('6 mesi');
   const eg = await P.pagina.econ();
-  check('confermata, l\'offerta consegna i numeri del catalogo: grano in più 25 al mese (da 20 a 45)', eg.m === 9 && eg.offers['marenna-grano-2'].da === 4 && eg.stock.grano > 190, [eg.offers['marenna-grano-2'], eg.stock.grano]);
+  check('confermata, l\'offerta consegna i numeri del catalogo: 25 di grano al mese dal mese 5 al 9 (cinque consegne): 195 senza accordo + 125 = 320', eg.m === 9 && uguali(eg.offers['marenna-grano-2'], { s: 'confermata', da: 5 }) && eg.stock.grano === 320, [eg.offers['marenna-grano-2'], eg.stock.grano]);
   await P.pagina.browser.close();
 
   // =============================================================== 7. il salvataggio: manomesso e vecchio
@@ -265,7 +296,7 @@ async function apri(opts = {}) {
     const e = await X.econ();
     check('termini scritti a mano (9999 di carbone, prezzo 0) o accordi inventati non cambiano i numeri: il carbone consegnato è 45 e l\'accordo inventato non esiste', e.stock.carbone >= 0 && !('inventata' in e.offers) && Object.values(e.offers).every(o => Object.keys(o).every(k => k === 's' || k === 'da')), e.offers);
     const dopoSalto = await X.ev(() => JSON.parse(JSON.stringify(window.__t.getEcon().stock)));
-    check('...e in quel mese il carbone non è cresciuto di migliaia: la scorta resta a zero perché il carbone consegnato è quello del catalogo', dopoSalto.carbone === 0, dopoSalto);
+    check('...e in quel mese la scorta di carbone è quella che danno i numeri del catalogo (60 + 40 + 45 − 100 = 45), non 9999 di consegna', dopoSalto.carbone === 45, dopoSalto);
     await X.browser.close();
   }
   { // l'economia in un salvataggio di una partita sulla mappa si ignora
