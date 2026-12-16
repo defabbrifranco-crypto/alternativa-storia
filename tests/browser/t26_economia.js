@@ -195,6 +195,7 @@ async function apri(opts = {}) {
   check('TESORO: accettando si è speso di più (259,02 contro 336,5)', si.econ.treasury === 259.02 && no.econ.treasury === 336.5, [si.econ.treasury, no.econ.treasury]);
   check('COSA SI PUÒ FARE: rifiutando la miniera si può avviare, accettando no (il tesoro non arriva a 300) e il perché è scritto', no.azioni.miniera.disabilitato === false && si.azioni.miniera.disabilitato === true && /Servono 300 scudi \(ne hai 259,02\)/.test(si.azioni.miniera.perche), [si.azioni.miniera, no.azioni.miniera]);
   check('le righe corte sono diverse nei due casi: manca 15 al mese contro 60, l\'industria lavora all\'81% contro il 25%', /Manca: carbone \(15 al mese\)\./.test(si.righe[1]) && /Manca: carbone \(60 al mese\)\./.test(no.righe[1]) && /all'81%/.test(si.righe[2]) && /al 25%/.test(no.righe[2]), [si.righe, no.righe]);
+  check('la riga in alto dice mese, attività, tesoro e razionamento di ciascuna partita (attività arrotondata, tesoro con due decimali)', si.righe[0] === 'Mese 8 · attività industriale civile 81% · tesoro 259,02 scudi · razionamento: nessuno' && no.righe[0] === 'Mese 8 · attività industriale civile 25% · tesoro 336,5 scudi · razionamento: nessuno', [si.righe[0], no.righe[0]]);
   check('lo stato dell\'accordo è diverso: confermato dal mese 5 contro rifiutato, e il resto del catalogo è uguale', uguali(si.econ.offers['marenna-carbone'], { s: 'confermata', da: 5 }) && uguali(no.econ.offers['marenna-carbone'], { s: 'rifiutata' })
     && uguali(si.econ.offers['torvia-carbone'], no.econ.offers['torvia-carbone']) && uguali(si.econ.invest, no.econ.invest));
   check('il salvataggio originale non è stato toccato (le partite lavorano su copie)', JSON.stringify(SAVE) === SALVATAGGIO_PRIMA);
@@ -242,6 +243,9 @@ async function apri(opts = {}) {
   const ricarica = await gioca('accetta', ['1 mese', '1 mese', 'RICARICA', '1 mese', '1 mese', '1 mese', '1 mese']);
   check('RICARICA A METÀ PROVA (dopo due mesi si chiude la pagina e si riapre dal salvataggio): stesso risultato finale', uguali(si.econ, ricarica.econ), [ricarica.econ.m]);
   check('...la cronaca dell\'economia è tornata dopo la ricarica (i blocchi del salvataggio)', await ricarica.pagina.ev(() => document.querySelectorAll('#log .entry-eco').length) >= 5);
+  const subito = await gioca(['accetta', 'razione', 'miniera'], ['RICARICA']);
+  check('RICARICA SUBITO DOPO UNA SCELTA, senza far passare il tempo: accordo confermato, razionamento severo e miniera avviata sono ancora lì', uguali(subito.econ.offers['marenna-carbone'], { s: 'confermata', da: 5 }) && subito.econ.ration === 2 && subito.econ.invest['miniera-carbone'] && subito.econ.invest['miniera-carbone'].start === 2 && subito.econ.treasury === Math.round((SAVE.game.econ.treasury - 300) * 100) / 100, [subito.econ.offers['marenna-carbone'], subito.econ.ration, subito.econ.invest, subito.econ.treasury]);
+  await subito.pagina.browser.close();
   const settimane = await gioca('accetta', ['1 settimana', '1 settimana', '1 settimana', '1 settimana']);
   const unMese = await gioca('accetta', ['1 mese']);
   check('QUATTRO SETTIMANE = UN MESE: lo stesso stato dell\'economia', uguali(settimane.econ, unMese.econ) && settimane.econ.m === 3 && settimane.econ.w === 0, [settimane.econ.m, settimane.econ.w]);
@@ -302,6 +306,12 @@ async function apri(opts = {}) {
   { // l'economia in un salvataggio di una partita sulla mappa si ignora
     const v40 = fix.filter(f => f.versione === 40);
     check('nel repository ci sono salvataggi veri della versione 40 (scritti dalla pagina 40), partita sulla mappa', v40.length === 3 && v40.every(f => f.save.game && f.save.game.mode === 'fixed' && !('econ' in f.save.game)), v40.map(f => f.passo));
+    { // l'economia esiste solo nelle partite libere: in un salvataggio della mappa si ignora, anche se c'è
+      const d = copia(v40[0].save); d.game.econ = copia(SAVE.game.econ);
+      const { X } = await carica(d);
+      check('un\'economia scritta dentro un salvataggio della partita sulla mappa si ignora: modulo spento e riquadro nascosto', await X.econ() === null && await X.ev(() => document.getElementById('ecoPanel').classList.contains('hidden')) && !('econ' in (await X.ev(() => window.__t.buildSavePayload())).game));
+      await X.browser.close();
+    }
     for (const f of v40) {
       const originale = JSON.stringify(f.save);
       const d = copia(f.save);
@@ -376,6 +386,8 @@ async function apri(opts = {}) {
   check('mentre il motore storico lavora tutti i comandi dell\'economia sono bloccati', durante.occupato && durante.tasti.length >= 5 && durante.tasti.every(Boolean), durante);
   const eDurante = await BP.econ();
   check('...e finché non risponde l\'economia non cambia (il mese si applica solo a risposta accolta)', eDurante.m === 2);
+  await BP.ev(() => { window.__t.ecoDecision('ration', '', 2); window.__t.ecoDecision('confirm', 'marenna-carbone'); window.__t.ecoDecision('invest', 'miniera-carbone'); });
+  check('...e anche chiedendolo alla funzione (non solo con i bottoni) nessuna scelta passa mentre il tempo avanza', uguali(await BP.econ(), eDurante));
   await BP.ev(() => window.__apri({ evento_titolo: 'T', narrativa: 'Il mese passa.', riepilogo_mondo: 'R', nuovo_anno: 'a', stabilita: 50, economia: 50, esercito: 50, prestigio: 50 }));
   await BP.fermo(); await BP.page.waitForTimeout(60);
   const dopoRisp = await BP.ev(() => ({ tasti: [...document.querySelectorAll('#ecoPanel button[data-eco]')].map(b => b.disabled), m: window.__t.getEcon().m }));
