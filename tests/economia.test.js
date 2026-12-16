@@ -593,6 +593,26 @@ test('il testo per il Consigliere porta gli stessi numeri del gioco, la regola �
   assert.ok(!/Offerte sul tavolo/.test(ECO.adviceBlock(rifiutata)), 'rifiutate, le offerte non sono più sul tavolo');
 });
 
+test('il blocco che entra nella richiesta al modello resta corto: al massimo 3.500 caratteri in 300 partite a decisioni casuali', () => {
+  const rnd = lcg(20261216);
+  let max = 0, min = Infinity, n = 0;
+  for (let k = 0; k < 300; k++) {
+    let e = fresh();
+    for (let i = 0; i < 30; i++) {
+      e = adv(e, 4 * (1 + Math.floor(rnd() * 3))).e;
+      if (rnd() < 0.3) e = ECO.propose(e, [ids[Math.floor(rnd() * ids.length)]]).e;
+      if (rnd() < 0.3) e = ECO.confirm(e, ids[Math.floor(rnd() * ids.length)]).e;
+      if (rnd() < 0.15) e = ECO.setRation(e, Math.floor(rnd() * 3)).e;
+      if (rnd() < 0.05) e = ECO.invest(e, 'miniera-carbone').e;
+      const len = ECO.promptBlock(e, adv(e, 4 * (1 + Math.floor(rnd() * 12)))).length;
+      max = Math.max(max, len); min = Math.min(min, len); n++;
+    }
+  }
+  assert.ok(n === 9000 && max <= 3500, `il blocco arriva a ${max} caratteri`);
+  assert.ok(max >= 2500 && min >= 800, `la prova deve toccare anche i casi lunghi (massimo ${max}, minimo ${min})`);
+  assert.ok(ECO.adviceBlock(fresh()).length < 800 && ECO.adviceBlock(months(fresh(), 2)).length < 1600);
+});
+
 test('il motore è deterministico e non tocca i dati che riceve', () => {
   const seq = e => adv(ECO.setRation(ECO.confirm(ECO.invest(adv(e, 9).e, 'miniera-carbone').e, 'marenna-carbone').e, 1).e, 50);
   same(seq(fresh()), seq(fresh()));
