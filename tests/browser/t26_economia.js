@@ -168,9 +168,11 @@ async function apri(opts = {}) {
     for (const passo of tempo) {
       if (passo === 'RICARICA') {                                           // si chiude la pagina e si riapre dal salvataggio scritto
         await X.page.waitForTimeout(250);
+        X.cronacaPrima = await X.ev(() => [...document.querySelectorAll('#log .entry-eco')].map(n => n.innerText));
         await X.page.reload(); await X.page.waitForFunction(() => window.__t);
         await X.page.waitForSelector('#resumeBtn:visible'); await X.page.click('#resumeBtn');
         await X.page.waitForSelector('#ecoPanel:not(.hidden)');
+        X.cronacaDopo = await X.ev(() => [...document.querySelectorAll('#log .entry-eco')].map(n => n.innerText));
       } else await X.avanza(passo);
     }
     const out = { econ: await X.econ(), stat: await X.stat(), righe: await X.righe() };
@@ -242,7 +244,7 @@ async function apri(opts = {}) {
   check('...e lo sono la barra «Economia» e le tre righe', si.stat.economia === mesi.stat.economia && uguali(si.righe, mesi.righe));
   const ricarica = await gioca('accetta', ['1 mese', '1 mese', 'RICARICA', '1 mese', '1 mese', '1 mese', '1 mese']);
   check('RICARICA A METÀ PROVA (dopo due mesi si chiude la pagina e si riapre dal salvataggio): stesso risultato finale', uguali(si.econ, ricarica.econ), [ricarica.econ.m]);
-  check('...la cronaca dell\'economia è tornata dopo la ricarica (i blocchi del salvataggio)', await ricarica.pagina.ev(() => document.querySelectorAll('#log .entry-eco').length) >= 5);
+  check('...la cronaca dell\'economia è tornata dopo la ricarica con le stesse righe di prima (non solo i riquadri vuoti)', ricarica.pagina.cronacaPrima.length >= 2 && uguali(ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo) && ricarica.pagina.cronacaDopo.every(b => b.split('\n').length >= 2) && ricarica.pagina.cronacaDopo.some(b => /Scorte a fine periodo/.test(b)) && ricarica.pagina.cronacaDopo.some(b => /Accordo confermato con Repubblica di Marenna/.test(b)), [ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo]);
   const subito = await gioca(['accetta', 'razione', 'miniera'], ['RICARICA']);
   check('RICARICA SUBITO DOPO UNA SCELTA, senza far passare il tempo: accordo confermato, razionamento severo e miniera avviata sono ancora lì', uguali(subito.econ.offers['marenna-carbone'], { s: 'confermata', da: 5 }) && subito.econ.ration === 2 && subito.econ.invest['miniera-carbone'] && subito.econ.invest['miniera-carbone'].start === 2 && subito.econ.treasury === Math.round((SAVE.game.econ.treasury - 300) * 100) / 100, [subito.econ.offers['marenna-carbone'], subito.econ.ration, subito.econ.invest, subito.econ.treasury]);
   await subito.pagina.browser.close();
