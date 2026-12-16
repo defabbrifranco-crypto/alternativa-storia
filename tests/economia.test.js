@@ -548,6 +548,47 @@ test('su 300 partite a decisioni casuali: niente scorte o tesoro negativi, nient
   assert.ok(months > 4000 && decisions > 2000 && deliveries > 3000, `prova troppo corta: ${months} mesi, ${decisions} decisioni, ${deliveries} consegne`);
 });
 
+test('l\'elenco degli accordi dice per ciascuno dove si trova: in corso, interrotto, da iniziare, scaduto, sul tavolo, rifiutato', () => {
+  const rows = e => Object.fromEntries(ECO.agreements(e).map(r => [r.id, r]));
+  let e = fresh();
+  let r = rows(e);
+  assert.deepStrictEqual(Object.keys(r).sort(), ['brenna-carbone', 'marenna-grano', 'torvia-ferro'], 'all\'inizio solo i tre accordi di base');
+  for (const id of Object.keys(r)) assert.strictEqual(r[id].status, 'in corso', id);
+  assert.strictEqual(r['brenna-carbone'].qty, 60); assert.strictEqual(r['brenna-carbone'].price, 30);
+  assert.strictEqual(r['brenna-carbone'].partnerName, S.partners.brenna);
+  e = months(e, 2);                                                       // Brenna sparisce: i suoi accordi sono interrotti, le offerte nuove sono sul tavolo
+  r = rows(e);
+  assert.strictEqual(r['brenna-carbone'].status, 'interrotto');
+  assert.strictEqual(r['marenna-grano'].status, 'in corso');
+  assert.strictEqual(r['marenna-carbone'].status, 'aperta'); assert.strictEqual(r['marenna-carbone'].state, 'aperta');
+  const c = ECO.confirm(e, 'marenna-carbone'); assert.ok(c.ok);
+  r = rows(c.e);
+  assert.strictEqual(r['marenna-carbone'].status, 'da iniziare');
+  assert.strictEqual(r['marenna-carbone'].from, 5);
+  assert.strictEqual(r['marenna-carbone'].until, 16, 'dal mese 5, per 12 mesi: fino al mese 16');
+  assert.strictEqual(rows(months(c.e, 2))['marenna-carbone'].status, 'in corso');
+  assert.strictEqual(rows(months(c.e, 13))['marenna-carbone'].status, 'in corso', 'a fine mese 15 manca ancora una consegna (la sedicesima)');
+  assert.strictEqual(rows(months(c.e, 14))['marenna-carbone'].status, 'scaduto', 'dopo l\'ultimo mese di consegna');
+  assert.strictEqual(rows(ECO.refuse(e, 'torvia-carbone').e)['torvia-carbone'].status, 'rifiutata');
+  assert.ok(!('torvia-ferro-2' in r), 'un\'offerta mai proposta non compare');
+});
+
+test('il testo per il Consigliere porta gli stessi numeri del gioco, la regola «non cambiare né inventare numeri» e le offerte sul tavolo', () => {
+  const e0 = fresh();
+  const b0 = ECO.adviceBlock(e0);
+  assert.match(b0, /la calcola il gioco, con valori illustrativi e non storici: tu puoi spiegarla e consigliare, ma non cambiare né inventare numeri/);
+  assert.match(b0, /Mese di gioco 0\. Attività industriale civile 100%\. Tesoro 400 scudi\. Razionamento: nessuno\. Scorte: grano 150, carbone 120, ferro 60\./);
+  assert.ok(!/Offerte sul tavolo/.test(b0), 'senza offerte la riga non c\'è');
+  const e = months(fresh(), 2);
+  const b = ECO.adviceBlock(e), s = ECO.summary(e);
+  assert.ok(b.includes(s.lines.missing) && b.includes(s.lines.holds) && b.includes(s.lines.why), 'le tre righe corte sono quelle del riquadro');
+  assert.match(b, /Offerte sul tavolo, che decide il giocatore: .*marenna-carbone/);
+  assert.match(b, /Risposte possibili: negoziare un accordo .*razionare .*investire \(nuova miniera di carbone: 300 scudi, 6 mesi di lavori, poi \+30 carbone al mese per sempre; disponibile\)/);
+  const prima = J(e); ECO.adviceBlock(e); same(e, prima, 'il testo non cambia lo stato');
+  const rifiutata = ECO.refuse(ECO.refuse(e, 'marenna-carbone').e, 'torvia-carbone').e;
+  assert.ok(!/Offerte sul tavolo/.test(ECO.adviceBlock(rifiutata)), 'rifiutate, le offerte non sono più sul tavolo');
+});
+
 test('il motore è deterministico e non tocca i dati che riceve', () => {
   const seq = e => adv(ECO.setRation(ECO.confirm(ECO.invest(adv(e, 9).e, 'miniera-carbone').e, 'marenna-carbone').e, 1).e, 50);
   same(seq(fresh()), seq(fresh()));
