@@ -396,6 +396,33 @@ const ECO = (() => {
     return L;
   }
 
+  // The agreements on the table or decided, with where each one stands (for the page: the full balance lists them).
+  function agreements(e) {
+    const S = sc(e), lost = lostBy(S, e.m), out = [];
+    for (const id in S.offers) {
+      const st = e.offers[id], o = S.offers[id];
+      if (!st) continue;
+      const row = { id, partner: o.partner, partnerName: partnerName(S, o.partner), resource: o.resource, qty: o.qty, price: o.price, delay: o.delay, length: o.length, state: st.s, status: st.s };
+      if (st.s === 'confermata') {
+        row.from = st.da; row.until = o.length > 0 ? st.da + o.length - 1 : 0;
+        row.status = lost[o.partner] ? 'interrotto' : (e.m + 1 < st.da ? 'da iniziare' : (o.length > 0 && e.m + 1 > row.until ? 'scaduto' : 'in corso'));
+      }
+      out.push(row);
+    }
+    return out;
+  }
+  // What the Consigliere is told: the same numbers, to explain and to advise on, never to change.
+  function adviceBlock(e) {
+    const S = sc(e), s = summary(e), a = actions(e), L = [];
+    L.push('Economia di prova (la calcola il gioco, con valori illustrativi e non storici: tu puoi spiegarla e consigliare, ma non cambiare né inventare numeri).');
+    L.push(`Mese di gioco ${e.m}. Attività industriale civile ${Math.round(e.activity)}%. Tesoro ${fmt(e.treasury)} scudi. Razionamento: ${s.ration}. Scorte: ${RESOURCES.map(x => x + ' ' + fmt(e.stock[x])).join(', ')}.`);
+    L.push(`${s.lines.missing} ${s.lines.holds} ${s.lines.why}`);
+    if (a.offers.length) L.push('Offerte sul tavolo, che decide il giocatore: ' + a.offers.map(o => offerText(S, o.id)).join('; ') + '.');
+    L.push('Risposte possibili: negoziare un accordo (si paga ogni mese e le consegne cominciano dopo qualche mese), razionare (gratis e subito, ma abbassa le entrate e dà solo tempo), investire ('
+      + a.investments.map(iv => `${iv.name.toLowerCase()}: ${iv.cost} scudi, ${iv.months} mesi di lavori, poi +${iv.qty} ${iv.resource} al mese per sempre; ${iv.state}`).join('; ') + ').');
+    return L.join(' ') + '\n';
+  }
+
   /* ---- saving ---------------------------------------------------------------------------------------------------------------- */
   const forSave = e => copy(e);
   // A saved economy is checked field by field; anything that does not hold gives null (the game then goes on without the module).
@@ -450,6 +477,6 @@ const ECO = (() => {
   }
 
   return { RESOURCES, WEEKS_PER_MONTH, MAX_LOG, MAX_MONTHS, GUARANTEE_MONTHS, MAX_PROPOSALS, SCENARIOS, create, step, advance, balance, summary, actions, proposable,
-    confirm, refuse, propose, setRation, invest, checkOffer, checkInvestment, promptBlock, chronicle, forSave, clean, selfCheck, fmt, signed, monthsText, compute, delivers, lostBy };
+    confirm, refuse, propose, setRation, invest, checkOffer, checkInvestment, promptBlock, adviceBlock, agreements, chronicle, forSave, clean, selfCheck, fmt, signed, monthsText, compute, delivers, lostBy };
 })();
 /* ECO:END */

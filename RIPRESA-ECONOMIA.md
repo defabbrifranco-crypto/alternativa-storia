@@ -14,7 +14,14 @@ Vincoli del brief: `main`, la PR n. 28, la pagina pubblicata e i salvataggi orig
 - **Prove in Node eseguite davvero**: `node --test tests/economia.test.js` → 32 prove su 32 passate (comprese 300 partite a decisioni casuali con invarianti,
   due partite dallo stesso salvataggio accetta/rifiuta, ricarica a ogni settimana da 0 a 26, salto di sei mesi contro sei mesi singoli).
 - **Guasti messi apposta nel motore**: 32 su 32 notati dalle prove (`scratchpad/eco/mut_eco.js`, strumento mio fuori dal repository; usa la variabile `ECO_SRC` letta dalla prova).
-- Non ancora fatto: collegamento alla pagina (nessuna riga della pagina è stata toccata), prove nel browser, documento, build separata.
+- **Collegamento alla pagina fatto** (`src/storia-alternativa-prototipo.html`, +634 righe): copia del motore incorporata con `node scripts/incorpora-economia.js` (`--check` la confronta con `src/economia/motore.js`);
+  quarta partenza pronta «Economia, 1862 (prova)»; riquadro `#ecoPanel` (tre righe corte + quattro scatole: accordi, razionamento, investimento, «Dettagli»);
+  «Avanza» calcola i mesi con il motore economico PRIMA della richiesta, il modello storico racconta ma non scrive i numeri (la barra «Economia» segue l'attività);
+  salvataggio con `game.econ` (solo codici, stati, mesi), `cleanSavedGame` rilegge ogni campo; con il modulo spento la richiesta al modello è identica alla v41.
+  Gancio di prova in `tests/browser/harness.js` (`getEcon`, `ecoDecision`, …).
+- Eseguito dopo il collegamento: controllo di sintassi della pagina OK; `node --test` → 126 su 126 (94 vecchie + 32 del motore). **Le prove nel browser non sono ancora state eseguite.**
+- Scritta ma NON ancora eseguita: `tests/browser/t26_economia.js` (prove nel browser, risposte del motore storico SIMULATE).
+- Non ancora fatto: eseguire t26 e correggere; suite vecchia intera sulla pagina nuova (modulo spento); prove con guasti sulla pagina; documento; build separata; CI; resoconto.
 
 ## Da fare, in ordine
 1. `src/economia/motore.js`: motore puro (fonte di verità) + `tests/economia.test.js` (Node).

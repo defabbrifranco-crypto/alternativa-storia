@@ -64,6 +64,8 @@ function instrument(html) {
   if (typeof replyClash !== 'undefined') Object.assign(window.__t, { readTalk, replyClash });
   if (typeof negLife !== 'undefined') Object.assign(window.__t, { NEG_MAX_AGE, negAge, negLife });
   if (typeof turnAnswerProblem !== 'undefined') Object.assign(window.__t, { turnAnswerProblem });
+  if (typeof ecoScenarioFor !== 'undefined') Object.assign(window.__t, { ECO, ecoScenarioFor, renderEconomia, ecoDecision, applyEconomyTurn, getEcon: () => state.econ,
+    setEcon: v => { state.econ = v; if (v) state.stats.economia = Math.round(v.activity); renderStats(); renderEconomia(); } });
   if (typeof pumpSaves !== 'undefined') Object.assign(window.__t, { writeSave, autoSave, getSaveCounters: () => ({ saving, asked: saveAsked, written: saveWritten, waiting: saveWaiting.length, manual: manualSaves }) });
 })();`;
   return html.replace(tail, hook);
