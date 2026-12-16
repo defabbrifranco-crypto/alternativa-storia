@@ -376,6 +376,13 @@ async function apri(opts = {}) {
   check('la richiesta al Consigliere è identica a quella della pagina 41', nuovo.consigliere === vecchio.consigliere && /consigliere storico/.test(nuovo.consigliere));
   check('il salvataggio di una partita libera qualunque non ha il campo «econ» e il resto è uguale a quello della pagina 41 (tranne la data)', !('econ' in nuovo.doc.game) && uguali(Object.assign(copia(nuovo.doc), { savedAt: 0 }), Object.assign(copia(vecchio.doc), { savedAt: 0 })));
   check('nessuna economia, riquadro nascosto nelle altre partenze', nuovo.eco.eco === null && nuovo.eco.nascosto === true);
+  { // all'indietro: una pagina della versione 41 (senza economia) apre il salvataggio di una partita con l'economia come una partita libera qualunque
+    const Y = await apri({ store: { 'save/state': copia(SAVE) }, transform: () => html41 });
+    const ok = await Y.ev(() => window.__t.loadGame());
+    const st = await Y.ev(() => ({ nation: window.__t.getState().nation, year: window.__t.getState().year, stats: window.__t.getState().stats, game: Object.keys(window.__t.buildSavePayload().game) }));
+    check('una pagina della versione 41 apre il salvataggio di una partita con l\'economia (come partita libera qualunque), senza errori, e lo riscrive senza il campo «econ»', ok !== false && st.nation === NAZ && st.stats.economia === 100 && !st.game.includes('econ') && Y.errors.length === 0, [ok, st, Y.errors]);
+    await Y.browser.close();
+  }
 
   // =============================================================== 9. i comandi si bloccano mentre il tempo avanza, e il Consigliere spiega senza cambiare i numeri
   console.log('— comandi bloccati mentre il tempo avanza; il Consigliere spiega');

@@ -584,6 +584,10 @@ test('il testo per il Consigliere porta gli stessi numeri del gioco, la regola �
   assert.ok(b.includes(s.lines.missing) && b.includes(s.lines.holds) && b.includes(s.lines.why), 'le tre righe corte sono quelle del riquadro');
   assert.match(b, /Offerte sul tavolo, che decide il giocatore: .*marenna-carbone/);
   assert.match(b, /Risposte possibili: negoziare un accordo .*razionare .*investire \(nuova miniera di carbone: 300 scudi, 6 mesi di lavori, poi \+30 carbone al mese per sempre; disponibile\)/);
+  const dopo6 = months(ECO.confirm(e, 'marenna-carbone').e, 6);                         // dopo sei mesi con l'accordo: attività 81,25%, tesoro 259,02
+  const b6 = ECO.adviceBlock(dopo6);
+  assert.match(b6, /Mese di gioco 8\. Attività industriale civile 81%\. Tesoro 259,02 scudi\. Razionamento: nessuno\./, 'l\'attività si arrotonda, il tesoro ha due decimali');
+  assert.ok(!/Offerte sul tavolo/.test(b6) || /torvia-carbone/.test(b6), 'dopo sei mesi resta sul tavolo al più l\'offerta non decisa');
   const prima = J(e); ECO.adviceBlock(e); same(e, prima, 'il testo non cambia lo stato');
   const rifiutata = ECO.refuse(ECO.refuse(e, 'marenna-carbone').e, 'torvia-carbone').e;
   assert.ok(!/Offerte sul tavolo/.test(ECO.adviceBlock(rifiutata)), 'rifiutate, le offerte non sono più sul tavolo');
