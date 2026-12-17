@@ -4,7 +4,7 @@ Ramo: `claude/sperimentale-economia`, partito da `c33c9f3` (v41, poi unita in `m
 Vincoli del brief: `main`, la PR n. 28, la pagina pubblicata e i salvataggi originali non si toccano; niente merge, niente pubblicazione della demo.
 Il numero di versione non cambia (resta 0.41.0); la voce del registro è sotto «Non rilasciato».
 
-## Stato: il prototipo è completo, resta la verifica finale e la consegna
+## Stato: COMPLETATO e consegnato (si aspetta l'indicazione dell'utente)
 File pronti (tutti nel ramo):
 - `src/economia/motore.js`: il motore (fonte). La pagina ne porta una copia identica: `node scripts/incorpora-economia.js --check` deve dire che coincide.
 - `src/storia-alternativa-prototipo.html`: la pagina con il motore incorporato, la quarta partenza pronta «Economia, 1862 (prova)», il riquadro corto con «Dettagli», il salvataggio `game.econ`.
@@ -20,14 +20,14 @@ Prove eseguite davvero (nessuna con un modello vero):
 - Le altre 23 prove del browser (t1…t25, senza t6 e t9 che non esistono), con il modulo spento, rifatte sul codice finale: tutte a 0 falli (2.459 controlli in locale; la prova t14 salta qui l'audit del contrasto, per questo ne conta 15 meno che in CI).
 - Guasti messi apposta (strumenti miei, fuori dal repository, in `.lavoro/`, escluso da git), rifatti sul codice finale: motore 50 su 50; collegamento alla pagina 41 su 42 (quello sfuggito, `avvio-senza-render`, è equivalente: il riquadro viene ridisegnato comunque da un'altra chiamata).
 
-## Resta da fare, in ordine
-1. (fatto) Prove del browser vecchie e guasti sul codice finale.
-2. Spingere il ramo con `git push origin claude/sperimentale-economia:refs/heads/claude/sperimentale-economia` (mai `main`) e guardare la CI del commit:
-   `gh api repos/defabbrifranco-crypto/alternativa-storia/commits/<sha>/check-runs --jq '.check_runs[] | "\(.name) | \(.status) | \(.conclusion) | \(.html_url)"'`.
-3. Build separata: copia di `src/storia-alternativa-prototipo.html` in un file a parte con la somma SHA-256, mandata come FILE (non pubblicata come artifact).
-4. Resoconto in italiano: ramo e commit, CI, build, che cosa è stato fatto, comandi per riprodurre, tabelle (accetta contro rifiuta, mese per mese), prove simulate contro modello vero (nessuna), limiti.
+## Consegna (17 dicembre 2026)
+- Ramo `claude/sperimentale-economia`, CI verde sui commit `b4fc834` (https://github.com/defabbrifranco-crypto/alternativa-storia/actions/runs/50053646791) e `63681cd` (https://github.com/defabbrifranco-crypto/alternativa-storia/actions/runs/50054050890): `node --test` 137 su 137 e 2.593 controlli del browser, 0 falliti.
+  La prima CI (commit `e31ebfc`) era fallita per un errore vero: il clone corto della CI non ha la storia di git e t26 legge da lì le pagine v40 e v41; ora il passo «Scarica il repository» usa `fetch-depth: 0` e t26 segnala il problema senza interrompersi.
+- Build separata: copia identica di `src/storia-alternativa-prototipo.html` del ramo (pagina invariata da `e31ebfc` in poi), mandata come FILE `storia-alternativa-economia-1862.html`, SHA-256 `b54d30301d1cd4f66d6978f2d8834c2dcfaf63a49bd5b47b05a57437bdcbb601`. NON pubblicata come artifact.
+- `main` è rimasto a `2b6d985`; nessuna pull request aperta, nessun merge; pagina pubblicata, documento del Project e salvataggi originali non toccati.
 
-Da NON fare senza un via esplicito: unire il ramo, pubblicare la demo, toccare `main`, la PR n. 28, la pagina pubblicata o i salvataggi originali, ripubblicare la v41, aggiornare il documento del Project.
+Da NON fare senza un via esplicito: unire il ramo, aprire una pull request, pubblicare la demo, toccare `main`, la PR n. 28, la pagina pubblicata o i salvataggi originali, ripubblicare la v41, aggiornare il documento del Project.
+Passi possibili dopo un via: provare la demo con un modello vero (finora nessuna prova), pubblicarla come artifact a parte, aprire una pull request per la revisione.
 
 ## Punti di aggancio nella pagina (src/storia-alternativa-prototipo.html)
 - `presets` e `beginGame(nation, year, premise)`: avvio di una partita libera; con «Economia, 1862» parte `ECO.create`.
