@@ -59,7 +59,7 @@ Il riquadro **«Economia di prova»** è corto. In alto una riga (mese, attivit�
 
 - **Manca** quello che non basta al ritmo attuale («Manca: carbone (60 al mese).»).
 - **Regge** per quanti mesi si regge al ritmo attuale e che cosa succede poi («Regge: carbone 1 mese al ritmo attuale; finite le scorte, l'attività industriale scende.», più quanto regge il tesoro).
-- **Perché le scorte cambiano**, con le cause («carbone −60 al mese: è finita la fornitura di Ducato di Brenna»).
+- **Perché le scorte cambiano**, con le cause («carbone −60 al mese: è finita la fornitura del Ducato di Brenna»).
 
 Sotto, **quattro scatole chiuse**: *Negozia un accordo* (le offerte sul tavolo, ciascuna con partner, quantità, prezzo, ritardo e durata, e i comandi Accetta / Rifiuta), *Razionare* (tre livelli, quello attivo è indicato), *Investire* e **Dettagli**. Il **bilancio completo** (tabella con scorta, produzione, importazioni, fabbisogno, saldo al mese e quanto regge, il tesoro e l'elenco degli accordi con il loro stato) c'è **solo in «Dettagli»**.
 

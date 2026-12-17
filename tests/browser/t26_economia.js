@@ -101,11 +101,12 @@ async function apri(opts = {}) {
   check('al mese 2 si perde la fornitura di Brenna: il carbone scende a 60 ma l\'attività resta al 100%', e2.m === 2 && e2.stock.carbone === 60 && e2.activity === 100 && e2.log.some(v => v.t === 'loss' && v.p === 'brenna'), e2);
   righe = await A.righe();
   check('le tre righe lo dicono: manca il carbone, regge 1 mese, poi l\'attività scende; il perché è la fine della fornitura di Brenna', righe[1] === 'Manca: carbone (60 al mese).' && /^Regge: carbone 1 mese al ritmo attuale; finite le scorte, l'attività industriale scende\.$/.test(righe[2])
-    && /carbone −60 al mese: è finita la fornitura di Ducato di Brenna \(−60\)/.test(righe[3]), righe);
+    && /carbone −60 al mese: è finita la fornitura del Ducato di Brenna \(−60\)/.test(righe[3]), righe);
   const sommari2 = await ev(() => [...document.querySelectorAll('#ecoPanel > details > summary')].map(s => s.textContent));
   check('ora il sommario dice che ci sono due offerte sul tavolo', sommari2[0] === 'Negozia un accordo (2 offerte sul tavolo)', sommari2);
   const cron2 = await ev(() => [...document.querySelectorAll('#log .entry-eco')].map(n => n.innerText));
-  check('la cronaca del mese 2 nomina la fine della fornitura e le due offerte nuove', /Mese 2: Ducato di Brenna interrompe le forniture\./.test(cron2[1]) && /Mese 2: sul tavolo l'offerta marenna-carbone\./.test(cron2[1]), cron2[1]);
+  check('la cronaca del mese 2 dice a parole la fine della fornitura e le due offerte nuove, senza codici interni', /Mese 2: il Ducato di Brenna interrompe le forniture\./.test(cron2[1]) && /Mese 2: sul tavolo un'offerta della Repubblica di Marenna: carbone 45 al mese\./.test(cron2[1])
+    && /Mese 2: sul tavolo un'offerta della Lega di Torvia: carbone 25 al mese\./.test(cron2[1]) && !/marenna-carbone|torvia-carbone|brenna-carbone/.test(cron2[1]), cron2[1]);
   // un turno che fallisce non cambia nulla
   const prima = await A.econ(), statPrima = await A.stat();
   await ev(() => window.__queue.push(new Error('boom')));
@@ -122,7 +123,8 @@ async function apri(opts = {}) {
     tasti: [...i.querySelectorAll('button')].map(b => [b.textContent, b.disabled, b.getAttribute('aria-label')]) })));
   check('le offerte mostrano partner, risorsa e termini fissi (prezzo, ritardo, durata) e due comandi ciascuna', offerte.length === 2 && offerte[0].da === 'Repubblica di Marenna' && offerte[0].che === 'carbone 45 al mese'
     && offerte[0].termini === '70 scudi al mese · comincia dopo 2 mesi · dura 12 mesi' && offerte[1].termini === '40 scudi al mese · comincia dopo 1 mese · dura 12 mesi'
-    && offerte[0].tasti.length === 2 && offerte[0].tasti[0][0] === 'Accetta' && /Accetta l'accordo con Repubblica di Marenna/.test(offerte[0].tasti[0][2]), offerte);
+    && offerte[0].tasti.length === 2 && offerte[0].tasti[0][0] === 'Accetta' && offerte[0].tasti[0][2] === 'Accetta l\'accordo con la Repubblica di Marenna: carbone 45 al mese'
+    && offerte[0].tasti[1][0] === 'Rifiuta' && offerte[0].tasti[1][2] === 'Rifiuta l\'accordo con la Repubblica di Marenna: carbone 45 al mese' && offerte[1].tasti[0][2] === 'Accetta l\'accordo con la Lega di Torvia: carbone 25 al mese', offerte);
   check('con il tesoro che c\'è tutti i comandi sono attivi', offerte.every(o => o.tasti.every(t => t[1] === false)));
   // razionamento: subito, gratis, rimanda il crollo
   await A.clicca('ration');
@@ -244,7 +246,7 @@ async function apri(opts = {}) {
   check('...e lo sono la barra «Economia» e le tre righe', si.stat.economia === mesi.stat.economia && uguali(si.righe, mesi.righe));
   const ricarica = await gioca('accetta', ['1 mese', '1 mese', 'RICARICA', '1 mese', '1 mese', '1 mese', '1 mese']);
   check('RICARICA A METÀ PROVA (dopo due mesi si chiude la pagina e si riapre dal salvataggio): stesso risultato finale', uguali(si.econ, ricarica.econ), [ricarica.econ.m]);
-  check('...la cronaca dell\'economia è tornata dopo la ricarica con le stesse righe di prima (non solo i riquadri vuoti)', ricarica.pagina.cronacaPrima.length >= 2 && uguali(ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo) && ricarica.pagina.cronacaDopo.every(b => b.split('\n').length >= 2) && ricarica.pagina.cronacaDopo.some(b => /Scorte a fine periodo/.test(b)) && ricarica.pagina.cronacaDopo.some(b => /Accordo confermato con Repubblica di Marenna/.test(b)), [ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo]);
+  check('...la cronaca dell\'economia è tornata dopo la ricarica con le stesse righe di prima (non solo i riquadri vuoti)', ricarica.pagina.cronacaPrima.length >= 2 && uguali(ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo) && ricarica.pagina.cronacaDopo.every(b => b.split('\n').length >= 2) && ricarica.pagina.cronacaDopo.some(b => /Scorte a fine periodo/.test(b)) && ricarica.pagina.cronacaDopo.some(b => /Accordo confermato con la Repubblica di Marenna/.test(b)), [ricarica.pagina.cronacaPrima, ricarica.pagina.cronacaDopo]);
   const subito = await gioca(['accetta', 'razione', 'miniera'], ['RICARICA']);
   check('RICARICA SUBITO DOPO UNA SCELTA, senza far passare il tempo: accordo confermato, razionamento severo e miniera avviata sono ancora lì', uguali(subito.econ.offers['marenna-carbone'], { s: 'confermata', da: 5 }) && subito.econ.ration === 2 && subito.econ.invest['miniera-carbone'] && subito.econ.invest['miniera-carbone'].start === 2 && subito.econ.treasury === Math.round((SAVE.game.econ.treasury - 300) * 100) / 100, [subito.econ.offers['marenna-carbone'], subito.econ.ration, subito.econ.invest, subito.econ.treasury]);
   await subito.pagina.browser.close();
@@ -265,6 +267,9 @@ async function apri(opts = {}) {
   check('delle quattro proposte solo il codice vero e libero entra: «marenna-grano-2» è sul tavolo, le altre sono ignorate', ep.offers['marenna-grano-2'] && ep.offers['marenna-grano-2'].s === 'aperta' && uguali(Object.keys(ep.offers).sort(), ['brenna-carbone', 'marenna-carbone', 'marenna-grano', 'marenna-grano-2', 'torvia-carbone', 'torvia-ferro']) && uguali(ep.offers['brenna-carbone'], { s: 'confermata', da: 1 }), ep.offers);
   await P.pagina.apriScelta('ecoNeg');
   check('l\'offerta mostra i termini del catalogo (25 di grano, 15 scudi), non quelli scritti nella storia', await P.pagina.ev(() => /grano 25 al mese/.test(document.getElementById('ecoNegBody').innerText) && /15 scudi al mese · comincia dopo 1 mese · dura 12 mesi/.test(document.getElementById('ecoNegBody').innerText)));
+  const nomi = await P.pagina.ev(() => [...document.querySelectorAll('#ecoNegBody .msg-item button')].map(b => b.getAttribute('aria-label')));
+  check('le due offerte di Marenna (carbone e grano) hanno comandi con nomi accessibili tutti diversi: dicono fornitore, risorsa e quantità', nomi.length === 6 && new Set(nomi).size === 6
+    && nomi.includes('Accetta l\'accordo con la Repubblica di Marenna: carbone 45 al mese') && nomi.includes('Rifiuta l\'accordo con la Repubblica di Marenna: grano 25 al mese') && nomi.includes('Accetta l\'accordo con la Lega di Torvia: carbone 25 al mese'), nomi);
   check('il valore «economia» scritto dal motore (3) non conta: la barra segue l\'attività', (await P.pagina.stat()).economia === Math.round(ep.activity));
   await P.pagina.clicca('confirm', 'marenna-grano-2');
   await P.pagina.avanza('6 mesi');
@@ -452,7 +457,7 @@ async function apri(opts = {}) {
     await T.page.waitForSelector('#ecoPanel:not(.hidden)');
     await T.clicca('confirm', 'marenna-carbone');
     const a = await T.ev(() => ({ annuncio: (document.getElementById('a11yStatus') || document.querySelector('[role="status"]') || {}).textContent, fuoco: document.activeElement && document.activeElement.id }));
-    check('dopo una scelta il cursore va al titolo del riquadro (il comando premuto non c\'è più) e la scelta è annunciata', a.fuoco === 'ecoTitle' && /Accordo confermato con Repubblica di Marenna/.test(a.annuncio || ''), a);
+    check('dopo una scelta il cursore va al titolo del riquadro (il comando premuto non c\'è più) e la scelta è annunciata', a.fuoco === 'ecoTitle' && /Accordo confermato con la Repubblica di Marenna/.test(a.annuncio || ''), a);
     check('l\'intestazione del riquadro è un h3 sotto il titolo della partita, con nome accessibile', await T.ev(() => { const h = document.getElementById('ecoTitle'); return h.tagName === 'H3' && document.getElementById('ecoPanel').getAttribute('aria-labelledby') === 'ecoTitle'; }));
     check('rifiutare è possibile anche con la tastiera: il comando è un vero bottone raggiungibile con Tab', await T.ev(() => [...document.querySelectorAll('#ecoPanel button[data-eco]')].every(b => b.tagName === 'BUTTON' && b.type === 'button' && b.tabIndex === 0)));
     await T.browser.close();

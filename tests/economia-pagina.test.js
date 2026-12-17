@@ -24,7 +24,7 @@ test('la pagina porta una sola copia del motore economico, identica a src/econom
 test('fuori dal blocco la pagina usa del motore solo le funzioni e i dati che esistono davvero', () => {
   const usati = new Set([...fuori.matchAll(/\bECO\.([A-Za-z_]+)/g)].map(m => m[1]));
   const attesi = ['GUARANTEE_MONTHS', 'RESOURCES', 'SCENARIOS', 'actions', 'adviceBlock', 'advance', 'agreements', 'chronicle', 'clean', 'confirm', 'create', 'fmt', 'forSave',
-    'invest', 'monthsText', 'promptBlock', 'propose', 'refuse', 'setRation', 'signed', 'summary'];
+    'invest', 'monthsText', 'partnerWith', 'promptBlock', 'propose', 'refuse', 'setRation', 'signed', 'summary'];
   assert.deepStrictEqual([...usati].sort(), attesi.sort(), 'la pagina deve usare solo questi elementi del motore: se ne serve un altro, va scelto di proposito');
   for (const nome of usati) assert.ok(nome in ECO, `ECO.${nome} non esiste nel motore`);
 });

@@ -49,6 +49,7 @@ const ECO = (() => {
       },
       treasury: 400, fixedIncome: 90, industryIncome: 90, fixedSpending: 120,       // scudi; the income grows with the industrial activity
       partners: { brenna: 'Ducato di Brenna', marenna: 'Repubblica di Marenna', torvia: 'Lega di Torvia' },
+      articles: { brenna: 'il', marenna: 'la', torvia: 'la' },            // for the sentences: «del Ducato di Brenna», «con la Repubblica di Marenna»
       // the catalogue of agreements: the only terms that exist. «since» = agreement already running from that month at the start of the game;
       // «delay» = months between the signature and the first delivery; «length» = months of deliveries (0 = no end)
       offers: {
@@ -189,6 +190,12 @@ const ECO = (() => {
   }
 
   const partnerName = (S, p) => (S.partners[p] || p);
+  // The name of a partner inside a sentence, with its article: «il Ducato di Brenna», «del Ducato di Brenna», «con la Repubblica di Marenna».
+  const artOf = (S, p) => (S.articles && (S.articles[p] === 'il' || S.articles[p] === 'la')) ? S.articles[p] : '';
+  const partnerThe = (S, p) => (artOf(S, p) ? artOf(S, p) + ' ' : '') + partnerName(S, p);
+  const partnerOf = (S, p) => ({ il: 'del', la: 'della' }[artOf(S, p)] || 'di') + ' ' + partnerName(S, p);
+  const partnerWith = (S, p) => 'con ' + partnerThe(S, p);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   // why the flows of a resource are what they are: the two latest events that changed them (newest first), each with its effect per month
   function causes(e, x, b) {
     const S = sc(e), out = [];
@@ -202,10 +209,10 @@ const ECO = (() => {
       if (v.t === 'loss') {
         let lostQty = 0;
         for (const id in S.offers) { const st = e.offers[id]; if (S.offers[id].partner === v.p && S.offers[id].resource === x && st && st.s === 'confermata' && st.da <= v.k) lostQty += q(id); }
-        if (lostQty > 0) out.push(`è finita la fornitura di ${partnerName(S, v.p)} (${MINUS}${fmt(lostQty)})`);
-      } else if (v.t === 'start' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`è cominciato l'accordo con ${partnerName(S, S.offers[v.o].partner)} (+${fmt(q(v.o))})`);
-      else if (v.t === 'end' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`è scaduto l'accordo con ${partnerName(S, S.offers[v.o].partner)} (${MINUS}${fmt(q(v.o))})`);
-      else if (v.t === 'unpaid' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`l'accordo con ${partnerName(S, S.offers[v.o].partner)} non è stato pagato (${MINUS}${fmt(q(v.o))})`);
+        if (lostQty > 0) out.push(`è finita la fornitura ${partnerOf(S, v.p)} (${MINUS}${fmt(lostQty)})`);
+      } else if (v.t === 'start' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`è cominciato l'accordo ${partnerWith(S, S.offers[v.o].partner)} (+${fmt(q(v.o))})`);
+      else if (v.t === 'end' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`è scaduto l'accordo ${partnerWith(S, S.offers[v.o].partner)} (${MINUS}${fmt(q(v.o))})`);
+      else if (v.t === 'unpaid' && S.offers[v.o] && S.offers[v.o].resource === x) out.push(`l'accordo ${partnerWith(S, S.offers[v.o].partner)} non è stato pagato (${MINUS}${fmt(q(v.o))})`);
       else if (v.t === 'built' && S.investments[v.i] && S.investments[v.i].resource === x) out.push(`${S.investments[v.i].done} (+${fmt(S.investments[v.i].qty)})`);
       else if (v.t === 'ration' && S.resources[x].industry > 0) out.push(v.v > 0 ? `c'è il razionamento ${S.rationing[v.v].name}` : 'il razionamento è finito');
     }
@@ -254,7 +261,7 @@ const ECO = (() => {
     if (!st) return { ok: false, why: 'L\'offerta non è sul tavolo.' };
     if (st.s === 'confermata') return { ok: false, why: 'Accordo già confermato.' };
     if (st.s === 'rifiutata') return { ok: false, why: 'Offerta già rifiutata.' };
-    if (lostBy(S, e.m)[o.partner]) return { ok: false, why: partnerName(S, o.partner) + ' non fornisce più.' };
+    if (lostBy(S, e.m)[o.partner]) return { ok: false, why: cap(partnerThe(S, o.partner)) + ' non fornisce più.' };
     const need = GUARANTEE_MONTHS * o.price;
     if (e.treasury < need) return { ok: false, why: `Serve un tesoro di almeno ${need} scudi per coprire ${GUARANTEE_MONTHS} mesi di prezzo (ne hai ${fmt(e.treasury)}).` };
     return { ok: true, why: '' };
@@ -341,12 +348,14 @@ const ECO = (() => {
     const o = S.offers[id];
     return `${id} (${partnerName(S, o.partner)}: ${o.resource} ${o.qty} al mese${o.length ? ' per ' + o.length + ' mesi' : ''}, ${o.price} scudi al mese, ${o.delay ? 'comincia dopo ' + o.delay + (o.delay === 1 ? ' mese' : ' mesi') : 'comincia subito'})`;
   };
-  const eventText = (S, v) => {
-    if (v.t === 'loss') return `${partnerName(S, v.p)} interrompe le forniture`;
-    if (v.t === 'offer') return `sul tavolo l'offerta ${v.o}`;
-    if (v.t === 'start') return `comincia l'accordo ${v.o}`;
-    if (v.t === 'end') return `scade l'accordo ${v.o}`;
-    if (v.t === 'unpaid') return `l'accordo ${v.o} non è pagato e non consegna`;
+  // forPlayer: in the chronicle the offers are told in words (the codes are for the model, which has to name them); in the request to the model they carry their code
+  const eventText = (S, v, forPlayer) => {
+    const o = S.offers[v.o], what = o ? `${o.resource} ${o.qty} al mese` : '';
+    if (v.t === 'loss') return `${partnerThe(S, v.p)} interrompe le forniture`;
+    if (v.t === 'offer') return forPlayer && o ? `sul tavolo un'offerta ${partnerOf(S, o.partner)}: ${what}` : `sul tavolo l'offerta ${v.o}`;
+    if (v.t === 'start') return forPlayer && o ? `comincia l'accordo ${partnerWith(S, o.partner)}: ${what}` : `comincia l'accordo ${v.o}`;
+    if (v.t === 'end') return forPlayer && o ? `scade l'accordo ${partnerWith(S, o.partner)}: ${what}` : `scade l'accordo ${v.o}`;
+    if (v.t === 'unpaid') return forPlayer && o ? `l'accordo ${partnerWith(S, o.partner)} (${what}) non è pagato e non consegna` : `l'accordo ${v.o} non è pagato e non consegna`;
     if (v.t === 'built') return S.investments[v.i].done;
     return '';
   };
@@ -388,7 +397,7 @@ const ECO = (() => {
     if (!plan || !plan.recs.length) return L;
     const first = plan.recs[0], last = plan.recs[plan.recs.length - 1];
     L.push(plan.recs.length === 1 ? `Mese ${first.k}.` : `Dal mese ${first.k} al mese ${last.k}.`);
-    for (const r of plan.recs) for (const v of r.events) { const t = eventText(S, v); if (t) L.push(`Mese ${r.k}: ${t}.`); }
+    for (const r of plan.recs) for (const v of r.events) { const t = eventText(S, v, true); if (t) L.push(`Mese ${r.k}: ${t}.`); }
     const runs = [];
     for (const r of plan.recs) { const a = Math.round(r.activity); if (!runs.length || runs[runs.length - 1].a !== a) runs.push({ a, k: r.k }); }
     L.push('Attività industriale civile: ' + (runs.length === 1 ? runs[0].a + '%.' : runs.map((r, i) => (i ? `${r.a}% dal mese ${r.k}` : `${r.a}%`)).join(', poi ') + '.'));
@@ -463,6 +472,7 @@ const ECO = (() => {
     for (const id in SCENARIOS) {
       const S = SCENARIOS[id];
       for (const x of RESOURCES) if (!S.resources[x]) bad.push(`${id}: manca ${x}`);
+      for (const p in S.partners) if (!(S.articles && (S.articles[p] === 'il' || S.articles[p] === 'la'))) bad.push(`${id}/${p}: il fornitore non ha l'articolo («il» o «la»)`);
       for (const oid in S.offers) {
         const o = S.offers[oid];
         if (!S.partners[o.partner]) bad.push(`${id}/${oid}: fornitore sconosciuto`);
@@ -477,6 +487,6 @@ const ECO = (() => {
   }
 
   return { RESOURCES, WEEKS_PER_MONTH, MAX_LOG, MAX_MONTHS, GUARANTEE_MONTHS, MAX_PROPOSALS, SCENARIOS, create, step, advance, balance, summary, actions, proposable,
-    confirm, refuse, propose, setRation, invest, checkOffer, checkInvestment, promptBlock, adviceBlock, agreements, chronicle, forSave, clean, selfCheck, fmt, signed, monthsText, compute, delivers, lostBy };
+    confirm, refuse, propose, setRation, invest, checkOffer, checkInvestment, promptBlock, adviceBlock, agreements, chronicle, forSave, clean, selfCheck, fmt, signed, monthsText, compute, delivers, lostBy, partnerWith };
 })();
 /* ECO:END */

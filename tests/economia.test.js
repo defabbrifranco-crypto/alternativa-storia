@@ -159,7 +159,7 @@ test('un accordo con un fornitore che non fornisce più non si può confermare (
     assert.strictEqual(e.m, 3);
     assert.ok(e.offers['marenna-carbone'] && e.offers['marenna-carbone'].s === 'aperta');
     const c = ECO.confirm(e, 'marenna-carbone');
-    assert.strictEqual(c.ok, false); assert.match(c.why, /non fornisce più/);
+    assert.strictEqual(c.ok, false); assert.strictEqual(c.why, 'La Repubblica di Marenna non fornisce più.');
     const p = ECO.propose(e, ['marenna-grano-2']);
     assert.deepStrictEqual(J(p.opened), []); assert.strictEqual(p.ignored, 1); assert.strictEqual(p.e, e);
     assert.ok(!ECO.proposable(e).includes('marenna-grano-2'));
@@ -320,15 +320,15 @@ test('le tre righe corte: cosa manca, per quanti mesi regge, perché le scorte c
   const l2 = ECO.summary(months(fresh(), 2)).lines;
   assert.strictEqual(l2.missing, 'Manca: carbone (60 al mese).');
   assert.strictEqual(l2.holds, 'Regge: carbone 1 mese al ritmo attuale; finite le scorte, l\'attività industriale scende.');
-  assert.strictEqual(l2.why, 'Perché le scorte cambiano: carbone −60 al mese: è finita la fornitura di Ducato di Brenna (−60); grano +5 al mese; ferro +5 al mese.');
+  assert.strictEqual(l2.why, 'Perché le scorte cambiano: carbone −60 al mese: è finita la fornitura del Ducato di Brenna (−60); grano +5 al mese; ferro +5 al mese.');
   const l3 = ECO.summary(months(fresh(), 3)).lines;
   assert.strictEqual(l3.holds, 'Regge: carbone già finito; il mese prossimo l\'industria lavora al 25%. Tesoro: regge 16,4 mesi.');
-  assert.strictEqual(l3.why, 'Perché le scorte cambiano: carbone resta a zero (ne mancano 60 al mese): è finita la fornitura di Ducato di Brenna (−60); grano +5 al mese; ferro +38,75 al mese: l\'industria lavora al 25%.');
+  assert.strictEqual(l3.why, 'Perché le scorte cambiano: carbone resta a zero (ne mancano 60 al mese): è finita la fornitura del Ducato di Brenna (−60); grano +5 al mese; ferro +38,75 al mese: l\'industria lavora al 25%.');
   const acc = ECO.summary(months(ECO.confirm(months(fresh(), 2), 'marenna-carbone').e, 3)).lines;      // month 5: the agreement has started
   assert.strictEqual(acc.missing, 'Manca: carbone (15 al mese).');
   assert.strictEqual(acc.holds, 'Regge: carbone già finito; il mese prossimo l\'industria lavora all\'81%. Tesoro: regge 8,3 mesi.');
   assert.strictEqual(ECO.summary(Object.assign(J(months(fresh(), 6)), { treasury: 0 })).lines.holds, 'Regge: carbone già finito; il mese prossimo l\'industria lavora al 25%. Tesoro a zero: le spese correnti non sono coperte.');
-  assert.match(acc.why, /è cominciato l'accordo con Repubblica di Marenna \(\+45\), dopo che è finita la fornitura di Ducato di Brenna \(−60\)/);
+  assert.match(acc.why, /è cominciato l'accordo con la Repubblica di Marenna \(\+45\), dopo che è finita la fornitura del Ducato di Brenna \(−60\)/);
   for (const l of [l0, l2, l3, acc]) for (const k of ['missing', 'holds', 'why']) assert.ok(l[k].length < 330, `riga troppo lunga: ${l[k]}`);
 });
 
@@ -399,6 +399,36 @@ test('la cronaca del periodo dice mesi, eventi, attività e scorte finali, con i
   same(ECO.chronicle(e2, adv(e2, 1)), []);
   const one = ECO.chronicle(fresh(), adv(fresh(), 4));
   assert.strictEqual(one[0], 'Mese 1.');
+});
+
+test('la cronaca dice a parole fornitori e offerte, con gli articoli giusti e senza codici interni; il testo per il modello porta invece i codici', () => {
+  const e0 = fresh();
+  const L = ECO.chronicle(e0, adv(e0, 4 * 3));
+  assert.ok(L.includes('Mese 2: il Ducato di Brenna interrompe le forniture.'), L.join(' | '));
+  assert.ok(L.includes('Mese 2: sul tavolo un\'offerta della Repubblica di Marenna: carbone 45 al mese.'), L.join(' | '));
+  assert.ok(L.includes('Mese 2: sul tavolo un\'offerta della Lega di Torvia: carbone 25 al mese.'), L.join(' | '));
+  const c = ECO.confirm(months(fresh(), 2), 'marenna-carbone').e;
+  const L2 = ECO.chronicle(c, adv(c, 4 * 15));
+  assert.ok(L2.includes('Mese 5: comincia l\'accordo con la Repubblica di Marenna: carbone 45 al mese.'), L2.join(' | '));
+  assert.ok(L2.includes('Mese 15: l\'accordo con la Repubblica di Marenna (carbone 45 al mese) non è pagato e non consegna.'), L2.join(' | '));
+  assert.ok(L2.includes('Mese 17: scade l\'accordo con la Repubblica di Marenna: carbone 45 al mese.'), L2.join(' | '));
+  for (const riga of L.concat(L2)) for (const id of ids) assert.ok(!riga.includes(id), `un codice interno nella cronaca: ${riga}`);
+  const blk = ECO.promptBlock(e0, adv(e0, 4 * 3));
+  assert.match(blk, /il Ducato di Brenna interrompe le forniture; sul tavolo l'offerta marenna-carbone; sul tavolo l'offerta torvia-carbone/, 'al modello servono i codici per nominare le offerte');
+  assert.doesNotMatch(blk, /un'offerta della/);
+  assert.strictEqual(ECO.partnerWith(S, 'marenna'), 'con la Repubblica di Marenna');
+  assert.strictEqual(ECO.partnerWith(S, 'brenna'), 'con il Ducato di Brenna');
+  assert.strictEqual(ECO.partnerWith(S, 'torvia'), 'con la Lega di Torvia');
+});
+
+test('ogni fornitore dello scenario ha l\'articolo («il» o «la»); un fornitore senza articolo o con un articolo sbagliato viene segnalato', () => {
+  same(ECO.selfCheck(), []);
+  for (const p in S.partners) assert.ok(S.articles[p] === 'il' || S.articles[p] === 'la', p);
+  const broken = (from, to) => J(vm.runInNewContext(SRC.replace(from, to) + '\n;ECO').selfCheck());
+  const ok = "articles: { brenna: 'il', marenna: 'la', torvia: 'la' }";
+  assert.ok(SRC.includes(ok), 'la riga degli articoli non è più quella attesa');
+  same(broken(ok, "articles: { brenna: 'il', marenna: 'la' }"), ['ottocento/torvia: il fornitore non ha l\'articolo («il» o «la»)']);
+  same(broken(ok, "articles: { brenna: 'il', marenna: 'la', torvia: 'lo' }"), ['ottocento/torvia: il fornitore non ha l\'articolo («il» o «la»)']);
 });
 
 // --- two games from the same save: accept or refuse the same agreement ---------------------------------------------------
