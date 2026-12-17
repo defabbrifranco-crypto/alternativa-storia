@@ -124,8 +124,10 @@ test('i due strumenti di incorporazione lavorano ciascuno sul proprio blocco e n
   const dir = cartellaTemporanea();
   try {
     const pagina = path.join(dir, 'pagina.html');
+    const valoreItalia = JSON.parse(fs.readFileSync(FILE_POPOLAZIONE, 'utf8')).records.find(r => r.id === 'ita').value;
+    const valoreErrato = valoreItalia + 1;
     // una pagina con la copia degli Stati in ritardo e quella della popolazione in ritardo, in due punti diversi
-    const popolazioneVecchia = html.replace('"value": 50198000', '"value": 50198001');
+    const popolazioneVecchia = html.replace(`"value": ${valoreItalia}`, `"value": ${valoreErrato}`);
     const statiVecchi = popolazioneVecchia.replace('"color": "#3b6ea5"', '"color": "#3b6ea4"');
     assert.notStrictEqual(popolazioneVecchia, html, 'la prova non ha guastato la popolazione');
     assert.notStrictEqual(statiVecchi, popolazioneVecchia, 'la prova non ha guastato gli Stati');
@@ -135,14 +137,14 @@ test('i due strumenti di incorporazione lavorano ciascuno sul proprio blocco e n
     assert.strictEqual(r.status, 0, r.stderr);
     let dopo = fs.readFileSync(pagina, 'utf8');
     assert.ok(dopo.includes('"color": "#3b6ea5"') && !dopo.includes('"color": "#3b6ea4"'), 'la copia degli Stati non è stata riparata');
-    assert.ok(dopo.includes('"value": 50198001'), 'lo strumento degli Stati ha toccato la copia della popolazione');
+    assert.ok(dopo.includes(`"value": ${valoreErrato}`), 'lo strumento degli Stati ha toccato la copia della popolazione');
     assert.strictEqual(lancia(SCRIPT_POPOLAZIONE, { INCORPORA_PAGINA: pagina, INCORPORA_DATI: FILE_POPOLAZIONE }, '--check').status, 1, 'la popolazione dovrebbe risultare ancora in ritardo');
     // lo strumento della popolazione ripara solo la popolazione
     fs.writeFileSync(pagina, statiVecchi);
     r = lancia(SCRIPT_POPOLAZIONE, { INCORPORA_PAGINA: pagina, INCORPORA_DATI: FILE_POPOLAZIONE });
     assert.strictEqual(r.status, 0, r.stderr);
     dopo = fs.readFileSync(pagina, 'utf8');
-    assert.ok(dopo.includes('"value": 50198000') && !dopo.includes('"value": 50198001'), 'la copia della popolazione non è stata riparata');
+    assert.ok(dopo.includes(`"value": ${valoreItalia}`) && !dopo.includes(`"value": ${valoreErrato}`), 'la copia della popolazione non è stata riparata');
     assert.ok(dopo.includes('"color": "#3b6ea4"'), 'lo strumento della popolazione ha toccato la copia degli Stati');
     assert.strictEqual(lanciaStrumento(pagina, FILE_DATI, '--check').status, 1, 'gli Stati dovrebbero risultare ancora in ritardo');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

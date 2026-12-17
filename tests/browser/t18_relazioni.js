@@ -163,8 +163,8 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('«Più vicine»: i primi tre con valore positivo; «Più ostili»: i primi tre con valore negativo; a parità lo Stato più popoloso (nell\'elenco completo, invece, l\'ordine alfabetico)',
     P.best === 'Più vicine: ' + piuVicine('ITA', {}, 3).map(x => x.name + ' ' + segno(x.v)).join(' · ')
     && P.worst === 'Più ostili: ' + piuOstili('ITA', {}, 3).map(x => x.name + ' ' + segno(x.v)).join(' · '), [P.best, P.worst]);
-  check('…all\'inizio, per l\'Italia: più vicine Giappone, Germania Ovest, Regno Unito (+35); più ostili Cina, Unione Sovietica, Polonia (−60) (valori scritti a mano)',
-    P.best === 'Più vicine: Giappone +35 · Germania Ovest +35 · Regno Unito +35' && P.worst === 'Più ostili: Cina −60 · Unione Sovietica −60 · Polonia −60', [P.best, P.worst]);
+  check('…all\'inizio, per l\'Italia: più vicine Giappone, Germania Ovest, Regno Unito (+35); più ostili Cina, Unione Sovietica, Ucraina (−60, in ordine demografico a parità)',
+    P.best === 'Più vicine: Giappone +35 · Germania Ovest +35 · Regno Unito +35' && P.worst === 'Più ostili: Cina −60 · Unione Sovietica −60 · Ucraina −60', [P.best, P.worst]);
   check('l\'elenco completo è chiuso all\'inizio (il pannello occupa poco posto)', P.open === false);
   check('la nota dice la scala, che i valori di partenza sono una stima provvisoria e non dati storici, e come cambiano', /da −100 a \+100/.test(P.note) && /da −100 a 0 relazioni ostili o fredde, da \+1 a \+100 amichevoli/.test(P.note)
     && /stima provvisoria del prototipo, non dati storici/.test(P.note) && /territori che passano di mano/.test(P.note) && /tornano lentamente verso il valore di partenza/.test(P.note), P.note);
@@ -518,13 +518,13 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   const codici = righe.map(x => (/\(([A-Z]{3,4})\)/.exec(x) || [])[1]);
   const amici5 = elenco('ITA').filter(x => x.v >= 26).sort((x, y) => y.v - x.v || perTaglia(x, y)).slice(0, 5).map(x => x.c);
   const ostili5 = elenco('ITA').filter(x => x.v <= -26).sort((x, y) => x.v - y.v || perTaglia(x, y)).slice(0, 5).map(x => x.c);
-  check('…i cinque più vicini e i cinque più ostili, i più popolosi a parità: Giappone, Germania Ovest, Regno Unito, Francia, Turchia; Cina, Unione Sovietica, Polonia, Romania, Germania Est (a mano)',
-    JSON.stringify(amici5) === JSON.stringify(['JPN', 'FRG', 'GBR', 'FRA', 'TUR']) && JSON.stringify(ostili5) === JSON.stringify(['CHN', 'URSS', 'POL', 'ROU', 'GDR']) && [...amici5, ...ostili5].every(c => codici.includes(c)), [amici5, ostili5, codici]);
+  check('…i cinque più vicini e i cinque più ostili, i più popolosi a parità: Giappone, Germania Ovest, Regno Unito, Francia, Turchia; Cina, Unione Sovietica, Ucraina, Polonia, Romania',
+    JSON.stringify(amici5) === JSON.stringify(['JPN', 'FRG', 'GBR', 'FRA', 'TUR']) && JSON.stringify(ostili5) === JSON.stringify(['CHN', 'URSS', 'UKR', 'POL', 'ROU']) && [...amici5, ...ostili5].every(c => codici.includes(c)), [amici5, ostili5, codici]);
   check('…in più al massimo 3 Stati messi in primo piano in questo turno: da 10 a 13 voci, ognuna con il suo codice, senza doppioni (non tutti e 82)', righe.length >= 10 && righe.length <= 13 && codici.every(Boolean) && new Set(codici).size === righe.length, righe);
   check('…non ci sono le coppie «cambiate» finché nulla è cambiato', !/Altre coppie cambiate/.test(ctx));
   const somm0 = await ev(() => window.__t.relationsSummary());
   check('il riassunto per il consigliere, all\'inizio: i tre più vicini e i tre più ostili, i più popolosi a parità (valori scritti a mano)',
-    somm0 === ' Relazioni, da -100 a +100: più vicini Giappone +35, Germania Ovest +35, Regno Unito +35; più ostili Cina -60, Unione Sovietica -60, Polonia -60.', somm0);
+    somm0 === ' Relazioni, da -100 a +100: più vicini Giappone +35, Germania Ovest +35, Regno Unito +35; più ostili Cina -60, Unione Sovietica -60, Ucraina -60.', somm0);
   check('la richiesta ha le regole: formato della voce, limite ±30, 12 voci, niente doppioni dei cambi di territorio, ritorno verso la partenza, array vuoto', /"relazioni" come \{"nazione_a":"CODICE","nazione_b":"CODICE","variazione":intero da -30 a 30,"motivo":"frase breve"\}/.test(p0)
     && /al massimo 12 voci/.test(p0) && /Passaggi di sovranità e occupazioni peggiorano già da soli i rapporti: non ripeterli/.test(p0) && /i valori tornano verso quello di partenza/.test(p0) && /"relazioni" è un array vuoto/.test(p0), p0.slice(p0.indexOf('Relazioni: se')).slice(0, 300));
   check('lo schema della risposta ha il campo «relazioni» con le sue quattro chiavi', /"relazioni": \[\{"nazione_a": "CODICE", "nazione_b": "CODICE", "variazione": numero intero da -30 a 30, "motivo": "frase breve"\}\]/.test(p0));

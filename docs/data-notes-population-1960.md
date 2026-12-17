@@ -5,7 +5,7 @@ File dati: `src/data/population_1960.json` (schema in `src/data/population_1960.
 ## Principi
 
 1. **Data di riferimento**: 31 dicembre 1960, il giorno in cui parte lo scenario. Lo status politico si legge a quella data, non prima e non dopo; una data successiva può comparire fra parentesi solo come indicazione di ciò che avvenne dopo. Il campo si chiama `status_1960_12_31`. Che cosa è stato controllato e con quali fonti: [STATUS-1960.md](STATUS-1960.md).
-2. **Nessun valore è stato ricontrollato** sulle fonti primarie (`verified: false` ovunque). Il dataset riporta i numeri dei due CSV forniti.
+2. **La maggior parte dei valori riprende i due CSV senza verifica primaria.** Le eccezioni verificate riportano fonte e data; i riferimenti non confrontabili restano separati in `alternative_values`.
 3. **Avvertenza globale** in `meta.global_warning`, non ripetuta nei record.
 4. **Serie diverse non si sommano**: Maddison, Statistics and Data e ONU hanno perimetri e metodi diversi.
 5. **Gli status controllati online** hanno `status_sources` (le fonti, descritte in `meta.status_sources`). Senza `status_sources` lo status è quello del file e non è stato controllato su una fonte specifica.
@@ -55,7 +55,7 @@ La pagina `src/storia-alternativa-prototipo.html` **legge questo file**. Deve fu
 - `PAK_W` e `PAK_E` sono le due ali del Pakistan: ogni divisione dell'ala mostra la cifra dell'ala («Popolazione dell'ala») e dice che non è la sua. Il Pakistan nel suo insieme non ha una cifra.
 - `map_id: null`: entità che non sono sulla mappa (Monaco, Liechtenstein, San Marino, Andorra, Città del Vaticano, Maldive, Palestina). Restano nel file, la pagina non le mostra.
 - Due record con lo stesso `map_id` (Yemen) hanno `aggregation: show_not_sum`: la scheda mostra i due valori affiancati e le righe di ciascuno, mai la somma.
-- Le **14 repubbliche sovietiche** (Ucraina, Bielorussia, Moldavia, Estonia, Lettonia, Lituania, Georgia, Armenia, Azerbaigian, Kazakistan, Uzbekistan, Turkmenistan, Tagikistan, Kirghizistan) sono Stati separati sulla mappa ma non hanno un record: la scheda dice che nel 1960 facevano parte dell'URSS, il cui dato è riferito all'intero Stato.
+- Le **14 repubbliche sovietiche** hanno ciascuna la propria stima dell’annuario sovietico al 1° gennaio 1961, al migliaio. Con la RSFSR sommano a 216.151.000; il riepilogo unionale è solo informativo. Per le repubbliche baltiche l’inclusione statistica non implica riconoscimento internazionale dell’annessione. I confini del 1960 non sono ricostruiti al dettaglio.
 
 ### Che cosa mostra la scheda per ogni cifra
 

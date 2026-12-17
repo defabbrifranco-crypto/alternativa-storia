@@ -53,3 +53,19 @@ La variante `src/storia-alternativa-prototipo-map-overlay.html` e la versione in
 Oggi non è possibile partendo da questo repository: lo script di costruzione (in Python) leggeva i tre file da una cartella esterna e non è stato aggiunto qui. Per rendere la mappa riproducibile servono tre cose: aggiungere gli script, aggiungere i tre file di partenza (o indicare dove scaricarli) e chiarire le condizioni d'uso dell'elenco delle unità (vedi `ATTRIBUZIONI.md`).
 
 Per la metodologia generale e i livelli di affidabilità dei dati vedi [`METODOLOGIA.md`](METODOLOGIA.md) e [`FONTI.md`](FONTI.md).
+
+## Livello facoltativo di riferimenti per il 1960
+
+Il livello «Riferimenti storici: Yemen e Pakistan» non cambia province, sovranità, controllo,
+identificativi o salvataggi. Nel sud della Penisola Arabica mostra due etichette e il
+tratto occidentale indicativo della separazione Regno dello Yemen / territori britannici
+di Aden. Il tratto è ridisegnato sui centri abitati riconoscibili della
+[carta del 23 giugno 1960, PDF p. 4](https://www.archives.gov/files/declassification/iscap/pdf/2015-120-doc04.pdf#page=4):
+riferimento storico, non rilievo georeferenziato. La linea non è prolungata dove la carta
+non offre un riscontro chiaro; né la colonia né i protettorati sono nuove province.
+
+Le etichette pakistane seguono le due ali già presenti. La
+[carta ONU della linea di cessate il fuoco](https://digitallibrary.un.org/record/1305579)
+documenta la distinzione tra controllo e confine internazionale nel Kashmir. La build
+non traccia quella linea nei poligoni di gioco e non assimila il contorno alla copertura
+del [censimento del 31 gennaio 1961](https://censusindia.gov.in/nada/index.php/catalog/31528/download/34709/8284_1961_POP.pdf#page=70).

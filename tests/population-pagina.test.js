@@ -55,12 +55,14 @@ test('lo strumento di incorporazione: --check riconosce una copia giusta e una s
   const dir = cartellaTemporanea();
   try {
     const pagina = path.join(dir, 'pagina.html'), dati = path.join(dir, 'dati.json');
+    const valoreItalia = JSON.parse(testoDati).records.find(r => r.id === 'ita').value;
+    const valoreErrato = valoreItalia + 1;
     fs.copyFileSync(FILE_PAGINA, pagina);
     fs.copyFileSync(FILE_DATI, dati);
     let r = lanciaStrumento(pagina, dati, '--check');
     assert.strictEqual(r.status, 0, 'la copia vera dovrebbe risultare giusta:\n' + r.stderr + r.stdout);
     // un solo numero cambiato nel file dei dati: la pagina è rimasta indietro
-    fs.writeFileSync(dati, testoDati.replace('"value": 50198000', '"value": 50198001'));
+    fs.writeFileSync(dati, testoDati.replace(`"value": ${valoreItalia}`, `"value": ${valoreErrato}`));
     assert.notStrictEqual(testoDati, fs.readFileSync(dati, 'utf8'), 'la prova non è riuscita a cambiare il file di prova');
     r = lanciaStrumento(pagina, dati, '--check');
     assert.strictEqual(r.status, 1, 'una copia in ritardo sul file deve far fallire il controllo');
@@ -69,7 +71,7 @@ test('lo strumento di incorporazione: --check riconosce una copia giusta e una s
     // senza --check la pagina viene aggiornata, e poi il controllo passa
     r = lanciaStrumento(pagina, dati);
     assert.strictEqual(r.status, 0, r.stderr);
-    assert.ok(fs.readFileSync(pagina, 'utf8').includes('"value": 50198001'), 'la pagina non è stata aggiornata');
+    assert.ok(fs.readFileSync(pagina, 'utf8').includes(`"value": ${valoreErrato}`), 'la pagina non è stata aggiornata');
     assert.strictEqual(lanciaStrumento(pagina, dati, '--check').status, 0, 'dopo l\'aggiornamento il controllo deve passare');
     // tutto ciò che sta fuori dai marcatori resta com\'era
     const prima = html, dopo = fs.readFileSync(pagina, 'utf8');

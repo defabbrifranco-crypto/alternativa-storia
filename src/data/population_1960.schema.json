@@ -10,6 +10,15 @@
       "properties": {
         "reference_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
         "global_warning": {"type": "string", "minLength": 1},
+        "soviet_union_reference": {
+          "type": "object",
+          "required": ["value", "reference_date", "source_id"],
+          "properties": {
+            "value": {"type": "integer", "minimum": 1},
+            "reference_date": {"type": "string", "format": "date"},
+            "source_id": {"type": "string"}
+          }
+        },
         "verification_policy": {"type": "string"},
         "status_policy": {"type": "string", "minLength": 1},
         "status_check": {
@@ -40,6 +49,7 @@
           "status_sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
           "perimeter": {"type": ["string", "null"]},
           "source_id": {"type": "string"},
+          "reference_date": {"type": "string", "format": "date"},
           "verified": {"type": "boolean"},
           "aggregation": {"enum": ["show_not_sum"]},
           "alternative_values": {

@@ -54,7 +54,10 @@ for (const [nome, file] of COPIE) {
     const problemi = [];
     for (const r of A) {
       // elenco A: il valore deve esistere nel file dei dati (come valore o come valore alternativo; per esempio Cipro 580.000)
-      if (!dati.records.some(x => mapId(x) === (r.code ?? null) && valoriDi(x).includes(r.n))) {
+      // I valori dichiarati obsoleti restano tracciati, senza essere rimessi nella scheda della build corrente.
+      const legacy = dati.meta.legacy_map_values?.[r.code];
+      if (!dati.records.some(x => mapId(x) === (r.code ?? null) && valoriDi(x).includes(r.n))
+          && !(legacy?.value === r.n && dati.meta.sources[legacy.source_id])) {
         problemi.push(`elenco A: ${r.stato} (${r.code}) ${r.n} non è nel file dei dati`);
       }
     }

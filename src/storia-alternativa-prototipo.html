@@ -174,6 +174,9 @@
   .border-coast, .border-land { fill:none; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
   .border-coast { stroke:#3a3022; stroke-width:.8px; }
   .border-land { stroke:#20180f; stroke-width:1.6px; }
+  #historical1960Layer { pointer-events:none; }
+  .historical-1960-line { fill:none; stroke:#006466; stroke-width:2; stroke-dasharray:4 3; vector-effect:non-scaling-stroke; }
+  .historical-1960-label { font:700 33px system-ui,sans-serif; text-anchor:middle; fill:#004649; stroke:#fff; stroke-width:5px; paint-order:stroke; }
   .map-controls { position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:5px; z-index:5; }
   .zoom-btn { width:34px; height:34px; border-radius:7px; border:1px solid var(--border); background:var(--panel);
     color:var(--ink); font-size:1.15rem; cursor:pointer; line-height:1; }
@@ -189,6 +192,7 @@
   .pp-det p { margin:6px 0; line-height:1.4; }
   .pp-note { font-size:0.72rem; color:var(--muted); padding:3px 0 4px; line-height:1.35; }
   /* what the data file says about the population figure: one short line per fact, the sources of the status one tap away */
+  #pp-popnote { overflow-wrap:anywhere; }
   #pp-popnote div + div, #pp-popnote div + details { margin-top:3px; }
   #pp-popnote b { color:var(--ink); font-weight:600; }
   #pp-popnote .pp-pophead { margin-top:8px; color:var(--ink); font-weight:600; }
@@ -405,6 +409,13 @@
           <g id="mapLayer"></g>
         </svg>
       </div>
+      <details class="pp-det" id="historical1960Help">
+        <summary>Riferimenti storici: Yemen e Pakistan</summary>
+        <label><input id="historical1960Toggle" type="checkbox"> Mostra sulla mappa</label>
+        <p><b>Yemen:</b> il tratteggio indica il tratto occidentale documentato della separazione tra il Regno dello Yemen e i territori britannici di Aden. È uno schema, non un confine completo. La colonia e i protettorati sono distinti nelle fonti, ma non hanno province giocabili separate.</p>
+        <p><b>Pakistan:</b> le etichette individuano le due ali dello stesso Stato. Il contorno di gioco non ricostruisce la linea di cessate il fuoco del Kashmir né le esclusioni del censimento; non indica il riconoscimento di rivendicazioni territoriali.</p>
+        <p><a href="https://www.archives.gov/files/declassification/iscap/pdf/2015-120-doc04.pdf#page=4" target="_blank" rel="noopener noreferrer">Carta d’epoca dello Yemen</a> · <a href="https://digitallibrary.un.org/record/1305579" target="_blank" rel="noopener noreferrer">Carta ONU del Kashmir</a></p>
+      </details>
       <details class="pp-det" id="kbdHelp">
         <summary>Come usare la mappa da tastiera</summary>
         <p>Premi <b>Tab</b> per entrare nella mappa: tutti i territori contano come un solo punto di sosta. Poi usa le <b>frecce</b> per passare al territorio vicino nella direzione scelta; <b>Invio</b> o <b>Spazio</b> ne apre la scheda. <b>+</b> e <b>−</b> ingrandiscono e riducono, <b>0</b> torna all'Europa. Per trovare un territorio per nome usa la ricerca qui sopra o l'elenco qui sotto. I segnaposto sulla mappa sono punti di sosta a parte (Invio ne apre la scheda): l'elenco «Segnaposto sulla mappa» è un'alternativa.</p>
@@ -2901,6 +2912,12 @@ window.MAP_SVG = {
   "meta": {
     "title": "Popolazione 1960 per entità",
     "reference_date": "1960-12-31",
+    "soviet_union_reference": {"value": 216151000, "reference_date": "1961-01-01", "source_id": "USSR_YEARBOOK_1960"},
+    "legacy_map_values": {
+      "URSS": {"value": 213780000, "source_id": "MADDISON", "note": "Intera Unione; non coincide con la sola repubblica russa."},
+      "FRG": {"value": 56589000, "source_id": "STATISTICS_AND_DATA", "note": "Riepilogo archiviato: corrisponde al valore arrotondato Destatis del 1961."},
+      "ITA": {"value": 50198000, "source_id": "MADDISON", "note": "Valore archiviato precedente al riscontro ISTAT."}
+    },
     "global_warning": "Stime storiche retrospettive. Non mescolare entità sovrane e territori senza leggere lo status politico. Serie diverse (Maddison, Statistics and Data, ONU) non vanno sommate o confrontate senza verifica del perimetro.",
     "verification_policy": "verified=false significa che il valore è riportato così come fornito nei file di origine e non è stato ricontrollato sulla fonte primaria. status_origin=file indica che lo status è quello del CSV; status_origin=revisione indica uno status corretto o precisato in revisione; null indica che il file di origine non forniva alcuno status.",
     "status_policy": "Gli status politici si leggono al 31 dicembre 1960, data di partenza dello scenario, non a date precedenti o successive. Una data successiva compare solo fra parentesi, come indicazione di ciò che avvenne dopo (per esempio l'indipendenza), mai come status. Un record con status_sources è stato controllato online su quelle fonti; senza status_sources lo status è quello del file e non è stato controllato su una fonte specifica.",
@@ -2910,6 +2927,12 @@ window.MAP_SVG = {
       "details": "docs/STATUS-1960.md"
     },
     "sources": {
+      "ISTAT_1963_T23": "ISTAT, Annuario statistico italiano 1963, tav. 23 (30/PDF 63): https://ebiblio.istat.it/digibib/Annuario%20Statistico%20Italiano/RAV0040597ASI1963.pdf#page=63",
+      "DESTATIS_WEST": "Destatis, Former territory of the Federal Republic, riga 1960: https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/lrbev01fra.html",
+      "SOZIALBERICHT_T2": "Sozialbericht 2024 (Destatis, WZB, BiB), cap. 1.1, tab. 2: https://www.bpb.de/system/files/dokument_pdf/1.1.pdf",
+      "USSR_YEARBOOK_1960": "Annuario statistico sovietico 1960, ed. 1961, p. 8 (trascrizione): https://istmat.org/node/207",
+      "PAK_CENSUS_1961": "Census of Pakistan 1961, vol. I, capp. 2.1–2.3 e tav. 2.1: https://censusindia.gov.in/nada/index.php/catalog/31528/download/34709/8284_1961_POP.pdf#page=70",
+      "UN_MIDEAST_VI1": "ONU, Economic Developments in the Middle East 1961–1963, tav. VI-1: https://digitallibrary.un.org/record/3903742/files/1963_1961wes_middleeast.pdf#page=155",
       "MADDISON": "Maddison Project / Maddison Historical Statistics (come indicato nel primo CSV)",
       "STATISTICS_AND_DATA": "Statistics and Data (serie diversa da Maddison, usata per RFT e RDT)",
       "UN_VIA_JETPUNK": "ONU retrospettiva tramite JetPunk: fonte secondaria, da sostituire con World Population Prospects",
@@ -2948,17 +2971,31 @@ window.MAP_SVG = {
     }
   },
   "records": [
-    {"id": "urss", "entity": "Unione Sovietica", "map_id": "URSS", "value": 213780000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Intero Stato, inclusa la parte asiatica", "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": "Le repubbliche sovietiche non hanno un dato proprio: il valore è riferito all'intera Unione."},
-    {"id": "frg", "entity": "Repubblica Federale Tedesca", "map_id": "FRG", "value": 56589000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Ovest", "source_id": "STATISTICS_AND_DATA", "verified": false, "alternative_values": [], "flags": ["serie_diversa"], "note": "Serie diversa da Maddison."},
+    {"id": "urss", "entity": "RSFSR (repubblica russa)", "map_id": "URSS", "value": 120554000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Repubblica russa dell’URSS (RSFSR), non l’intera Unione. La mappa usa i contorni moderni come approssimazione.", "source_id": "USSR_YEARBOOK_1960", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale al 1° gennaio 1961, non un censimento né un dato esatto al 31 dicembre. La scheda mantiene il nome politico dello Stato; il valore demografico è quello del territorio russo.", "reference_date": "1961-01-01"},
+    {"id": "ukr", "entity": "RSS Ucraina", "map_id": "UKR", "value": 43091000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Ucraina secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "blr", "entity": "RSS Bielorussa", "map_id": "BLR", "value": 8226000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Bielorussa secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "mda", "entity": "RSS Moldava", "map_id": "MDA", "value": 3040000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Moldava secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "est", "entity": "RSS Estone", "map_id": "EST", "value": 1221000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Estone secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960. L’inclusione statistica sovietica non equivale al riconoscimento internazionale dell’annessione."},
+    {"id": "lva", "entity": "RSS Lettone", "map_id": "LVA", "value": 2142000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Lettone secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960. L’inclusione statistica sovietica non equivale al riconoscimento internazionale dell’annessione."},
+    {"id": "ltu", "entity": "RSS Lituana", "map_id": "LTU", "value": 2804000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Lituana secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960. L’inclusione statistica sovietica non equivale al riconoscimento internazionale dell’annessione."},
+    {"id": "geo", "entity": "RSS Georgiana", "map_id": "GEO", "value": 4200000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Georgiana secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "arm", "entity": "RSS Armena", "map_id": "ARM", "value": 1893000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Armena secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "aze", "entity": "RSS Azera", "map_id": "AZE", "value": 3973000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Azera secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "kaz", "entity": "RSS Kazaka", "map_id": "KAZ", "value": 10387000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Kazaka secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "uzb", "entity": "RSS Uzbeka", "map_id": "UZB", "value": 8665000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Uzbeka secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "tkm", "entity": "RSS Turkmena", "map_id": "TKM", "value": 1626000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Turkmena secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "tjk", "entity": "RSS Tagika", "map_id": "TJK", "value": 2104000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Tagika secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "kgz", "entity": "RSS Kirghisa", "map_id": "KGZ", "value": 2225000, "status_1960_12_31": null, "status_origin": null, "perimeter": "RSS Kirghisa secondo l’annuario sovietico. I contorni odierni della mappa sono un’approssimazione.", "source_id": "USSR_YEARBOOK_1960", "reference_date": "1961-01-01", "verified": true, "alternative_values": [], "flags": [], "note": "Stima ufficiale sovietica al 1° gennaio 1961, pubblicata al migliaio; non un censimento al 31 dicembre 1960."},
+    {"id": "frg", "entity": "Repubblica Federale Tedesca", "map_id": "FRG", "value": 55958321, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Ovest, compresa Berlino Ovest nel perimetro statistico.", "source_id": "DESTATIS_WEST", "verified": true, "alternative_values": [], "flags": ["serie_diversa"], "note": "Popolazione residente calcolata, non un censimento. Il valore precedente (56.589.000) corrisponde all’arrotondamento del dato Destatis per il 1961, non per il 1960.", "reference_date": "1960-12-31"},
     {"id": "gbr", "entity": "Regno Unito", "map_id": "GBR", "value": 52372000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "ita", "entity": "Italia", "map_id": "ITA", "value": 50198000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
+    {"id": "ita", "entity": "Italia", "map_id": "ITA", "value": 50371748, "status_1960_12_31": null, "status_origin": null, "perimeter": "Italia, Trieste compresa; compatibilità verificata a livello nazionale.", "source_id": "ISTAT_1963_T23", "verified": true, "alternative_values": [], "flags": [], "note": "Popolazione residente calcolata dall’ISTAT, non un censimento. La serie storica ISTAT dà lo stesso totale al migliaio ai confini dell’epoca e a quelli attuali.", "reference_date": "1960-12-31"},
     {"id": "fra", "entity": "Francia", "map_id": "FRA", "value": 45670000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "esp", "entity": "Spagna", "map_id": "ESP", "value": 30641000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "pol", "entity": "Polonia", "map_id": "POL", "value": 29590000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "tur", "entity": "Turchia", "map_id": "TUR", "value": 28217000, "status_1960_12_31": "Stato transcontinentale", "status_origin": "file", "perimeter": "Intero Stato, inclusa la parte asiatica", "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": "Presente in entrambi i file con lo stesso valore."},
     {"id": "rou", "entity": "Romania", "map_id": "ROU", "value": 18403000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "yug", "entity": "Jugoslavia", "map_id": "YUG", "value": 18133000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "gdr", "entity": "Repubblica Democratica Tedesca", "map_id": "GDR", "value": 17188000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Est", "source_id": "STATISTICS_AND_DATA", "verified": false, "alternative_values": [], "flags": ["serie_diversa"], "note": "Serie diversa da Maddison."},
+    {"id": "gdr", "entity": "Repubblica Democratica Tedesca", "map_id": "GDR", "value": 17188000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Est, compresa Berlino Est nel perimetro statistico.", "source_id": "SOZIALBERICHT_T2", "verified": true, "alternative_values": [], "flags": ["serie_diversa"], "note": "Popolazione residente pubblicata al migliaio: 17.188 migliaia, non una misura all’unità.", "reference_date": "1960-12-31"},
     {"id": "tch", "entity": "Cecoslovacchia", "map_id": "TCH", "value": 13654000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "nld", "entity": "Paesi Bassi", "map_id": "NLD", "value": 11486000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "hun", "entity": "Ungheria", "map_id": "HUN", "value": 9984000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
@@ -2986,8 +3023,8 @@ window.MAP_SVG = {
     {"id": "ind", "entity": "India", "map_id": "IND", "value": 450548000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "idn", "entity": "Indonesia", "map_id": "IDN", "value": 87793000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "jpn", "entity": "Giappone", "map_id": "JPN", "value": 93605000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "pak_w", "entity": "Pakistan occidentale", "map_id": "PAK_W", "value": 45928000, "status_1960_12_31": "Ala occidentale del Pakistan (Stato sovrano)", "status_origin": "revisione", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala occidentale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["etichetta_corretta", "perimetro_parziale"], "note": "Il file indicava 'Pakistan, Stato sovrano' ma il valore copre solo l'ala occidentale. Non confrontare con il Pakistan sovrano nel suo insieme."},
-    {"id": "pak_e", "entity": "Pakistan orientale (futuro Bangladesh)", "map_id": "PAK_E", "value": 50980000, "status_1960_12_31": "Pakistan Orientale (non Stato sovrano)", "status_origin": "file", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala orientale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["perimetro_parziale"], "note": "Il Pakistan era uno Stato sovrano (membro dell'ONU dal 1947, repubblica islamica dal 23 marzo 1956): l'ala orientale ne faceva parte e non era uno Stato a sé."},
+    {"id": "pak_w", "entity": "Pakistan occidentale", "map_id": "PAK_W", "value": 45928000, "status_1960_12_31": "Ala occidentale del Pakistan (Stato sovrano)", "status_origin": "revisione", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala occidentale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [{"value": 42978261, "source_id": "PAK_CENSUS_1961", "note": "Censimento del 31 gennaio 1961, non pakistani inclusi. Il perimetro censito esclude, tra gli altri, Jammu e Kashmir, Gilgit e Baltistan."}], "flags": ["etichetta_corretta", "perimetro_parziale"], "note": "Il file indicava 'Pakistan, Stato sovrano' ma il valore copre solo l'ala occidentale. Non confrontare con il Pakistan sovrano nel suo insieme."},
+    {"id": "pak_e", "entity": "Pakistan orientale (futuro Bangladesh)", "map_id": "PAK_E", "value": 50980000, "status_1960_12_31": "Pakistan Orientale (non Stato sovrano)", "status_origin": "file", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala orientale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [{"value": 50853721, "source_id": "PAK_CENSUS_1961", "note": "Censimento del 31 gennaio 1961, non pakistani inclusi. Non sostituisce un valore al 31 dicembre 1960."}], "flags": ["perimetro_parziale"], "note": "Il Pakistan era uno Stato sovrano (membro dell'ONU dal 1947, repubblica islamica dal 23 marzo 1956): l'ala orientale ne faceva parte e non era uno Stato a sé."},
     {"id": "phl", "entity": "Filippine", "map_id": "PHL", "value": 27210000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "vnn", "entity": "Vietnam del Nord", "map_id": "VNN", "value": 16600000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
     {"id": "vns", "entity": "Vietnam del Sud", "map_id": "VNS", "value": 15000000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
@@ -2999,8 +3036,8 @@ window.MAP_SVG = {
     {"id": "irq", "entity": "Iraq", "map_id": "IRQ", "value": 7271000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "afg", "entity": "Afghanistan", "map_id": "AFG", "value": 8622000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
     {"id": "sau", "entity": "Arabia Saudita", "map_id": "SAU", "value": 4087000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "yem_n", "entity": "Yemen", "map_id": "YEM", "value": 5168000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["OHH_YEMEN", "UN_MEMBERS", "WP_KINGDOM_YEMEN", "WP_UAS"], "perimeter": "Yemen settentrionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [], "flags": ["entita_multiple_su_una_mappa"], "note": "Condivide map_id YEM con Yemen del Sud: mostrare entrambi i valori, non sommarli. Nel 1960 il Regno dello Yemen era uno Stato sovrano, membro dell'ONU dal 1947; dal 1958 al 1961 era in confederazione con la RAU (Stati Arabi Uniti)."},
-    {"id": "yem_s", "entity": "Yemen del Sud (Aden e protettorati)", "map_id": "YEM", "value": 1000000, "status_1960_12_31": "Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967)", "status_origin": "revisione", "status_sources": ["WP_ADEN_COLONY", "WP_ADEN_PROTECTORATE", "WP_FESA", "UN_MEMBERS"], "perimeter": "Yemen meridionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [], "flags": ["status_corretto", "cifra_arrotondata", "entita_multiple_su_una_mappa"], "note": "Il file indicava 'Stato sovrano'. Al 31 dicembre 1960 la zona era britannica: Colonia di Aden e protettorati di Aden (dal 1959 alcuni emirati dei protettorati formavano una federazione sotto protezione britannica). Indipendenza il 30 novembre 1967; membro dell'ONU (Yemen Democratico) dal 14 dicembre 1967."},
+    {"id": "yem_n", "entity": "Yemen", "map_id": "YEM", "value": 5168000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["OHH_YEMEN", "UN_MEMBERS", "WP_KINGDOM_YEMEN", "WP_UAS"], "perimeter": "Yemen settentrionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [{"value": 5000000, "source_id": "UN_MIDEAST_VI1", "note": "Stima ONU per il 1960 del Regno dello Yemen. Non è un censimento né un totale per la mappa dello Yemen odierno."}], "flags": ["entita_multiple_su_una_mappa"], "note": "Condivide map_id YEM con Yemen del Sud: mostrare entrambi i valori, non sommarli. Nel 1960 il Regno dello Yemen era uno Stato sovrano, membro dell'ONU dal 1947; dal 1958 al 1961 era in confederazione con la RAU (Stati Arabi Uniti)."},
+    {"id": "yem_s", "entity": "Yemen del Sud (Aden e protettorati)", "map_id": "YEM", "value": 1000000, "status_1960_12_31": "Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967)", "status_origin": "revisione", "status_sources": ["WP_ADEN_COLONY", "WP_ADEN_PROTECTORATE", "WP_FESA", "UN_MEMBERS"], "perimeter": "Yemen meridionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [{"value": 155000, "source_id": "UN_MIDEAST_VI1", "note": "Stima della sola colonia di Aden nel 1960."}, {"value": 1000000, "source_id": "UN_MIDEAST_VI1", "note": "Stima del solo protettorato di Aden nel 1961. Non è il totale di colonia e protettorato; non sommare stime di anni diversi."}], "flags": ["status_corretto", "cifra_arrotondata", "entita_multiple_su_una_mappa"], "note": "Il file indicava 'Stato sovrano'. Al 31 dicembre 1960 la zona era britannica: Colonia di Aden e protettorati di Aden (dal 1959 alcuni emirati dei protettorati formavano una federazione sotto protezione britannica). Indipendenza il 30 novembre 1967; membro dell'ONU (Yemen Democratico) dal 14 dicembre 1967."},
     {"id": "syr", "entity": "Siria", "map_id": "SYR", "value": 4574000, "status_1960_12_31": "Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)", "status_origin": "revisione", "status_sources": ["OHH_SYRIA", "UN_MEMBERS", "BRITANNICA_UAR", "COUNTRYSTUDIES_SYRIA", "SORBY_UAR"], "perimeter": "Regione siriana", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_corretto"], "note": "Il file indicava 'Stato sovrano'. Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui formava la Regione settentrionale; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961."},
     {"id": "jor", "entity": "Giordania", "map_id": "JOR", "value": 933000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": "Da verificare (inclusione della Cisgiordania)", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["perimetro_da_verificare"], "note": null},
     {"id": "isr", "entity": "Israele", "map_id": "ISR", "value": 2114000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
@@ -4693,7 +4730,7 @@ window.MAP_SVG = {
   }
   if (popUnplaced.length) console.warn('Dati di popolazione senza posto sulla mappa: ' + popUnplaced.map(r => r.id).join(', '));
   // Every other state on the map has no record in the data. The Soviet republics are separate states on this map, but in 1960 they
-  // belonged to the USSR, whose figure covers the whole Union: the card says so instead of showing a share.
+  // belonged to the USSR. Do not copy the figure of the Russian republic or the Union total into the other republics.
   for (const c in countries) {
     if (!countries[c].populationRecords) { countries[c].populationRecords = []; countries[c].population = null; }
   }
@@ -5286,6 +5323,40 @@ window.MAP_SVG = {
   renderMarkerUI();
 
 
+  function buildHistorical1960Layer() {
+    // Solo annotazioni: nessuna nuova provincia, nessun cambio di proprietario o di geometria cliccabile.
+    const add = (tag, attrs, parent) => {
+      const n = document.createElementNS(svgNS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      parent.appendChild(n);
+      return n;
+    };
+    const layer = add('g', {id:'historical1960Layer', class:'hidden', 'aria-hidden':'true'}, mapLayer);
+    const clip = add('clipPath', {id:'historicalYemenClip'}, layer);
+    (window.MAP_SVG.provincePolys.YEM_MAIN || []).forEach(points => add('polygon', {points}, clip));
+    // Carta del 23 giugno 1960, Archives.gov, PDF p. 4. Tracciato a vista su sei città:
+    // Hudaydah, Sanaa, Taiz, Qataba, Lahij e Aden. Non prolungare il tratto oltre il riscontro cartografico.
+    const westBoundary = [[43.509,12.798],[43.544,12.953],[43.725,13.062],[43.912,13.082],[44.055,13.059],
+      [44.148,13.080],[44.259,13.167],[44.421,13.210],[44.438,13.299],[44.313,13.389],
+      [44.401,13.477],[44.464,13.587],[44.503,13.697],[44.590,13.785],[44.685,13.784]];
+    const points = westBoundary.map(([lon,lat]) => {
+      const p = geoToMap(lat,lon); return p.x.toFixed(2) + ',' + p.y.toFixed(2);
+    }).join(' ');
+    add('polyline', {class:'historical-1960-line', points, 'clip-path':'url(#historicalYemenClip)'}, layer);
+    const places = [
+      ['Regno dello Yemen', 15.17,44.55], ['Aden e protettorati', 15.10,48.20],
+      ['Pakistan occidentale', 29.5,69.5], ['Pakistan orientale', 23.8,90.2]
+    ];
+    for (const [label,lat,lon] of places) {
+      const {x,y} = geoToMap(lat,lon);
+      add('text', {class:'historical-1960-label',x,y}, layer).textContent = label;
+    }
+    const toggle = el('historical1960Toggle');
+    const sync = () => layer.classList.toggle('hidden', !toggle.checked);
+    toggle.addEventListener('change', sync);
+    sync();
+  }
+
   function buildMap() {
     // Neutral land: small lands that belong to no state of the map (Andorra, Liechtenstein, ...), drawn under everything.
     (window.MAP_SVG.fillers || []).forEach(pts => {
@@ -5371,6 +5442,7 @@ window.MAP_SVG = {
       addLabel(provName(id), x, y, cw, ch, { state: initialTerritory[id].owner, region: true, pt: provinces[id].region.kind !== 'cell', rad: rad || 0, ry: ry == null ? (rad || 0) : ry, more: more || null, side: side || 1 });
     }
     mapLayer.appendChild(labelLayer);
+    buildHistorical1960Layer();
     buildMarkerLayer();
     renderMapColors();
     updateLabels();
@@ -5760,6 +5832,7 @@ window.MAP_SVG = {
       if (recs.length > 1) out.push({ head: true, text: r.entity });
       out.push({ label: 'Fonte:', text: popSource(r.source_id) });
       out.push({ label: 'Verifica:', text: r.verified ? 'ricontrollato sulla fonte primaria' : 'non ricontrollato sulla fonte primaria: il valore è riportato come nei file forniti' });
+      if (popDate(r.reference_date)) out.push({ label: 'Data del dato:', text: popDate(r.reference_date) });
       const st = r.status_1960_12_31;
       const online = Array.isArray(r.status_sources) && r.status_sources.length > 0;
       out.push({ label: 'Status al 31 dicembre 1960:',
@@ -5773,6 +5846,9 @@ window.MAP_SVG = {
       });
       if (r.note) out.push({ label: 'Nota:', text: r.note });
     });
+    const union = o.sovietUnion && POP.meta.soviet_union_reference;
+    if (union) out.push({ label: 'Totale storico dell’URSS (solo riferimento):',
+      text: fmtPop(union.value) + ' al ' + popDate(union.reference_date) + '. Comprende tutte le repubbliche; non sommare al dato della Russia.' });
     if (POP.meta.global_warning) out.push({ label: 'Avvertenza generale:', text: POP.meta.global_warning });
     return out;
   }
@@ -5823,9 +5899,11 @@ window.MAP_SVG = {
     el('pp-statepop').textContent = wing ? wing.entity + ': ' + fmtPop(wing.value)
       : !stateFigure ? ''
       : recs.length > 1 ? recs.map(r => r.entity + ': ' + fmtPop(r.value)).join(' · ')    // several records on one entity: shown side by side, never added
-      : homeC.name + ': ' + fmtPop(recs[0].value);
-    const lines = popCardLines(recs, { wing: !!wing,
-      noData: POP_SOVIET_STATES.includes(homeId) ? "Nessun dato proprio nei file forniti: nel 1960 faceva parte dell'URSS, il cui dato è riferito all'intero Stato." : '' });
+      : (homeId === 'URSS' && POP.meta.soviet_union_reference ? recs[0].entity : homeC.name) + ': ' + fmtPop(recs[0].value);
+    const lines = popCardLines(recs, { wing: !!wing, sovietUnion: homeId === 'URSS',
+      noData: POP_SOVIET_STATES.includes(homeId) ? "Nessun dato territoriale importato. Nel 1960 faceva parte dell'URSS: né la popolazione della Russia né il totale dell'Unione sono il dato di questa repubblica." : '' });
+    if (homeId === 'YEM') lines.push({ label:'Mappa:', text:'Contorno moderno unico. Il livello «Riferimenti storici» distingue il Regno dello Yemen da Aden e dai protettorati senza creare nuovi Stati giocabili.' });
+    if (homeId === 'PAK') lines.push({ label:'Mappa:', text:'Le due ali formano un solo Stato. Il contorno non ricostruisce la linea di cessate il fuoco del Kashmir né il perimetro del censimento.' });
     renderPopLines(el('pp-popnote'), lines);
     el('pp-popnote').classList.toggle('hidden', !lines.length);
   }

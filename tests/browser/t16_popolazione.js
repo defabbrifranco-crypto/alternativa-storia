@@ -61,7 +61,7 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
       } else if (recs.length === 0) want = { own: 'da verificare', shown: false, label: 'Popolazione dello Stato', sp: '' };
       else if (recs.length > 1) want = { own: 'da verificare', shown: true, label: 'Popolazione dello Stato', sp: recs.map(r => r.entity + ': ' + fmt(r.value)).join(' · ') };
       else if (howMany[home] === 1) want = { own: fmt(recs[0].value), shown: false, label: 'Popolazione dello Stato', sp: '' };
-      else want = { own: 'da verificare', shown: true, label: 'Popolazione dello Stato', sp: T.countries[home].name + ': ' + fmt(recs[0].value) };
+      else want = { own: 'da verificare', shown: true, label: 'Popolazione dello Stato', sp: (home === 'URSS' ? 'RSFSR (repubblica russa)' : T.countries[home].name) + ': ' + fmt(recs[0].value) };
       if (want.broken) { bad.push(id + ': ' + want.broken); continue; }
       if (got.own !== want.own || got.shown !== want.shown || got.label !== want.label || got.sp !== want.sp) bad.push(id + ' ' + JSON.stringify(got) + ' ≠ ' + JSON.stringify(want));
     }
@@ -93,14 +93,14 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
 
   console.log('— che cosa dice la scheda: fonte, verifica, status, perimetro, avvertenze, altro valore');
   const lom = await card(await idOf('Lombardia', 'ITA'));
-  check('Italia (primo file): fonte con il nome del registro', (L(lom, 'Fonte:') || '').startsWith('Fonte: Maddison Project / Maddison Historical Statistics'), L(lom, 'Fonte:'));
-  check('Italia: «non ricontrollato sulla fonte primaria» (verified è false)', (L(lom, 'Verifica:') || '').includes('non ricontrollato sulla fonte primaria'), L(lom, 'Verifica:'));
+  check('Italia: 50.371.748 da ISTAT', lom.statepop === 'Italia: 50.371.748' && (L(lom, 'Fonte:') || '').startsWith('Fonte: ISTAT'), lom.lines);
+  check('Italia: verifica primaria e data esposta', L(lom, 'Verifica:') === 'Verifica: ricontrollato sulla fonte primaria' && L(lom, 'Data del dato:') === 'Data del dato: 31 dicembre 1960', lom.lines);
   check('Italia: lo status manca nel file e la scheda lo dice, senza inventarlo', L(lom, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: da verificare (nessuno status nei file forniti)', L(lom, 'Status al 31 dicembre 1960:'));
-  check('Italia: nessun perimetro, nessuna avvertenza, nessuna nota', !L(lom, 'Perimetro:') && !L(lom, 'Avvertenze:') && !L(lom, 'Nota:') && !L(lom, 'Altro valore:'), lom.lines);
+  check('Italia: Trieste compresa, senza alternative', (L(lom, 'Perimetro:') || '').includes('Trieste compresa') && !L(lom, 'Altro valore:'), lom.lines);
   check('l\'avvertenza generale viene da meta.global_warning, una sola volta', L(lom, 'Avvertenza generale:') === 'Avvertenza generale: ' + FILE.meta.global_warning && lom.lines.filter(t => t.startsWith('Avvertenza generale:')).length === 1, L(lom, 'Avvertenza generale:'));
   check('l\'avvertenza generale non è ripetuta nei record del file', FILE.records.every(r => !JSON.stringify(r).includes(FILE.meta.global_warning.slice(0, 40))));
   const frg = await card(await firstOf('FRG'));
-  check('Germania Ovest: perimetro, serie diversa e fonte propria', L(frg, 'Perimetro:') === 'Perimetro: Germania Ovest' && (L(frg, 'Avvertenze:') || '').includes('serie statistica diversa') && (L(frg, 'Fonte:') || '').includes('Statistics and Data'), frg.lines);
+  check('Germania Ovest: valore 1960 e Berlino Ovest nel perimetro statistico', frg.statepop.endsWith('55.958.321') && L(frg, 'Perimetro:').includes('Berlino Ovest') && L(frg, 'Fonte:').includes('Destatis'), frg.lines);
   const jor = await card(await firstOf('JOR'));
   check('Giordania: perimetro «da verificare» e avvertenza', (L(jor, 'Perimetro:') || '').includes('Da verificare (inclusione della Cisgiordania)') && (L(jor, 'Avvertenze:') || '').includes('perimetro da verificare'), jor.lines);
   const mys = await card(await firstOf('MYS'));
@@ -125,8 +125,23 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   const yem = await card('YEM_MAIN');
   check('Yemen: due gruppi di righe, uno per record, ciascuno con perimetro e status propri', yem.lines.filter(t => t === 'Yemen').length === 1 && yem.lines.includes('Yemen del Sud (Aden e protettorati)') && yem.lines.includes('Perimetro: Yemen settentrionale') && yem.lines.includes('Perimetro: Yemen meridionale'), yem.lines);
   check('Yemen: l\'avvertenza dice che i valori non si sommano; la somma non compare', yem.lines.filter(t => t.includes('i valori si mostrano, non si sommano')).length === 2 && !yem.all.includes('6.168.000'), yem.lines.filter(t => t.startsWith('Avvertenze:')));
+  const mapOwnership = () => ev(() => Object.entries(window.__t.provinces).map(([id,p]) => [id,p.owner,p.controller]));
+  const beforeOverlay = await mapOwnership();
+  const layer = page.locator('#historical1960Layer');
+  check('il livello storico è facoltativo e chiuso all’avvio', !(await layer.isVisible()));
+  await page.locator('#historical1960Help summary').click();
+  await page.locator('#historical1960Toggle').check();
+  check('la mappa mostra il tratto verificato dello Yemen e le due ali del Pakistan', (await layer.isVisible()) && (await layer.locator('polyline[clip-path]').count()) === 1 && (await layer.locator('text').allTextContents()).join('|') === 'Regno dello Yemen|Aden e protettorati|Pakistan occidentale|Pakistan orientale');
+  check('il livello non cambia province, proprietari o controllori', JSON.stringify(await mapOwnership()) === JSON.stringify(beforeOverlay) && (await layer.evaluate(n => getComputedStyle(n).pointerEvents)) === 'none');
+  await page.locator('#historical1960Toggle').uncheck();
+  check('il livello torna nascosto senza alterare la mappa', !(await layer.isVisible()) && JSON.stringify(await mapOwnership()) === JSON.stringify(beforeOverlay));
+  check('le schede spiegano il perimetro schematico, non una nuova sovranità', (L(yem, 'Mappa:') || '').includes('Contorno moderno unico') && (L(pakW,'Mappa:') || '').includes('cessate il fuoco del Kashmir'));
   const ukr = await card('UKR_MAIN');
-  check('Repubblica sovietica: nessun dato proprio, la scheda spiega perché, nessuna quota dell\'URSS', ukr.own === 'da verificare' && !ukr.rowShown && ukr.note === "Nessun dato proprio nei file forniti: nel 1960 faceva parte dell'URSS, il cui dato è riferito all'intero Stato.", ukr.note);
+  const rus = await card(await firstOf('URSS'));
+  check('RSFSR: 120.554.000 al 1 gennaio 1961, distinto dal riepilogo unionale', rus.statepop === 'RSFSR (repubblica russa): 120.554.000' && L(rus, 'Data del dato:') === 'Data del dato: 1 gennaio 1961' && (L(rus, 'Totale storico dell’URSS (solo riferimento):') || '').includes('216.151.000'), rus.lines);
+  check('Ucraina: stima propria e datata, non il totale russo o unionale', ukr.own === '43.091.000' && !ukr.rowShown && L(ukr, 'Data del dato:') === 'Data del dato: 1 gennaio 1961' && !ukr.all.includes('120.554.000') && !ukr.all.includes('216.151.000'), ukr.note);
+  check('Pakistan: fonti censuarie datate senza sostituzione del dato esistente', (L(pakW,'Altro valore:') || '').includes('42.978.261') && (L(pakE,'Altro valore:') || '').includes('50.853.721') && L(pakW,'Altro valore:').includes('31 gennaio 1961'), [pakW.lines,pakE.lines]);
+  check('Yemen: stime di colonia e protettorato distinte e datate', yem.lines.some(t => t.includes('155.000') && t.includes('colonia di Aden nel 1960')) && yem.lines.some(t => t.includes('protettorato di Aden nel 1961')), yem.lines);
   const senzaDati = await ev(() => {
     const T = window.__t, ids = T.POP.records.filter(r => r.map_id).map(r => r.map_id), sov = T.POP_SOVIET_STATES;
     return Object.keys(T.countries).find(c => !ids.includes(c) && !sov.includes(c) && c !== 'PAK');
