@@ -337,8 +337,8 @@ async function apri(opts = {}) {
   }
   { // una partita libera della versione 40, vera: si scrive con la pagina 40 (dalla storia di git) e si apre nella pagina nuova
     let html40 = null;
-    try { html40 = cp.execFileSync('git', ['show', 'e2e1601:src/storia-alternativa-prototipo.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); } catch (e) { html40 = null; }
-    check('la pagina della versione 40 è nella storia di git (commit e2e1601)', !!html40 && /Versione 40/.test(html40));
+    try { html40 = cp.execFileSync('git', ['show', 'e2e1601:src/storia-alternativa-prototipo.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { html40 = null; }
+    check('la pagina della versione 40 è nella storia di git (commit e2e1601): in un clone corto manca, e serve la storia intera (nella CI: fetch-depth 0)', !!html40 && /Versione 40/.test(html40));
     if (html40) {
       const V = await apri({ transform: () => html40 });
       await V.page.fill('#nation', 'Repubblica di prova'); await V.page.fill('#startYear', '1900'); await V.page.fill('#premise', 'Una repubblica qualsiasi.');
@@ -361,32 +361,36 @@ async function apri(opts = {}) {
 
   // =============================================================== 8. nessun effetto sulle altre partenze: la richiesta è uguale a quella della versione 41
   console.log('— nessun effetto sulle altre partenze: richiesta al motore identica, parola per parola, a quella della versione 41');
-  const html41 = cp.execFileSync('git', ['show', 'c33c9f3:src/storia-alternativa-prototipo.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  async function richiestaLibera(opt) {
-    const X = await apri(opt);
-    await X.page.fill('#nation', 'Regno di prova'); await X.page.fill('#startYear', '1870'); await X.page.fill('#premise', 'Una premessa qualunque.');
-    await X.page.click('#startBtn'); await X.page.waitForSelector('#game:not(.hidden)');
-    await X.page.fill('#actionInput', 'Costruisci una ferrovia'); await X.page.click('#sendBtn');
-    await X.avanza('6 mesi');
-    await X.avanza('1 mese');
-    const r = await X.ev(() => window.__prompts.slice());
-    const consigliere = await X.ev(async () => { window.__textQueue.push('Un consiglio.'); document.getElementById('advisorBtn').click(); await new Promise(r => setTimeout(r, 120)); return window.__prompts[window.__prompts.length - 1]; });
-    const doc = await X.salva();
-    const eco = await X.ev(() => ({ eco: window.__t.getEcon ? window.__t.getEcon() : 'nessun gancio', nascosto: document.getElementById('ecoPanel') ? document.getElementById('ecoPanel').classList.contains('hidden') : 'nessun riquadro' }));
-    await X.browser.close();
-    return { r, consigliere, doc, eco };
-  }
-  const nuovo = await richiestaLibera({}), vecchio = await richiestaLibera({ transform: () => html41 });
-  check('le richieste di un turno (6 mesi, poi 1 mese) in una partita libera qualunque sono IDENTICHE a quelle della pagina 41', nuovo.r.length === vecchio.r.length && nuovo.r.length >= 2 && nuovo.r.every((p, i) => p === vecchio.r[i]), nuovo.r.map((p, i) => [p.length, vecchio.r[i] && vecchio.r[i].length]));
-  check('la richiesta al Consigliere è identica a quella della pagina 41', nuovo.consigliere === vecchio.consigliere && /consigliere storico/.test(nuovo.consigliere));
-  check('il salvataggio di una partita libera qualunque non ha il campo «econ» e il resto è uguale a quello della pagina 41 (tranne la data)', !('econ' in nuovo.doc.game) && uguali(Object.assign(copia(nuovo.doc), { savedAt: 0 }), Object.assign(copia(vecchio.doc), { savedAt: 0 })));
-  check('nessuna economia, riquadro nascosto nelle altre partenze', nuovo.eco.eco === null && nuovo.eco.nascosto === true);
-  { // all'indietro: una pagina della versione 41 (senza economia) apre il salvataggio di una partita con l'economia come una partita libera qualunque
-    const Y = await apri({ store: { 'save/state': copia(SAVE) }, transform: () => html41 });
-    const ok = await Y.ev(() => window.__t.loadGame());
-    const st = await Y.ev(() => ({ nation: window.__t.getState().nation, year: window.__t.getState().year, stats: window.__t.getState().stats, game: Object.keys(window.__t.buildSavePayload().game) }));
-    check('una pagina della versione 41 apre il salvataggio di una partita con l\'economia (come partita libera qualunque), senza errori, e lo riscrive senza il campo «econ»', ok !== false && st.nation === NAZ && st.stats.economia === 100 && !st.game.includes('econ') && Y.errors.length === 0, [ok, st, Y.errors]);
-    await Y.browser.close();
+  let html41 = null;
+  try { html41 = cp.execFileSync('git', ['show', 'c33c9f3:src/storia-alternativa-prototipo.html'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { html41 = null; }
+  check('la pagina della versione 41 è nella storia di git (commit c33c9f3): in un clone corto manca, e serve la storia intera (nella CI: fetch-depth 0)', !!html41 && /Versione 41/.test(html41));
+  if (html41) {
+    async function richiestaLibera(opt) {
+      const X = await apri(opt);
+      await X.page.fill('#nation', 'Regno di prova'); await X.page.fill('#startYear', '1870'); await X.page.fill('#premise', 'Una premessa qualunque.');
+      await X.page.click('#startBtn'); await X.page.waitForSelector('#game:not(.hidden)');
+      await X.page.fill('#actionInput', 'Costruisci una ferrovia'); await X.page.click('#sendBtn');
+      await X.avanza('6 mesi');
+      await X.avanza('1 mese');
+      const r = await X.ev(() => window.__prompts.slice());
+      const consigliere = await X.ev(async () => { window.__textQueue.push('Un consiglio.'); document.getElementById('advisorBtn').click(); await new Promise(r => setTimeout(r, 120)); return window.__prompts[window.__prompts.length - 1]; });
+      const doc = await X.salva();
+      const eco = await X.ev(() => ({ eco: window.__t.getEcon ? window.__t.getEcon() : 'nessun gancio', nascosto: document.getElementById('ecoPanel') ? document.getElementById('ecoPanel').classList.contains('hidden') : 'nessun riquadro' }));
+      await X.browser.close();
+      return { r, consigliere, doc, eco };
+    }
+    const nuovo = await richiestaLibera({}), vecchio = await richiestaLibera({ transform: () => html41 });
+    check('le richieste di un turno (6 mesi, poi 1 mese) in una partita libera qualunque sono IDENTICHE a quelle della pagina 41', nuovo.r.length === vecchio.r.length && nuovo.r.length >= 2 && nuovo.r.every((p, i) => p === vecchio.r[i]), nuovo.r.map((p, i) => [p.length, vecchio.r[i] && vecchio.r[i].length]));
+    check('la richiesta al Consigliere è identica a quella della pagina 41', nuovo.consigliere === vecchio.consigliere && /consigliere storico/.test(nuovo.consigliere));
+    check('il salvataggio di una partita libera qualunque non ha il campo «econ» e il resto è uguale a quello della pagina 41 (tranne la data)', !('econ' in nuovo.doc.game) && uguali(Object.assign(copia(nuovo.doc), { savedAt: 0 }), Object.assign(copia(vecchio.doc), { savedAt: 0 })));
+    check('nessuna economia, riquadro nascosto nelle altre partenze', nuovo.eco.eco === null && nuovo.eco.nascosto === true);
+    { // all'indietro: una pagina della versione 41 (senza economia) apre il salvataggio di una partita con l'economia come una partita libera qualunque
+      const Y = await apri({ store: { 'save/state': copia(SAVE) }, transform: () => html41 });
+      const ok = await Y.ev(() => window.__t.loadGame());
+      const st = await Y.ev(() => ({ nation: window.__t.getState().nation, year: window.__t.getState().year, stats: window.__t.getState().stats, game: Object.keys(window.__t.buildSavePayload().game) }));
+      check('una pagina della versione 41 apre il salvataggio di una partita con l\'economia (come partita libera qualunque), senza errori, e lo riscrive senza il campo «econ»', ok !== false && st.nation === NAZ && st.stats.economia === 100 && !st.game.includes('econ') && Y.errors.length === 0, [ok, st, Y.errors]);
+      await Y.browser.close();
+    }
   }
 
   // =============================================================== 9. i comandi si bloccano mentre il tempo avanza, e il Consigliere spiega senza cambiare i numeri

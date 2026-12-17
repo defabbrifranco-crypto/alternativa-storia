@@ -14,18 +14,17 @@ File pronti (tutti nel ramo):
 
 Prove eseguite davvero (nessuna con un modello vero):
 - `node --test` → 137 su 137 (94 vecchie, 37 del motore, 6 sulla pagina).
-- `node tests/browser/t26_economia.js` → 118 controlli, 0 falliti (due partite dallo stesso salvataggio, ricarica a metà, mesi singoli contro salto, salvataggi della v40 su copia, richiesta identica alla v41 con il modulo spento).
+- `node tests/browser/t26_economia.js` → 119 controlli, 0 falliti (due partite dallo stesso salvataggio, ricarica a metà, mesi singoli contro salto, salvataggi della v40 su copia, richiesta identica alla v41 con il modulo spento).
 - `node scripts/economia-prova.js` → tutti i controlli «ok».
-- Le altre 23 prove del browser (t1…t25, senza t6 e t9 che non esistono), con il modulo spento: tutte a 0 falli all'ultima esecuzione completa; da rifare sul commit finale (vedi sotto).
-- Guasti messi apposta (strumenti miei, fuori dal repository, in `.lavoro/`, escluso da git): motore 41 su 41 e, per le frasi nuove, 9 su 9; collegamento alla pagina 37 su 38 (uno equivalente) e, per i comandi e la riga di conferma, 5 su 5.
+- Le altre 23 prove del browser (t1…t25, senza t6 e t9 che non esistono), con il modulo spento, rifatte sul codice finale: tutte a 0 falli (2.459 controlli in locale; la prova t14 salta qui l'audit del contrasto, per questo ne conta 15 meno che in CI).
+- Guasti messi apposta (strumenti miei, fuori dal repository, in `.lavoro/`, escluso da git), rifatti sul codice finale: motore 50 su 50; collegamento alla pagina 41 su 42 (quello sfuggito, `avvio-senza-render`, è equivalente: il riquadro viene ridisegnato comunque da un'altra chiamata).
 
 ## Resta da fare, in ordine
-1. Prove del browser vecchie sul commit finale: `node tests/browser/run.js` (oppure a gruppi con `.lavoro/runsuites.sh`, al massimo 590 secondi per chiamata) e `node --test`.
-2. Rifare tutti i guasti sul codice finale: `node .lavoro/mut_eco.js` e `node .lavoro/mut_pagina.js 0 14`, `14 28`, `28 42`; aggiornare i numeri in `docs/ECONOMIA-PROTOTIPO.md` se cambiano.
-3. Spingere il ramo con `git push origin claude/sperimentale-economia:refs/heads/claude/sperimentale-economia` (mai `main`) e guardare la CI del commit:
+1. (fatto) Prove del browser vecchie e guasti sul codice finale.
+2. Spingere il ramo con `git push origin claude/sperimentale-economia:refs/heads/claude/sperimentale-economia` (mai `main`) e guardare la CI del commit:
    `gh api repos/defabbrifranco-crypto/alternativa-storia/commits/<sha>/check-runs --jq '.check_runs[] | "\(.name) | \(.status) | \(.conclusion) | \(.html_url)"'`.
-4. Build separata: copia di `src/storia-alternativa-prototipo.html` in un file a parte con la somma SHA-256, mandata come FILE (non pubblicata come artifact).
-5. Resoconto in italiano: ramo e commit, CI, build, che cosa è stato fatto, comandi per riprodurre, tabelle (accetta contro rifiuta, mese per mese), prove simulate contro modello vero (nessuna), limiti.
+3. Build separata: copia di `src/storia-alternativa-prototipo.html` in un file a parte con la somma SHA-256, mandata come FILE (non pubblicata come artifact).
+4. Resoconto in italiano: ramo e commit, CI, build, che cosa è stato fatto, comandi per riprodurre, tabelle (accetta contro rifiuta, mese per mese), prove simulate contro modello vero (nessuna), limiti.
 
 Da NON fare senza un via esplicito: unire il ramo, pubblicare la demo, toccare `main`, la PR n. 28, la pagina pubblicata o i salvataggi originali, ripubblicare la v41, aggiornare il documento del Project.
 

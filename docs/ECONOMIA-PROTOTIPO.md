@@ -116,7 +116,9 @@ Per riprodurli, senza browser e senza modello: `node scripts/economia-prova.js` 
 
 **Nessuna prova è stata fatta con un modello vero.** Non sappiamo come un modello vero userà il blocco e il campo `accordi_proposti`.
 
-Guasti messi apposta, per vedere se le prove se ne accorgono: **41 nel motore, notati tutti e 41**; **38 nel collegamento alla pagina, 37 notati** (quello non notato non cambia nulla di visibile: il riquadro viene ridisegnato comunque da un'altra chiamata). Questi strumenti stanno fuori dal repository.
+La prova `t26_economia.js` legge dalla storia di git le pagine delle versioni 40 (`e2e1601`) e 41 (`c33c9f3`) per confrontarle con la nuova. Per questo nella CI il passo che scarica il repository usa `fetch-depth: 0` (è l'unica modifica al flusso della CI); in un clone «corto» la prova non si rompe, ma segnala che quei due controlli mancano.
+
+Guasti messi apposta, per vedere se le prove se ne accorgono: **50 nel motore, notati tutti e 50**; **42 nel collegamento alla pagina, 41 notati** (quello non notato non cambia nulla di visibile: il riquadro viene ridisegnato comunque da un'altra chiamata). Questi strumenti stanno fuori dal repository.
 
 ## Limiti
 
