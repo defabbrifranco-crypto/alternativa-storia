@@ -103,7 +103,7 @@ Mese per mese, dallo stesso salvataggio (attività industriale / tesoro in scudi
 | Accetta + razione | 60% / 448 | 60% / 450 | 60% / 382 | 60% / 314 | 60% / 246 | 60% / 178 |
 | Miniera | 100% / 184 | 25% / 155 | 25% / 125 | 25% / 96 | 25% / 66 | 25% / 37 |
 
-Per riprodurli, senza browser e senza modello: `node scripts/economia-prova.js` (stampa queste tabelle e controlla anche il salto di sei mesi contro i mesi singoli e contro le settimane, la ricarica a ognuna delle 27 settimane da 0 a 26, e che un accordo confermato due volte non si applichi due volte). Nel browser, con la pagina vera e risposte del modello simulate, `node tests/browser/t26_economia.js` ripete le due partite dallo stesso salvataggio e stampa le stesse tabelle.
+Per riprodurli, senza browser e senza modello: `node scripts/economia-prova.js` (stampa queste tabelle e controlla anche il salto di sei mesi contro i mesi singoli e contro le settimane, la ricarica a ognuna delle 27 settimane da 0 a 26, e che un accordo confermato due volte non si applichi due volte). Nel browser, con la pagina vera e risposte del modello simulate, `node tests/browser/t26_economia.js` ripete le due partite dallo stesso salvataggio e stampa le stesse tabelle. Sul **file grezzo** (la build separata, aperta da `file://`, senza Claude e senza i ganci di prova, in modalità manuale): `node scripts/economia-prova-build.js [file.html]` gioca due partite uguali fino al mese 2, poi accetta in una e rifiuta nell'altra lo stesso accordo, e confronta riquadro e tabella «Dettagli» con i numeri del motore (anche qui le risposte della storia le scrive la prova).
 
 ## Le prove, e che cosa NON dimostrano
 
@@ -135,6 +135,6 @@ Guasti messi apposta, per vedere se le prove se ne accorgono: **50 nel motore, n
 
 - `src/economia/motore.js`: il motore (funzioni pure, nessun orologio, nessun numero casuale, nessuna rete). **È la fonte**; la pagina ne porta una **copia identica** fra i marcatori `/* ECO:START` e `ECO:END */`, scritta da `node scripts/incorpora-economia.js` (con `--check` si controlla senza scrivere).
 - `src/storia-alternativa-prototipo.html`: la copia del motore, il riquadro, il turno, il salvataggio.
-- `scripts/economia-prova.js`: i risultati riproducibili. `scripts/incorpora-economia.js`: la copia nella pagina.
+- `scripts/economia-prova.js`: i risultati riproducibili dal solo motore. `scripts/economia-prova-build.js`: gli stessi risultati sul file grezzo, in modalità manuale. `scripts/incorpora-economia.js`: la copia nella pagina.
 - `tests/economia.test.js`, `tests/economia-pagina.test.js`, `tests/browser/t26_economia.js` (e il gancio di prova in `tests/browser/harness.js`).
 - `RIPRESA-ECONOMIA.md`: il punto di ripresa del lavoro.

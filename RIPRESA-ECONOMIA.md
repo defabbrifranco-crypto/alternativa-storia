@@ -9,13 +9,14 @@ File pronti (tutti nel ramo):
 - `src/economia/motore.js`: il motore (fonte). La pagina ne porta una copia identica: `node scripts/incorpora-economia.js --check` deve dire che coincide.
 - `src/storia-alternativa-prototipo.html`: la pagina con il motore incorporato, la quarta partenza pronta «Economia, 1862 (prova)», il riquadro corto con «Dettagli», il salvataggio `game.econ`.
 - `tests/economia.test.js` (motore, Node), `tests/economia-pagina.test.js` (collegamento alla pagina, statico), `tests/browser/t26_economia.js` (pagina vera, risposte del modello SIMULATE).
-- `scripts/economia-prova.js` (risultati riproducibili dal solo motore), `scripts/incorpora-economia.js`.
+- `scripts/economia-prova.js` (risultati riproducibili dal solo motore), `scripts/economia-prova-build.js` (gli stessi risultati sul file grezzo, aperto da file:// senza Claude, in modalità manuale), `scripts/incorpora-economia.js`.
 - `docs/ECONOMIA-PROTOTIPO.md` (regole, dati, tabelle dei risultati, prove, limiti), voce in `CHANGELOG.md` e riga in `docs/README.md`.
 
 Prove eseguite davvero (nessuna con un modello vero):
 - `node --test` → 137 su 137 (94 vecchie, 37 del motore, 6 sulla pagina).
 - `node tests/browser/t26_economia.js` → 119 controlli, 0 falliti (due partite dallo stesso salvataggio, ricarica a metà, mesi singoli contro salto, salvataggi della v40 su copia, richiesta identica alla v41 con il modulo spento).
 - `node scripts/economia-prova.js` → tutti i controlli «ok».
+- `node scripts/economia-prova-build.js` sul file della build separata → tutti i controlli passati (accetta: attività 81%, tesoro 259,02, ferro 167,51; rifiuta: 25%, 336,5, 268,75; grano 190 e carbone 0 in entrambe).
 - Le altre 23 prove del browser (t1…t25, senza t6 e t9 che non esistono), con il modulo spento, rifatte sul codice finale: tutte a 0 falli (2.459 controlli in locale; la prova t14 salta qui l'audit del contrasto, per questo ne conta 15 meno che in CI).
 - Guasti messi apposta (strumenti miei, fuori dal repository, in `.lavoro/`, escluso da git), rifatti sul codice finale: motore 50 su 50; collegamento alla pagina 41 su 42 (quello sfuggito, `avvio-senza-render`, è equivalente: il riquadro viene ridisegnato comunque da un'altra chiamata).
 
