@@ -32,8 +32,12 @@ I flag nuovi: `status_corretto` (lo status del file era sbagliato per la data), 
 ## Voci aperte (da verificare su fonte primaria)
 
 - **Malaysia/Malaya (8.160.000)**: perimetro incerto; possibile doppio conteggio con Singapore.
-- **Giordania (933.000)**: verificare l'inclusione della Cisgiordania; sovrapposizione possibile con la riga Palestina.
-- **Cipro**: 573.000 (secondo CSV) contro 580.000 (primo CSV, JetPunk).
+- **Giordania (933.000)**: perimetro non risolto. Il censimento giordano del 18 novembre 1961 comprese la Cisgiordania (circa 730.000 persone nei suoi distretti); 933.000 non è riconducibile a quel totale né a una fonte. Non sommare alla riga Palestina.
+- **Cipro**: 573.000 (secondo CSV) contro 580.000 (primo CSV, JetPunk). Il censimento dell'11 dicembre 1960 contò 573.566 persone (574.013 secondo uno studio CIA del 1964): valori alternativi, valore di partenza non verificato.
+- **Libano (1.900.000)**: nessun censimento dal 1932, ogni cifra del 1960 è una stima; alternative registrate: 1.411.416 (stima ufficiale del 1956) e 1.794.406 (ricostruzione ONU/Banca Mondiale).
+- **Kuwait (321.000)**: il censimento del maggio 1961 (cinque mesi dopo la data di riferimento) contò 321.621; non è il valore al 31 dicembre 1960.
+- **Israele**: risolta. Il valore del secondo CSV (2.114.000, senza fonte) è sostituito da 2.150.400 al 31 dicembre 1960 (Banca d'Israele, *Annual Report 1961*), verificato; il vecchio valore resta in `meta.legacy_map_values.ISR`.
+- **Pakistan occidentale e Yemen del Sud**: note nuove sul perimetro (aree escluse dal censimento del 1961; frontiera non demarcata per intero). Dettagli: [CONFINI-YEMEN-PAKISTAN-1960.md](CONFINI-YEMEN-PAKISTAN-1960.md).
 - **Fonti secondarie**: sostituire JetPunk con l'ONU *World Population Prospects*; gli status sono stati controllati su fonti secondarie (ONU, Dipartimento di Stato USA, Britannica, Wikipedia), non su atti d'archivio.
 - **Oman**: le fonti non concordano (indipendenza riconosciuta nel 1951, ma protettorato britannico dal 1891 secondo alcune); la dicitura è una sintesi prudente.
 - **Secondo CSV**: manca la colonna fonte (`FILE_B_UNSPECIFIED`).

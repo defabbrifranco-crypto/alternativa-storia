@@ -5,7 +5,8 @@
 // così le attese non dipendono dal codice che si prova.
 const fs = require('fs');
 const path = require('path');
-const { launch, check, summary } = require('./harness');
+const { launch, check, summary, SRC } = require('./harness');
+const { leggiDallaPagina } = require('../../scripts/riferimenti-kashmir.js');
 
 const FILE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'data', 'population_1960.json'), 'utf8'));
 const f = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -108,10 +109,19 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   const cyp = await card(await firstOf('CYP'));
   check('Cipro: 573.000 come valore, 580.000 come «Altro valore» con la sua fonte e la sua nota', cyp.statepop === 'Cipro: 573.000' && (L(cyp, 'Altro valore:') || '').startsWith('Altro valore: 580.000 (fonte: ONU retrospettiva tramite JetPunk') && (L(cyp, 'Altro valore:') || '').includes('Primo CSV: incluso per convenzione politica'), cyp.lines);
   check('Cipro: i due valori discordanti sono segnalati e lo status è quello del 31 dicembre 1960', (L(cyp, 'Avvertenze:') || '').includes('valori diversi') && (L(cyp, 'Status al 31 dicembre 1960:') || '').startsWith('Status al 31 dicembre 1960: Stato sovrano (controllato online'), cyp.lines);
+  const altCyp = cyp.lines.filter(t => t.startsWith('Altro valore:'));
+  check('Cipro: i due totali del censimento dell\u201911 dicembre 1960 (573.566 e 574.013) sono «Altro valore» con fonte e nota; il valore di partenza non cambia e non è dichiarato verificato', altCyp.length === 3 && altCyp[1].startsWith('Altro valore: 573.566 (fonte: Library of Congress') && altCyp[1].includes('11 dicembre 1960') && altCyp[2].startsWith('Altro valore: 574.013 (fonte: CIA') && (L(cyp, 'Verifica:') || '').startsWith('Verifica: non ricontrollato') && !L(cyp, 'Data del dato:'), altCyp);
+  const isr = await card(await firstOf('ISR'));
+  check('Israele: 2.150.400 al 31 dicembre 1960, ricontrollato su una fonte d\u2019epoca (Banca d\u2019Israele, dati del CBS)', isr.own === '2.150.400' && L(isr, 'Verifica:') === 'Verifica: ricontrollato sulla fonte primaria' && L(isr, 'Data del dato:') === 'Data del dato: 31 dicembre 1960' && (L(isr, 'Fonte:') || '').startsWith('Fonte: Bank of Israel, Annual Report 1961'), isr.lines);
+  check('Israele: perimetro senza Cisgiordania, Gerusalemme Est e Gaza; 2.117.000 è la media del 1960; il valore del secondo CSV (2.114.000) resta solo nella nota', (L(isr, 'Perimetro:') || '').includes('senza Cisgiordania, Gerusalemme Est e Gaza') && (L(isr, 'Altro valore:') || '').startsWith('Altro valore: 2.117.000') && (L(isr, 'Altro valore:') || '').includes('media del 1960') && (L(isr, 'Nota:') || '').includes('Il secondo CSV dava 2.114.000') && isr.own !== '2.114.000', isr.lines);
   const kwt = await card('KWT_MAIN');
   check('Kuwait: protettorato britannico, controllato online il 26 ottobre 2026 su fonti secondarie', L(kwt, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Protettorato britannico (indipendente dal 19 giugno 1961) (controllato online su fonti secondarie il 26 ottobre 2026)', L(kwt, 'Status al 31 dicembre 1960:'));
   check('Kuwait: l\'avvertenza dice che lo status del file è stato corretto', (L(kwt, 'Avvertenze:') || '').includes('lo status del file era sbagliato per il 31 dicembre 1960 ed è stato corretto'), L(kwt, 'Avvertenze:'));
   check('secondo file: la fonte è quella del registro («nessuna colonna fonte fornita»), mai «undefined»', (L(kwt, 'Fonte:') || '') === 'Fonte: ' + FILE.meta.sources.FILE_B_UNSPECIFIED && !kwt.note.includes('undefined'), L(kwt, 'Fonte:'));
+  check('Kuwait: 321.000 resta il valore di partenza; il censimento del maggio 1961 (321.621) è «Altro valore» e dice di non essere il valore al 31 dicembre 1960', kwt.own === '321.000' && (L(kwt, 'Altro valore:') || '').startsWith('Altro valore: 321.621 (fonte: Central Statistical Bureau del Kuwait') && (L(kwt, 'Altro valore:') || '').includes('non è il valore al 31 dicembre 1960') && (L(kwt, 'Avvertenze:') || '').includes('cifra arrotondata') && (L(kwt, 'Verifica:') || '').startsWith('Verifica: non ricontrollato'), kwt.lines);
+  const lbn = await card(await firstOf('LBN'));
+  check('Libano: nessun censimento dal 1932: avvertenza «solo stime», tre cifre con la loro natura, 1.900.000 resta il valore di partenza non verificato', lbn.own === '1.900.000' && (L(lbn, 'Avvertenze:') || '').includes('nessun censimento: solo stime') && lbn.lines.filter(t => t.startsWith('Altro valore:')).length === 2 && lbn.all.includes('1.411.416') && lbn.all.includes('1.794.406') && lbn.all.includes('Ricostruzione moderna') && (L(lbn, 'Verifica:') || '').startsWith('Verifica: non ricontrollato'), lbn.lines);
+  check('Giordania: la nota dice che il censimento del 18 novembre 1961 comprese la Cisgiordania e che 933.000 non è riconducibile a una fonte', jor.statepop === 'Giordania: 933.000' && (L(jor, 'Nota:') || '').includes('18 novembre 1961') && (L(jor, 'Nota:') || '').includes('non è riconducibile'), jor.lines);
   const chn = await card(await firstOf('CHN'));
   check('Cina: status del file, non ricontrollato su una fonte (la scheda non finge un controllo)', L(chn, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato sovrano (come nel file fornito, non ricontrollato)', L(chn, 'Status al 31 dicembre 1960:'));
   const bth = await card(await firstOf('BTN'));
@@ -135,6 +145,55 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   check('il livello non cambia province, proprietari o controllori', JSON.stringify(await mapOwnership()) === JSON.stringify(beforeOverlay) && (await layer.evaluate(n => getComputedStyle(n).pointerEvents)) === 'none');
   await page.locator('#historical1960Toggle').uncheck();
   check('il livello torna nascosto senza alterare la mappa', !(await layer.isVisible()) && JSON.stringify(await mapOwnership()) === JSON.stringify(beforeOverlay));
+  // Il livello a righe del Pakistan: due contorni (Azad Kashmir, Gilgit-Baltistan) ricavati da Natural Earth, ritagliati sull'ala occidentale
+  console.log('— livello storico: aree del Kashmir escluse dal censimento del 1961');
+  const MAPSEL = 'svg[aria-label^="Mappa interattiva"]';
+  const poligoni = layer.locator('polygon.historical-1960-excluded');
+  const struttura = await ev(() => {
+    const Lr = document.getElementById('historical1960Layer');
+    const clip = Lr.querySelector('clipPath#historicalPakWestClip');
+    const pol = [...Lr.querySelectorAll('polygon.historical-1960-excluded')];
+    const ovest = window.__t.REGION_UNITS.filter(u => u[2] === 'PAK' && u[5] <= 14).map(u => u[0]);
+    return {
+      pattern: !!Lr.querySelector('pattern#historicalHatch'), clip: !!clip,
+      sottotracciati: clip ? (clip.querySelector('path').getAttribute('d').match(/M/g) || []).length : 0,
+      poligoniOvest: ovest.reduce((t, id) => t + (window.MAP_SVG.provincePolys[id] || []).length, 0),
+      unita: pol.map(n => n.dataset.unit), fill: pol.map(n => n.getAttribute('fill')), gruppo: pol.map(n => n.parentNode.getAttribute('clip-path')),
+      polilinee: Lr.querySelectorAll('polyline').length,
+    };
+  });
+  check('Pakistan: due contorni a righe (Azad Kashmir, Gilgit-Baltistan) col motivo del livello, ritagliati sulle celle dell\u2019ala occidentale', struttura.pattern && struttura.clip && struttura.sottotracciati > 0 && struttura.sottotracciati === struttura.poligoniOvest && JSON.stringify(struttura.unita) === JSON.stringify(['azad-kashmir', 'gilgit-baltistan']) && struttura.fill.every(f => f === 'url(#historicalHatch)') && struttura.gruppo.every(g => g === 'url(#historicalPakWestClip)'), struttura);
+  check('lo Yemen resta il solo tratto documentato: una sola polilinea nel livello', struttura.polilinee === 1, struttura.polilinee);
+  const attesi = leggiDallaPagina(fs.readFileSync(SRC, 'utf8'));
+  const puntiAttesi = await ev(a => a.map(u => u.anello.map(([lon, lat]) => { const p = window.__t.geoToMap(lat, lon); return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ')), attesi);
+  check('i punti disegnati sono i contorni scritti nella pagina portati nelle coordinate della mappa (nessuna linea a mano)', JSON.stringify(await poligoni.evaluateAll(l => l.map(n => n.getAttribute('points')))) === JSON.stringify(puntiAttesi));
+  // vista sul Kashmir, animazioni spente: si confrontano i pixel con il livello spento, acceso e di nuovo spento
+  await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; }' });
+  const vistaPrima = await ev(() => ({ x: (window.__t.VBW / 2 - window.__t.tx) / window.__t.scale, y: (1029 - window.__t.ty) / window.__t.scale, s: window.__t.scale }));
+  await ev(() => { const g = window.__t.geoToMap(34.6, 74.6); window.__t.setView(g.x, g.y, 6); });
+  await page.locator(MAPSEL).scrollIntoViewIfNeeded();
+  const foto = async () => { await page.waitForTimeout(300); return page.locator(MAPSEL).screenshot(); };
+  const prima = await foto();
+  await page.locator('#historical1960Toggle').check();
+  const acceso = await foto();
+  // un punto che sta davvero dentro il contorno di Gilgit-Baltistan (non il centro del rettangolo che lo contiene)
+  const colpo = await ev(() => {
+    const pol = document.querySelector('#historical1960Layer polygon[data-unit="gilgit-baltistan"]');
+    const m = pol.ownerSVGElement.getBoundingClientRect(), inversa = pol.getScreenCTM().inverse(), bb = pol.getBoundingClientRect();
+    for (let i = 1; i < 24; i++) for (let j = 1; j < 24; j++) {
+      const cx = bb.left + bb.width * i / 24, cy = bb.top + bb.height * j / 24;
+      if (cx <= m.left || cx >= m.right || cy <= m.top || cy >= m.bottom) continue;
+      if (!pol.isPointInFill(new DOMPoint(cx, cy).matrixTransform(inversa))) continue;
+      const hit = document.elementFromPoint(cx, cy);
+      return { trovato: true, classe: hit ? String(hit.getAttribute('class')) : null, dentroIlLivello: hit ? !!hit.closest('#historical1960Layer') : null };
+    }
+    return { trovato: false };
+  });
+  await page.locator('#historical1960Toggle').uncheck();
+  const dopo = await foto();
+  check('il livello cambia davvero i pixel quando è acceso e li lascia identici quando torna spento', Buffer.compare(prima, acceso) !== 0 && Buffer.compare(prima, dopo) === 0, [prima.length, acceso.length, dopo.length]);
+  check('il livello non intercetta i tocchi: dentro i contorni risponde una provincia, non il livello', colpo.trovato && /province-poly/.test(colpo.classe || '') && colpo.dentroIlLivello === false, colpo);
+  await ev(v => window.__t.setView(v.x, v.y, v.s), vistaPrima);
   check('le schede spiegano il perimetro schematico, non una nuova sovranità', (L(yem, 'Mappa:') || '').includes('Contorno moderno unico') && (L(pakW,'Mappa:') || '').includes('cessate il fuoco del Kashmir'));
   const ukr = await card('UKR_MAIN');
   const rus = await card(await firstOf('URSS'));
@@ -142,6 +201,8 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   check('Ucraina: stima propria e datata, non il totale russo o unionale', ukr.own === '43.091.000' && !ukr.rowShown && L(ukr, 'Data del dato:') === 'Data del dato: 1 gennaio 1961' && !ukr.all.includes('120.554.000') && !ukr.all.includes('216.151.000'), ukr.note);
   check('Pakistan: fonti censuarie datate senza sostituzione del dato esistente', (L(pakW,'Altro valore:') || '').includes('42.978.261') && (L(pakE,'Altro valore:') || '').includes('50.853.721') && L(pakW,'Altro valore:').includes('31 gennaio 1961'), [pakW.lines,pakE.lines]);
   check('Yemen: stime di colonia e protettorato distinte e datate', yem.lines.some(t => t.includes('155.000') && t.includes('colonia di Aden nel 1960')) && yem.lines.some(t => t.includes('protettorato di Aden nel 1961')), yem.lines);
+  check('Pakistan occidentale: il perimetro del censimento (Jammu e Kashmir, Gilgit e Baltistan, Junagadh e Manavadar) è nel dato alternativo con la fonte; la scheda rimanda al livello a righe', ['Gilgit e Baltistan', 'Junagadh e Manavadar', 'Krotki'].every(x => (L(pakW, 'Altro valore:') || '').includes(x)) && (L(pakW, 'Mappa:') || '').includes('segna a righe'), [pakW.lines]);
+  check('Yemen del Sud: la stima della Federazione (375.000, 10 maggio 1960) è parziale e la nota dice che la frontiera non fu demarcata per intero (trattato del 1934, accordo del 1951 non attuato, rivendicazione su Aden)', yem.lines.some(t => t.startsWith('Altro valore: 375.000') && t.includes('Federazione degli Emirati Arabi del Sud') && t.includes('Perimetro parziale')) && yem.lines.some(t => t.includes('non fu demarcata per intero') && t.includes('trattato del 1934') && t.includes('rivendicava la sovranità su Aden (27 novembre 1957)')), yem.lines);
   const senzaDati = await ev(() => {
     const T = window.__t, ids = T.POP.records.filter(r => r.map_id).map(r => r.map_id), sov = T.POP_SOVIET_STATES;
     return Object.keys(T.countries).find(c => !ids.includes(c) && !sov.includes(c) && c !== 'PAK');

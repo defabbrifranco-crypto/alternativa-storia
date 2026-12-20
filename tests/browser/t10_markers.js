@@ -11,7 +11,8 @@ const { launch, check, summary, playTurn } = require('./harness');
     const T = window.__t, g = id => document.getElementById(id);
     return { n: T.getMarkers().length, sum: g('markerSummary').textContent, emptyShown: !g('markerEmpty').classList.contains('hidden'),
       legend: g('markerLegend').children.length, kinds: T.MARKER_ORDER, layerLast: g('mapLayer').lastElementChild.getAttribute('class'),
-      layerAfterLabels: g('mapLayer').lastElementChild.previousElementSibling.getAttribute('class'), panel: g('markerPanel').classList.contains('hidden') };
+      // fra i nomi e i segnaposto può esserci il livello facoltativo dei riferimenti storici (nascosto di default): non conta
+      layerAfterLabels: (() => { let p = g('mapLayer').lastElementChild.previousElementSibling; if (p && p.id === 'historical1960Layer') p = p.previousElementSibling; return p.getAttribute('class'); })(), panel: g('markerPanel').classList.contains('hidden') };
   });
   check('no markers at the start: nothing is pre-filled', init.n === 0 && init.sum === 'Segnaposto sulla mappa (0)' && init.emptyShown && init.panel, init);
   check('17 kinds, with the nuclear plant, the rifle (armed forces, rebels) and the plain dot', init.kinds.length === 17 &&

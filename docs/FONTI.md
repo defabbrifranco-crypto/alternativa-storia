@@ -33,12 +33,22 @@ Qui sono schedati i casi che la versione precedente di questo registro già cita
 | Entità | Valore | Problema | Livello |
 |---|---|---|---|
 | Malaysia (Federazione della Malaya) | 8.160.000 | Non è chiaro se copra la sola Malaya o i territori della Malaysia del 1963; possibile doppio conteggio con Singapore | da verificare |
-| Giordania | 933.000 | Da verificare l'inclusione della Cisgiordania; possibile sovrapposizione con la riga Palestina | da verificare |
-| Cipro | 573.000 / 580.000 | Due valori discordanti da due file | da verificare |
+| Giordania | 933.000 | Il perimetro resta incerto: il censimento giordano del 18 novembre 1961 comprese la Cisgiordania (circa 730.000 persone nei suoi distretti) e 933.000 non è riconducibile a quel totale né a una fonte; non sommare alla riga Palestina | da verificare |
+| Cipro | 573.000 / 580.000 | Due valori discordanti da due file. Il censimento di domenica 11 dicembre 1960 contò 573.566 persone (574.013 secondo uno studio CIA del 1964): sono registrati come valori alternativi, il valore di partenza resta non verificato | da verificare |
 
 ## Valori stimati o arrotondati
 
-Vietnam del Nord (16.600.000), Vietnam del Sud (15.000.000), Yemen del Sud (1.000.000), Libano (1.900.000), Emirati della Costa dei Pirati (90.000), Maldive (90.000), Palestina (1.200.000): cifre tonde, trattate come stime.
+Vietnam del Nord (16.600.000), Vietnam del Sud (15.000.000), Yemen del Sud (1.000.000), Libano (1.900.000), Emirati della Costa dei Pirati (90.000), Maldive (90.000), Palestina (1.200.000): cifre tonde, trattate come stime. Per il Libano nessuna cifra del 1960 è un conteggio (l'ultimo censimento è del 1932): le alternative registrate sono la stima ufficiale del 1956 (1.411.416) e una ricostruzione moderna ONU/Banca Mondiale (1.794.406).
+
+## Valori verificati su una fonte datata
+
+Nel file di popolazione i record con `verified: true` sono 19: Italia, Germania Ovest e Germania Est, la RSFSR e le altre 14 repubbliche sovietiche (stime dell'annuario sovietico al 1° gennaio 1961) e, dalla linea 1960 successiva, **Israele**. Le fonti stanno in `meta.sources` del file, con la data di riferimento di ogni valore.
+
+| Dato | Livello | Fonte consultata |
+|---|---|---|
+| Israele: 2.150.400 abitanti al 31 dicembre 1960, entro le linee armistiziali del 1949 (senza Cisgiordania, Gerusalemme Est e Gaza) | verificato su una fonte datata (la fonte indicata dal rapporto è il Central Bureau of Statistics; il volume del CBS non è stato aperto) | [Banca d'Israele, *Annual Report 1961*, cap. VIII, tav. VIII-1](https://boi.org.il/boi_files/BankIsraelAnnualReport/Annual%20Report%201961/part%20one/pe_8.pdf); riscontro: bollettino ufficiale citato dalla JTA il 26 dicembre 1961 (2.150.000) |
+
+Le fonti dei valori alternativi di Cipro, Kuwait, Libano, Giordania, Pakistan e Yemen del Sud, con ciò che di ciascuna è stato letto, sono in [`CONFINI-YEMEN-PAKISTAN-1960.md`](CONFINI-YEMEN-PAKISTAN-1960.md).
 
 ## Capitali degli Stati
 
@@ -76,6 +86,6 @@ Le altre 68 capitali non sono ancora state cercate: sono quelle senza un dubbio 
 - Sostituire JetPunk con la fonte primaria ONU.
 - Reperire la fonte del secondo CSV.
 - Compilare con fonte i 32 status mancanti (record europei), controllare Cina, Coree, Vietnam, Mongolia e Palestina e confermare l'Oman su fonti primarie.
-- Confrontare con la fonte il perimetro dell'ala occidentale del Pakistan (`PAK_W`).
+- Confrontare con il volume I del censimento del Pakistan del 1961 i totali delle due ali (il primo comunicato di Krotki ne dà il perimetro, ma non i totali per ala: vedi [`CONFINI-YEMEN-PAKISTAN-1960.md`](CONFINI-YEMEN-PAKISTAN-1960.md)). Il valore `PAK_W` del file copre comunque solo l'ala occidentale.
 - Controllare con una fonte, una per una, le capitali rimaste (75 su 83), le alleanze e le note degli Stati della pagina (otto capitali sono già verificate: vedi sopra): l'elenco, con il livello di ciascuno, è in [`DATI-INCORPORATI.md`](DATI-INCORPORATI.md). Per ogni capitale o alleanza controllata si registra la fonte (con la data di consultazione) in `meta.sources` di `src/data/states_1960.json`, si mette `capital_verified` o `alliance_verified` a `true` con l'identificativo della fonte, poi si lancia `npm run dati:incorpora`. La costruzione della mappa è in [`CONFINI-MAPPA.md`](CONFINI-MAPPA.md).
 - Chiarire le condizioni d'uso delle fonti dei numeri (sono accertate per nessuna delle quattro): [`LICENZA-DATI.md`](LICENZA-DATI.md).

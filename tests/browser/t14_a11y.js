@@ -247,7 +247,8 @@ function scanTargets() {
   // a tap or a click selects without drawing the keyboard ring; the tab stop follows
   const lombId = await ev(() => { const T = window.__t, id = Object.keys(T.provinces).find(i => T.provinces[i].name === 'Lombardia' && T.provinces[i].owner === 'ITA'); T.focusProvince(id); return id; });
   await settleView();                                        // focusProvince slides the map: measure only when it has stopped
-  const tap = await ev(id => { const T = window.__t, els = T.provinceEls[id], b = els[0].getBoundingClientRect();
+  // la pagina può essere scrollata dai passi precedenti: si porta la provincia in vista prima di cercare un punto sullo schermo
+  const tap = await ev(id => { const T = window.__t, els = T.provinceEls[id]; els[0].scrollIntoView({ block: 'center', behavior: 'instant' }); const b = els[0].getBoundingClientRect();
     for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) { const x = b.x + b.width * i / 12, y = b.y + b.height * j / 12; const hit = document.elementFromPoint(x, y); if (hit && hit.dataset && hit.dataset.id === id) return { id, x, y }; }
     return { id, x: null, y: null }; }, lombId);
   check('a point on Lombardia can be found on screen', tap.x !== null, tap);

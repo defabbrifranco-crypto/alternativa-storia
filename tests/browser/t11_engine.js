@@ -208,7 +208,8 @@ const { launch, check, summary, playTurn } = require('./harness');
   // ------------------------------------------------------------------ sovereignty and control apart
   console.log('— occupation: control without sovereignty');
   await restart('FRG');
-  check('transfers of sovereignty done earlier in this run never painted a half-way "occupation"', (await ev(() => document.querySelectorAll('pattern').length)) === 0);
+  // le strisce dell'occupazione sono i soli <pattern> con id «occN»: il livello facoltativo dei riferimenti storici ha il suo (historicalHatch)
+  check('transfers of sovereignty done earlier in this run never painted a half-way "occupation"', (await ev(() => document.querySelectorAll('pattern[id^="occ"]').length)) === 0);
   const ctl = async list => ev(l => { const lines = window.__t.applyControlChanges(l); const o = {};
     for (const x of l) if (x && window.__t.provinces[x.provincia] && typeof x.provincia === 'string' && Object.prototype.hasOwnProperty.call(window.__t.provinces, x.provincia)) {
       const p = window.__t.provinces[x.provincia]; o[x.provincia] = p.owner + '/' + p.controller; }
@@ -218,7 +219,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   const hatch = await ev(A => { const f = window.__t.provinceEls[A][0].getAttribute('fill'); const id = (f.match(/^url\(#(.+)\)$/) || [])[1]; const pat = id && document.getElementById(id);
     const rects = pat ? [...pat.querySelectorAll('rect')].map(x => x.getAttribute('fill')) : [];
     return { f, tag: pat && pat.tagName, rects, gdr: window.__t.countries.GDR.color, frg: window.__t.countries.FRG.color, note: !document.getElementById('occNote').classList.contains('hidden'),
-      allEls: window.__t.provinceEls[A].every(e => e.getAttribute('fill') === f), patterns: document.querySelectorAll('pattern').length, twoPaints: window.__t.provinceEls[A].length }; }, geo.A);
+      allEls: window.__t.provinceEls[A].every(e => e.getAttribute('fill') === f), patterns: document.querySelectorAll('pattern[id^="occ"]').length, twoPaints: window.__t.provinceEls[A].length }; }, geo.A);
   check('an occupied province is painted with a pattern (owner colour + stripes of the occupier)', /^url\(#occ\d+\)$/.test(hatch.f) && hatch.tag === 'pattern' && hatch.rects[0] === hatch.gdr && hatch.rects[1] === hatch.frg && hatch.allEls, hatch);
   check('the legend note about the stripes appears', hatch.note);
   const zoomK = async s => ev(([A, s]) => { const t = window.__t; const poly = window.MAP_SVG.provincePolys[A][0].split(' ')[0].split(','); t.setView(+poly[0], +poly[1], s);
@@ -229,7 +230,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   const near = z => z.stripe && Math.abs(z.stripe - z.want) / z.want < 0.01;
   check('the stripes keep their width on screen: pattern scale follows the zoom (x1, x8, x2.5)', near(z1) && near(z2) && near(z3) && z1.stripe / z2.stripe > 6, [z1, z2, z3]);
   r = await ctl([{ provincia: geo.A2, nuovo_controllore: 'FRG' }]);
-  const reuse = await ev(() => ({ patterns: document.querySelectorAll('pattern').length, list: [...document.querySelectorAll('pattern')].map(p => p.id + ' ' + [...p.querySelectorAll('rect')].map(x => x.getAttribute('fill')).join('|')) }));
+  const reuse = await ev(() => ({ patterns: document.querySelectorAll('pattern[id^="occ"]').length, list: [...document.querySelectorAll('pattern[id^="occ"]')].map(p => p.id + ' ' + [...p.querySelectorAll('rect')].map(x => x.getAttribute('fill')).join('|')) }));
   check('another province occupied by the same state reuses the same pattern', reuse.patterns === 1 && r.o[geo.A2] === 'GDR/FRG', reuse);
   const fresh = await ev(A2 => { const f = window.__t.provinceEls[A2][0].getAttribute('fill'); const pat = document.getElementById(f.slice(5, -1)); return pat.getAttribute('patternTransform'); }, geo.A2);
   check('a pattern created while zoomed is already at the right scale', Math.abs(+/scale\(([\d.eE+-]+)\)/.exec(fresh)[1] - z3.want) / z3.want < 0.01, [fresh, z3]);

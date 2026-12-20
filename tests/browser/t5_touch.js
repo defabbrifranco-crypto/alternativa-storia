@@ -87,7 +87,8 @@ const { launch, check, summary } = require('./harness');
     L.forEach(l => { const s = states[l.state] || (states[l.state] = { own: 0, regions: 0 }); if (l.mode > 0) { if (l.region) s.regions++; else s.own++; } });
     const clash = Object.keys(states).filter(k => states[k].own > 0 && states[k].regions > 0);
     return { total: shown.length, regions: shown.filter(l => l.region).length, ownNames: shown.filter(l => !l.region).length, clash,
-      visTexts: [...document.querySelectorAll('#mapLayer text')].filter(t => t.style.display !== 'none').length,
+      // il livello facoltativo dei riferimenti storici (nascosto di default) ha testi suoi: non sono nomi gestiti da updateLabels
+      visTexts: [...document.querySelectorAll('#mapLayer text')].filter(t => t.style.display !== 'none' && !t.closest('#historical1960Layer')).length,
       fraOwn: states.FRA ? states.FRA.own : null, fraRegions: states.FRA ? states.FRA.regions : null };
   });
   let n = await names();

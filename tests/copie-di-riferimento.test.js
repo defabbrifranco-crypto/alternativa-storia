@@ -62,8 +62,11 @@ for (const [nome, file] of COPIE) {
       }
     }
     for (const r of B) {
-      // elenco B: un solo record con lo stesso map_id e lo stesso valore, e lo stesso status
-      const c = dati.records.filter(x => mapId(x) === (r.code ?? null) && x.value === r.n);
+      // elenco B: un solo record con lo stesso map_id e lo stesso valore, e lo stesso status. Se il valore è stato sostituito da una verifica
+      // con fonte, resta tracciato in meta.legacy_map_values (come per l'elenco A) e basta un solo record per quel map_id.
+      const legacy = dati.meta.legacy_map_values?.[r.code];
+      const tracciato = legacy?.value === r.n && Boolean(dati.meta.sources[legacy.source_id]);
+      const c = dati.records.filter(x => mapId(x) === (r.code ?? null) && (tracciato || x.value === r.n));
       if (c.length !== 1) { problemi.push(`elenco B: ${r.entita} (${r.code}) ${r.n}: ${c.length} record corrispondenti nel file dei dati (ne serve uno)`); continue; }
       if (c[0].status_1960_12_31 !== r.status) problemi.push(`elenco B: ${r.entita}: status «${r.status}» ≠ file dei dati «${c[0].status_1960_12_31}»`);
     }

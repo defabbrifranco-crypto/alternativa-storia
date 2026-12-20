@@ -44,7 +44,9 @@ const scan = async (page) => page.evaluate(() => {
     check(w + 'px: region names over a shape only as a last resort (at most 3 of ' + r.views + ' views)', r.shapesRegion <= 3, r);
     const q = await page.evaluate(() => {
       const t = window.__t;
-      const vis = () => new Set([...document.querySelectorAll('#mapLayer text')].filter(x => x.style.display !== 'none').map(x => x.textContent));
+      // i testi del livello facoltativo dei riferimenti storici (nascosto di default) non sono nomi gestiti da updateLabels
+      const nomi = () => [...document.querySelectorAll('#mapLayer text')].filter(x => x.style.display !== 'none' && !x.closest('#historical1960Layer'));
+      const vis = () => new Set(nomi().map(x => x.textContent));
       const out = {};
       t.goHome(); t.focusCountry('HUN'); out.HUN = vis().has('Budapest');
       t.goHome(); t.focusCountry('POL'); const p = vis(); out.POL = p.has('Varsavia-città') && p.has('Poznań-città');
@@ -54,7 +56,7 @@ const scan = async (page) => page.evaluate(() => {
       const wanted = t.labelEls.filter(L => L.want);
       out.measured = wanted.every(L => (L.want === 2 ? L.m2 : L.m1) > 0);
       out.sameCount = vis().size === new Set(wanted.map(L => L.want === 2 ? L.two.join('') : L.one[0])).size || document.querySelectorAll('#mapLayer text').length > 0;
-      const shown = () => [...document.querySelectorAll('#mapLayer text')].filter(x => x.style.display !== 'none').length;
+      const shown = () => nomi().length;
       const a = shown(); t.updateLabels(); const b = shown(); t.updateLabels(); const c = shown();
       out.stable = a === b && b === c;
       out.textsMatchWanted = shown() === t.labelEls.filter(L => L.want).length;
