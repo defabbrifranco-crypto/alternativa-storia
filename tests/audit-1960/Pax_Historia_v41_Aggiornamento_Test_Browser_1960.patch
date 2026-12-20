@@ -1,0 +1,156 @@
+diff --git a/tests/browser/t15_turni.js b/tests/browser/t15_turni.js
+index 96b5db7..5ed663a 100644
+--- a/tests/browser/t15_turni.js
++++ b/tests/browser/t15_turni.js
+@@ -239,8 +239,15 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
+   const sp = await ev(() => {
+     const T = window.__t, S = T.getState(), C = T.countries, P = T.provinces;
+     const owners = new Set(Object.keys(P).map(i => P[i].owner));
+-    const colonyNames = Object.keys(C).filter(c => ['HKG','MAC','BRB','TLS','SGP'].includes(c)).map(c => C[c].name);
+-    const out = { lists: [], player: C.FRG.name, colonyNames, total: Object.keys(C).length, owners: owners.size };
++    const colonyCodes = ['HKG', 'MAC', 'BRB', 'TLS'];
++    const colonyNames = colonyCodes.map(c => C[c].name);
++    const colonies = colonyCodes.map(c => [c, C[c].alliance]);
++    T.openProvincePanel(Object.keys(P).find(id => P[id].owner === 'SGP'));
++    const singapore = { name: C.SGP.name, label: document.getElementById('pp-statealliance').textContent,
++      lines: [...document.getElementById('pp-statenote').children].map(el => el.textContent) };
++    const excluded = [...colonyNames, singapore.name];
++    const expected = Object.keys(C).filter(c => owners.has(c) && c !== 'FRG' && c !== 'SGP' && !colonyCodes.includes(c)).map(c => C[c].name);
++    const out = { lists: [], player: C.FRG.name, colonies, singapore, excluded, expected, total: Object.keys(C).length, owners: owners.size };
+     for (let t = 0; t < 60; t++) { S.turn = t; out.lists.push(T.spotlightNations(3)); }
+     S.turn = 7; out.again = [T.spotlightNations(3), T.spotlightNations(3)];
+     S.turn = 8; out.next = T.spotlightNations(3);
+@@ -252,8 +259,16 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
+   check('la lista cambia da un turno all\'altro (ruota)', JSON.stringify(sp.again[0]) !== JSON.stringify(sp.next) && new Set(sp.lists.map(l => l.join())).size >= 50, new Set(sp.lists.map(l => l.join())).size);
+   check('in 60 turni compaiono molte nazioni diverse, non sempre le stesse', new Set(sp.lists.flat()).size >= 40, new Set(sp.lists.flat()).size);
+   check('la nazione del giocatore non è mai nella lista', !sp.lists.flat().includes(sp.player) && !sp.all.includes(sp.player), sp.player);
+-  check('le quattro colonie e Singapore (conservata esclusione storica di gioco) non sono nella lista', sp.colonyNames.length === 5 && !sp.lists.flat().some(n => sp.colonyNames.includes(n)) && sp.all.every(n => !sp.colonyNames.includes(n)), sp.colonyNames);
+-  check('chiedendo più nazioni di quelle possibili si ottengono tutte quelle possibili, una volta sola', sp.all.length === sp.total - 1 - sp.colonyNames.length && new Set(sp.all).size === sp.all.length, { all: sp.all.length, total: sp.total });
++  check('Singapore è autonoma sotto autorità britannica (non colonia); Singapore e le quattro colonie restano escluse dalla rotazione',
++    JSON.stringify(sp.colonies) === JSON.stringify([['HKG', 'Colonia britannica'], ['MAC', 'Colonia portoghese'], ['BRB', 'Colonia britannica'], ['TLS', 'Colonia portoghese']]) &&
++    sp.singapore.label === 'Stato autonomo di Singapore sotto autorità britannica' &&
++    sp.singapore.lines.includes('Natura dell’etichetta: Status politico-territoriale') &&
++    sp.excluded.length === 5 && new Set(sp.excluded).size === 5 &&
++    [...sp.lists.flat(), ...sp.all].every(n => !sp.excluded.includes(n)), { colonies: sp.colonies, singapore: sp.singapore, excluded: sp.excluded });
++  check('chiedendo più nazioni di quelle possibili si ottengono esattamente tutte quelle ammissibili, una volta sola',
++    sp.all.length === sp.total - 1 - sp.excluded.length && new Set(sp.all).size === sp.all.length &&
++    sp.lists.every(list => list.every(n => sp.expected.includes(n))) &&
++    JSON.stringify([...sp.all].sort()) === JSON.stringify([...sp.expected].sort()), { all: sp.all, expected: sp.expected, total: sp.total });
+   check('con n più piccolo si prendono le prime della stessa classifica; con 0 la lista è vuota', JSON.stringify(sp.two) === JSON.stringify(sp.all.slice(0, 2)) && sp.zero.length === 0, sp.two);
+   const sp2 = await ev(() => {
+     const T = window.__t, P = T.provinces, C = T.countries;
+diff --git a/tests/browser/t18_relazioni.js b/tests/browser/t18_relazioni.js
+index 1273f50..4f2f7e9 100644
+--- a/tests/browser/t18_relazioni.js
++++ b/tests/browser/t18_relazioni.js
+@@ -560,13 +560,25 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
+   // =============================================================== 10. dati rotti messi apposta
+   console.log('— dati delle relazioni rotti messi apposta: la pagina si ferma con un avviso chiaro');
+   const cambia = (da, a) => h => { if (!h.includes(da)) throw new Error('il guasto non trova il testo da cambiare: ' + da); return h.replace(da, a); };
++  // Inject the duplicate structurally in the embedded States JSON, regardless of spacing or the other labels in the eastern bloc.
++  const duplicaNATO = h => {
++    const block = /(<script type="application\/json" id="states-1960-data">)([\s\S]*?)(<\/script>)/;
++    if (!block.test(h)) throw new Error('il guasto non trova i dati incorporati degli Stati');
++    return h.replace(block, (match, start, json, end) => {
++      const data = JSON.parse(json);
++      const { west, east } = data.meta.relations.blocs;
++      if (!west.alliances.includes('NATO') || east.alliances.includes('NATO')) throw new Error('precondizioni del doppione NATO non soddisfatte');
++      east.alliances.unshift('NATO');
++      return start + JSON.stringify(data) + end;
++    });
++  };
+   const varianti = [
+     ['senza «relations»', cambia('"relations": {', '"relazioni_rinominate": {'), 'nel file dei dati manca «relations», i valori di partenza delle relazioni'],
+     ['con «verified» scritto come testo', cambia('"verified": false,\n      "basis"', '"verified": "no",\n      "basis"'), '«relations.verified» manca o non è vero/falso'],
+     ['senza «basis»', cambia('"basis": "Valori di partenza', '"base": "Valori di partenza'), '«relations.basis» manca'],
+     ['senza «blocs»', cambia('"blocs": {', '"blocchi": {'), '«relations.blocs» manca o è vuoto'],
+     ['con un\'alleanza che non sta in nessun blocco', cambia('"alliances": ["NATO", ', '"alliances": ['), 'non sta in nessun blocco delle relazioni'],
+-    ['con un\'alleanza in due blocchi', cambia('"alliances": ["Patto di Varsavia",', '"alliances": ["NATO", "Patto di Varsavia",'), 'l\'alleanza «NATO» sta in due blocchi delle relazioni'],
++    ['con un\'alleanza in due blocchi', duplicaNATO, 'l\'alleanza «NATO» sta in due blocchi delle relazioni'],
+     ['senza «bloc_values»', cambia('"bloc_values": {', '"valori_blocchi": {'), '«relations.bloc_values» manca'],
+     ['con un valore fra blocchi mancante', cambia('"west|west": 35', '"west|west2": 35'), 'il valore «west|west» fra blocchi manca o non è un intero da -100 a 100'],
+     ['con un valore fuori da ±100', cambia('"east|west": -60', '"east|west": -160'), 'il valore «east|west» fra blocchi manca o non è un intero da -100 a 100'],
+diff --git a/tests/browser/t1_basic.js b/tests/browser/t1_basic.js
+index fde5bee..f90ba39 100644
+--- a/tests/browser/t1_basic.js
++++ b/tests/browser/t1_basic.js
+@@ -30,13 +30,43 @@ const { launch, check, summary } = require('./harness');
+   check('viewBox widened for the Azores', r.viewBox === '0 0 5112 2058' && r.VBW === 5112, r);
+   check('labels: 83 states + 984 regions', r.labels === 83 + 984, r.labels);
+   check('text nodes created lazily (far fewer than labels at start)', r.texts < 400, r.texts);
+-  const hd = await page.evaluate(() => ({ title: document.querySelector('#fixedScenarioPanel .section-title').textContent, pageTitle: document.title,
+-    legend: [...document.querySelectorAll('#fixedScenarioPanel .legend:not(.legend-own) span')].map(s => s.textContent.trim()),
+-    colours: ['KWT', 'CYP', 'OMN', 'QAT'].map(c => window.__t.countries[c].color + '/' + window.__t.countries[c].alliance) }));
++  const hd = await page.evaluate(() => {
++    const t = window.__t, cards = {};
++    for (const c of ['KWT', 'QAT', 'CYP', 'OMN']) {
++      const country = t.countries[c];
++      const id = Object.keys(t.provinces).find(id => t.initialTerritory[id].owner === c);
++      t.openProvincePanel(id);
++      cards[c] = {
++        colour: country.color,
++        fills: t.provinceEls[id].map(p => p.getAttribute('fill')),
++        bloc: Object.keys(t.STATES.meta.relations.blocs).filter(b => t.STATES.meta.relations.blocs[b].alliances.includes(country.alliance)),
++        label: document.getElementById('pp-statealliance').textContent,
++        lines: [...document.getElementById('pp-statenote').children].map(el => el.textContent)
++      };
++    }
++    return { title: document.querySelector('#fixedScenarioPanel .section-title').textContent, pageTitle: document.title,
++      legend: [...document.querySelectorAll('#fixedScenarioPanel .legend:not(.legend-own) > span')].map(s => s.textContent.trim()),
++      note: document.getElementById('legendNote').textContent, cards };
++  });
+   check('scenario title: 31 dicembre 1960', hd.title === 'Scenario fisso — Europa, 31 dicembre 1960', hd.title);
+   check('page title unchanged', hd.pageTitle === 'Storia Alternativa — prototipo', hd.pageTitle);
+-  check('legend: five game colour families', hd.legend.length === 5 && hd.legend[3] === 'Amministrati o protetti' && hd.legend[4] === 'Blocco non definito', hd.legend);
+-  check('Kuwait and Qatar: protected states; Cyprus treaty and Oman unresolved retain grey game colour', hd.colours.join(' ') === '#ab9e78/Stato protetto britannico #aeb2b4/Trattato di alleanza con Grecia e Turchia #858b8e/da verificare #b1a680/Stato protetto britannico', hd.colours);
++  check('legend: five game colour families, not legal memberships',
++    JSON.stringify(hd.legend) === JSON.stringify(['Blocco occidentale', 'Blocco orientale', 'Altri orientamenti', 'Amministrati o protetti', 'Blocco non definito']) &&
++    hd.note === 'Capitali verificate: 81 su 83. Etichette politico-militari verificate: 82 su 83 (di cui 31 alleanze formali). Le altre restano non verificate. I colori sono raggruppamenti di gioco, non appartenenze giuridiche.', hd);
++  // Fixed colours/blocs are game conventions; the card separately describes the documented political status.
++  const expected = {
++    KWT: ['#ab9e78', 'colonial', 'Stato protetto britannico', 'Status politico-territoriale'],
++    QAT: ['#b1a680', 'colonial', 'Stato protetto britannico', 'Status politico-territoriale'],
++    CYP: ['#aeb2b4', 'unknown', 'Trattato di alleanza con Grecia e Turchia', 'Alleanza formale'],
++    OMN: ['#858b8e', 'unknown', 'Accordo di assistenza con il Regno Unito (1958)', 'Cooperazione o appartenenza politica']
++  };
++  check('protected Kuwait/Qatar; formal Cyprus treaty; Oman cooperation, independently of game colours',
++    Object.entries(expected).every(([c, [colour, bloc, label, kind]]) => {
++      const actual = hd.cards[c];
++      return actual.colour === colour && actual.fills.length > 0 && actual.fills.every(fill => fill === colour) &&
++        actual.bloc.length === 1 && actual.bloc[0] === bloc && actual.label === label &&
++        actual.lines.includes('Natura dell’etichetta: ' + kind) && actual.lines.includes("Verifica dell'etichetta: verificata");
++    }), hd.cards);
+   await browser.close();
+   process.exit(summary() ? 1 : 0);
+ })();
+diff --git a/tests/browser/t3_game.js b/tests/browser/t3_game.js
+index d6dffaf..cc2e983 100644
+--- a/tests/browser/t3_game.js
++++ b/tests/browser/t3_game.js
+@@ -8,10 +8,22 @@ const { launch, check, summary, playTurn } = require('./harness');
+   await page.evaluate(() => window.__t.startFixedScenarioGame('FRG'));
+   check('game running in fixed mode', await page.evaluate(() => window.__t.getGameMode() === 'fixed' && window.__t.getMapGameStarted()));
+   check('game starts on 31 dicembre 1960', (await txt('#yearLabel')) === '31 dicembre 1960' && (await page.evaluate(() => window.__t.getState().year)) === '31 dicembre 1960', await txt('#yearLabel'));
+-  const allianceCtx = await page.evaluate(() => { const t = window.__t, o = {}; for (const c of ['KWT', 'CYP', 'OMN', 'SYR']) { t.selectCountry(c); o[c] = t.territoryContext(); } t.selectCountry('FRG'); return o; });
+-  check('prompt: Kuwait has protected status, Cyprus formal treaty, Oman unresolved',
+-    allianceCtx.KWT.includes('(status politico: Stato protetto britannico)') && allianceCtx.CYP.includes('(alleanza: Trattato di alleanza con Grecia e Turchia)') && allianceCtx.OMN.includes('(etichetta politico-militare: da verificare)'), allianceCtx);
+-  check('prompt: Syria is a region of the UAR', allianceCtx.SYR.includes('(status politico: Regione siriana della Repubblica Araba Unita (RAU))'), allianceCtx.SYR);
++  const allianceCtx = await page.evaluate(() => {
++    const t = window.__t, o = {};
++    for (const c of ['KWT', 'CYP', 'OMN', 'SYR', 'ISR']) { t.selectCountry(c); o[c] = t.territoryContext(); }
++    o.israelVerified = t.countries.ISR.record.alliance_verified;
++    t.selectCountry('FRG');
++    return o;
++  });
++  check('prompt: Kuwait protected status, Cyprus formal treaty, Oman cooperation (not an alliance)',
++    allianceCtx.KWT.startsWith('Il giocatore guida Kuwait (status politico: Stato protetto britannico) e possiede ') &&
++    allianceCtx.CYP.startsWith('Il giocatore guida Cipro (alleanza: Trattato di alleanza con Grecia e Turchia) e possiede ') &&
++    allianceCtx.OMN.startsWith('Il giocatore guida Oman (cooperazione: Accordo di assistenza con il Regno Unito (1958)) e possiede '), allianceCtx);
++  check('prompt: Syria is a region of the UAR, not non-aligned',
++    allianceCtx.SYR.startsWith('Il giocatore guida Siria (status politico: Regione siriana della Repubblica Araba Unita (RAU)) e possiede '), allianceCtx.SYR);
++  check('prompt: Israel remains an unverified orientation, not a formal alliance',
++    allianceCtx.ISR.startsWith('Il giocatore guida Israele (etichetta politico-militare: Orientamento da verificare) e possiede ') &&
++    allianceCtx.israelVerified === false, { context: allianceCtx.ISR, verified: allianceCtx.israelVerified });
+   const ctxTxt = await page.evaluate(() => window.__t.territoryContext());
+   check('context names the player, alliance and number of territories', ctxTxt.includes('Germania Ovest') && ctxTxt.includes('NATO') && ctxTxt.includes('11 territori') && ctxTxt.includes('Baviera'), ctxTxt);
+   const rules = await page.evaluate(() => window.__t.territoryRules('Voglio riunificare la Germania con la RDT'));
