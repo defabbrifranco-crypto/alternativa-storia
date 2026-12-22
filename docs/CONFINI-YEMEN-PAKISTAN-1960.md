@@ -8,13 +8,14 @@ Incremento della linea 1960, partito dal commit `dcb230c` («Repubbliche e confi
 | **Rivendicazione** | chi lo reclamava, anche senza governarlo | una rivendicazione non è un confine: disegnarla vorrebbe dire prendere posizione |
 | **Copertura censuaria** | che cosa contavano davvero il censimento o la stima che la scheda mostra | il numero di popolazione vale solo per l'area che ha contato |
 
-Le fonti, con ciò che di ciascuna è stato davvero letto, sono in fondo.
+Le fonti, con ciò che di ciascuna è stato davvero letto, sono in fondo. Il documento ha due passi: il primo (commit `106dc7c`) riguarda i confini e un piccolo lotto di popolazioni; il secondo riguarda la **comparabilità demografica di Yemen e Pakistan al 31 dicembre 1960** ed è la sezione «Comparabilità demografica al 31 dicembre 1960».
 
 ## In breve
 
 - **Yemen: nessuna linea nuova.** Il tratto occidentale già disegnato (15 punti) resta com'è. Fra le fonti consultate non c'è una geometria leggibile e databile oltre quel tratto: le carte d'epoca sono immagini e la frontiera «di fatto» con i protettorati britannici non fu demarcata per intero (il trattato del 1934 ne rinviava la definizione a trattative). Non è stata tracciata a occhio nessuna linea.
 - **Pakistan: un solo elemento nuovo, facoltativo e schematico.** Nel livello «Riferimenti storici» due aree a righe, **Azad Kashmir** e **Gilgit-Baltistan**: amministrate dal Pakistan, **escluse dal censimento del 1961**. Sono contorni di oggi, semplificati, ritagliati sull'ala occidentale: **non** la linea di cessate il fuoco del 1949. **Junagadh e Manavadar**, escluse anch'esse dal censimento, **non sono disegnate**: non c'è una geometria e nel 1960 le amministrava l'India.
 - **Audit di un piccolo lotto di popolazioni:** Israele sostituito con un valore verificato su una fonte datata; Cipro, Kuwait, Libano e Giordania hanno solo valori alternativi datati o note; Malaysia e Singapore restano aperte (vedi sotto).
+- **Comparabilità demografica (secondo passo):** nessuno dei quattro valori di partenza di Yemen e Pakistan cambia, perché nessuna cifra trovata ha insieme fonte aperta, data e territorio comparabili. Nuova alternativa datata: **758.300** per il solo Protettorato di Aden «alla fine del 1960»; l'alternativa «1.000.000, protettorato, 1961» non era dimostrabile come riferita al 1961 e porta ora la sua vera fonte (rapporto ONU del 1963, senza data di riferimento). Gli scarti dal censimento del Pakistan (2.949.739 a ovest, 126.279 a est) sono scritti nelle schede e **non spiegati**.
 - **Non cambia niente di ciò che il gioco usa**: province, sovranità, controllo, identificativi, regole e salvataggi. Il livello è spento all'apertura e non riceve clic; la prova controlla che il suo codice non nomini province, proprietari, salvataggi, memoria del browser né rete.
 
 ## Yemen
@@ -23,7 +24,7 @@ Le fonti, con ciò che di ciascuna è stato davvero letto, sono in fondo.
 |---|---|
 | **Amministrazione** | Britannica: la Colonia di Aden e i protettorati. Nel Protettorato occidentale gli Stati della *Federation of Arab Amirates of the South* (Beihan, Dhala, Lahej, Audhali, Basso Yafai, Basso Aulaqi, Fadhli, Alto Aulaqi, Aqrabi, Dathina; risposta scritta del 10 maggio 1960). Con lo Yemen non c'era un confine concordato ma, nelle parole del ministro degli Esteri, «a de facto frontier»: l'articolo 3 del trattato anglo-yemenita di amicizia (Sana'a, 11 febbraio 1934) rinviava la definizione della frontiera meridionale a trattative da concludere entro il 1974 e intanto manteneva la situazione esistente (11 febbraio 1957; 19 febbraio 1958). |
 | **Rivendicazione** | Lo Yemen rivendicava la sovranità su Aden: nel novembre 1957, dopo i colloqui di Londra, il ministro degli Esteri disse che «it was not possible to reconcile our points of view on this issue» (27 novembre 1957). Lo scambio di note del 1951 prevedeva che i punti dubbi della frontiera di fatto fossero demarcati da una commissione mista; secondo il governo britannico non fu attuato dallo Yemen («no further steps have been taken for the demarcation of the frontier», «This agreement has not been implemented by the Yemen Government»: 10 luglio 1957). Sono le parole di una parte: l'altra non è stata letta, e la mappa non disegna rivendicazioni. |
-| **Copertura numerica** | Nessun censimento: solo stime. 375.000 per gli Stati della Federazione (stima del 1960, perimetro parziale); 155.000 per la sola colonia (1960) e 1.000.000 per il protettorato (1961), dal prospetto ONU già nel file. Sono stime di anni e perimetri diversi: **non si sommano**. |
+| **Copertura numerica** | Nessun censimento del Protettorato («No census has ever been taken», ONU, 1963): solo stime. 375.000 per gli Stati della Federazione (10 maggio 1960, perimetro parziale); 155.000 per la sola Colonia (1960); 758.300 per il solo Protettorato «alla fine del 1960»; 1.000.000 per il solo Protettorato in un rapporto del 1963, senza data di riferimento. Sono stime di anni, metodi e perimetri diversi: **non si sommano** (vedi «Comparabilità demografica al 31 dicembre 1960»). |
 | **Geometria disponibile** | La carta del 23 giugno 1960 (Archives.gov, ISCAP, p. 4) è un'immagine, non un dato vettoriale: il tratto già disegnato (da 43,51° E, 12,80° N a 44,69° E, 13,78° N) è stato ridisegnato su sei centri abitati riconoscibili. Le carte della commissione anglo-turca del 1902–1905 (Biblioteca digitale del Qatar, fascicolo 37/1905, parte 5) sono scansioni; il fascicolo dice che furono delimitate circa 200 miglia. La linea del 1914 («Violet Line») è nota solo da fonti secondarie. **Il tracciato del 1905 e del 1914 non è stato confrontato con la linea «di fatto» del 1934**: senza quel confronto non si può dire che coincidano. |
 | **Decisione** | **Non prolungare il tratto.** Disegnare il resto vorrebbe dire tracciare a occhio una linea che i documenti d'epoca descrivono come in parte non demarcata. |
 
@@ -71,11 +72,102 @@ Il lotto: Israele, Cipro, Kuwait, Giordania e Libano (valori del secondo CSV, se
 | **Kuwait** | 321.000, non verificato | **Invariato**; alternativa **321.621** (censimento del maggio 1961) | Central Statistical Bureau del Kuwait | È di cinque mesi **dopo** la data di riferimento: non è il valore al 31 dicembre 1960, che non è stato ricavato. 321.000 è inferiore di 621 persone (0,2%) a quel censimento, ma il file non dice da dove venga. |
 | **Giordania** | 933.000, perimetro da verificare | **Invariato**; nota: il censimento giordano del 18 novembre 1961 (undici mesi dopo) comprese la Cisgiordania, che nei suoi distretti contava circa 730.000 persone (729.804 nella tavola del Levy Institute) | Levy Economics Institute, vol. 1, tav. I; scheda del censimento 1961 (GHDx) | **Non risolto**: 933.000 non è riconducibile a quel totale né a una fonte. Il conteggio giordano era *de facto* e comprendeva anche militari e diplomatici all'estero con le famiglie; i dati dei campi profughi non furono pubblicati (GHDx). Non si somma alla riga «Palestina», che ha lo stesso problema di perimetro (la Cisgiordania era amministrata dalla Giordania, Gaza dall'Egitto). |
 | **Libano** | 1.900.000, cifra tonda | **Invariato**; alternative **1.411.416** (stima ufficiale del 1956, l'ultima citata: dal 1932 non c'è un censimento) e **1.794.406** (ricostruzione moderna ONU/Banca Mondiale, non d'epoca); segnalazioni nuove `solo_stime` e `valori_discordanti` | Library of Congress, *Country Studies*; Banca Mondiale via FRED | **Non risolto**: nessuna cifra del 1960 è un conteggio. 1.900.000 supera di circa il 6% la ricostruzione ONU. |
-| **Pakistan occidentale** | 45.928.000 | **Invariato**; la nota della cifra alternativa (42.978.261, censimento del 31 gennaio 1961) dice ora quali aree il censimento esclude | Krotki, 1961 | Il totale per ala viene dal volume del censimento già registrato dalla versione di partenza, che da qui non si apre (il sito blocca la lettura automatica). **Riscontro nuovo:** la somma dei due valori del censimento (42.978.261 + 50.853.721 = 93.831.982) dista circa 22.000 (0,02%) dal totale di «93,81 milioni» del primo comunicato (p. 68): compatibile, ma la differenza non è spiegata. |
-| **Yemen del Sud** | 1.000.000 | **Invariato**; nuova alternativa **375.000** (stima del 1960 per gli Stati della Federazione, Protettorato occidentale) e una nota sulla frontiera non demarcata per intero | Hansard, 10 maggio 1960; 11 febbraio, 10 luglio e 27 novembre 1957 | Il perimetro dei protettorati non è certo; non si somma alle altre stime. |
+| **Pakistan occidentale** | 45.928.000 | **Invariato**; la nota della cifra alternativa (42.978.261, censimento del 31 gennaio 1961) dice ora quali aree il censimento esclude; nel secondo passo la nota del valore di partenza scrive lo scarto dal conteggio (2.949.739, 6,9%) senza spiegarlo | Krotki, 1961 | Il totale per ala viene dal volume del censimento già registrato dalla versione di partenza, che da qui non si apre (il sito blocca la lettura automatica). **Riscontro nuovo:** la somma dei due valori del censimento (42.978.261 + 50.853.721 = 93.831.982) dista circa 22.000 (0,02%) dal totale di «93,81 milioni» del primo comunicato (p. 68): compatibile, ma la differenza non è spiegata. Secondo passo: vedi «Comparabilità demografica al 31 dicembre 1960». |
+| **Yemen del Sud** | 1.000.000 | **Invariato**; nuova alternativa **375.000** (stima del 1960 per gli Stati della Federazione, Protettorato occidentale) e una nota sulla frontiera non demarcata per intero. Secondo passo: nuova alternativa **758.300** (solo Protettorato, «alla fine del 1960»); l'alternativa del milione riscritta con la fonte del 1963 | Hansard, 10 maggio 1960; 11 febbraio, 10 luglio e 27 novembre 1957; ONU, ST/TRI/B.1962/1 e A/5446/Add.4 | Il perimetro dei protettorati non è certo; non si somma alle altre stime; nessuna cifra della Colonia o del Protettorato è «al 31 dicembre 1960» in senso stretto (vedi la sezione sulla comparabilità). |
 | **Malaysia / Singapore** | 8.160.000, perimetro da verificare | **Non toccati** | — | **Aperti**: non è stata trovata una fonte aperta e datata che chiarisca se la cifra copre la sola Malaya e se conta Singapore due volte. |
 
 Regola applicata: **un valore si sostituisce solo con una fonte datata, che dichiara il perimetro e che è stata aperta**. Il resto entra come alternativa con la sua data e il suo perimetro, mai al posto di un valore del file e mai sommato.
+
+## Comparabilità demografica al 31 dicembre 1960 (secondo passo)
+
+Secondo passo, partito dal commit `106dc7c` sullo stesso ramo. La domanda: **le cifre di popolazione di Yemen e Pakistan sono confrontabili con il 31 dicembre 1960 e con il territorio che la mappa mostra?**
+
+**Regola.** Un valore di partenza cambia solo se ci sono insieme una fonte **aperta**, una **data** compatibile con il 31 dicembre 1960 e un **territorio** comparabile con quello della scheda. Se manca anche una sola delle tre, il valore resta quello dei file forniti (non verificato) e la cifra nuova entra come «Altro valore», con data e perimetro scritti nella nota.
+
+**Esito.** **Nessuno dei quattro valori di partenza è cambiato** (Pakistan occidentale 45.928.000, Pakistan orientale 50.980.000, Yemen 5.168.000, Yemen del Sud 1.000.000): nessuna cifra trovata ha insieme la fonte aperta, la data e il territorio. Sono cambiate le alternative e le note: una cifra nuova datata (758.300 per il solo Protettorato di Aden, «alla fine del 1960»), un'alternativa che portava un'etichetta non dimostrabile («1961») riscritta con la fonte che la regge, e per le due ali del Pakistan lo scarto dal conteggio del censimento scritto con i suoi numeri, **senza spiegarlo**.
+
+### Che cosa dice ogni cifra: fonte, giorno, territorio
+
+| Record e cifra | Fonte (che cosa è stato letto) | Giorno di riferimento | Territorio coperto | Confrontabile con il valore di partenza? | Trattamento |
+|---|---|---|---|---|---|
+| **Pakistan occidentale: 45.928.000** | secondo CSV, senza colonna fonte | non indicato | «ala occidentale» (etichetta del file) | — | **Invariato**, non verificato |
+| ↳ 42.978.261 | Censimento del 1961: totale dell'ala ereditato dalla versione di partenza, **volume I non aperto**; giorni e perimetro da Pakistan Bureau of Statistics e da Krotki, 1961 (letti) | 12–31 gennaio 1961, *de jure*; rilevazione conclusa all'alba del 1° febbraio | la Repubblica del Pakistan **senza** Jammu e Kashmir, Gilgit e Baltistan, Junagadh e Manavadar | **No**: un mese dopo e senza Azad Kashmir e Gilgit-Baltistan, che la mappa disegna dentro l'ala | Alternativa con nota. Il valore di partenza supera il conteggio di **2.949.739 (6,9%)**: differenza **non spiegata** |
+| **Pakistan orientale: 50.980.000** | secondo CSV, senza colonna fonte | non indicato | «ala orientale» | — | **Invariato**, non verificato |
+| ↳ 50.853.721 | come sopra (volume I non aperto) | 12–31 gennaio 1961 | l'intera provincia orientale: le esclusioni del primo comunicato sono tutte occidentali | territorio **sì**, data **no** (un mese dopo) | Alternativa con nota. Il valore di partenza supera il conteggio di **126.279 (0,25%)**: differenza **non spiegata** |
+| **Yemen: 5.168.000** | secondo CSV, senza colonna fonte | non indicato | «Yemen settentrionale» (Regno dello Yemen) | — | **Invariato**, non verificato |
+| ↳ 5.000.000 | ONU, *Economic Developments in the Middle East 1961–1963*, tav. VI-1 (scansione con testo riconosciuto in modo imperfetto) | la riga dello Yemen ha tre cifre (circa 4.500, 5.000, 5.000) e non si assegnano con certezza agli anni: il 1960 è il più probabile | Regno dello Yemen, la cui frontiera «di fatto» con i protettorati non fu demarcata per intero | **Non dimostrabile** (anno e perimetro) | Alternativa con nota |
+| **Yemen del Sud: 1.000.000** | secondo CSV, senza colonna fonte | non indicato | «Aden e protettorati» (etichetta del file) | — | **Invariato**, non verificato, arrotondato |
+| ↳ 155.000 | ONU, tav. VI-1 (testo riconosciuto in modo imperfetto), Colonia di Aden, colonna del 1960. Il 139 della colonna del 1955 coincide con il censimento del 1955 (138.441): l'assegnazione delle colonne per la Colonia regge | 1960, giorno non indicato; stima | la sola Colonia di Aden (194 km² senza Perim e Kuria Muria; se la stima comprenda le isole non è indicato) | **No**: manca il Protettorato | Alternativa con nota |
+| ↳ 758.300 | ONU, *Non-Self-Governing Territories: Summaries of information transmitted… for 1961* (ST/TRI/B.1962/1), sezione Aden, p. 12: «At the end of 1960 the total population was estimated at 758,300» (testo riconosciuto in modo imperfetto; due letture indipendenti, stessa cifra) | «alla fine del 1960» (giorno non indicato) | il solo Protettorato, circa 111.000 miglia quadrate (287.490 km²), Socotra compresa; **esclude la Colonia** | data **sì** (con la riserva sul giorno); territorio **no**; metodo della stima non dichiarato | Alternativa con nota; non si somma |
+| ↳ 1.000.000 | ONU, rapporto A/5446/Add.4 (8 ottobre 1963), par. 34: 550.000 nel Protettorato occidentale e 450.000 nell'orientale; «No census has ever been taken» (letti i primi 100.000 caratteri di circa 500.000) | senza data di riferimento | il solo Protettorato | **No** (data non dimostrata, solo Protettorato) | Alternativa riscritta: nel passo precedente portava l'etichetta «protettorato 1961» (fonte: tav. VI-1), che la tavola non permette di dimostrare |
+| ↳ 375.000 | Hansard, 10 maggio 1960 | 1960 (stima) | solo gli Stati della Federazione (Protettorato occidentale) | **No**: perimetro parziale | Alternativa, invariata |
+
+### Che cosa dimostrano le fonti e che cosa è approssimazione della mappa o del file
+
+| Le fonti dimostrano (lette) | Approssimazione della mappa o del file (non dimostrata) |
+|---|---|
+| **Pakistan, giorni:** il censimento del 1961 fu fatto dal 12 al 31 gennaio, su base *de jure* (Pakistan Bureau of Statistics); la rilevazione si concluse all'alba del 1° febbraio (Krotki). | Il gioco usa il **31 dicembre 1960**: nessuna cifra del censimento è stata riportata a quel giorno, perché senza il volume I non si può dire come aggiustare e un aggiustamento sarebbe un dato inventato. |
+| **Pakistan, perimetro:** il censimento esclude Jammu e Kashmir, Gilgit e Baltistan, Junagadh e Manavadar (Krotki, primo comunicato). | La mappa disegna l'ala occidentale con i contorni di oggi, **dentro** i quali stanno Azad Kashmir e Gilgit-Baltistan. Il livello «Riferimenti storici» li segna a righe (99,64% dei punti campionati dentro le celle dell'ala; circa il 9,4% della superficie); Junagadh e Manavadar non sono disegnate. |
+| **Pakistan, totali:** il primo comunicato dà un totale di circa 93,81 milioni (Krotki, p. 68); le pagine del Pakistan Bureau of Statistics danno cifre arrotondate: 93 milioni in tutto, 42,9 a ovest e 50 a est. | Le cifre intere per ala (42.978.261 e 50.853.721) **non sono state rilette**: vengono dalla versione di partenza. La loro somma, 93.831.982, dista circa 22.000 (0,02%) dal totale del comunicato, ma non conferma le singole ali; le cifre arrotondate del PBS non bastano a distinguere 42.978.261 da 42.880.378. Se il totale occidentale comprenda il Territorio Federale di Karachi (il comunicato lo nomina a parte) **non è verificato**. |
+| **Yemen del Sud, Protettorato:** 758.300 «alla fine del 1960» (stima del governo britannico, via ONU); il rapporto del Comitato speciale del 1963 riporta 1.000.000 e scrive «No census has ever been taken». Tutte le cifre del Protettorato sono stime. | Il valore di partenza (1.000.000) è tondo e senza fonte. La differenza fra 758.300 e 1.000.000 non è stata ricondotta a una crescita: non si sa come le due stime furono ottenute. |
+| **Yemen del Sud, Colonia:** censimento del 1955, 138.441 (la stessa fonte dà la superficie, 75 miglia quadrate, escluse Perim e Kuria Muria, ma non dice se il conteggio le comprendesse); stima ONU 155.000 per il 1960. | Nessuna cifra della Colonia è «al 31 dicembre 1960»; per il 1961 il governo britannico scriveva che è «difficult to form a reasonable estimate of the present total population». |
+| **Isole:** fino al 1959 Perim e le Kuria Muria erano comprese nella Colonia; da allora le amministrava direttamente il Governatore di Aden; Kamaran, amministrata anch'essa dal Governatore, non fece mai parte né della Colonia né del Protettorato (ONU, A/5446/Add.4, par. 4). Lo stesso paragrafo dà in nota circa 300 abitanti a Perim e circa 100 alle Kuria Muria, senza data. | La scheda «Yemen del Sud» è etichettata «Aden e protettorati». Se le stime del 1960 e il censimento del 1955 comprendano Perim e le Kuria Muria **non è indicato**; per la scala dei numeri (centinaia di persone) non cambierebbe il quadro. |
+| **Yemen, una provincia:** il Regno dello Yemen e il sud condividono il `map_id` `YEM`: i due valori si mostrano affiancati e non si sommano. | La mappa ha una sola provincia con il contorno dello Yemen di oggi; il tratto di frontiera disegnato resta di 15 punti e **non è stato prolungato**. |
+
+### Aritmetica rifatta (la ripetono `tests/population.test.js` e `tests/comparabilita-1960.test.js`)
+
+```
+Pakistan occidentale  45.928.000 − 42.978.261 =  2.949.739   (2.949.739 / 42.978.261 = 6,9%)
+Pakistan orientale    50.980.000 − 50.853.721 =    126.279   (126.279 / 50.853.721 = 0,25%)
+Somma dei due totali del censimento: 42.978.261 + 50.853.721 = 93.831.982   (primo comunicato: «93,81 milioni»)
+
+Ricostruzione per confini attuali (Wikipedia, tabella delle province, 1961):
+  Punjab 25.463.974 + Sindh 8.367.065 + Khyber Pakhtunkhwa 7.578.186 + Balochistan 1.353.484 + Islamabad 117.669 = 42.880.378
+  42.978.261 − 42.880.378 = 97.883   (0,23%)  → differenza non spiegata
+
+Controllo di ordine di grandezza sul divario occidentale (NON è una spiegazione, né un dato):
+  crescita 1951→1961 sullo stesso perimetro: 33.740.167 → 42.880.378 = +27,1% in dieci anni ≈ 2,43% l'anno
+  un mese ≈ 0,20% ≈ 86.000 persone   → 2,9% del divario
+  Azad Kashmir, stima per il 1961 (Wikipedia, approssimata): 1.065.000 → 36% del divario
+  restano circa 1,8 milioni (poco più del 4% del conteggio) prima di Gilgit-Baltistan, per il quale non si è trovata una cifra del 1961
+
+Yemen del Sud, ordine di grandezza (NON adottato, NON un dato: fonti, metodi e perimetri diversi):
+  Protettorato 758.300 + Colonia 155.000 = 913.300   (8,7% sotto 1.000.000)
+  Protettorato: 758.300 (fine 1960) → 1.000.000 (rapporto di ottobre 1963) = +31,9% in due anni e dieci mesi:
+  anche se la stima del 1963 fosse riferita al giorno del rapporto, circa il 10% l'anno, che la sola crescita
+  demografica non spiega → sono due stime diverse, non una serie
+```
+
+### Un indizio, non una prova: ricostruzioni moderne (non sono dati d'epoca)
+
+Lette il 22 dicembre 2026. Sono ricostruzioni di oggi: non sono fonti del 1960, le pagine non dichiarano il territorio coperto, e cambiano con le versioni (per il Pakistan la Penn World Table oggi è alla 11.0 e dà cifre diverse da quelle viste in precedenza). Servono solo a capire da che parte sta il dubbio e **non cambiano nulla** nei dati.
+
+| Ricostruzione | Cifra per il 1960 | Valore del file | Scarto |
+|---|---|---|---|
+| Pakistan, Penn World Table 11.0 (via FRED) | 46.139.105 (1960) e 47.358.524 (1961) | 45.928.000 (Pakistan occidentale) | −0,5% sul 1960; −3,0% sul 1961 |
+| Yemen, Banca Mondiale (via FRED) | 5.532.301 | 6.168.000 (5.168.000 + 1.000.000) | +11,5% |
+| Yemen, Indexmundi (indica le stime ONU, revisione 2019) | 5.315.351 | 6.168.000 | +16,0% |
+| Yemen, Wikipedia, due tabelle | 5.116.000 e 5.542.000 | 6.168.000 | +20,6% e +11,3% |
+
+Due letture, entrambe **ipotesi e non risultati**: il valore di partenza del Pakistan occidentale sta molto più vicino a queste ricostruzioni del Pakistan che al conteggio del censimento (6,9% sotto); la somma dei due valori dello Yemen sta sopra tutte le ricostruzioni dello Yemen (fra +11,3% e +20,6%). La fonte del secondo CSV non è indicata, quindi non si può dire da dove vengano le sue cifre.
+
+### Che cosa è stato verificato e che cosa resta aperto
+
+**Verificato in questo passo**
+- Giorni, base *de jure* e perimetro del censimento del Pakistan del 1961 (Pakistan Bureau of Statistics; Krotki, 1961).
+- Le cifre del Protettorato di Aden (758.300 alla fine del 1960 e 1.000.000 nel rapporto del 1963) e della Colonia (138.441 nel 1955; 155.000 per il 1960 nella tavola ONU), con il perimetro dichiarato da ciascuna, e lo status delle isole minori (ONU, A/5446/Add.4, par. 4, letto nel documento).
+- L'aritmetica delle differenze scritte nelle schede: rifatta da prove automatiche dai numeri del file e dalle cifre citate qui.
+- Nelle schede, i quattro valori di partenza e tutte le alternative con fonte registrata, giorni e territorio; nessuna somma fra stime di fonti diverse; la scheda del browser mostra tutto questo (suite t16).
+
+**Aperto**
+- **Volume I del censimento del Pakistan** (non aperto: il sito blocca la lettura automatica): totali per ala, trattamento dei non pakistani, delle aree tribali e di Karachi.
+- **Perché il valore di partenza occidentale supera di 2.949.739 (6,9%) il conteggio**: territorio escluso e un mese di crescita ne spiegherebbero una parte se il valore fosse riferito al territorio di oggi, ma non è dimostrato, e il resto non ha nemmeno un candidato. Che sia una ricostruzione moderna è solo un'ipotesi.
+- **Perché i due totali del censimento differiscono di 97.883 (0,23%)** dalla ricostruzione per confini attuali.
+- **Gilgit-Baltistan**: nessuna cifra del 1961 trovata.
+- **Yemen settentrionale**: la colonna della tavola VI-1 a cui appartiene il 5.000.000; nessuna fonte d'epoca per il perimetro.
+- **Colonia e Protettorato**: giorno e metodo delle stime del 1960; se «alla fine del 1960» sia il 31 dicembre; come ricondurre 758.300 + Colonia a «Aden e protettorati».
+- **Confini**: nessuna geometria nuova in questo passo. Le carte d'epoca restano immagini; la frontiera di fatto con lo Yemen non fu demarcata per intero.
+- Le tavole dell'ONU sono scansioni con testo riconosciuto in modo imperfetto: le cifre sono state lette dal testo e non dalle immagini delle pagine; la tavola VII-1 del rapporto 1959–1961 è illeggibile per queste righe e non è stata usata.
 
 ## Limiti
 
@@ -83,7 +175,8 @@ Regola applicata: **un valore si sostituisce solo con una fonte datata, che dich
 - **I contorni a righe non sono la linea del 1949** né quella di nessuna carta d'epoca, e non indicano il riconoscimento di alcuna rivendicazione.
 - **Le fonti secondarie** (Wikipedia, CFR, riepiloghi dei motori di ricerca) servono qui solo a datare gli eventi (gli accordi di Karachi, Junagadh, Gwadar, l'accordo sino-pakistano) e a riferire le posizioni delle parti. L'elenco in fondo distingue le pagine lette con il lettore web (risposte a domande mirate, non una lettura integrale) da quelle viste solo come frammenti. Il testo dell'accordo del 27 luglio 1949 è stato letto in una riproduzione non ufficiale (con errori di trascrizione evidenti); il testo ufficiale e le carte ONU non sono stati aperti.
 - **Posizioni contrapposte** (India, Pakistan, Afghanistan, Yemen, Cina) sono riferite come tali, con la data: il progetto non ne sceglie una.
-- **Il lotto di popolazioni è piccolo**: cinque voci lavorate (una sostituita, quattro con valori alternativi o note), due con note nuove (Pakistan occidentale, Yemen del Sud) e una cercata senza esito (Malaysia e Singapore). Il file ha 91 record, 19 verificati (prima 18).
+- **Il lotto di popolazioni è piccolo**: cinque voci lavorate (una sostituita, quattro con valori alternativi o note), due con note nuove (Pakistan occidentale, Yemen del Sud) e una cercata senza esito (Malaysia e Singapore). Il file ha 91 record, 19 verificati (prima 18). Il secondo passo non verifica nessun valore in più: i quattro valori di Yemen e Pakistan restano non verificati.
+- **Le cifre dell'ONU vengono da scansioni con testo riconosciuto in modo imperfetto**, lette con il lettore web e non sulle immagini delle pagine. Sono state controllate fra più letture e con riscontri interni (per la Colonia di Aden, la colonna del 1955 della tavola ONU coincide con il censimento del 1955), non con l'originale cartaceo.
 - **Nessuna prova con un modello vero.** Tutte le prove del gioco usano risposte simulate; questo incremento non tocca il motore.
 
 ## Prove
@@ -92,17 +185,19 @@ Regola applicata: **un valore si sostituisce solo con una fonte datata, che dich
 - `tests/browser/t16_popolazione.js` (esteso): le schede di Israele, Cipro, Kuwait, Libano, Giordania, Pakistan e Yemen; la struttura del livello nel browser (motivo, ritaglio, due aree, riempimento, gruppo ritagliato, una sola polilinea); le coordinate coincidono con la costante della pagina; prova a pixel con il livello spento, acceso, spento; un clic su un punto dentro Gilgit-Baltistan arriva alla provincia, non al livello.
 - Guasti piantati di proposito (livello senza ritaglio, `pointer-events: auto`, riempimento nullo, un punto spostato di 0,001°) sono stati tutti individuati dalle prove.
 - Le prove preesistenti che già fallivano nel commit di partenza sono state corrette: vedi il [`CHANGELOG.md`](../CHANGELOG.md).
+- **Secondo passo:** sei prove nuove in `tests/population.test.js` (i quattro valori di partenza invariati; per ogni alternativa fonte, giorni e territorio; indirizzi delle fonti; aritmetica dei due scarti del Pakistan; nessuna somma per lo Yemen del Sud; segnalazioni) e sei in `tests/comparabilita-1960.test.js` (le cifre, gli scarti e le avvertenze scritte in questo documento coincidono con i dati); quattro controlli in più in `t16` (ora 94).
+- Cinque guasti piantati su una copia (un numero del documento alterato; l'etichetta «non adottato» tolta; un valore di partenza cambiato; una somma registrata come alternativa; l'etichetta «1961» rimessa) hanno fatto fallire le prove.
 
-**Risultato dell'ultima esecuzione completa** (20 dicembre 2026, sull'albero di lavoro prima del commit; ripetibile con `npm test`):
+**Risultato dell'ultima esecuzione completa** (22 dicembre 2026, sull'albero di lavoro del secondo passo, prima del commit; ripetibile con `npm test`):
 
 | Che cosa | Esito |
 | --- | --- |
-| `node --test` | 111 prove, tutte superate (circa 6 s) |
-| Prove del browser (`node tests/browser/run.js`, 23 suite, lanciate due alla volta) | **2480 controlli superati, 0 falliti** |
+| `node --test` | 123 prove, tutte superate (circa 6 s) |
+| Prove del browser (stesso elenco di `node tests/browser/run.js`, 23 suite, lanciate due alla volta) | **2484 controlli superati, 0 falliti** |
 | `npm run dati:controlla` | corretto: la copia nella pagina coincide con `population_1960.json` e `states_1960.json` |
 | `npm run censimento:controlla` | corretto: le tabelle di `DATI-INCORPORATI.md` coincidono con i dati |
 
-Controlli per suite: t1 15, t2 60, t3 39, t4 34, t5 23, t7 42, t8 18, t10 73, t11 96, t12 124, t13 69, t14 132, t15 210, t16 90, t17 83, t18 192, t19 177, t20 71, t21 133, t22 344, t23 38, t24 269, t25 148.
+Controlli per suite: t1 15, t2 60, t3 39, t4 34, t5 23, t7 42, t8 18, t10 73, t11 96, t12 124, t13 69, t14 132, t15 210, t16 94, t17 83, t18 192, t19 177, t20 71, t21 133, t22 344, t23 38, t24 269, t25 148.
 
 **Che cosa queste prove non dicono.** Tutte le prove del gioco usano **risposte simulate**: nessuna è stata fatta con un modello vero. Non provano che i contorni a righe siano storicamente giusti (lo dice il confronto con le fonti, sopra), ma che la pagina li disegna come dichiarato, che non toccano lo stato di gioco e che riproducono i dati della fixture.
 
@@ -119,6 +214,15 @@ Controlli per suite: t1 15, t2 60, t3 39, t4 34, t5 23, t7 42, t8 18, t10 73, t1
 - Confini (fonti secondarie): Council on Foreign Relations, «The Troubled Afghan-Pakistani Border» <https://www.cfr.org/backgrounder/troubled-afghan-pakistani-border>; Wikipedia, «Karachi Agreement (Azad Kashmir)» <https://en.wikipedia.org/wiki/Karachi_Agreement_(Azad_Kashmir)>, «Junagadh State» <https://en.wikipedia.org/wiki/Junagadh_State>, «Sino-Pakistan Agreement» <https://en.wikipedia.org/wiki/Sino-Pakistan_Agreement>, «Yemen (region)» <https://en.wikipedia.org/wiki/Yemen_(region)>, «Yemen vilayet» <https://en.wikipedia.org/wiki/Yemen_vilayet>, «Violet Line (1914)» <https://en.wikipedia.org/wiki/Violet_Line_(1914)>.
 - Natural Earth, termini d'uso: <https://www.naturalearthdata.com/about/terms-of-use/>
 
-**Viste solo come frammenti** dei risultati di ricerca (da non intendere come lette per intero): la carta ONU del gennaio 1950 <https://digitallibrary.un.org/record/1305579> e la carta del 23 giugno 1960 <https://www.archives.gov/files/declassification/iscap/pdf/2015-120-doc04.pdf#page=4> (due immagini, non aperte come dati); Hansard, 27 febbraio 1957 <https://api.parliament.uk/historic-hansard/commons/1957/feb/27/aden-yemen-frontier> e firma del trattato del 1934 <https://api.parliament.uk/historic-hansard/written-answers/1934/feb/26/yemen-treaty>; Library of Congress, *Country Studies*, Cipro <https://countrystudies.us/cyprus/21.htm> e Libano <https://countrystudies.us/lebanon/34.htm>; CIA, «Greek and Turkish Communities on Cyprus» (1964) <https://www.cia.gov/readingroom/node/1931482>; Central Statistical Bureau del Kuwait <https://census.csb.gov.kw/Census_History_EN>; Banca Mondiale via FRED, Libano <https://fred.stlouisfed.org/data/POPTOTLBA647NWDB>; JTA, 26 dicembre 1961; Annuario statistico del CBS 2024, tav. 2.1; per le date di Junagadh e di Gwadar, riepiloghi di ricerca di fonti secondarie.
+**Lette nel secondo passo** (21 e 22 dicembre 2026), con il lettore web:
 
-**Non aperta**: il volume I del censimento del Pakistan del 1961 (<https://censusindia.gov.in/nada/index.php/catalog/31528/download/34709/8284_1961_POP.pdf#page=70>: il sito blocca la lettura automatica).
+- ONU, *Non-Self-Governing Territories: Summaries of information transmitted to the Secretary-General for 1961* (ST/TRI/B.1962/1), New York 1963, sezione Aden (Colonia p. 1; Protettorato p. 12): <https://digitallibrary.un.org/record/1312422/files/ST_TRI_B.1962_1-EN.pdf>. Scansione con testo riconosciuto in modo imperfetto («1J01Julation» per «population»); la cifra del Protettorato è stata letta due volte con lo stesso esito; superficie, censimento del 1955 e frase sulla stima della Colonia sono stati riletti il 22 dicembre.
+- ONU, Assemblea generale, 18ª sessione, rapporto del Comitato speciale, A/5446/Add.4 (8 ottobre 1963): <https://digitallibrary.un.org/record/846444/files/A_5446_Add.4-EN.pdf>. Letti i primi 100.000 caratteri di circa 500.000 (paragrafi 4, 5, 33 e 34, con le note al paragrafo 4).
+- ONU, *Economic Developments in the Middle East 1961–1963*, tavola VI-1 (p. 145 della stampa): <https://www.un.org/en/development/desa/policy/wess/wess_archive/1963_1961wes_middleeast.pdf>. Scansione con testo riconosciuto in modo imperfetto: la riga della Colonia di Aden è leggibile (100, 139, 155, 160 e una cifra provvisoria per il 1962 di circa 220); le righe del Protettorato e dello Yemen non permettono di assegnare le cifre agli anni. La tavola VII-1 del rapporto 1959–1961 è illeggibile per queste righe e non è stata usata. L'indirizzo registrato nei dati (la stessa pubblicazione nella biblioteca digitale dell'ONU, <https://digitallibrary.un.org/record/3903742/files/1963_1961wes_middleeast.pdf#page=155>) non è stato riaperto: il lettore lo rifiuta; è stata letta la copia sul sito dell'ONU.
+- Pakistan Bureau of Statistics, pagine sul censimento: <https://www.pbs.gov.pk/?page_id=12608> e <https://www.pbs.gov.pk/content/census> (date del censimento del 1961, base *de jure*, totali di 93 milioni, 42,9 milioni a ovest e 50 milioni a est).
+- Wikipedia, «Demographics of Pakistan» <https://en.wikipedia.org/wiki/Demographics_of_Pakistan> (tabella per province, 1951 e 1961, nei confini di oggi; Azad Kashmir). Fonte secondaria: serve solo ai controlli di ordine di grandezza e alla ricostruzione per confini attuali.
+- Ricostruzioni moderne, solo per l'indizio qui sopra (copie salvate delle pagine): FRED, Penn World Table 11.0 per il Pakistan <https://fred.stlouisfed.org/data/POPTTLPKA148NRUG>; FRED, Banca Mondiale per lo Yemen <https://fred.stlouisfed.org/data/POPTOTYEA647NWDB>; Indexmundi, Yemen <https://www.indexmundi.com/facts/yemen/population>; Wikipedia, «Demographics of Yemen» <https://en.wikipedia.org/wiki/Demographics_of_Yemen>.
+
+**Viste solo come frammenti** dei risultati di ricerca (da non intendere come lette per intero; tutte dal primo passo): la carta ONU del gennaio 1950 <https://digitallibrary.un.org/record/1305579> e la carta del 23 giugno 1960 <https://www.archives.gov/files/declassification/iscap/pdf/2015-120-doc04.pdf#page=4> (due immagini, non aperte come dati); Hansard, 27 febbraio 1957 <https://api.parliament.uk/historic-hansard/commons/1957/feb/27/aden-yemen-frontier> e firma del trattato del 1934 <https://api.parliament.uk/historic-hansard/written-answers/1934/feb/26/yemen-treaty>; Library of Congress, *Country Studies*, Cipro <https://countrystudies.us/cyprus/21.htm> e Libano <https://countrystudies.us/lebanon/34.htm>; CIA, «Greek and Turkish Communities on Cyprus» (1964) <https://www.cia.gov/readingroom/node/1931482>; Central Statistical Bureau del Kuwait <https://census.csb.gov.kw/Census_History_EN>; Banca Mondiale via FRED, Libano <https://fred.stlouisfed.org/data/POPTOTLBA647NWDB>; JTA, 26 dicembre 1961; Annuario statistico del CBS 2024, tav. 2.1; per le date di Junagadh e di Gwadar, riepiloghi di ricerca di fonti secondarie.
+
+**Non aperta**: il volume I del censimento del Pakistan del 1961 (<https://censusindia.gov.in/nada/index.php/catalog/31528/download/34709/8284_1961_POP.pdf#page=70>: il sito blocca la lettura automatica). Nel secondo passo si è tentato anche con: il PDF del 1962 del Pakistan Institute of Development Economics sul censimento (nessun testo leggibile), la pagina di presentazione di una copia del volume I su Scribd (solo la pagina, non il testo), il *Pocket Book* del Pakistan Bureau of Statistics (errore del lettore) e una copia su web.archive.org (bloccata).

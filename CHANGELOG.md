@@ -27,6 +27,15 @@ Incremento della **linea 1960** partito dal commit `dcb230c` («Repubbliche e co
 ### Prove svolte
 - `node --test`: 111 prove, tutte superate. Prove del browser (stesso elenco di `node tests/browser/run.js`, 23 suite, a coppie): **2480 controlli superati, 0 falliti**. Il programma d'avvio di una prova in `t16` con guasti piantati di proposito (livello senza ritaglio, `pointer-events: auto`, riempimento nullo, un punto spostato di 0,001°) li ha individuati tutti. Tutte le prove del gioco usano **risposte simulate**: nessuna prova con un modello vero.
 
+### Secondo passo (22 dicembre): comparabilità demografica di Yemen e Pakistan al 31 dicembre 1960
+Stesso ramo, partito dal commit `106dc7c`. **Nessuno dei quattro valori di partenza cambia** (45.928.000, 50.980.000, 5.168.000, 1.000.000): nessuna cifra trovata ha insieme fonte aperta, data e territorio comparabili. Restano non verificati. Dettagli, con la tabella cifra per cifra: [`docs/CONFINI-YEMEN-PAKISTAN-1960.md`](docs/CONFINI-YEMEN-PAKISTAN-1960.md), sezione «Comparabilità demografica al 31 dicembre 1960».
+
+- **Aggiunto:** per lo Yemen del Sud l'alternativa **758.300**, solo Protettorato di Aden «alla fine del 1960» (ONU, ST/TRI/B.1962/1, letto da una scansione); due fonti registrate (`UN_NSGT_ADEN_1961`, `UN_A5446_ADD4_1963`).
+- **Corretto:** l'alternativa «1.000.000» era presentata come «protettorato di Aden nel 1961» (etichetta ereditata) e non è dimostrabile: ora porta la fonte del 1963 (550.000 + 450.000, senza data di riferimento).
+- **Cambiato:** note del Pakistan (i totali del censimento per ala sono ereditati e non riletti; il valore di partenza li supera di 2.949.739, 6,9%, a ovest e di 126.279, 0,25%, a est, senza spiegazione), dello Yemen (la colonna della cifra «5.000» non è dimostrata) e dello Yemen del Sud (stime non sommabili; stato di Perim, Kuria Muria e Kamaran).
+- **Prove:** sei nuove in `tests/population.test.js`, sei in `tests/comparabilita-1960.test.js`, quattro controlli in più in `t16`. `node --test`: 123 prove, tutte superate. Prove del browser (23 suite, a coppie): **2484 controlli superati, 0 falliti**. Sempre con **risposte simulate**.
+- **Non fatto:** nessuna geometria nuova; il volume I del censimento del Pakistan non è stato aperto.
+
 ## [0.41.0] - 2026-12-14
 
 Le **correzioni di affidabilità** chieste da una revisione indipendente della versione 40 (commit `e2e1601`, già unita: pull request n. 27): le **scadenze** che scrive la nazione, la **scadenza senza la riga d'esito**, gli **esiti che contraddicono le parole** e quattro verifiche (proroghe ripetute, effetti sulle relazioni applicati una volta sola, dimensione della richiesta al motore, salvataggi delle versioni precedenti). Il lavoro è su un ramo a parte (`claude/v41-affidabilita`) a partire dalla versione 40: non è stato unito niente e i salvataggi veri non sono stati toccati. **Ogni difetto è stato prima riprodotto con una prova che falliva sulla pagina della versione 40 e poi corretto**; non sono state aggiunte funzioni estranee. Non chiude nessuna issue.
