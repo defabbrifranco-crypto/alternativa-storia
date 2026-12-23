@@ -16,6 +16,10 @@ jobs:
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v4
+        with:
+          # Tutta la storia, non solo l'ultimo commit: la prova dell'economia (t26) confronta la pagina nuova
+          # con quelle delle versioni 40 e 41, che si leggono da git.
+          fetch-depth: 0
 
       - name: Prepara Node.js
         uses: actions/setup-node@v4
