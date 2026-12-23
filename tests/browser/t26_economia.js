@@ -471,5 +471,25 @@ async function apri(opts = {}) {
   console.log('— errori della pagina');
   check('nessun errore nella console o nella pagina durante tutta la prova', A.errors.length === 0 && si.pagina.errors.length === 0 && no.pagina.errors.length === 0, [A.errors, si.pagina.errors, no.pagina.errors]);
   await Promise.all([si, no].map(o => o.pagina.browser.close()));
+  // =============================================================== un colloquio non firma nulla
+  console.log('— un colloquio non cambia l\'economia, e lo dicono la pagina e la richiesta');
+  const TL = await apri();
+  check('senza economia l\'avviso nel colloquio è nascosto', await TL.ev(() => document.getElementById('diploEcoNote').classList.contains('hidden')));
+  await TL.avviaEco();
+  await TL.avanza('1 mese', { accordi_proposti: ['marenna-carbone'] });
+  check('con l\'economia l\'avviso dice dove si firma', await TL.ev(() => { const n = document.getElementById('diploEcoNote'); return !n.classList.contains('hidden') && /«Accetta»/.test(n.textContent); }));
+  const econPrima = await TL.econ();
+  await TL.page.click('#tabDiplo');
+  await TL.page.fill('#diploTarget', 'il ministro del commercio della Repubblica di Marenna');
+  await TL.page.click('#diploStartBtn');
+  await TL.page.fill('#diploInput', 'Accetto la vostra proposta: affare fatto.');
+  await TL.page.click('#diploSendBtn');
+  await TL.page.waitForFunction(() => window.__prompts.length >= 2 && !window.__t.getDiploBusy());
+  const richiestaColloquio = JSON.stringify(await TL.ultimaRichiesta());
+  check('la richiesta del colloquio dice che a voce non si firma e porta i termini dell\'offerta di quel partner', /la firma con «Accetta»/.test(richiestaColloquio) && /carbone 45 al mese, 70 scudi al mese, per 12 mesi/.test(richiestaColloquio), richiestaColloquio.slice(0, 700));
+  check('il colloquio non cambia l\'economia', uguali(await TL.econ(), econPrima));
+  check('la nota non resta nella storia del colloquio', await TL.ev(() => !JSON.stringify(window.__t.getState().diplo.history).includes('Nota del gioco')));
+  await TL.browser.close();
+
   process.exit(summary() ? 1 : 0);
 })().catch(e => { console.error('ECCEZIONE', e); process.exit(1); });

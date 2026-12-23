@@ -663,6 +663,7 @@
         </div>
         <p class="pp-note diplo-mem" id="diploMemNote"></p>
         <p class="pp-note diplo-mem" id="diploKeepNote">Il colloquio si salva con la partita: con «Cambia» lo ritrovi tra i «Colloqui precedenti» o scrivendo di nuovo lo stesso nome.</p>
+        <p class="pp-note diplo-mem hidden" id="diploEcoNote">Qui si parla soltanto: una fornitura vale solo se la firmi con «Accetta» nel riquadro «Economia di prova».</p>
         <p class="field-note hidden" id="diploOutcome"></p>
         <div class="panel log" id="diploLog" role="log" aria-label="Colloquio diplomatico" tabindex="0"></div>
         <div class="panel">
@@ -7346,6 +7347,7 @@ const ECO = (() => {
   function renderEconomia(locked) {
     const e = state.econ;
     el('ecoPanel').classList.toggle('hidden', !e);
+    el('diploEcoNote').classList.toggle('hidden', !e);
     if (!e) { for (const id of ['ecoNegBody', 'ecoRatBody', 'ecoInvBody', 'ecoDetBody']) el(id).textContent = ''; return; }
     const lock = locked === undefined ? turnBusy() : !!locked;
     const S = ECO.SCENARIOS[e.sc], sm = ECO.summary(e), act = ECO.actions(e), b = sm.balance;
@@ -8610,6 +8612,21 @@ const ECO = (() => {
     const k = memKeyOf(target), b = k && memBook(k);
     return b && b.e.length ? ` Ciò che ricordi (dal più vecchio al più recente): ${memPick(b.e, MEM_CHAT_ENTRIES).map(memEntryText).join('; ')}.` : '';
   }
+  // In the start «Economia, 1862» a talk signs nothing. The other side is told so, with its own terms, in front of the last message of the request (never kept in the history).
+  function ecoTalkNote(target) {
+    const e = state.econ;
+    if (!e) return '';
+    const S = ECO.SCENARIOS[e.sc], name = String(target || '').toLowerCase(), open = [], signed = [];
+    for (const id in S.offers) {
+      const o = S.offers[id], st = e.offers[id];
+      if (!st || o.since || !name.includes(o.partner)) continue;
+      const what = `${o.resource} ${o.qty} al mese, ${o.price} scudi al mese`;
+      if (st.s === 'aperta') open.push(`${what}, per ${o.length} mesi, prima consegna dopo ${o.delay} ${o.delay === 1 ? 'mese' : 'mesi'}`);
+      else if (st.s === 'confermata' && !(o.length > 0 && e.m + 1 > st.da + o.length - 1)) signed.push(`${what}, consegne dal mese ${st.da}`);
+    }
+    return '[Nota del gioco, non citarla: una fornitura vale solo se il giocatore la firma con «Accetta» nel riquadro dell\'economia; ciò che si dice in questo colloquio non cambia scorte né tesoro. Non dare un accordo per concluso, non annunciare consegne e non proporre termini diversi da quelli del gioco. Se il giocatore accetta a voce, digli, restando nel personaggio, che manca la firma dell\'atto.'
+      + (open.length ? ` La tua offerta ancora da firmare: ${open.join('; ')}.` : '') + (signed.length ? ` Già firmato con te: ${signed.join('; ')}.` : '') + '] ';
+  }
   function chatRefresh(target) {
     return `[Nota del gioco, non citarla: dall'ultimo scambio il tempo è passato; ora è ${state.year}. Stato del mondo: ${state.worldSummary || 'invariato'}.${relationsWith(target)}${memoryForChat(target)} Tienine conto restando in character.]\n\n`;
   }
@@ -9512,7 +9529,8 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
       : (stale ? chatRefresh(state.diplo.target) : '') + told + msg;
     state.diplo.history.push({ role: 'user', content });
     // about a message still to be settled the request carries the note of the verdict in front of the last message (the history keeps the message as it was)
-    const request = about ? state.diplo.history.slice(0, -1).concat({ role: 'user', content: talkNote(about) + content }) : state.diplo.history;
+    const notes = ecoTalkNote(state.diplo.target) + (about ? talkNote(about) : '');
+    const request = notes ? state.diplo.history.slice(0, -1).concat({ role: 'user', content: notes + content }) : state.diplo.history;
 
     try {
       const res = await sample(request, { cache: false });

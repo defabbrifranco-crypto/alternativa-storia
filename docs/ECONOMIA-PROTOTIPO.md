@@ -137,3 +137,7 @@ Guasti messi apposta, per vedere se le prove se ne accorgono: **50 nel motore, n
 - `src/storia-alternativa-prototipo.html`: la copia del motore, il riquadro, il turno, il salvataggio.
 - `scripts/economia-prova.js`: i risultati riproducibili dal solo motore. `scripts/economia-prova-build.js`: gli stessi risultati sul file grezzo, in modalità manuale. `scripts/incorpora-economia.js`: la copia nella pagina.
 - `tests/economia.test.js`, `tests/economia-pagina.test.js`, `tests/browser/t26_economia.js` (e il gancio di prova in `tests/browser/harness.js`).
+
+## Colloqui diplomatici
+
+Un colloquio non firma accordi: scorte e tesoro cambiano solo dal riquadro «Economia di prova». Lo dicono un avviso nel pannello del colloquio e una nota nella richiesta al modello (con l'offerta ancora da firmare di quel partner), che non resta nella storia del colloquio. Aggiunto il 23 dicembre 2026, dopo una breve partita di prova con risposte di un modello vero in modalità manuale.
