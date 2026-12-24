@@ -1,0 +1,89 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),path=require('node:path');
+const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('src/storia-alternativa-prototipo.html'),STATES=JSON.parse(read('src/data/states_1960.json')),POP=JSON.parse(read('src/data/population_1960.json'));
+const g=JSON.parse(read('src/data/expansion-geometry-1960.json'));
+const d=require('../scripts/censimento-dati').leggiPagina(html);
+const ids=d.ordine, where=new Map(ids.map((id,i)=>[id,i]));
+const exp=STATES.states.filter(r=>r.expansion);
+const countries=Object.fromEntries(STATES.states.map(s=>[s.id,{...s,record:s}]));
+const provinces=Object.fromEntries(Object.entries(d.singole).map(([id,p])=>[id,{...p,capitalOf:p.owner,controller:p.owner}]));
+for(const u of d.unita) provinces[u[0]]={name:u[1],owner:u[2],controller:u[2],capital:'da verificare'};
+for(const [id,p] of Object.entries(provinces))p.neighbors=d.adiacenze[where.get(id)].map(j=>ids[j]);
+const initialTerritory=JSON.parse(JSON.stringify(provinces));
+const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return html.slice(i,j)};
+const mapctx={window:{}};vm.runInNewContext(slice('window.MAP_SVG =','</script>'),mapctx);
+const map=mapctx.window.MAP_SVG;
+const hash=a=>crypto.createHash('sha256').update(JSON.stringify(a)).digest('hex');
+test('base audit v41: tutti i record originali identici; nessuna correzione persa',()=>{
+ assert.equal(hash(STATES.states.filter(r=>!r.expansion)),'f8f79b73705deb0f42af486b26242e260655a8307307e478fd53d0744ee9188e');
+ assert.equal(hash(POP.records.filter(r=>!r.id.startsWith('exp_'))),'c424d567f91c116999539ed07b525ffe33da7237549c069eaee36768a0799018');
+ assert.equal(countries.ISR.alliance,'Orientamento da verificare');
+ assert.equal(countries.OMN.record.alliance_kind,'cooperazione');
+});
+test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania; tutte le unità hanno geometria, scheda e provincia',()=>{
+ assert.equal(exp.filter(r=>r.expansion==='Africa').length,59);
+ assert.equal(exp.filter(r=>r.expansion==='Oceania').length,32);
+ assert.equal(STATES.states.length,174);assert.equal(ids.length,1111);
+ assert.equal(new Set(ids).size,ids.length);
+ assert.equal(Object.keys(map.provincePolys).length,ids.length);
+ for(const r of exp){
+  assert.ok(g.units[r.id],r.id);assert.ok(map.labels[r.id]);assert.ok(map.countryBoxes[r.id].length);
+  assert.equal(provinces[r.id+'_MAIN'].owner,r.id);assert.equal(provinces[r.id+'_MAIN'].controller,r.id);
+  for(const s of map.provincePolys[r.id+'_MAIN']){
+   const ps=s.split(' ').map(p=>p.split(',').map(Number));assert.ok(new Set(s.split(' ')).size>=3,r.id);
+   assert.ok(ps.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=6800&&y>=0&&y<=3200),r.id);
+   assert.ok(ps.reduce((a,[x,y],i)=>{const [u,v]=ps[(i+1)%ps.length];return a+x*v-y*u},0)!==0,r.id+' area zero');
+  }
+  if(g.units[r.id].kind==='cshapes'&&!['PAP','NGU'].includes(r.id)){
+   const p=g.units[r.id].feature.properties;assert.ok(p.cshapes_first_day<='1960-12-31'&&p.cshapes_last_day>='1960-12-31',r.id);
+  }
+  if(g.units[r.id].kind==='markers')assert.match(r.note,/marcatori convenzionali/);
+ }
+ assert.equal(g.units.PAP.feature.properties.cshapes_last_day,'1949-06-30');assert.equal(g.units.NGU.feature.properties.cshapes_last_day,'1949-06-30');
+});
+test('topologia: reciproca e raggiungibile; separazione dei territori del 1960',()=>{
+ for(const id of ids){assert.ok(provinces[id].neighbors.length,id+' isolato');for(const n of provinces[id].neighbors)assert.ok(provinces[n].neighbors.includes(id),id+'→'+n)}
+ const seen=new Set(), stack=['ISR_MAIN'];while(stack.length){let k=stack.pop();if(seen.has(k))continue;seen.add(k);stack.push(...provinces[k].neighbors)}
+ assert.ok(exp.every(r=>seen.has(r.id+'_MAIN')),'nuova unità non collegata alla mappa esistente');
+ for(const [a,b] of [['EGY','SDN'],['PAP','NGU'],['WNG','PAP'],['AUS','NZL'],['MAR','SAH']])assert.ok(provinces[a+'_MAIN'].neighbors.includes(b+'_MAIN'));
+ for(const id of ['TAN','ZNZ','BCM','CMR','WNG','PAP','NGU','RUA','RHF','HAW','CEN','GEL','NHB','TTP'])assert.ok(countries[id]);
+});
+test('status e popolazioni: nessuna alleanza dedotta, nessun numero senza fonte, perimetri distinti',()=>{
+ assert.equal(countries.AUS.alliance,'ANZUS e SEATO');assert.equal(countries.NZL.record.alliance_kind,'formale');
+ assert.equal(countries.BCM.record.autonomous_turns,false);assert.equal(countries.NGU.record.entity_kind,'dependency');
+ assert.deepEqual(countries.NHB.record.administered_by,['GBR','FRA']);
+ assert.match(countries.RHF.record.status_1960,/Federazione/);assert.match(countries.SWA.record.status_1960,/Mandato/);
+ assert.equal(countries.EGY.record.autonomous_turns,false);assert.equal(countries.HAW.playable,false);
+ for(const r of exp){
+  assert.ok(r.status_source_ids.every(id=>STATES.meta.sources[id]),r.id);
+  if(r.entity_kind!=='state')assert.equal(r.autonomous_turns,false,r.id);
+  const rec=POP.records.filter(p=>p.map_id===r.id);assert.ok(rec.length<=1,r.id);
+  for(const p of rec){assert.ok(p.value>0&&Number.isInteger(p.value));assert.ok(POP.meta.sources[p.source_id]);assert.ok(p.perimeter&&p.reference_date);if(p.verified)assert.equal(p.reference_date,'31 dicembre 1960')}
+ }
+ assert.equal(POP.records.find(r=>r.map_id==='NZL').value,2403600);
+ assert.ok(!POP.records.some(r=>['AUS','GEL','TTP','NGA','RHF','ETH','GHA','ZAF','LBR'].includes(r.map_id)));
+ assert.equal(POP.records.find(r=>r.map_id==='EGY').value,25952000);
+});
+test('VM, codice effettivo HTML: controllo, sovranità, turni, relazioni, contesto e parametri economia',()=>{
+ const ctx=vm.createContext({STATES,countries,provinces,initialTerritory,selectedCountryId:'GHA',mapGameStarted:true,
+ state:{turn:0},own:(o,k)=>Object.hasOwn(o,k),MAX_CHANGES:20,console,
+ flashProvince(){},transferProvince(id,c){provinces[id].owner=c;provinces[id].controller=c},changeProvinceController(id,c){provinces[id].controller=c},
+ getCountryProvinces:id=>Object.keys(provinces).filter(k=>provinces[k].owner===id),getControlledProvinces:id=>Object.keys(provinces).filter(k=>provinces[k].controller===id),provName:id=>provinces[id].name});
+ vm.runInContext(slice('  const COUNTRY_ALIASES = ','  /* ---- relations between the states')+slice('  const REL = ','  const relGet =')+slice('  function bordersHolder(','  function checkGameOver(')+slice('  function spotlightCodes(','  // What the other nations did')+slice('  function freshState()','  let state = freshState();'),ctx);
+ const E=expr=>vm.runInContext(expr,ctx);
+ assert.equal(E("relBaseline('GBR','BCM')"),60);assert.equal(E("relBaseline('FRA','NHB')"),60);assert.equal(E("relBaseline('AUS','NZL')"),35);assert.equal(E("relBaseline('EGY','SYR')"),80);
+ assert.equal(E("relBaseline('ITA','YUG')"),0);
+ assert.ok(E("spotlightCodes(1000).includes('AUS')"));assert.ok(E("spotlightCodes(1000).includes('MLI')"));
+ for(const c of ['GHA','BCM','NHB','PAP','HAW','EGY','SGP','HKG'])assert.equal(E("spotlightCodes(1000).includes('"+c+"')"),false,c);
+ assert.match(E('territoryContext()'),/Ghana/);assert.match(E("territoryRules('Mali e Australia')"),/MLI=Repubblica del Mali/);
+ assert.ok(E("mentionedCountries('Mali e Figi').includes('MLI')"));assert.ok(E("mentionedCountries('Mali e Figi').includes('FJI')"));
+ assert.match(E("applyControlChanges([{provincia:'TGO_MAIN',nuovo_controllore:'GHA'}]).join(' ')"),/occupata/);
+ assert.equal(provinces.TGO_MAIN.owner,'TGO');assert.equal(provinces.TGO_MAIN.controller,'GHA');
+ E("applyControlChanges([{provincia:'TGO_MAIN',nuovo_controllore:'TGO'}])");assert.equal(provinces.TGO_MAIN.controller,'TGO');
+ assert.match(E("applyTerritoryChanges([{provincia:'NGA_MAIN',nuovo_proprietario:'NZL'}]).join(' ')"),/Non applicato/);
+ E("applyTerritoryChanges([{provincia:'TGO_MAIN',nuovo_proprietario:'GHA'}])");assert.equal(provinces.TGO_MAIN.owner,'GHA');
+ assert.equal(E('freshState().stats.economia'),50);assert.match(html,/SAVE_PATH = 'save\/expansion-africa-oceania-1960'/);
+ provinces.TGO_MAIN.owner='TGO';provinces.TGO_MAIN.controller='TGO';
+});

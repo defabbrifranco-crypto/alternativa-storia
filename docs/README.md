@@ -21,6 +21,9 @@ Guide e documentazione del progetto. Per una panoramica vedi il [README](../READ
 |---|---|
 | [`METODOLOGIA.md`](METODOLOGIA.md) | Criteri con cui sono trattati i dati storici |
 | [`FONTI.md`](FONTI.md) | Registro delle fonti |
+| [`AUDIT-1960.md`](AUDIT-1960.md) | Audit storico della v41, fonti, limiti e prove; [inventario TSV](AUDIT-1960-inventario.tsv) |
+| [`AUDIT-1960-lotto2.md`](AUDIT-1960-lotto2.md) | Secondo lotto, registro conservato (nessuna importazione) |
+| [`AUDIT-1960-politico.md`](AUDIT-1960-politico.md) | Riesame mirato delle undici voci politico-diplomatiche rimaste aperte |
 | [`STATUS-1960.md`](STATUS-1960.md) | Status politici al 31 dicembre 1960: che cosa è stato controllato, che cosa è cambiato, che cosa no |
 | [`CONFINI-MAPPA.md`](CONFINI-MAPPA.md) | Provenienza e costruzione dei confini della mappa |
 | [`DATI-INCORPORATI.md`](DATI-INCORPORATI.md) | Inventario dei dati della pagina oltre alla popolazione (Stati, capitali, alleanze, unità, valutazioni, note): quanti sono, da dove vengono, che livello hanno |
@@ -30,3 +33,4 @@ Guide e documentazione del progetto. Per una panoramica vedi il [README](../READ
 ## Nella radice del repository
 
 [`ATTRIBUZIONI.md`](../ATTRIBUZIONI.md) (da dove vengono i dati di terzi), [`CHANGELOG.md`](../CHANGELOG.md) (registro delle modifiche), [`LICENSE`](../LICENSE) (MIT).
+- [ESPANSIONE-1960.md](ESPANSIONE-1960.md) — inventario e fonti dell’espansione privata Africa/Oceania (v41).

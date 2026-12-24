@@ -26,7 +26,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   await page.click('#saveGameBtn');
   await page.waitForTimeout(150);
   check('manual save confirmed', (await txt('#saveStatus')) === 'Partita salvata.', await txt('#saveStatus'));
-  const doc = store['save/state'];
+  const doc = store['save/expansion-africa-oceania-1960'];
   check('v3 document with exactly the one changed province', doc.v === 3 && doc.schemaVersion === 3 && JSON.stringify(Object.keys(doc.changes)) === JSON.stringify([geo.A]) && doc.changes[geo.A].owner === 'ITA', doc.changes);
   check('document size is small', JSON.stringify(doc).length < 6000, JSON.stringify(doc).length);
   await browser.close();
@@ -70,7 +70,7 @@ const { launch, check, summary, playTurn } = require('./harness');
     },
     game: { mode: 'fixed', over: false, nation: 'Italia', year: '31 dicembre 1960', premise: 'p', worldSummary: 'w', stats: { stabilita: 51, economia: 52, esercito: 53, prestigio: 54 },
       log: [{ k: 'a', text: 'prova' }, { k: 't', year: '31 dicembre 1960', headline: 'T', narr: 'N' }], diplo: { target: '', history: [], bubbles: [] } } };
-  const store2 = { 'save/state': v2 };
+  const store2 = { 'save/expansion-africa-oceania-1960': v2 };
   ({ browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store: store2 }));
   await page.waitForFunction(() => !document.getElementById('resumeBanner').classList.contains('hidden'), null, { timeout: 5000 });
   await page.click('#resumeBtn');
@@ -106,10 +106,10 @@ const { launch, check, summary, playTurn } = require('./harness');
   await page.evaluate(() => { window.__t.changeProvinceOwner('URSS_01', 'FIN'); window.__t.changeProvinceController('URSS_01', 'FIN'); });
   await page.click('#saveGameBtn');
   await page.waitForTimeout(150);
-  check('without a game «Salva partita» says there is nothing to save, and writes nothing', (await txt('#saveStatus')) === 'Nessuna partita in corso da salvare. Per conservare uno scenario usa «Esporta».' && store3['save/state'] === undefined, [await txt('#saveStatus'), store3]);
+  check('without a game «Salva partita» says there is nothing to save, and writes nothing', (await txt('#saveStatus')) === 'Nessuna partita in corso da salvare. Per conservare uno scenario usa «Esporta».' && store3['save/expansion-africa-oceania-1960'] === undefined, [await txt('#saveStatus'), store3]);
   // what the previous version wrote when the button was pressed with no game: a scenario in the slot
-  store3['save/state'] = await page.evaluate(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
-  const d3 = store3['save/state'];
+  store3['save/expansion-africa-oceania-1960'] = await page.evaluate(() => JSON.parse(JSON.stringify(window.__t.buildSavePayload())));
+  const d3 = store3['save/expansion-africa-oceania-1960'];
   check('a scenario is a v3 document with game null and only the changed province', d3 && d3.v === 3 && d3.schemaVersion === 3 && d3.game === null && Object.keys(d3.changes).length === 1, d3);
   await page.evaluate(() => window.__t.changeProvinceOwner('URSS_01', 'URSS'));
   await page.click('#loadGameBtn');
@@ -119,7 +119,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   await browser.close();
 
   console.log('— a v3 document with junk entries is tolerated');
-  const store4 = { 'save/state': { v: 3, changes: { URSS_01: { owner: 'FIN', controller: 'FIN' }, NOPE_1: { owner: 'FIN', controller: 'FIN' }, ITA_01: { owner: 'XXX', controller: 'ITA' }, ITA_02: null }, game: null } };
+  const store4 = { 'save/expansion-africa-oceania-1960': { v: 3, changes: { URSS_01: { owner: 'FIN', controller: 'FIN' }, NOPE_1: { owner: 'FIN', controller: 'FIN' }, ITA_01: { owner: 'XXX', controller: 'ITA' }, ITA_02: null }, game: null } };
   ({ browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store: store4 }));
   await page.click('#loadGameBtn');
   await page.waitForTimeout(150);
@@ -138,7 +138,7 @@ const { launch, check, summary, playTurn } = require('./harness');
     ['an unknown v without schemaVersion is refused', { v: 99, changes: {}, game: null }, 'URSS', 'Salvataggio non valido o versione non supportata.'],
   ];
   for (const [name, saved, expectOwner, expectStatus] of cases) {
-    ({ browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store: { 'save/state': saved } }));
+    ({ browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store: { 'save/expansion-africa-oceania-1960': saved } }));
     await page.click('#loadGameBtn');
     await page.waitForTimeout(150);
     const r = await page.evaluate(() => ({ owner: window.__t.provinces.URSS_01.owner, status: document.getElementById('saveStatus').textContent, fra: window.__t.provinces.FRA_01 ? window.__t.provinces.FRA_01.owner : null }));

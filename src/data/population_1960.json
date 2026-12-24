@@ -3,7 +3,7 @@
     "title": "Popolazione 1960 per entità",
     "reference_date": "1960-12-31",
     "global_warning": "Stime storiche retrospettive. Non mescolare entità sovrane e territori senza leggere lo status politico. Serie diverse (Maddison, Statistics and Data, ONU) non vanno sommate o confrontate senza verifica del perimetro.",
-    "verification_policy": "verified=false significa che il valore è riportato così come fornito nei file di origine e non è stato ricontrollato sulla fonte primaria. status_origin=file indica che lo status è quello del CSV; status_origin=revisione indica uno status corretto o precisato in revisione; null indica che il file di origine non forniva alcuno status.",
+    "verification_policy": "verified=false significa che il valore è riportato così come fornito nei file di origine e non è stato ricontrollato sulla fonte primaria. status_origin=file indica che lo status è quello del CSV; status_origin=revisione indica uno status corretto o precisato in revisione; null indica che il file di origine non forniva alcuno status. Le nuove stime con data differente restano non verificate e indicano data/perimetro; i candidati con perimetro o serie discordanti restano fuori dai dati.",
     "status_policy": "Gli status politici si leggono al 31 dicembre 1960, data di partenza dello scenario, non a date precedenti o successive. Una data successiva compare solo fra parentesi, come indicazione di ciò che avvenne dopo (per esempio l'indipendenza), mai come status. Un record con status_sources è stato controllato online su quelle fonti; senza status_sources lo status è quello del file e non è stato controllato su una fonte specifica.",
     "status_check": {
       "date": "2026-10-26",
@@ -14,7 +14,14 @@
       "MADDISON": "Maddison Project / Maddison Historical Statistics (come indicato nel primo CSV)",
       "STATISTICS_AND_DATA": "Statistics and Data (serie diversa da Maddison, usata per RFT e RDT)",
       "UN_VIA_JETPUNK": "ONU retrospettiva tramite JetPunk: fonte secondaria, da sostituire con World Population Prospects",
-      "FILE_B_UNSPECIFIED": "Secondo CSV (fb6262f2.csv): nessuna colonna fonte fornita"
+      "FILE_B_UNSPECIFIED": "Secondo CSV (fb6262f2.csv): nessuna colonna fonte fornita",
+      "ECA_B9": "ONU, Economic Commission for Africa, E/CN.14/345, tab. B.9, pp. 38–39 (PDF pp. 42–43), stime a metà 1960 in migliaia, compilazione 1965, https://digitallibrary.un.org/record/811748/files/E_CN.14_345-EN.pdf#page=42",
+      "NZ1963": "New Zealand Official Year-Book 1963, Statistics of World Population, 1 luglio 1960, fonte ONU, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1963/NZOYB_1963.html",
+      "UN1961": "UN Yearbook 1961, appendice I p. 684, https://cdn.un.org/unyearbook/yun/pdf/1961/1961_693.pdf#page=1",
+      "ABS2012": "Australian Bureau of Statistics, Year Book Australia 2012, tab. 7.3, 30 giugno (note a–c), https://www.abs.gov.au/ausstats/abs%40.nsf/Lookup/by%20Subject/1301.0~2012~Main%20Features~Population%20size%20and%20growth~47",
+      "NZ1992": "New Zealand Official Year-Book 1992, Total population at 31 December, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1992/NZOYB_1992.html",
+      "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
+      "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -45,86 +52,2830 @@
       "WP_HONG_KONG": "Wikipedia (inglese), British Hong Kong: https://en.wikipedia.org/wiki/British_Hong_Kong",
       "WP_MACAU": "Wikipedia (inglese), Portuguese Macau: https://en.wikipedia.org/wiki/Portuguese_Macau",
       "WP_TIMOR": "Wikipedia (inglese), Portuguese Timor: https://en.wikipedia.org/wiki/Portuguese_Timor",
-      "WP_TAIWAN_UN": "Wikipedia (inglese), Taiwan and the United Nations: https://en.wikipedia.org/wiki/Taiwan_and_the_United_Nations"
+      "WP_TAIWAN_UN": "Wikipedia (inglese), Taiwan and the United Nations: https://en.wikipedia.org/wiki/Taiwan_and_the_United_Nations",
+      "UN_ROSTER_1960": "ONU, Yearbook 1960, elenco dei membri al 31 dicembre 1960: https://cdn.un.org/unyearbook/yun/pdf/1960/1960_701.pdf",
+      "UN_GROWTH": "ONU, cronologia storica delle adesioni (Stati fondatori): https://www.un.org/en/about-us/growth-in-un-membership",
+      "UN_1955": "ONU, 70º anniversario delle 16 adesioni del 1955: https://www.un.org/en/delegate/un-stamps-honour-70-years-membership-united-nations",
+      "UN_MEMBERS_2023": "ONU, elenco delle date di adesione: https://www.un.org/sites/un2.un.org/files/member_states.pdf",
+      "UK_PROTECTED": "UK Home Office, status e periodi dei protected states: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/258238/pandpstates.pdf#page=4",
+      "UN_UK_LAW": "Raccolta legislativa ONU del Regno Unito, protected states: https://legal.un.org/legislativeseries/pdfs/chapters/book4/book4_uk.pdf#page=27",
+      "SGP_COURT": "Corte d’appello di Singapore, cessazione dello status formale di colonia nel 1959: https://www.elitigation.sg/gd/s/2011_SGCA_9",
+      "SGP_NA": "National Archives britannici, autonomia di Singapore: https://cdn.nationalarchives.gov.uk/documents/migrated-archives-7-tranche-guide.pdf#page=13",
+      "EXP_UN": "ONU, inventario territori, https://www.un.org/dppa/decolonization/sites/www.un.org.dppa.decolonization/files/decon_num_6-2.pdf"
     }
   },
   "records": [
-    {"id": "urss", "entity": "Unione Sovietica", "map_id": "URSS", "value": 213780000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Intero Stato, inclusa la parte asiatica", "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": "Le repubbliche sovietiche non hanno un dato proprio: il valore è riferito all'intera Unione."},
-    {"id": "frg", "entity": "Repubblica Federale Tedesca", "map_id": "FRG", "value": 56589000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Ovest", "source_id": "STATISTICS_AND_DATA", "verified": false, "alternative_values": [], "flags": ["serie_diversa"], "note": "Serie diversa da Maddison."},
-    {"id": "gbr", "entity": "Regno Unito", "map_id": "GBR", "value": 52372000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "ita", "entity": "Italia", "map_id": "ITA", "value": 50198000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "fra", "entity": "Francia", "map_id": "FRA", "value": 45670000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "esp", "entity": "Spagna", "map_id": "ESP", "value": 30641000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "pol", "entity": "Polonia", "map_id": "POL", "value": 29590000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "tur", "entity": "Turchia", "map_id": "TUR", "value": 28217000, "status_1960_12_31": "Stato transcontinentale", "status_origin": "file", "perimeter": "Intero Stato, inclusa la parte asiatica", "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": "Presente in entrambi i file con lo stesso valore."},
-    {"id": "rou", "entity": "Romania", "map_id": "ROU", "value": 18403000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "yug", "entity": "Jugoslavia", "map_id": "YUG", "value": 18133000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "gdr", "entity": "Repubblica Democratica Tedesca", "map_id": "GDR", "value": 17188000, "status_1960_12_31": null, "status_origin": null, "perimeter": "Germania Est", "source_id": "STATISTICS_AND_DATA", "verified": false, "alternative_values": [], "flags": ["serie_diversa"], "note": "Serie diversa da Maddison."},
-    {"id": "tch", "entity": "Cecoslovacchia", "map_id": "TCH", "value": 13654000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "nld", "entity": "Paesi Bassi", "map_id": "NLD", "value": 11486000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "hun", "entity": "Ungheria", "map_id": "HUN", "value": 9984000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "bel", "entity": "Belgio", "map_id": "BEL", "value": 9119000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "prt", "entity": "Portogallo", "map_id": "PRT", "value": 9037000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "grc", "entity": "Grecia", "map_id": "GRC", "value": 8327000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "bgr", "entity": "Bulgaria", "map_id": "BGR", "value": 7867000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "swe", "entity": "Svezia", "map_id": "SWE", "value": 7480000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "aut", "entity": "Austria", "map_id": "AUT", "value": 7047000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "che", "entity": "Svizzera", "map_id": "CHE", "value": 5362000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "dnk", "entity": "Danimarca", "map_id": "DNK", "value": 4581000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "fin", "entity": "Finlandia", "map_id": "FIN", "value": 4430000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "nor", "entity": "Norvegia", "map_id": "NOR", "value": 3581000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "irl", "entity": "Irlanda", "map_id": "IRL", "value": 2832000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "alb", "entity": "Albania", "map_id": "ALB", "value": 1623000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "MADDISON", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "cyp", "entity": "Cipro", "map_id": "CYP", "value": 573000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["OHH_CYPRUS", "UN_MEMBERS", "WP_CYPRUS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [{"value": 580000, "source_id": "UN_VIA_JETPUNK", "note": "Primo CSV: incluso per convenzione politica"}], "flags": ["valori_discordanti"], "note": "Il secondo CSV indicava 'Stato sovrano': confermato al 31 dicembre 1960. Cipro è indipendente dal 16 agosto 1960 (membro dell'ONU dal 20 settembre 1960); il Regno Unito conserva le basi sovrane di Akrotiri e Dhekelia."},
-    {"id": "lux", "entity": "Lussemburgo", "map_id": "LUX", "value": 313000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": null},
-    {"id": "isl", "entity": "Islanda", "map_id": "ISL", "value": 174000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": null},
-    {"id": "mco", "entity": "Monaco", "map_id": null, "value": 22000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": "Nessuna entità sulla mappa."},
-    {"id": "lie", "entity": "Liechtenstein", "map_id": null, "value": 16000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": "Nessuna entità sulla mappa."},
-    {"id": "smr", "entity": "San Marino", "map_id": null, "value": 15000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": "Nessuna entità sulla mappa."},
-    {"id": "and", "entity": "Andorra", "map_id": null, "value": 9000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": "Nessuna entità sulla mappa."},
-    {"id": "vat", "entity": "Città del Vaticano", "map_id": null, "value": 1000, "status_1960_12_31": null, "status_origin": null, "perimeter": null, "source_id": "UN_VIA_JETPUNK", "verified": false, "alternative_values": [], "flags": ["fonte_secondaria"], "note": "Nessuna entità sulla mappa."},
-    {"id": "chn", "entity": "Cina", "map_id": "CHN", "value": 667070000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "ind", "entity": "India", "map_id": "IND", "value": 450548000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "idn", "entity": "Indonesia", "map_id": "IDN", "value": 87793000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "jpn", "entity": "Giappone", "map_id": "JPN", "value": 93605000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "pak_w", "entity": "Pakistan occidentale", "map_id": "PAK_W", "value": 45928000, "status_1960_12_31": "Ala occidentale del Pakistan (Stato sovrano)", "status_origin": "revisione", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala occidentale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["etichetta_corretta", "perimetro_parziale"], "note": "Il file indicava 'Pakistan, Stato sovrano' ma il valore copre solo l'ala occidentale. Non confrontare con il Pakistan sovrano nel suo insieme."},
-    {"id": "pak_e", "entity": "Pakistan orientale (futuro Bangladesh)", "map_id": "PAK_E", "value": 50980000, "status_1960_12_31": "Pakistan Orientale (non Stato sovrano)", "status_origin": "file", "status_sources": ["WP_PAKISTAN", "UN_MEMBERS"], "perimeter": "Solo ala orientale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["perimetro_parziale"], "note": "Il Pakistan era uno Stato sovrano (membro dell'ONU dal 1947, repubblica islamica dal 23 marzo 1956): l'ala orientale ne faceva parte e non era uno Stato a sé."},
-    {"id": "phl", "entity": "Filippine", "map_id": "PHL", "value": 27210000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "vnn", "entity": "Vietnam del Nord", "map_id": "VNN", "value": 16600000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
-    {"id": "vns", "entity": "Vietnam del Sud", "map_id": "VNS", "value": 15000000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
-    {"id": "tha", "entity": "Thailandia", "map_id": "THA", "value": 26839000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "irn", "entity": "Iran", "map_id": "IRN", "value": 21907000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "kor", "entity": "Corea del Sud", "map_id": "KOR", "value": 25012000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "prk", "entity": "Corea del Nord", "map_id": "PRK", "value": 11404000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "mmr", "entity": "Birmania (Myanmar)", "map_id": "MMR", "value": 21747000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "irq", "entity": "Iraq", "map_id": "IRQ", "value": 7271000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "afg", "entity": "Afghanistan", "map_id": "AFG", "value": 8622000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "sau", "entity": "Arabia Saudita", "map_id": "SAU", "value": 4087000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "yem_n", "entity": "Yemen", "map_id": "YEM", "value": 5168000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["OHH_YEMEN", "UN_MEMBERS", "WP_KINGDOM_YEMEN", "WP_UAS"], "perimeter": "Yemen settentrionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [], "flags": ["entita_multiple_su_una_mappa"], "note": "Condivide map_id YEM con Yemen del Sud: mostrare entrambi i valori, non sommarli. Nel 1960 il Regno dello Yemen era uno Stato sovrano, membro dell'ONU dal 1947; dal 1958 al 1961 era in confederazione con la RAU (Stati Arabi Uniti)."},
-    {"id": "yem_s", "entity": "Yemen del Sud (Aden e protettorati)", "map_id": "YEM", "value": 1000000, "status_1960_12_31": "Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967)", "status_origin": "revisione", "status_sources": ["WP_ADEN_COLONY", "WP_ADEN_PROTECTORATE", "WP_FESA", "UN_MEMBERS"], "perimeter": "Yemen meridionale", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "aggregation": "show_not_sum", "alternative_values": [], "flags": ["status_corretto", "cifra_arrotondata", "entita_multiple_su_una_mappa"], "note": "Il file indicava 'Stato sovrano'. Al 31 dicembre 1960 la zona era britannica: Colonia di Aden e protettorati di Aden (dal 1959 alcuni emirati dei protettorati formavano una federazione sotto protezione britannica). Indipendenza il 30 novembre 1967; membro dell'ONU (Yemen Democratico) dal 14 dicembre 1967."},
-    {"id": "syr", "entity": "Siria", "map_id": "SYR", "value": 4574000, "status_1960_12_31": "Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)", "status_origin": "revisione", "status_sources": ["OHH_SYRIA", "UN_MEMBERS", "BRITANNICA_UAR", "COUNTRYSTUDIES_SYRIA", "SORBY_UAR"], "perimeter": "Regione siriana", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_corretto"], "note": "Il file indicava 'Stato sovrano'. Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui formava la Regione settentrionale; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961."},
-    {"id": "jor", "entity": "Giordania", "map_id": "JOR", "value": 933000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": "Da verificare (inclusione della Cisgiordania)", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["perimetro_da_verificare"], "note": null},
-    {"id": "isr", "entity": "Israele", "map_id": "ISR", "value": 2114000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "lbn", "entity": "Libano", "map_id": "LBN", "value": 1900000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
-    {"id": "npl", "entity": "Nepal", "map_id": "NPL", "value": 10116000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "lka", "entity": "Sri Lanka (Ceylon)", "map_id": "LKA", "value": 10150000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "mys", "entity": "Malaysia (Federazione della Malaya)", "map_id": "MYS", "value": 8160000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["WP_MALAYA", "UN_MEMBERS"], "perimeter": "Da verificare: Malaya sola o insieme dei futuri territori della Malaysia (1963)", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["perimetro_da_verificare", "possibile_doppio_conteggio_con_singapore"], "note": "La Malaysia nasce il 16 settembre 1963 da Malaya, Singapore, Sabah e Sarawak."},
-    {"id": "sgp", "entity": "Singapore", "map_id": "SGP", "value": 1651000, "status_1960_12_31": "Stato autonomo britannico", "status_origin": "file", "status_sources": ["WP_SINGAPORE"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "khm", "entity": "Cambogia", "map_id": "KHM", "value": 5728000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "lao", "entity": "Laos", "map_id": "LAO", "value": 2056000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "status_sources": ["UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "mng", "entity": "Mongolia", "map_id": "MNG", "value": 982000, "status_1960_12_31": "Stato sovrano", "status_origin": "file", "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "btn", "entity": "Bhutan", "map_id": "BTN", "value": 224000, "status_1960_12_31": "Stato sovrano, con la politica estera guidata dall'India (trattato del 1949)", "status_origin": "revisione", "status_sources": ["WP_BHUTAN_INDIA", "UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_precisato"], "note": "Il file indicava 'Stato sovrano': resta valido, ma con il trattato del 1949 il Bhutan accettava la guida dell'India nelle relazioni esterne. Membro dell'ONU dal 21 settembre 1971."},
-    {"id": "kwt", "entity": "Kuwait", "map_id": "KWT", "value": 321000, "status_1960_12_31": "Protettorato britannico (indipendente dal 19 giugno 1961)", "status_origin": "revisione", "status_sources": ["OHH_KUWAIT", "UN_MEMBERS", "WP_PERSIAN_GULF_RESIDENCY"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_corretto"], "note": "Il file indicava 'Stato sovrano'. Fino al 19 giugno 1961 Kuwait era un protettorato britannico; membro dell'ONU dal 14 maggio 1963."},
-    {"id": "qat", "entity": "Qatar", "map_id": "QAT", "value": 48000, "status_1960_12_31": "Protettorato britannico", "status_origin": "file", "status_sources": ["WP_PERSIAN_GULF_RESIDENCY"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "bhr", "entity": "Bahrein", "map_id": "BHR", "value": 162000, "status_1960_12_31": "Protettorato britannico", "status_origin": "file", "status_sources": ["WP_PERSIAN_GULF_RESIDENCY"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "are", "entity": "Emirati della Costa dei Pirati (futuri EAU)", "map_id": "ARE", "value": 90000, "status_1960_12_31": "Protettorati britannici", "status_origin": "file", "status_sources": ["WP_PERSIAN_GULF_RESIDENCY", "WP_TRUCIAL_STATES"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": null},
-    {"id": "omn", "entity": "Oman", "map_id": "OMN", "value": 552000, "status_1960_12_31": "Stato sovrano (sotto forte influenza britannica)", "status_origin": "revisione", "status_sources": ["OHH_OMAN", "WP_MUSCAT_OMAN", "WP_SAID_BIN_TAIMUR", "UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_precisato"], "note": "Il file indicava 'Stato sovrano': resta valido in senso formale (indipendenza riconosciuta dal Regno Unito nel 1951), ma le fonti non concordano sul resto: alcune descrivono Muscat e Oman come protettorato britannico dal 1891 e con l'aiuto militare del Regno Unito il Sultano represse le rivolte dell'Imam. Membro dell'ONU dal 7 ottobre 1971."},
-    {"id": "brn", "entity": "Brunei", "map_id": "BRN", "value": 83000, "status_1960_12_31": "Protettorato britannico", "status_origin": "file", "status_sources": ["OHH_BRUNEI"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "hkg", "entity": "Hong Kong", "map_id": "HKG", "value": 3076000, "status_1960_12_31": "Territorio britannico", "status_origin": "file", "status_sources": ["WP_HONG_KONG"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "mac", "entity": "Macao", "map_id": "MAC", "value": 169000, "status_1960_12_31": "Territorio portoghese", "status_origin": "file", "status_sources": ["WP_MACAU"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "twn", "entity": "Taiwan (Repubblica di Cina)", "map_id": "TWN", "value": 10920000, "status_1960_12_31": "Stato de facto", "status_origin": "file", "status_sources": ["WP_TAIWAN_UN", "UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": "Nel 1960 la Repubblica di Cina (governo a Taipei) occupava all'ONU il seggio della Cina, di cui era membro originario dal 1945, fino al 25 ottobre 1971; controllava soltanto Taiwan e alcune isole minori."},
-    {"id": "tls", "entity": "Timor portoghese", "map_id": "TLS", "value": 517000, "status_1960_12_31": "Territorio portoghese", "status_origin": "file", "status_sources": ["WP_TIMOR"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": [], "note": null},
-    {"id": "mdv", "entity": "Maldive", "map_id": null, "value": 90000, "status_1960_12_31": "Stato protetto britannico con autogoverno interno (fino al 1965)", "status_origin": "revisione", "status_sources": ["WP_MALDIVES", "UN_MEMBERS"], "perimeter": null, "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["status_corretto", "cifra_arrotondata"], "note": "Il file indicava 'Sultanato indipendente'. Dal 1887 al 26 luglio 1965 le Maldive furono uno Stato protetto britannico: il Regno Unito controllava politica estera e difesa, l'amministrazione interna restava locale. Membro dell'ONU dal 21 settembre 1965. Nessuna entità sulla mappa."},
-    {"id": "pse", "entity": "Palestina (Gaza e Cisgiordania)", "map_id": null, "value": 1200000, "status_1960_12_31": "Territori non sovrani", "status_origin": "file", "perimeter": "Gaza e Cisgiordania", "source_id": "FILE_B_UNSPECIFIED", "verified": false, "alternative_values": [], "flags": ["cifra_arrotondata"], "note": "Nessuna entità sulla mappa. Possibile sovrapposizione col perimetro della Giordania."}
+    {
+      "id": "urss",
+      "entity": "Unione Sovietica",
+      "map_id": "URSS",
+      "value": 213780000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": "Intero Stato, inclusa la parte asiatica",
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "frg",
+      "entity": "Repubblica Federale Tedesca",
+      "map_id": "FRG",
+      "value": 56589000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": "Germania Ovest",
+      "source_id": "STATISTICS_AND_DATA",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Serie diversa da Maddison."
+    },
+    {
+      "id": "gbr",
+      "entity": "Regno Unito",
+      "map_id": "GBR",
+      "value": 52372000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "ita",
+      "entity": "Italia",
+      "map_id": "ITA",
+      "value": 50198000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_1955"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "fra",
+      "entity": "Francia",
+      "map_id": "FRA",
+      "value": 45670000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "esp",
+      "entity": "Spagna",
+      "map_id": "ESP",
+      "value": 30641000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_1955"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "pol",
+      "entity": "Polonia",
+      "map_id": "POL",
+      "value": 29590000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "tur",
+      "entity": "Turchia",
+      "map_id": "TUR",
+      "value": 28217000,
+      "status_1960_12_31": "Stato transcontinentale",
+      "status_origin": "file",
+      "perimeter": "Intero Stato, inclusa la parte asiatica",
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Presente in entrambi i file con lo stesso valore."
+    },
+    {
+      "id": "rou",
+      "entity": "Romania",
+      "map_id": "ROU",
+      "value": 18403000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_1955"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "yug",
+      "entity": "Jugoslavia",
+      "map_id": "YUG",
+      "value": 18133000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "gdr",
+      "entity": "Repubblica Democratica Tedesca",
+      "map_id": "GDR",
+      "value": 17188000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": "Germania Est",
+      "source_id": "STATISTICS_AND_DATA",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Serie diversa da Maddison."
+    },
+    {
+      "id": "tch",
+      "entity": "Cecoslovacchia",
+      "map_id": "TCH",
+      "value": 13654000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "nld",
+      "entity": "Paesi Bassi",
+      "map_id": "NLD",
+      "value": 11486000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "hun",
+      "entity": "Ungheria",
+      "map_id": "HUN",
+      "value": 9984000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "bel",
+      "entity": "Belgio",
+      "map_id": "BEL",
+      "value": 9119000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "prt",
+      "entity": "Portogallo",
+      "map_id": "PRT",
+      "value": 9037000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_1955"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "grc",
+      "entity": "Grecia",
+      "map_id": "GRC",
+      "value": 8327000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "bgr",
+      "entity": "Bulgaria",
+      "map_id": "BGR",
+      "value": 7867000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "swe",
+      "entity": "Svezia",
+      "map_id": "SWE",
+      "value": 7480000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_MEMBERS_2023"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "aut",
+      "entity": "Austria",
+      "map_id": "AUT",
+      "value": 7047000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "che",
+      "entity": "Svizzera",
+      "map_id": "CHE",
+      "value": 5362000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "dnk",
+      "entity": "Danimarca",
+      "map_id": "DNK",
+      "value": 4581000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "fin",
+      "entity": "Finlandia",
+      "map_id": "FIN",
+      "value": 4430000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "nor",
+      "entity": "Norvegia",
+      "map_id": "NOR",
+      "value": 3581000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "irl",
+      "entity": "Irlanda",
+      "map_id": "IRL",
+      "value": 2832000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_1955"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "alb",
+      "entity": "Albania",
+      "map_id": "ALB",
+      "value": 1623000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "MADDISON",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "cyp",
+      "entity": "Cipro",
+      "map_id": "CYP",
+      "value": 573000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "OHH_CYPRUS",
+        "UN_MEMBERS",
+        "WP_CYPRUS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [
+        {
+          "value": 580000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Primo CSV: incluso per convenzione politica"
+        }
+      ],
+      "flags": [
+        "valori_discordanti"
+      ],
+      "note": "Il secondo CSV indicava 'Stato sovrano': confermato al 31 dicembre 1960. Cipro è indipendente dal 16 agosto 1960 (membro dell'ONU dal 20 settembre 1960); il Regno Unito conserva le basi sovrane di Akrotiri e Dhekelia."
+    },
+    {
+      "id": "lux",
+      "entity": "Lussemburgo",
+      "map_id": "LUX",
+      "value": 313000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria",
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_GROWTH"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "isl",
+      "entity": "Islanda",
+      "map_id": "ISL",
+      "value": 174000,
+      "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
+      "status_origin": "revisione",
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria",
+        "status_precisato"
+      ],
+      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "status_sources": [
+        "UN_ROSTER_1960"
+      ],
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "mco",
+      "entity": "Monaco",
+      "map_id": null,
+      "value": 22000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria"
+      ],
+      "note": "Nessuna entità sulla mappa."
+    },
+    {
+      "id": "lie",
+      "entity": "Liechtenstein",
+      "map_id": null,
+      "value": 16000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria"
+      ],
+      "note": "Nessuna entità sulla mappa."
+    },
+    {
+      "id": "smr",
+      "entity": "San Marino",
+      "map_id": null,
+      "value": 15000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria"
+      ],
+      "note": "Nessuna entità sulla mappa."
+    },
+    {
+      "id": "and",
+      "entity": "Andorra",
+      "map_id": null,
+      "value": 9000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria"
+      ],
+      "note": "Nessuna entità sulla mappa."
+    },
+    {
+      "id": "vat",
+      "entity": "Città del Vaticano",
+      "map_id": null,
+      "value": 1000,
+      "status_1960_12_31": null,
+      "status_origin": null,
+      "perimeter": null,
+      "source_id": "UN_VIA_JETPUNK",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "fonte_secondaria"
+      ],
+      "note": "Nessuna entità sulla mappa."
+    },
+    {
+      "id": "chn",
+      "entity": "Cina",
+      "map_id": "CHN",
+      "value": 667070000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "ind",
+      "entity": "India",
+      "map_id": "IND",
+      "value": 450548000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "idn",
+      "entity": "Indonesia",
+      "map_id": "IDN",
+      "value": 87793000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "jpn",
+      "entity": "Giappone",
+      "map_id": "JPN",
+      "value": 93605000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "pak_w",
+      "entity": "Pakistan occidentale",
+      "map_id": "PAK_W",
+      "value": 45928000,
+      "status_1960_12_31": "Ala occidentale del Pakistan (Stato sovrano)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_PAKISTAN",
+        "UN_MEMBERS"
+      ],
+      "perimeter": "Solo ala occidentale",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "etichetta_corretta",
+        "perimetro_parziale"
+      ],
+      "note": "Il file indicava 'Pakistan, Stato sovrano' ma il valore copre solo l'ala occidentale. Non confrontare con il Pakistan sovrano nel suo insieme."
+    },
+    {
+      "id": "pak_e",
+      "entity": "Pakistan orientale (futuro Bangladesh)",
+      "map_id": "PAK_E",
+      "value": 50980000,
+      "status_1960_12_31": "Pakistan Orientale (non Stato sovrano)",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_PAKISTAN",
+        "UN_MEMBERS"
+      ],
+      "perimeter": "Solo ala orientale",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "perimetro_parziale"
+      ],
+      "note": "Il Pakistan era uno Stato sovrano (membro dell'ONU dal 1947, repubblica islamica dal 23 marzo 1956): l'ala orientale ne faceva parte e non era uno Stato a sé."
+    },
+    {
+      "id": "phl",
+      "entity": "Filippine",
+      "map_id": "PHL",
+      "value": 27210000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "vnn",
+      "entity": "Vietnam del Nord",
+      "map_id": "VNN",
+      "value": 16600000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "cifra_arrotondata"
+      ],
+      "note": null
+    },
+    {
+      "id": "vns",
+      "entity": "Vietnam del Sud",
+      "map_id": "VNS",
+      "value": 15000000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "cifra_arrotondata"
+      ],
+      "note": null
+    },
+    {
+      "id": "tha",
+      "entity": "Thailandia",
+      "map_id": "THA",
+      "value": 26839000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "irn",
+      "entity": "Iran",
+      "map_id": "IRN",
+      "value": 21907000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "kor",
+      "entity": "Corea del Sud",
+      "map_id": "KOR",
+      "value": 25012000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "prk",
+      "entity": "Corea del Nord",
+      "map_id": "PRK",
+      "value": 11404000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "mmr",
+      "entity": "Birmania (Myanmar)",
+      "map_id": "MMR",
+      "value": 21747000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "irq",
+      "entity": "Iraq",
+      "map_id": "IRQ",
+      "value": 7271000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "afg",
+      "entity": "Afghanistan",
+      "map_id": "AFG",
+      "value": 8622000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "sau",
+      "entity": "Arabia Saudita",
+      "map_id": "SAU",
+      "value": 4087000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "yem_n",
+      "entity": "Yemen",
+      "map_id": "YEM",
+      "value": 5168000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "OHH_YEMEN",
+        "UN_MEMBERS",
+        "WP_KINGDOM_YEMEN",
+        "WP_UAS"
+      ],
+      "perimeter": "Yemen settentrionale",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "aggregation": "show_not_sum",
+      "alternative_values": [],
+      "flags": [
+        "entita_multiple_su_una_mappa"
+      ],
+      "note": "Condivide map_id YEM con Yemen del Sud: mostrare entrambi i valori, non sommarli. Nel 1960 il Regno dello Yemen era uno Stato sovrano, membro dell'ONU dal 1947; dal 1958 al 1961 era in confederazione con la RAU (Stati Arabi Uniti)."
+    },
+    {
+      "id": "yem_s",
+      "entity": "Yemen del Sud (Aden e protettorati)",
+      "map_id": "YEM",
+      "value": 1000000,
+      "status_1960_12_31": "Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_ADEN_COLONY",
+        "WP_ADEN_PROTECTORATE",
+        "WP_FESA",
+        "UN_MEMBERS"
+      ],
+      "perimeter": "Yemen meridionale",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "aggregation": "show_not_sum",
+      "alternative_values": [],
+      "flags": [
+        "status_corretto",
+        "cifra_arrotondata",
+        "entita_multiple_su_una_mappa"
+      ],
+      "note": "Il file indicava 'Stato sovrano'. Al 31 dicembre 1960 la zona era britannica: Colonia di Aden e protettorati di Aden (dal 1959 alcuni emirati dei protettorati formavano una federazione sotto protezione britannica). Indipendenza il 30 novembre 1967; membro dell'ONU (Yemen Democratico) dal 14 dicembre 1967."
+    },
+    {
+      "id": "syr",
+      "entity": "Siria",
+      "map_id": "SYR",
+      "value": 4574000,
+      "status_1960_12_31": "Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "OHH_SYRIA",
+        "UN_MEMBERS",
+        "BRITANNICA_UAR",
+        "COUNTRYSTUDIES_SYRIA",
+        "SORBY_UAR"
+      ],
+      "perimeter": "Regione siriana",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_corretto"
+      ],
+      "note": "Il file indicava 'Stato sovrano'. Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui formava la Regione settentrionale; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961."
+    },
+    {
+      "id": "jor",
+      "entity": "Giordania",
+      "map_id": "JOR",
+      "value": 933000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": "Da verificare (inclusione della Cisgiordania)",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "perimetro_da_verificare"
+      ],
+      "note": null
+    },
+    {
+      "id": "isr",
+      "entity": "Israele",
+      "map_id": "ISR",
+      "value": 2114000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "lbn",
+      "entity": "Libano",
+      "map_id": "LBN",
+      "value": 1900000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "cifra_arrotondata"
+      ],
+      "note": null
+    },
+    {
+      "id": "npl",
+      "entity": "Nepal",
+      "map_id": "NPL",
+      "value": 10116000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "lka",
+      "entity": "Sri Lanka (Ceylon)",
+      "map_id": "LKA",
+      "value": 10150000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "mys",
+      "entity": "Malaysia (Federazione della Malaya)",
+      "map_id": "MYS",
+      "value": 8160000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_MALAYA",
+        "UN_MEMBERS"
+      ],
+      "perimeter": "Da verificare: Malaya sola o insieme dei futuri territori della Malaysia (1963)",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "perimetro_da_verificare",
+        "possibile_doppio_conteggio_con_singapore"
+      ],
+      "note": "La Malaysia nasce il 16 settembre 1963 da Malaya, Singapore, Sabah e Sarawak."
+    },
+    {
+      "id": "sgp",
+      "entity": "Singapore",
+      "map_id": "SGP",
+      "value": 1651000,
+      "status_1960_12_31": "Stato autonomo di Singapore sotto autorità britannica (difesa ed esteri)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_SINGAPORE",
+        "SGP_COURT",
+        "SGP_NA"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Dal 3 giugno 1959 cessò la denominazione formale di colonia; difesa e affari esteri rimasero britannici.",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "khm",
+      "entity": "Cambogia",
+      "map_id": "KHM",
+      "value": 5728000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "lao",
+      "entity": "Laos",
+      "map_id": "LAO",
+      "value": 2056000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "status_sources": [
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "mng",
+      "entity": "Mongolia",
+      "map_id": "MNG",
+      "value": 982000,
+      "status_1960_12_31": "Stato sovrano",
+      "status_origin": "file",
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "btn",
+      "entity": "Bhutan",
+      "map_id": "BTN",
+      "value": 224000,
+      "status_1960_12_31": "Stato sovrano, con la politica estera guidata dall'India (trattato del 1949)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_BHUTAN_INDIA",
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Il file indicava 'Stato sovrano': resta valido, ma con il trattato del 1949 il Bhutan accettava la guida dell'India nelle relazioni esterne. Membro dell'ONU dal 21 settembre 1971."
+    },
+    {
+      "id": "kwt",
+      "entity": "Kuwait",
+      "map_id": "KWT",
+      "value": 321000,
+      "status_1960_12_31": "Stato protetto britannico (indipendente dal 19 giugno 1961)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "OHH_KUWAIT",
+        "UN_MEMBERS",
+        "WP_PERSIAN_GULF_RESIDENCY",
+        "UK_PROTECTED",
+        "UN_UK_LAW"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_corretto"
+      ],
+      "note": "Terminologia giuridica precisata: protected state, non colonia. Il file indicava 'Stato sovrano'. Fino al 19 giugno 1961 Kuwait era uno Stato protetto britannico; membro dell'ONU dal 14 maggio 1963.",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "qat",
+      "entity": "Qatar",
+      "map_id": "QAT",
+      "value": 48000,
+      "status_1960_12_31": "Stato protetto britannico",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_PERSIAN_GULF_RESIDENCY",
+        "UK_PROTECTED",
+        "UN_UK_LAW"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "bhr",
+      "entity": "Bahrein",
+      "map_id": "BHR",
+      "value": 162000,
+      "status_1960_12_31": "Stato protetto britannico",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_PERSIAN_GULF_RESIDENCY",
+        "UK_PROTECTED",
+        "UN_UK_LAW"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "are",
+      "entity": "Emirati della Costa dei Pirati (futuri EAU)",
+      "map_id": "ARE",
+      "value": 90000,
+      "status_1960_12_31": "Stati protetti britannici",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_PERSIAN_GULF_RESIDENCY",
+        "WP_TRUCIAL_STATES",
+        "UK_PROTECTED",
+        "UN_UK_LAW"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "cifra_arrotondata",
+        "status_precisato"
+      ],
+      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "omn",
+      "entity": "Oman",
+      "map_id": "OMN",
+      "value": 552000,
+      "status_1960_12_31": "Stato sovrano (sotto forte influenza britannica)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "OHH_OMAN",
+        "WP_MUSCAT_OMAN",
+        "WP_SAID_BIN_TAIMUR",
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Il file indicava 'Stato sovrano': resta valido in senso formale (indipendenza riconosciuta dal Regno Unito nel 1951), ma le fonti non concordano sul resto: alcune descrivono Muscat e Oman come protettorato britannico dal 1891 e con l'aiuto militare del Regno Unito il Sultano represse le rivolte dell'Imam. Membro dell'ONU dal 7 ottobre 1971."
+    },
+    {
+      "id": "brn",
+      "entity": "Brunei",
+      "map_id": "BRN",
+      "value": 83000,
+      "status_1960_12_31": "Stato protetto britannico",
+      "status_origin": "revisione",
+      "status_sources": [
+        "OHH_BRUNEI",
+        "UK_PROTECTED",
+        "UN_UK_LAW"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_precisato"
+      ],
+      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
+      "status_review_date": "2026-12-17"
+    },
+    {
+      "id": "hkg",
+      "entity": "Hong Kong",
+      "map_id": "HKG",
+      "value": 3076000,
+      "status_1960_12_31": "Territorio britannico",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_HONG_KONG"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "mac",
+      "entity": "Macao",
+      "map_id": "MAC",
+      "value": 169000,
+      "status_1960_12_31": "Territorio portoghese",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_MACAU"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "twn",
+      "entity": "Taiwan (Repubblica di Cina)",
+      "map_id": "TWN",
+      "value": 10920000,
+      "status_1960_12_31": "Stato de facto",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_TAIWAN_UN",
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Nel 1960 la Repubblica di Cina (governo a Taipei) occupava all'ONU il seggio della Cina, di cui era membro originario dal 1945, fino al 25 ottobre 1971; controllava soltanto Taiwan e alcune isole minori."
+    },
+    {
+      "id": "tls",
+      "entity": "Timor portoghese",
+      "map_id": "TLS",
+      "value": 517000,
+      "status_1960_12_31": "Territorio portoghese",
+      "status_origin": "file",
+      "status_sources": [
+        "WP_TIMOR"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [],
+      "note": null
+    },
+    {
+      "id": "mdv",
+      "entity": "Maldive",
+      "map_id": null,
+      "value": 90000,
+      "status_1960_12_31": "Stato protetto britannico con autogoverno interno (fino al 1965)",
+      "status_origin": "revisione",
+      "status_sources": [
+        "WP_MALDIVES",
+        "UN_MEMBERS"
+      ],
+      "perimeter": null,
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "status_corretto",
+        "cifra_arrotondata"
+      ],
+      "note": "Il file indicava 'Sultanato indipendente'. Dal 1887 al 26 luglio 1965 le Maldive furono uno Stato protetto britannico: il Regno Unito controllava politica estera e difesa, l'amministrazione interna restava locale. Membro dell'ONU dal 21 settembre 1965. Nessuna entità sulla mappa."
+    },
+    {
+      "id": "pse",
+      "entity": "Palestina (Gaza e Cisgiordania)",
+      "map_id": null,
+      "value": 1200000,
+      "status_1960_12_31": "Territori non sovrani",
+      "status_origin": "file",
+      "perimeter": "Gaza e Cisgiordania",
+      "source_id": "FILE_B_UNSPECIFIED",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "cifra_arrotondata"
+      ],
+      "note": "Nessuna entità sulla mappa. Possibile sovrapposizione col perimetro della Giordania."
+    },
+    {
+      "id": "exp_egy",
+      "entity": "Regione egiziana della RAU",
+      "map_id": "EGY",
+      "value": 25952000,
+      "status_1960_12_31": "Regione meridionale della Repubblica Araba Unita (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Regione egiziana della RAU, 1.000.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Esclude la Siria; non totale RAU.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_sdn",
+      "entity": "Sudan",
+      "map_id": "SDN",
+      "value": 11770000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Sudan con il Sud, 2.506.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_mar",
+      "entity": "Marocco",
+      "map_id": "MAR",
+      "value": 11626000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Marocco, 444.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_dza",
+      "entity": "Algeria",
+      "map_id": "DZA",
+      "value": 11020000,
+      "status_1960_12_31": "Dipartimenti francesi in guerra d’indipendenza (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Algeria, 2.382.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_tun",
+      "entity": "Tunisia",
+      "map_id": "TUN",
+      "value": 4168000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Tunisia, 125.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_lby",
+      "entity": "Regno di Libia",
+      "map_id": "LBY",
+      "value": 1351000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Libia, 1.760.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_sah",
+      "entity": "Sahara spagnolo",
+      "map_id": "SAH",
+      "value": 23000,
+      "status_1960_12_31": "Provincia spagnola del Sahara (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Sahara spagnolo, 266.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ifn",
+      "entity": "Ifni",
+      "map_id": "IFN",
+      "value": 49000,
+      "status_1960_12_31": "Provincia spagnola (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Ifni, 1.500 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_vol",
+      "entity": "Alto Volta",
+      "map_id": "VOL",
+      "value": 4340000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Alto Volta, 274.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Nota b: stima aggiustata.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_mli",
+      "entity": "Repubblica del Mali",
+      "map_id": "MLI",
+      "value": 4100000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Mali, 1.204.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Perimetro distinto dal Senegal.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_civ",
+      "entity": "Costa d’Avorio",
+      "map_id": "CIV",
+      "value": 3230000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Costa d’Avorio, 322.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_sen",
+      "entity": "Senegal",
+      "map_id": "SEN",
+      "value": 3110000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Senegal, 197.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_gin",
+      "entity": "Guinea",
+      "map_id": "GIN",
+      "value": 3072000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Guinea, 246.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ner",
+      "entity": "Niger",
+      "map_id": "NER",
+      "value": 2823000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Niger, 1.267.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_sle",
+      "entity": "Sierra Leone",
+      "map_id": "SLE",
+      "value": 2450000,
+      "status_1960_12_31": "Colonia e protettorato britannici (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Sierra Leone, 72.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_dah",
+      "entity": "Dahomey",
+      "map_id": "DAH",
+      "value": 1921000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Dahomey, 116.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Nota b: stima aggiustata.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_tgo",
+      "entity": "Togo",
+      "map_id": "TGO",
+      "value": 1440000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Togo, 57.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_mrt",
+      "entity": "Mauritania",
+      "map_id": "MRT",
+      "value": 694000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Mauritania, 1.086.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Nota b: stima aggiustata.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_gnb",
+      "entity": "Guinea portoghese",
+      "map_id": "GNB",
+      "value": 543000,
+      "status_1960_12_31": "Provincia d’oltremare portoghese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Guinea portoghese, 36.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Nota b: stima aggiustata.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_gmb",
+      "entity": "Gambia",
+      "map_id": "GMB",
+      "value": 289000,
+      "status_1960_12_31": "Colonia e protettorato britannici (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Gambia, 10.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_cpv",
+      "entity": "Capo Verde",
+      "map_id": "CPV",
+      "value": 199000,
+      "status_1960_12_31": "Provincia d’oltremare portoghese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Capo Verde, 4.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima territoriale dell’arcipelago; precisione al migliaio.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_shl",
+      "entity": "Sant’Elena, Ascensione e Tristan da Cunha",
+      "map_id": "SHL",
+      "value": 5000,
+      "status_1960_12_31": "Colonia britannica e dipendenze (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Sant’Elena con dipendenze, 400 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_cod",
+      "entity": "Congo (Léopoldville)",
+      "map_id": "COD",
+      "value": 14139000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Congo Léopoldville, 2.345.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Intero paese de iure; non controllo territoriale effettivo.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_tcd",
+      "entity": "Ciad",
+      "map_id": "TCD",
+      "value": 2660000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Ciad, 1.284.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_caf",
+      "entity": "Repubblica Centrafricana",
+      "map_id": "CAF",
+      "value": 1210000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Repubblica Centrafricana, 617.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_cog",
+      "entity": "Congo (Brazzaville)",
+      "map_id": "COG",
+      "value": 805000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Congo Brazzaville, 342.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_gab",
+      "entity": "Gabon",
+      "map_id": "GAB",
+      "value": 440000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Gabon, 267.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_gnq",
+      "entity": "Regione equatoriale spagnola",
+      "map_id": "GNQ",
+      "value": 244000,
+      "status_1960_12_31": "Province spagnole di Fernando Poo e Río Muni (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Regione equatoriale spagnola, 28.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_stp",
+      "entity": "São Tomé e Príncipe",
+      "map_id": "STP",
+      "value": 63000,
+      "status_1960_12_31": "Provincia d’oltremare portoghese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "São Tomé e Príncipe, 1.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_tan",
+      "entity": "Tanganica",
+      "map_id": "TAN",
+      "value": 9239000,
+      "status_1960_12_31": "Territorio fiduciario ONU sotto amministrazione britannica (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Tanganica, 937.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Non totale Tanzania.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_znz",
+      "entity": "Zanzibar",
+      "map_id": "ZNZ",
+      "value": 309000,
+      "status_1960_12_31": "Protettorato britannico (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Zanzibar e Pemba, 2.600 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ken",
+      "entity": "Kenya",
+      "map_id": "KEN",
+      "value": 8115000,
+      "status_1960_12_31": "Colonia e protettorato britannici (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Kenya, 583.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_uga",
+      "entity": "Uganda",
+      "map_id": "UGA",
+      "value": 6677000,
+      "status_1960_12_31": "Protettorato britannico (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Uganda, 240.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_moz",
+      "entity": "Mozambico",
+      "map_id": "MOZ",
+      "value": 6482000,
+      "status_1960_12_31": "Provincia d’oltremare portoghese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Mozambico, 783.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_mdg",
+      "entity": "Repubblica Malgascia",
+      "map_id": "MDG",
+      "value": 5393000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Madagascar, 596.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_som",
+      "entity": "Repubblica Somala",
+      "map_id": "SOM",
+      "value": 2010000,
+      "status_1960_12_31": "Stato indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Somalia, 638.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Nota b: stima aggiustata; perimetro corrisponde alla repubblica unita.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_mus",
+      "entity": "Mauritius",
+      "map_id": "MUS",
+      "value": 658000,
+      "status_1960_12_31": "Colonia britannica (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Mauritius e dipendenze, 2.100 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_reu",
+      "entity": "Riunione",
+      "map_id": "REU",
+      "value": 336000,
+      "status_1960_12_31": "Dipartimento d’oltremare francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Riunione, 2.500 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_com",
+      "entity": "Comore",
+      "map_id": "COM",
+      "value": 183000,
+      "status_1960_12_31": "Territorio d’oltremare francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Comore, 2.200 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Area della fonte comprende Mayotte; inclusione puntuale da confermare.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_dji",
+      "entity": "Costa francese dei Somali",
+      "map_id": "DJI",
+      "value": 67000,
+      "status_1960_12_31": "Territorio d’oltremare francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Costa francese dei Somali, 22.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_syc",
+      "entity": "Seychelles",
+      "map_id": "SYC",
+      "value": 42000,
+      "status_1960_12_31": "Colonia britannica (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Seychelles, 400 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ago",
+      "entity": "Angola",
+      "map_id": "AGO",
+      "value": 4642000,
+      "status_1960_12_31": "Provincia d’oltremare portoghese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Angola, 1.247.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_bas",
+      "entity": "Basutoland",
+      "map_id": "BAS",
+      "value": 685000,
+      "status_1960_12_31": "Territorio britannico (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Basutoland, 30.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_swa",
+      "entity": "Africa del Sud-Ovest",
+      "map_id": "SWA",
+      "value": 522000,
+      "status_1960_12_31": "Mandato della Società delle Nazioni amministrato dall’Unione Sudafricana (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Africa del Sud-Ovest, 824.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_bec",
+      "entity": "Bechuanaland",
+      "map_id": "BEC",
+      "value": 330000,
+      "status_1960_12_31": "Protettorato britannico (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Bechuanaland, 575.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_swz",
+      "entity": "Swaziland",
+      "map_id": "SWZ",
+      "value": 260000,
+      "status_1960_12_31": "Protettorato britannico (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Swaziland, 17.000 km²",
+      "source_id": "ECA_B9",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_nzl",
+      "entity": "Nuova Zelanda",
+      "map_id": "NZL",
+      "value": 2403600,
+      "status_1960_12_31": "Dominion indipendente (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Nuova Zelanda",
+      "source_id": "NZ1992",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: 31 dicembre 1960. Serie nazionale di fine anno; le dipendenze insulari sono riportate separatamente nel Yearbook 1960 (https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1960/NZOYB_%201960.html). Serie nazionale al 31 dicembre; il Yearbook 1960 separa la Nuova Zelanda geografica dalle dipendenze.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_gum",
+      "entity": "Guam",
+      "map_id": "GUM",
+      "value": 67044,
+      "status_1960_12_31": "Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Guam",
+      "source_id": "US1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: 1 aprile 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Censimento 1960.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "1 aprile 1960"
+    },
+    {
+      "id": "exp_haw",
+      "entity": "Hawaii",
+      "map_id": "HAW",
+      "value": 632772,
+      "status_1960_12_31": "Stato federato degli Stati Uniti dal 1959 (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Hawaii",
+      "source_id": "US1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: 1 aprile 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Censimento 1960.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "1 aprile 1960"
+    },
+    {
+      "id": "exp_asm",
+      "entity": "Samoa americane",
+      "map_id": "ASM",
+      "value": 20051,
+      "status_1960_12_31": "Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Samoa americane",
+      "source_id": "US1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: 1 aprile 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Censimento 1960.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "1 aprile 1960"
+    },
+    {
+      "id": "exp_cxr",
+      "entity": "Isola di Natale",
+      "map_id": "CXR",
+      "value": 3000,
+      "status_1960_12_31": "Territorio esterno australiano (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Isola di Natale (Australia)",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima in migliaia.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_cck",
+      "entity": "Isole Cocos (Keeling)",
+      "map_id": "CCK",
+      "value": 1000,
+      "status_1960_12_31": "Territorio esterno australiano (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Isole Cocos (Keeling)",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima in migliaia.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_cok",
+      "entity": "Isole Cook",
+      "map_id": "COK",
+      "value": 18000,
+      "status_1960_12_31": "Dipendenza neozelandese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Isole Cook",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima in migliaia; Niue separata.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_fji",
+      "entity": "Figi",
+      "map_id": "FJI",
+      "value": 394000,
+      "status_1960_12_31": "Colonia britannica (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Figi",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima in migliaia.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_pyf",
+      "entity": "Polinesia francese",
+      "map_id": "PYF",
+      "value": 76000,
+      "status_1960_12_31": "Territorio d’oltremare francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Polinesia francese",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Verifica copertura delle isole minori da completare.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_nru",
+      "entity": "Nauru",
+      "map_id": "NRU",
+      "value": 4000,
+      "status_1960_12_31": "Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Nauru",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Stima in migliaia.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ncl",
+      "entity": "Nuova Caledonia",
+      "map_id": "NCL",
+      "value": 77000,
+      "status_1960_12_31": "Territorio d’oltremare francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Nuova Caledonia",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ngu",
+      "entity": "Territorio della Nuova Guinea",
+      "map_id": "NGU",
+      "value": 1402000,
+      "status_1960_12_31": "Territorio fiduciario ONU sotto amministrazione australiana (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Nuova Guinea amministrata dall’Australia",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Distinta da Papua.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_nhb",
+      "entity": "Nuove Ebridi",
+      "map_id": "NHB",
+      "value": 60000,
+      "status_1960_12_31": "Condominio anglo-francese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Nuove Ebridi",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_niu",
+      "entity": "Niue",
+      "map_id": "NIU",
+      "value": 5000,
+      "status_1960_12_31": "Dipendenza neozelandese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Niue",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_nfk",
+      "entity": "Norfolk",
+      "map_id": "NFK",
+      "value": 1000,
+      "status_1960_12_31": "Territorio esterno australiano (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Norfolk",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_pap",
+      "entity": "Territorio di Papua",
+      "map_id": "PAP",
+      "value": 503000,
+      "status_1960_12_31": "Territorio australiano di Papua (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Papua",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Distinta dalla Nuova Guinea.",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_tkl",
+      "entity": "Tokelau",
+      "map_id": "TKL",
+      "value": 2000,
+      "status_1960_12_31": "Territorio amministrato dalla Nuova Zelanda (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Tokelau",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_ton",
+      "entity": "Tonga",
+      "map_id": "TON",
+      "value": 63000,
+      "status_1960_12_31": "Regno di Tonga sotto protezione britannica (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Tonga",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    },
+    {
+      "id": "exp_wsm",
+      "entity": "Samoa occidentali",
+      "map_id": "WSM",
+      "value": 110000,
+      "status_1960_12_31": "Territorio fiduciario ONU sotto amministrazione neozelandese (dettagli giuridici da verificare)",
+      "status_origin": "revisione",
+      "perimeter": "Samoa occidentali",
+      "source_id": "DYB1964",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
+      "status_sources": [
+        "EXP_UN"
+      ],
+      "status_review_date": "2026-12-22",
+      "reference_date": "metà 1960"
+    }
   ]
 }

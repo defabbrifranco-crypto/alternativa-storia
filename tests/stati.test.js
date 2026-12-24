@@ -76,12 +76,13 @@ test('ogni capitale e ogni alleanza ha una fonte registrata, e ogni fonte regist
   assert.ok(registrate.length > 0, 'meta.sources è vuoto');
   const usate = new Set();
   for (const s of data.states) {
+    for (const f of s.status_source_ids || []) { assert.ok(registrate.includes(f), s.id + ': fonte status'); usate.add(f); }
     for (const campo of ['capital_source_id', 'alliance_source_id']) {
       assert.ok(registrate.includes(s[campo]), `${s.id}: ${campo} «${s[campo]}» non è registrato in meta.sources`);
       usate.add(s[campo]);
     }
   }
-  for (const f of registrate) assert.ok(usate.has(f), `la fonte «${f}» è registrata ma nessuno Stato la usa`);
+  for (const f of registrate.filter(f => f !== PROTOTIPO)) assert.ok(usate.has(f), `la fonte «${f}» è registrata ma nessuno Stato la usa`);
 });
 
 test('nessuna capitale e nessuna alleanza è segnata «verificata» con la fonte che dice «scritta dal prototipo»', () => {
@@ -136,8 +137,8 @@ test('i flag dicono la stessa cosa dei testi: «da verificare» nel testo se e s
     assert.strictEqual(s.flags.includes('capitale_da_verificare'), daVerificare(s.capital), `${s.id}: il flag capitale_da_verificare e il testo «${s.capital}» non coincidono`);
     assert.strictEqual(s.flags.includes('alleanza_da_verificare'), daVerificare(s.alliance), `${s.id}: il flag alleanza_da_verificare e il testo «${s.alliance}» non coincidono`);
   }
-  const con = data.states.filter(s => s.flags.length).map(s => s.id).sort();
-  assert.deepStrictEqual(con, ['ARE', 'CYP', 'OMN', 'PAK'], 'gli Stati con un\'avvertenza sono cambiati: aggiornare questa prova e docs/DATI-INCORPORATI.md');
+  const con = data.states.filter(s => !s.expansion && s.flags.length).map(s => s.id).sort();
+  assert.deepStrictEqual(con, ['BTN', 'ISR'], 'gli Stati con un\'avvertenza sono cambiati: aggiornare questa prova e docs/DATI-INCORPORATI.md');
 });
 
 test('gli identificativi sono univoci, i nomi e i colori sono tutti diversi', () => {
@@ -262,4 +263,38 @@ test('lo schema si accorge dei guasti nelle relazioni', () => {
   assert.ok(guasta(d => { d.meta.relations.groups[0].value = '80'; }).length > 0, 'valore del gruppo come testo: non notato');
   assert.ok(guasta(d => { d.meta.relations.metropoles['Colonia portoghese'] = 'prt'; }).length > 0, 'madrepatria in minuscolo: non notato');
   assert.ok(guasta(d => { d.meta.relations.metropole_value = '60'; }).length > 0, 'metropole_value come testo: non notato');
+});
+
+test('audit 1960: natura dell’etichetta distinta dalla verifica e dai raggruppamenti di gioco', () => {
+  const s = Object.fromEntries(data.states.map(r => [r.id, r]));
+  for (const r of data.states) {
+    assert.strictEqual(r.alliance_verified, r.alliance_kind !== 'incerto', r.id);
+    if (r.alliance === 'Patto di Varsavia') assert.strictEqual(r.alliance_kind, 'formale');
+    if (/^RSS|^Colonia|^Stat[oi] protett|^Stato autonomo|^Regione siriana/.test(r.alliance)) assert.strictEqual(r.alliance_kind, 'status', r.id);
+  }
+  assert.strictEqual(data.states.filter(r => !r.expansion && (r.capital_verified)).length, 81);
+  assert.strictEqual(data.states.filter(r => !r.expansion && (r.alliance_verified)).length, 82);
+  assert.strictEqual(data.states.filter(r => !r.expansion && (r.alliance_verified) && r.alliance_kind === 'formale').length, 31);
+  assert.strictEqual(s.CYP.alliance_kind, 'formale');
+  assert.strictEqual(s.KWT.alliance_kind, 'status');
+  assert.strictEqual(s.VNS.alliance_kind, 'cooperazione');
+  assert.strictEqual(s.BTN.capital_verified, false);
+  assert.strictEqual(s.OMN.alliance_verified, true);
+  assert.deepStrictEqual(data.states.filter(r => !r.expansion && (!r.capital_verified)).map(r => r.id).sort(), ['BTN', 'OMN']);
+  assert.deepStrictEqual(data.states.filter(r => !r.expansion && (!r.alliance_verified)).map(r => r.id).sort(), ['ISR']);
+  for (const [id, capital, key] of [
+    ['QAT', 'Doha', 'CAP_QAT_1960'], ['BHR', 'Manama', 'CAP_BHR_1959'],
+    ['KWT', 'Kuwait City', 'CAP_KWT_1960'], ['MAC', 'Macao (capitale della provincia portoghese)', 'CAP_MAC_1955']
+  ]) {
+    assert.strictEqual(s[id].capital, capital);
+    assert.strictEqual(s[id].capital_source_id, key);
+    assert.strictEqual(s[id].alliance_kind, 'status');
+  }
+  for (const id of ['AFG', 'LKA']) {
+    assert.strictEqual(s[id].alliance_kind, 'orientamento');
+    assert.strictEqual(s[id].alliance, 'Non allineata');
+  }
+  assert.strictEqual(s.LAO.alliance, 'Protocollo SEATO (territorio designato; non membro)');
+  assert.strictEqual(s.LAO.alliance_kind, 'cooperazione');
+  assert.deepStrictEqual(bloccoDi[s.LAO.alliance], ['neutral']); // conserva relazioni di partenza, non asserisce un orientamento storico
 });

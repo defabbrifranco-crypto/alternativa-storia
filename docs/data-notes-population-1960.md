@@ -38,7 +38,7 @@ I flag nuovi: `status_corretto` (lo status del file era sbagliato per la data), 
 - **Oman**: le fonti non concordano (indipendenza riconosciuta nel 1951, ma protettorato britannico dal 1891 secondo alcune); la dicitura è una sintesi prudente.
 - **Secondo CSV**: manca la colonna fonte (`FILE_B_UNSPECIFIED`).
 - **Cifre arrotondate**: Vietnam, Yemen del Sud, Libano, Emirati, Maldive, Palestina.
-- **Status nulli**: il primo CSV non forniva lo status; i 32 record europei restano senza status, da compilare con fonte. Cina, Coree, Vietnam, Mongolia e Palestina hanno lo status del file, non controllato su una fonte specifica.
+- **Status nulli**: 8 record rimangono senza status dopo l’audit del 17 dicembre 2026; 24 record ora hanno l’appartenenza ONU documentata. Restano altresì 8 status del file senza fonte specifica. I valori numerici sono invariati (vedi [AUDIT-1960.md](AUDIT-1960.md)).
 
 ## Integrazione nel codice
 

@@ -37,3 +37,6 @@ Le condizioni d'uso dei file effettivamente usati **non sono accertate**. Per la
 ## Come citare il progetto
 
 Vedi [`CITATION.cff`](CITATION.cff) (GitHub mostra il pulsante «Cite this repository»). Il file è ancora una bozza: mancano versione e data di rilascio.
+
+## Espansione Africa/Oceania 1960 (copia privata)
+Geometria derivata da Schvitz, Girardin, Rüegger, Weidmann, Cederman e Gleditsch, *Mapping The International System, 1886–2019: The CShapes 2.0 Dataset*, Journal of Conflict Resolution, DOI 10.1177/00220027211013563, https://icr.ethz.ch/data/cshapes/ ; copia tecnica https://github.com/borderdrift-org/borderdrift/tree/main/data/imports/cshapes-2-0 . Geometria in `src/data/expansion-geometry-1960.json` e copia SVG incorporata: **CC BY-NC-SA 4.0**, https://creativecommons.org/licenses/by-nc-sa/4.0/ . Modifiche: proiezione equirettangolare, conversione in anelli SVG, selezione per data, marcatori convenzionali aggiunti. Non distribuire questa geometria come MIT, né commercialmente. Il codice preesistente mantiene la propria licenza. Nessuna pubblicazione effettuata.

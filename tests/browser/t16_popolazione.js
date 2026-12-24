@@ -95,8 +95,8 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   const lom = await card(await idOf('Lombardia', 'ITA'));
   check('Italia (primo file): fonte con il nome del registro', (L(lom, 'Fonte:') || '').startsWith('Fonte: Maddison Project / Maddison Historical Statistics'), L(lom, 'Fonte:'));
   check('Italia: «non ricontrollato sulla fonte primaria» (verified è false)', (L(lom, 'Verifica:') || '').includes('non ricontrollato sulla fonte primaria'), L(lom, 'Verifica:'));
-  check('Italia: lo status manca nel file e la scheda lo dice, senza inventarlo', L(lom, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: da verificare (nessuno status nei file forniti)', L(lom, 'Status al 31 dicembre 1960:'));
-  check('Italia: nessun perimetro, nessuna avvertenza, nessuna nota', !L(lom, 'Perimetro:') && !L(lom, 'Avvertenze:') && !L(lom, 'Nota:') && !L(lom, 'Altro valore:'), lom.lines);
+  check('Italia: status membro ONU documentato, non verifica del numero', L(lom, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato membro delle Nazioni Unite al 31 dicembre 1960 (fonti documentate; riesame il 17 dicembre 2026)', L(lom, 'Status al 31 dicembre 1960:'));
+  check('Italia: nessun perimetro o altro valore inventato; nota sulla fonte dello status', !L(lom, 'Perimetro:') && !!L(lom, 'Avvertenze:') && !!L(lom, 'Nota:') && !L(lom, 'Altro valore:'), lom.lines);
   check('l\'avvertenza generale viene da meta.global_warning, una sola volta', L(lom, 'Avvertenza generale:') === 'Avvertenza generale: ' + FILE.meta.global_warning && lom.lines.filter(t => t.startsWith('Avvertenza generale:')).length === 1, L(lom, 'Avvertenza generale:'));
   check('l\'avvertenza generale non è ripetuta nei record del file', FILE.records.every(r => !JSON.stringify(r).includes(FILE.meta.global_warning.slice(0, 40))));
   const frg = await card(await firstOf('FRG'));
@@ -109,7 +109,7 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   check('Cipro: 573.000 come valore, 580.000 come «Altro valore» con la sua fonte e la sua nota', cyp.statepop === 'Cipro: 573.000' && (L(cyp, 'Altro valore:') || '').startsWith('Altro valore: 580.000 (fonte: ONU retrospettiva tramite JetPunk') && (L(cyp, 'Altro valore:') || '').includes('Primo CSV: incluso per convenzione politica'), cyp.lines);
   check('Cipro: i due valori discordanti sono segnalati e lo status è quello del 31 dicembre 1960', (L(cyp, 'Avvertenze:') || '').includes('valori diversi') && (L(cyp, 'Status al 31 dicembre 1960:') || '').startsWith('Status al 31 dicembre 1960: Stato sovrano (controllato online'), cyp.lines);
   const kwt = await card('KWT_MAIN');
-  check('Kuwait: protettorato britannico, controllato online il 26 ottobre 2026 su fonti secondarie', L(kwt, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Protettorato britannico (indipendente dal 19 giugno 1961) (controllato online su fonti secondarie il 26 ottobre 2026)', L(kwt, 'Status al 31 dicembre 1960:'));
+  check('Kuwait: status protetto documentato, riesame del 17 dicembre', L(kwt, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato protetto britannico (indipendente dal 19 giugno 1961) (fonti documentate; riesame il 17 dicembre 2026)', L(kwt, 'Status al 31 dicembre 1960:'));
   check('Kuwait: l\'avvertenza dice che lo status del file è stato corretto', (L(kwt, 'Avvertenze:') || '').includes('lo status del file era sbagliato per il 31 dicembre 1960 ed è stato corretto'), L(kwt, 'Avvertenze:'));
   check('secondo file: la fonte è quella del registro («nessuna colonna fonte fornita»), mai «undefined»', (L(kwt, 'Fonte:') || '') === 'Fonte: ' + FILE.meta.sources.FILE_B_UNSPECIFIED && !kwt.note.includes('undefined'), L(kwt, 'Fonte:'));
   const chn = await card(await firstOf('CHN'));
@@ -209,7 +209,7 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   const g5 = await guasto('ita', "r.alternative_values = [{ value: 49000000, source_id: 'X' }, { value: 51000000, source_id: 'MADDISON', note: 'prova' }]");
   check('due valori alternativi: due righe «Altro valore», anche senza nota e con fonte non registrata', g5.lines.filter(t => t.startsWith('Altro valore:')).length === 2 && g5.lines.includes('Altro valore: 49.000.000 (fonte: X)'), g5.lines.filter(t => t.startsWith('Altro valore:')));
   const g6 = await guasto('ita', 'r.status_1960_12_31 = "Stato prova"; r.status_sources = ["UN_MEMBERS", "NON_REGISTRATA"]');
-  check('status con una fonte non registrata: la scheda regge e non scrive «undefined»', (L(g6, 'Status al 31 dicembre 1960:') || '').startsWith('Status al 31 dicembre 1960: Stato prova (controllato online') && !g6.all.includes('undefined'), L(g6, 'Status al 31 dicembre 1960:'));
+  check('status con una fonte non registrata: la scheda regge e non scrive «undefined»', (L(g6, 'Status al 31 dicembre 1960:') || '').startsWith('Status al 31 dicembre 1960: Stato prova (fonti documentate; riesame il') && !g6.all.includes('undefined'), L(g6, 'Status al 31 dicembre 1960:'));
   const g7 = await guasto('ita', 'r.value = "molti"');
   check('un valore che non è un numero: «da verificare», non «NaN»', g7.statepop === 'Italia: da verificare' && !g7.all.includes('NaN'), g7.statepop);
   check('i guasti non lasciano tracce: la scheda torna come prima', JSON.stringify((await card(await idOf('Lombardia', 'ITA'))).lines) === JSON.stringify(lom.lines));

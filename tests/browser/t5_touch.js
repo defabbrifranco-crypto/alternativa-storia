@@ -6,7 +6,7 @@ const { launch, check, summary } = require('./harness');
   const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   check('no horizontal page scroll on a phone', noOverflow, await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]));
   const homeScale = await page.evaluate(() => window.__t.scale);
-  check('map opens on Europe (scale ~ VBW / 2085)', Math.abs(homeScale - 5112 / 2085) < 0.01, homeScale);
+  check('map opens on Europe (scale ~ VBW / 2085)', Math.abs(homeScale - 6800 / 2085) < 0.01, homeScale);
 
   // screen position of a point in map units
   const screenOf = (x, y) => page.evaluate(([x, y]) => {

@@ -7,6 +7,7 @@ const { spawnSync } = require('child_process');
 const path = require('path');
 
 const SUITES = [
+  ['t26_expansion.js', 'Africa/Oceania: navigazione, schede, partita, salvataggio isolato'],
   ['t1_basic.js', 'Caricamento, mappa e province'],
   ['t2_panel.js', 'Pannello della nazione e scheda della provincia'],
   ['t3_game.js', 'Partita, turni e contesto inviato all\'AI (risposte simulate)'],

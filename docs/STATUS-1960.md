@@ -13,7 +13,7 @@ Questo documento dice **che cosa è stato controllato** sugli status politici de
 
 | Entità | Il file diceva | Ora la pagina dice | Perché |
 |---|---|---|---|
-| Kuwait | Stato sovrano | Protettorato britannico (indipendente dal 19 giugno 1961) | Fino al 19 giugno 1961 Kuwait era un protettorato britannico; entrò all'ONU il 14 maggio 1963. |
+| Kuwait | Stato sovrano | Stato protetto britannico (indipendente dal 19 giugno 1961) | Fino al 19 giugno 1961 Kuwait era uno Stato protetto britannico; entrò all'ONU il 14 maggio 1963. |
 | Siria | Stato sovrano | Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961) | Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui era la «Regione settentrionale»; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961. |
 | Yemen del Sud | Stato sovrano | Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967) | La zona era britannica: Colonia di Aden e protettorati di Aden (dal 1959 alcuni emirati dei protettorati formavano una federazione sotto protezione britannica). Indipendenza il 30 novembre 1967; ONU (Yemen Democratico) dal 14 dicembre 1967. |
 | Maldive | Sultanato indipendente | Stato protetto britannico con autogoverno interno (fino al 1965) | Dal 1887 al 26 luglio 1965 le Maldive furono uno Stato protetto britannico: il Regno Unito controllava politica estera e difesa, l'amministrazione interna restava locale. ONU dal 21 settembre 1965. Sulla mappa non c'è un'entità. |
@@ -40,8 +40,8 @@ Qui il file non era sbagliato, ma diceva meno di quello che serve per giocare.
 
 - **Senza una fonte specifica**: Cina (la Repubblica Popolare non era all'ONU: il seggio era della Repubblica di Cina), Corea del Nord e del Sud, Vietnam del Nord e del Sud, Mongolia (entrò all'ONU il 27 ottobre 1961, quindi il 31 dicembre 1960 non era ancora membro), Palestina («Territori non sovrani», Gaza e Cisgiordania). Il file dice «Stato sovrano» per quasi tutti e nessuna fonte letta lo smentisce, ma nessuna l'ha confermato: per questi casi `status_sources` è vuoto.
 - **Turchia**: «Stato transcontinentale» è una definizione geografica, non uno status politico. Non è stata toccata.
-- **32 record senza status** (Europa e microstati, dal primo file): il file non forniva alcuno status e non ne è stato inventato uno. Restano `null` nei dati e la scheda non mostra nessuno status. Per compilarli serve una fonte per ciascuno: alcuni casi (per esempio la Germania Ovest e la Germania Est) meritano una scheda a parte.
-- **Capitali e «alleanza»** della pagina sono etichette semplificate del prototipo, non dati verificati (vedi il commento «NOTE on data quality» nella pagina; dalla versione 30 stanno nel file `src/data/states_1960.json`, tutte segnate «non verificata», e la scheda del territorio lo dice). Cambia una sola: l'alleanza del Kuwait, che prima era «da verificare», ora segue il suo status («Protettorato britannico», nella famiglia di colori «Colonie e protettorati»). Cipro e Oman restano «da verificare».
+- **8 record senza status** dopo il riesame del 17 dicembre (in ottobre erano 32): per 24 è stata documentata l’appartenenza all’ONU, senza dedurne il perimetro statistico. Gli altri restano `null` e la scheda lo segnala.
+- **Capitali ed etichette politico-militari**: vedi [AUDIT-1960.md](AUDIT-1960.md) e il registro delle fonti nel file degli Stati; status e alleanze formali sono distinti.
 
 ## Altre differenze note
 
@@ -63,3 +63,119 @@ Ogni record controllato elenca le proprie fonti in `status_sources`; le descrizi
 
 - `tests/population-pagina.test.js` controlla che la copia dei dati nella pagina sia identica al file, che ogni fonte citata sia descritta e che questo documento riporti ogni status rivisto e ogni collegamento alle fonti.
 - Se si cambia uno status, va cambiato in **due** posti: `src/data/population_1960.json` (poi `npm run dati:incorpora` ricopia i dati nella pagina) e questo documento. La prova si ferma se uno dei due resta indietro. Dalla versione 29 la pagina legge gli status dal file: non ci sono più elenchi da tenere allineati a mano. Fanno eccezione le tre copie di riferimento (versione 23, `map-overlay`, `archive/`), che hanno gli elenchi scritti nella pagina: se uno status cambia nel file, va cambiato anche lì, e `tests/copie-di-riferimento.test.js` si ferma se una copia resta indietro. L'alleanza del Kuwait («Protettorato britannico») è scritta nel file degli Stati (`src/data/states_1960.json`) e non segue da sola lo status: se lo status del Kuwait cambia, va cambiata a mano anche lì.
+
+## Riesame documentato del 17 dicembre 2026
+
+La popolazione numerica non è stata modificata. In 24 record prima senza status si registra soltanto l’appartenenza documentata all’ONU (non si deduce il perimetro né la sovranità da essa). In sei record si precisa lo status già esistente. La data di riesame per record distingue questa ricerca dal controllo di ottobre.
+
+- **Unione Sovietica** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Regno Unito** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Italia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_1955.
+- **Francia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Spagna** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_1955.
+- **Polonia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Romania** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_1955.
+- **Jugoslavia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Cecoslovacchia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Paesi Bassi** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Ungheria** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Belgio** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Portogallo** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_1955.
+- **Grecia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Bulgaria** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Svezia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_MEMBERS_2023.
+- **Austria** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Danimarca** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Finlandia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Norvegia** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Irlanda** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_1955.
+- **Albania** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Lussemburgo** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_GROWTH.
+- **Islanda** — Stato membro delle Nazioni Unite al 31 dicembre 1960; fonti: UN_ROSTER_1960.
+- **Singapore** — Stato autonomo di Singapore sotto autorità britannica (difesa ed esteri); fonti: WP_SINGAPORE, SGP_COURT, SGP_NA.
+- **Kuwait** — Stato protetto britannico (indipendente dal 19 giugno 1961); fonti: OHH_KUWAIT, UN_MEMBERS, WP_PERSIAN_GULF_RESIDENCY, UK_PROTECTED, UN_UK_LAW.
+- **Qatar** — Stato protetto britannico; fonti: WP_PERSIAN_GULF_RESIDENCY, UK_PROTECTED, UN_UK_LAW.
+- **Bahrein** — Stato protetto britannico; fonti: WP_PERSIAN_GULF_RESIDENCY, UK_PROTECTED, UN_UK_LAW.
+- **Emirati della Costa dei Pirati (futuri EAU)** — Stati protetti britannici; fonti: WP_PERSIAN_GULF_RESIDENCY, WP_TRUCIAL_STATES, UK_PROTECTED, UN_UK_LAW.
+- **Brunei** — Stato protetto britannico; fonti: OHH_BRUNEI, UK_PROTECTED, UN_UK_LAW.
+
+Fonti aggiunte (consultazione 17 dicembre 2026):
+
+- `UN_ROSTER_1960`: ONU, Yearbook 1960, elenco dei membri al 31 dicembre 1960: https://cdn.un.org/unyearbook/yun/pdf/1960/1960_701.pdf
+- `UN_GROWTH`: ONU, cronologia storica delle adesioni (Stati fondatori): https://www.un.org/en/about-us/growth-in-un-membership
+- `UN_1955`: ONU, 70º anniversario delle 16 adesioni del 1955: https://www.un.org/en/delegate/un-stamps-honour-70-years-membership-united-nations
+- `UN_MEMBERS_2023`: ONU, elenco delle date di adesione: https://www.un.org/sites/un2.un.org/files/member_states.pdf
+- `UK_PROTECTED`: UK Home Office, status e periodi dei protected states: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/258238/pandpstates.pdf#page=4
+- `UN_UK_LAW`: Raccolta legislativa ONU del Regno Unito, protected states: https://legal.un.org/legislativeseries/pdfs/chapters/book4/book4_uk.pdf#page=27
+- `SGP_COURT`: Corte d’appello di Singapore, cessazione dello status formale di colonia nel 1959: https://www.elitigation.sg/gd/s/2011_SGCA_9
+- `SGP_NA`: National Archives britannici, autonomia di Singapore: https://cdn.nationalarchives.gov.uk/documents/migrated-archives-7-tranche-guide.pdf#page=13
+
+## Espansione Africa/Oceania — status provvisori
+
+Fonte inventariale ONU: https://www.un.org/dppa/decolonization/sites/www.un.org.dppa.decolonization/files/decon_num_6-2.pdf. Per ogni unità i dettagli giuridici non risolti restano aperti.
+
+- Regione egiziana della RAU: Regione meridionale della Repubblica Araba Unita (dettagli giuridici da verificare)
+- Sudan: Stato indipendente (dettagli giuridici da verificare)
+- Marocco: Stato indipendente (dettagli giuridici da verificare)
+- Algeria: Dipartimenti francesi in guerra d’indipendenza (dettagli giuridici da verificare)
+- Tunisia: Stato indipendente (dettagli giuridici da verificare)
+- Regno di Libia: Stato indipendente (dettagli giuridici da verificare)
+- Sahara spagnolo: Provincia spagnola del Sahara (dettagli giuridici da verificare)
+- Ifni: Provincia spagnola (dettagli giuridici da verificare)
+- Alto Volta: Stato indipendente (dettagli giuridici da verificare)
+- Repubblica del Mali: Stato indipendente (dettagli giuridici da verificare)
+- Costa d’Avorio: Stato indipendente (dettagli giuridici da verificare)
+- Senegal: Stato indipendente (dettagli giuridici da verificare)
+- Guinea: Stato indipendente (dettagli giuridici da verificare)
+- Niger: Stato indipendente (dettagli giuridici da verificare)
+- Sierra Leone: Colonia e protettorato britannici (dettagli giuridici da verificare)
+- Dahomey: Stato indipendente (dettagli giuridici da verificare)
+- Togo: Stato indipendente (dettagli giuridici da verificare)
+- Mauritania: Stato indipendente (dettagli giuridici da verificare)
+- Guinea portoghese: Provincia d’oltremare portoghese (dettagli giuridici da verificare)
+- Gambia: Colonia e protettorato britannici (dettagli giuridici da verificare)
+- Capo Verde: Provincia d’oltremare portoghese (dettagli giuridici da verificare)
+- Sant’Elena, Ascensione e Tristan da Cunha: Colonia britannica e dipendenze (dettagli giuridici da verificare)
+- Congo (Léopoldville): Stato indipendente (dettagli giuridici da verificare)
+- Ciad: Stato indipendente (dettagli giuridici da verificare)
+- Repubblica Centrafricana: Stato indipendente (dettagli giuridici da verificare)
+- Congo (Brazzaville): Stato indipendente (dettagli giuridici da verificare)
+- Gabon: Stato indipendente (dettagli giuridici da verificare)
+- Regione equatoriale spagnola: Province spagnole di Fernando Poo e Río Muni (dettagli giuridici da verificare)
+- São Tomé e Príncipe: Provincia d’oltremare portoghese (dettagli giuridici da verificare)
+- Tanganica: Territorio fiduciario ONU sotto amministrazione britannica (dettagli giuridici da verificare)
+- Zanzibar: Protettorato britannico (dettagli giuridici da verificare)
+- Kenya: Colonia e protettorato britannici (dettagli giuridici da verificare)
+- Uganda: Protettorato britannico (dettagli giuridici da verificare)
+- Mozambico: Provincia d’oltremare portoghese (dettagli giuridici da verificare)
+- Repubblica Malgascia: Stato indipendente (dettagli giuridici da verificare)
+- Repubblica Somala: Stato indipendente (dettagli giuridici da verificare)
+- Mauritius: Colonia britannica (dettagli giuridici da verificare)
+- Riunione: Dipartimento d’oltremare francese (dettagli giuridici da verificare)
+- Comore: Territorio d’oltremare francese (dettagli giuridici da verificare)
+- Costa francese dei Somali: Territorio d’oltremare francese (dettagli giuridici da verificare)
+- Seychelles: Colonia britannica (dettagli giuridici da verificare)
+- Angola: Provincia d’oltremare portoghese (dettagli giuridici da verificare)
+- Basutoland: Territorio britannico (dettagli giuridici da verificare)
+- Africa del Sud-Ovest: Mandato della Società delle Nazioni amministrato dall’Unione Sudafricana (dettagli giuridici da verificare)
+- Bechuanaland: Protettorato britannico (dettagli giuridici da verificare)
+- Swaziland: Protettorato britannico (dettagli giuridici da verificare)
+- Nuova Zelanda: Dominion indipendente (dettagli giuridici da verificare)
+- Guam: Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)
+- Hawaii: Stato federato degli Stati Uniti dal 1959 (dettagli giuridici da verificare)
+- Samoa americane: Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)
+- Isola di Natale: Territorio esterno australiano (dettagli giuridici da verificare)
+- Isole Cocos (Keeling): Territorio esterno australiano (dettagli giuridici da verificare)
+- Isole Cook: Dipendenza neozelandese (dettagli giuridici da verificare)
+- Figi: Colonia britannica (dettagli giuridici da verificare)
+- Polinesia francese: Territorio d’oltremare francese (dettagli giuridici da verificare)
+- Nauru: Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) (dettagli giuridici da verificare)
+- Nuova Caledonia: Territorio d’oltremare francese (dettagli giuridici da verificare)
+- Territorio della Nuova Guinea: Territorio fiduciario ONU sotto amministrazione australiana (dettagli giuridici da verificare)
+- Nuove Ebridi: Condominio anglo-francese (dettagli giuridici da verificare)
+- Niue: Dipendenza neozelandese (dettagli giuridici da verificare)
+- Norfolk: Territorio esterno australiano (dettagli giuridici da verificare)
+- Territorio di Papua: Territorio australiano di Papua (dettagli giuridici da verificare)
+- Tokelau: Territorio amministrato dalla Nuova Zelanda (dettagli giuridici da verificare)
+- Tonga: Regno di Tonga sotto protezione britannica (dettagli giuridici da verificare)
+- Samoa occidentali: Territorio fiduciario ONU sotto amministrazione neozelandese (dettagli giuridici da verificare)

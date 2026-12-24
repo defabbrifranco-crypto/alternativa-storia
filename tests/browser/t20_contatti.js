@@ -84,7 +84,7 @@ const TURN = (extra = {}) => Object.assign({ evento_titolo: 'Titolo di prova', n
   check('le parole che il gioco legge come esito: accettato, accettata, accetta, accolto, accolta; rifiutato, rifiutata, rifiuta, respinto, respinta; ignorato, ignorata, ignora, senza risposta', stessi(T0.esiti, PAROLE_ESITO), T0.esiti);
   check('…e come si scrive ciascuno dei tre nella cronaca: accettato, rifiutato, ignorato', stessi(T0.testo, TESTO_ESITO), T0.testo);
   await restart(PL);
-  check('nella partita di prova ci sono 83 Stati sulla mappa e tutti hanno territorio: 82 oltre al giocatore (le prove usano coppie prese dal file dei dati)', ID.length === 83 && (await ev(() => window.__t.relOthers().length)) === 82 && altri.length === 82, [ID.length, altri.length]);
+  check('nella partita di prova ci sono 174 unità sulla mappa e tutte hanno territorio: 173 oltre al giocatore (le prove usano coppie prese dal file dei dati)', ID.length === 174 && (await ev(() => window.__t.relOthers().length)) === 173 && altri.length === 173, [ID.length, altri.length]);
 
   // =============================================================== 2. quali contatti si accettano
   console.log('— i contatti del motore: che cosa si accetta e che cosa si scarta');

@@ -1,0 +1,25 @@
+const {launch,check,summary,playTurn}=require('./harness');
+(async()=>{
+ const {browser,page,errors,store}=await launch({width:1000,height:840,mobile:false});
+ const ev=fn=>page.evaluate(fn);
+ check('nuove unità e geometrie sulla pagina',await ev(()=>Object.keys(window.__t.provinces).length===1111&&Object.keys(window.__t.countries).length===174&&!!document.querySelector('[data-id="NGU_MAIN"]')));
+ await page.click('#africaBtn');
+ await page.fill('#terrSearch','Ghana');
+ check('ricerca Ghana',await ev(()=>document.getElementById('terrResults').textContent.includes('Ghana')));
+ await ev(()=>window.__t.selectProvince('GHA_MAIN'));
+ check('scheda Ghana',await ev(()=>document.getElementById('pp-statenote').textContent.includes('Stato indipendente')));
+ await ev(()=>window.__t.selectProvince('BCM_MAIN'));
+ check('scheda Camerun britannico: territorio fiduciario',await ev(()=>document.getElementById('pp-statenote').textContent.includes('Territorio fiduciario ONU')));
+ await page.click('#oceaniaBtn');
+ await ev(()=>window.__t.selectProvince('AUS_MAIN'));
+ check('scheda Australia: ANZUS e SEATO',await ev(()=>document.getElementById('pp-statealliance').textContent==='ANZUS e SEATO'));
+ await ev(()=>window.__t.startFixedScenarioGame('AUS'));
+ check('partita nuova: Australia, data 1960, economia 50',await ev(()=>window.__t.getState().nation==='Australia'&&window.__t.getState().year==='31 dicembre 1960'&&window.__t.getState().stats.economia===50));
+ await playTurn(page,'Apri negoziati con la Nuova Zelanda');
+ await page.waitForFunction(()=>window.__t.getState().turn>0);
+ check('primo turno effettivo nella UI, risposta AI di prova',await ev(()=>window.__t.getState().stats.economia===55&&window.__prompts.some(p=>p.includes('ANZUS e SEATO'))));
+ check('turni non assegnati ai territori fiduciari',await ev(()=>!window.__t.spotlightCodes(1000).includes('NGU')&&!window.__t.spotlightCodes(1000).includes('AUS')));
+ check('salvataggio isolato',await (async()=>{await ev(()=>window.__t.saveGame());return !!store['save/expansion-africa-oceania-1960']&&!store['save/state']})());
+ check('nessun errore browser',errors.length===0,errors);
+ await browser.close();process.exitCode=summary()?1:0;
+})().catch(e=>{console.error(e);process.exitCode=1});

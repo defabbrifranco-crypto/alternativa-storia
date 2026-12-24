@@ -8,10 +8,22 @@ const { launch, check, summary, playTurn } = require('./harness');
   await page.evaluate(() => window.__t.startFixedScenarioGame('FRG'));
   check('game running in fixed mode', await page.evaluate(() => window.__t.getGameMode() === 'fixed' && window.__t.getMapGameStarted()));
   check('game starts on 31 dicembre 1960', (await txt('#yearLabel')) === '31 dicembre 1960' && (await page.evaluate(() => window.__t.getState().year)) === '31 dicembre 1960', await txt('#yearLabel'));
-  const allianceCtx = await page.evaluate(() => { const t = window.__t, o = {}; for (const c of ['KWT', 'CYP', 'OMN', 'SYR']) { t.selectCountry(c); o[c] = t.territoryContext(); } t.selectCountry('FRG'); return o; });
-  check('prompt: Kuwait is a British protectorate (checked online); Cyprus and Oman keep alliance "da verificare"',
-    allianceCtx.KWT.includes('(alleanza: Protettorato britannico)') && ['CYP', 'OMN'].every(c => allianceCtx[c].includes('(alleanza: da verificare)')), allianceCtx);
-  check('prompt: Syria unchanged (Non allineata)', allianceCtx.SYR.includes('(alleanza: Non allineata)'), allianceCtx.SYR);
+  const allianceCtx = await page.evaluate(() => {
+    const t = window.__t, o = {};
+    for (const c of ['KWT', 'CYP', 'OMN', 'SYR', 'ISR']) { t.selectCountry(c); o[c] = t.territoryContext(); }
+    o.israelVerified = t.countries.ISR.record.alliance_verified;
+    t.selectCountry('FRG');
+    return o;
+  });
+  check('prompt: Kuwait protected status, Cyprus formal treaty, Oman cooperation (not an alliance)',
+    allianceCtx.KWT.startsWith('Il giocatore guida Kuwait (status politico: Stato protetto britannico) e possiede ') &&
+    allianceCtx.CYP.startsWith('Il giocatore guida Cipro (alleanza: Trattato di alleanza con Grecia e Turchia) e possiede ') &&
+    allianceCtx.OMN.startsWith('Il giocatore guida Oman (cooperazione: Accordo di assistenza con il Regno Unito (1958)) e possiede '), allianceCtx);
+  check('prompt: Syria is a region of the UAR, not non-aligned',
+    allianceCtx.SYR.startsWith('Il giocatore guida Siria (status politico: Regione siriana della Repubblica Araba Unita (RAU)) e possiede '), allianceCtx.SYR);
+  check('prompt: Israel remains an unverified orientation, not a formal alliance',
+    allianceCtx.ISR.startsWith('Il giocatore guida Israele (etichetta politico-militare: Orientamento da verificare) e possiede ') &&
+    allianceCtx.israelVerified === false, { context: allianceCtx.ISR, verified: allianceCtx.israelVerified });
   const ctxTxt = await page.evaluate(() => window.__t.territoryContext());
   check('context names the player, alliance and number of territories', ctxTxt.includes('Germania Ovest') && ctxTxt.includes('NATO') && ctxTxt.includes('11 territori') && ctxTxt.includes('Baviera'), ctxTxt);
   const rules = await page.evaluate(() => window.__t.territoryRules('Voglio riunificare la Germania con la RDT'));
@@ -104,7 +116,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   check('prompt size is moderate', turn.prompt.length < 13200, turn.prompt.length);       // 8.8k before the relations, 10.2k with them, 11.2k with the rules for the messages, 12.1k with the contacts, 12.8k with the rules for the notebook of the nations
   const saved = await page.evaluate(() => null); // read the store from node
   await page.waitForTimeout(100);
-  const doc = store['save/state'];
+  const doc = store['save/expansion-africa-oceania-1960'];
   check('autosave wrote a v3 document with only the changed province', doc && doc.v === 3 && Object.keys(doc.changes).length === 1 && doc.changes[geo.A].owner === 'FRG' && !doc.provinces, doc && { v: doc.v, changes: Object.keys(doc.changes || {}) });
   check('autosave status shown', (await txt('#saveStatus')) === 'Salvata automaticamente.', await txt('#saveStatus'));
   check('the saved document includes the game', doc.game && doc.game.mode === 'fixed' && doc.game.nation === 'Germania Ovest' && doc.game.log.length >= 2, doc.game && { mode: doc.game.mode, n: doc.game.log.length });

@@ -32,7 +32,7 @@ test('le tabelle di docs/DATI-INCORPORATI.md coincidono con quelle ricavate dall
 });
 
 test('lo strumento di censimento aggiorna un documento rimasto indietro e poi lo trova a posto', t => {
-  const stantio = doc.replace('| Stati | `states_1960.json` | 83 |', '| Stati | `states_1960.json` | 84 |');
+  const stantio = doc.replace(/(\| Stati \| `states_1960\.json` \| )(\d+)( \|)/, (_, a, n, b) => a + (Number(n)+1) + b);
   assert.notStrictEqual(stantio, doc, 'la prova non ha trovato la riga da guastare: il formato della tabella è cambiato');
   const { d, env } = copie(t, { docTesto: stantio });
   const prima = lancia(['--check'], env);

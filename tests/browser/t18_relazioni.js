@@ -24,6 +24,7 @@ const chiave = (a, b) => [a, b].sort().join('|');
 function base(a, b) {
   if (a === b) return 0;
   for (const g of REL.groups) if (g.members.includes(a) && g.members.includes(b)) return g.value;       // gruppo (Unione Sovietica e repubbliche)
+  if ((STATO[a].administered_by || []).includes(b) || (STATO[b].administered_by || []).includes(a)) return REL.metropole_value;
   const A = STATO[a].alliance, B = STATO[b].alliance;
   if (REL.metropoles[A] === b || REL.metropoles[B] === a) return REL.metropole_value;                    // colonia e madrepatria
   return REL.bloc_values[[BLOCCO[A], BLOCCO[B]].sort().join('|')];                                       // i due blocchi
@@ -102,11 +103,11 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('ogni Stato ha almeno una provincia sulla mappa (sono tutti in gioco)', ID.every(c => N[c] > 0), ID.filter(c => !N[c]));
   const coppie = [];
   for (let i = 0; i < ID.length; i++) for (let j = i + 1; j < ID.length; j++) coppie.push([ID[i], ID[j]]);
-  check('ci sono 3.403 coppie (83 Stati)', ID.length === 83 && coppie.length === 3403, coppie.length);
+  check('ci sono 15.051 coppie (174 unità)', ID.length === 174 && coppie.length === 15051, coppie.length);
   const pag = await ev(cp => cp.map(([a, b]) => [window.__t.relBaseline(a, b), window.__t.relBaseline(b, a), window.__t.relGet(a, b)]), coppie);
   const att = coppie.map(([a, b]) => base(a, b));
   const diversi = coppie.map((c, i) => [c, pag[i][0], att[i]]).filter(([, p, a]) => p !== a);
-  check('tutte le 3.403 coppie hanno il valore di partenza del secondo calcolo indipendente', diversi.length === 0, diversi.slice(0, 5));
+  check('tutte le 15.051 coppie hanno il valore di partenza del secondo calcolo indipendente', diversi.length === 0, diversi.slice(0, 5));
   check('…e il valore non cambia se si scambiano i due Stati', pag.every(p => p[0] === p[1]));
   check('…e a inizio partita il valore letto è quello di partenza', pag.every((p, i) => p[2] === att[i]));
   check('…tutti numeri interi da -100 a +100', pag.every(p => Number.isInteger(p[0]) && p[0] >= -100 && p[0] <= 100));
@@ -154,7 +155,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   let P = await panel();
   check('in una partita sulla mappa il pannello si vede: sezione con titolo «Relazioni» (h3) a cui è collegata', !P.hidden && P.tag === 'SECTION' && P.labelled === 'relTitle' && P.title === 'Relazioni' && P.titleTag === 'H3', P);
   const E0 = elenco('ITA');
-  check('l\'elenco ha tutti gli altri Stati (82) e non quello del giocatore, e il titolo lo dice', P.items.length === 82 && !P.items.some(i => i.name === 'Italia') && P.summary === 'Tutte le relazioni (82)', [P.items.length, P.summary]);
+  check('l\'elenco ha tutti gli altri unità (173) e non quello del giocatore, e il titolo lo dice', P.items.length === 173 && !P.items.some(i => i.name === 'Italia') && P.summary === 'Tutte le relazioni (173)', [P.items.length, P.summary]);
   check('l\'elenco è nell\'ordine giusto: dal valore più alto, a parità per nome; con i valori giusti', JSON.stringify(P.items.map(i => [i.name, i.val])) === JSON.stringify(E0.map(x => [x.name, segno(x.v)])),
     P.items.map(i => [i.name, i.val]).slice(0, 4));
   check('ogni voce dice la fascia a parole (non solo col colore) e, all\'inizio, non dice «dall\'inizio»', P.items.every((i, k) => i.sub === banda(E0[k].v)), P.items.slice(0, 3));
@@ -185,7 +186,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('«Più vicine» e «Più ostili» si aggiornano (Regno Unito +100 in testa; Unione Sovietica −100 in testa), con lo stesso ordine del calcolo indipendente',
     P.best.startsWith('Più vicine: Regno Unito +100 · ') && P.worst.startsWith('Più ostili: Unione Sovietica −100 · ')
     && P.best === 'Più vicine: ' + piuVicine('ITA', DEV, 3).map(x => x.name + ' ' + segno(x.v)).join(' · ') && P.worst === 'Più ostili: ' + piuOstili('ITA', DEV, 3).map(x => x.name + ' ' + segno(x.v)).join(' · '), [P.best, P.worst]);
-  check('il titolo conta ancora 82 voci', P.summary === 'Tutte le relazioni (82)');
+  check('il titolo conta ancora 173 voci', P.summary === 'Tutte le relazioni (173)');
   const geom = await ev(() => {
     const out = {}, items = [...document.querySelectorAll('#relList li')];
     for (const name of ['Regno Unito', 'Unione Sovietica', 'Francia']) {
@@ -520,7 +521,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   const ostili5 = elenco('ITA').filter(x => x.v <= -26).sort((x, y) => x.v - y.v || perTaglia(x, y)).slice(0, 5).map(x => x.c);
   check('…i cinque più vicini e i cinque più ostili, i più popolosi a parità: Giappone, Germania Ovest, Regno Unito, Francia, Turchia; Cina, Unione Sovietica, Polonia, Romania, Germania Est (a mano)',
     JSON.stringify(amici5) === JSON.stringify(['JPN', 'FRG', 'GBR', 'FRA', 'TUR']) && JSON.stringify(ostili5) === JSON.stringify(['CHN', 'URSS', 'POL', 'ROU', 'GDR']) && [...amici5, ...ostili5].every(c => codici.includes(c)), [amici5, ostili5, codici]);
-  check('…in più al massimo 3 Stati messi in primo piano in questo turno: da 10 a 13 voci, ognuna con il suo codice, senza doppioni (non tutti e 82)', righe.length >= 10 && righe.length <= 13 && codici.every(Boolean) && new Set(codici).size === righe.length, righe);
+  check('…in più al massimo 3 Stati messi in primo piano in questo turno: da 10 a 13 voci, ognuna con il suo codice, senza doppioni (non tutti e 173)', righe.length >= 10 && righe.length <= 13 && codici.every(Boolean) && new Set(codici).size === righe.length, righe);
   check('…non ci sono le coppie «cambiate» finché nulla è cambiato', !/Altre coppie cambiate/.test(ctx));
   const somm0 = await ev(() => window.__t.relationsSummary());
   check('il riassunto per il consigliere, all\'inizio: i tre più vicini e i tre più ostili, i più popolosi a parità (valori scritti a mano)',
@@ -560,13 +561,25 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   // =============================================================== 10. dati rotti messi apposta
   console.log('— dati delle relazioni rotti messi apposta: la pagina si ferma con un avviso chiaro');
   const cambia = (da, a) => h => { if (!h.includes(da)) throw new Error('il guasto non trova il testo da cambiare: ' + da); return h.replace(da, a); };
+  // Inject the duplicate structurally in the embedded States JSON, regardless of spacing or the other labels in the eastern bloc.
+  const duplicaNATO = h => {
+    const block = /(<script type="application\/json" id="states-1960-data">)([\s\S]*?)(<\/script>)/;
+    if (!block.test(h)) throw new Error('il guasto non trova i dati incorporati degli Stati');
+    return h.replace(block, (match, start, json, end) => {
+      const data = JSON.parse(json);
+      const { west, east } = data.meta.relations.blocs;
+      if (!west.alliances.includes('NATO') || east.alliances.includes('NATO')) throw new Error('precondizioni del doppione NATO non soddisfatte');
+      east.alliances.unshift('NATO');
+      return start + JSON.stringify(data) + end;
+    });
+  };
   const varianti = [
     ['senza «relations»', cambia('"relations": {', '"relazioni_rinominate": {'), 'nel file dei dati manca «relations», i valori di partenza delle relazioni'],
     ['con «verified» scritto come testo', cambia('"verified": false,\n      "basis"', '"verified": "no",\n      "basis"'), '«relations.verified» manca o non è vero/falso'],
     ['senza «basis»', cambia('"basis": "Valori di partenza', '"base": "Valori di partenza'), '«relations.basis» manca'],
     ['senza «blocs»', cambia('"blocs": {', '"blocchi": {'), '«relations.blocs» manca o è vuoto'],
     ['con un\'alleanza che non sta in nessun blocco', cambia('"alliances": ["NATO", ', '"alliances": ['), 'non sta in nessun blocco delle relazioni'],
-    ['con un\'alleanza in due blocchi', cambia('"alliances": ["Patto di Varsavia", "Blocco comunista"]', '"alliances": ["Patto di Varsavia", "Blocco comunista", "NATO"]'), 'l\'alleanza «NATO» sta in due blocchi delle relazioni'],
+    ['con un\'alleanza in due blocchi', duplicaNATO, 'l\'alleanza «NATO» sta in due blocchi delle relazioni'],
     ['senza «bloc_values»', cambia('"bloc_values": {', '"valori_blocchi": {'), '«relations.bloc_values» manca'],
     ['con un valore fra blocchi mancante', cambia('"west|west": 35', '"west|west2": 35'), 'il valore «west|west» fra blocchi manca o non è un intero da -100 a 100'],
     ['con un valore fuori da ±100', cambia('"east|west": -60', '"east|west": -160'), 'il valore «east|west» fra blocchi manca o non è un intero da -100 a 100'],

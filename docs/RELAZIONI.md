@@ -27,15 +27,15 @@ C'è **un solo valore per coppia**: la relazione dell'Italia con la Francia è l
 
 1. **Unione Sovietica e repubbliche sovietiche** (le 15 voci del gruppo «urss», cioè l'Unione Sovietica e le 14 repubbliche giocabili a parte): fra loro **+80**.
 2. **Una colonia o un protettorato e la sua madrepatria**: **+60** (colonie e protettorati britannici con il Regno Unito, colonie portoghesi con il Portogallo).
-3. **Altrimenti, i due blocchi** a cui appartengono le alleanze dei due Stati. Il blocco si ricava dall'etichetta di alleanza della pagina, che a sua volta **non è verificata**:
+3. **Altrimenti, i due blocchi** di gioco. Le etichette ora distinguono status, alleanze formali, orientamenti e cooperazione; la classificazione qui è conservata identica per entità rispetto alla v41, non deduce giuridicamente un blocco.
 
-| Blocco | Etichette di alleanza | Stati |
+| Blocco | Etichette politico-militari (di gioco) | Entità |
 |---|---|---|
-| Occidentale (`west`) | NATO, CENTO, SEATO, SEATO e CENTO, Alleata USA, Alleata del Regno Unito | 22 |
-| Orientale (`east`) | Patto di Varsavia, Blocco comunista | 26 |
-| Non allineati (`neutral`) | Non allineata | 23 |
-| Colonie e protettorati (`colonial`) | Colonia britannica, Colonia portoghese, Protettorato britannico | 10 |
-| Alleanza da verificare (`unknown`) | da verificare | 2 |
+| west | NATO, CENTO, SEATO e CENTO, Alleata USA, SEATO, Protocollo SEATO (non membro; sostegno USA), Alleata del Regno Unito | 22 |
+| east | Patto di Varsavia, RSS dell’URSS (non membro autonomo del Patto di Varsavia), RSS sotto controllo sovietico (annessione non universalmente riconosciuta), Alleanza sino-sovietica (trattato del 1950), Blocco comunista | 26 |
+| neutral | Neutralità permanente (legge del 1955), Neutralità permanente, Accordi di Madrid con USA (cooperazione militare, non NATO), Non allineata, Neutralità e trattato di assistenza condizionata con URSS (1948), Lega araba (appartenenza politica), Regione siriana della Repubblica Araba Unita (RAU), Trattato di pace e amicizia con India (1950), Trattato di amicizia con India (1949; guida negli affari esteri), Neutralità militare (non NATO; orientamento occidentale), Non allineamento militare in pace; neutralità in guerra, Protocollo SEATO (territorio designato; non membro) | 23 |
+| colonial | Stati protetti britannici, Stato protetto britannico, Colonia britannica, Colonia portoghese, Stato autonomo di Singapore sotto autorità britannica | 10 |
+| unknown | da verificare, Trattato di alleanza con Grecia e Turchia | 2 |
 
 | Fra i blocchi | Valore | | Fra i blocchi | Valore |
 |---|---|---|---|---|

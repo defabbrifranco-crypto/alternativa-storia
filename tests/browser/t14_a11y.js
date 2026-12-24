@@ -207,7 +207,7 @@ function scanTargets() {
   const z0 = await ev(() => window.__t.scale);
   await page.keyboard.press('+');
   const z1 = await ev(id => { const T = window.__t, c = T.provCenter(id); return { s: T.scale, vx: T.tx + T.scale * c.x, vy: T.ty + T.scale * c.y }; }, bId);
-  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 2556) < 2 && Math.abs(z1.vy - 1029) < 2, { z0, z1 });
+  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 3400) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
   await page.keyboard.press('-');
   check('− zooms out', (await ev(() => window.__t.scale)) < z1.s);
   await page.keyboard.press('0');
@@ -227,20 +227,20 @@ function scanTargets() {
     check('the same message twice in a row changes the live region (so it is announced again) and reads the same', raw1 !== raw2 && raw2.replace(/ $/, '') === raw1.replace(/ $/, ''), { raw1, raw2 });
   }
   // a territory that is off the visible part of the map is brought into view (the zoom does not change)
-  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 5112 * (rect.height / rect.width);
+  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
     const D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
     const ids = Object.keys(T.provinces).filter(i => (T.provinces[i].neighbors || []).length >= 3).slice(0, 300);
     for (const id of ids) { const c = T.provCenter(id); T.setView(c.x, c.y, 14);
       for (const k in D) { const n = T.nextProvince(id, D[k]); if (!n) continue; const q = T.provCenter(n), vx = T.tx + T.scale * q.x, vy = T.ty + T.scale * q.y;
-        if (vx < 511 || vx > 4601 || vy < 1029 - viewH / 2 + viewH * 0.1 || vy > 1029 + viewH / 2 - viewH * 0.1) return { id, k, n }; } }
+        if (vx < 680 || vx > 6120 || vy < 1600 - viewH / 2 + viewH * 0.1 || vy > 1600 + viewH / 2 - viewH * 0.1) return { id, k, n }; } }
     return null; });
   check('a start can be found from which the next territory lies out of view at high zoom', !!pan, pan);
   if (pan) {
     await ev(o => { const T = window.__t, c = T.provCenter(o.id); T.setView(c.x, c.y, 14); T.provinceEls[o.id][0].focus(); }, pan);
     await page.keyboard.press(pan.k);
-    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 5112 * (rect.height / rect.width);
+    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
       const vx = T.tx + T.scale * q.x, vy = T.ty + T.scale * q.y;
-      return { at: document.activeElement.dataset.id, s: T.scale, inX: vx >= 511 && vx <= 4601, inY: vy >= 1029 - viewH / 2 && vy <= 1029 + viewH / 2 }; }, pan);
+      return { at: document.activeElement.dataset.id, s: T.scale, inX: vx >= 680 && vx <= 6120, inY: vy >= 1600 - viewH / 2 && vy <= 1600 + viewH / 2 }; }, pan);
     check('the territory that gets the focus is in view afterwards, at the same zoom', pv.at === pan.n && pv.s === 14 && pv.inX && pv.inY, pv);
   }
   await ev(() => window.__t.goHome());
