@@ -198,7 +198,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   check('hostile owners/controllers are ignored province by province', host.a.join() === 'GDR,GDR' && host.b.join() === 'GDR,GDR', host);
   check('a hostile selected country is ignored', host.playing === 'Nessuna nazione selezionata.', host.playing);
   await restart('FRG');
-  store['save/expansion-africa-oceania-1960'] = { v: 7, changes: {} };
+  store['save/province-africa-oceania-1960'] = { v: 7, changes: {} };
   const lg1 = await ev(() => window.__t.loadGame().then(r => ({ r, status: document.getElementById('saveStatus').textContent, mode: window.__t.getGameMode() })));
   check('"Carica" with an unusable save: refused, said so, game kept', lg1.r === false && lg1.status === 'Salvataggio non valido o versione non supportata.' && lg1.mode === 'fixed', lg1);
   await ev(() => window.__t.saveGame());
@@ -299,7 +299,7 @@ const { launch, check, summary, playTurn } = require('./harness');
 
   console.log('— saves keep the occupation');
   await page.waitForTimeout(150);
-  const doc = store['save/expansion-africa-oceania-1960'];
+  const doc = store['save/province-africa-oceania-1960'];
   check('autosave: the occupied provinces are stored with owner and controller apart', doc && doc.v === 3 && doc.changes[geo.A] && doc.changes[geo.A].owner === 'GDR' && doc.changes[geo.A].controller === 'FRG', doc && doc.changes);
   await ev(() => window.__t.resetGame());
   check('a reset clears the occupations (colours, note)', await ev(A => window.__t.provinces[A].controller === 'GDR' && document.getElementById('occNote').classList.contains('hidden') && window.__t.provinceEls[A][0].getAttribute('fill') === window.__t.countries.GDR.color, geo.A));
@@ -341,7 +341,7 @@ const { launch, check, summary, playTurn } = require('./harness');
 
   console.log('— the "continue" banner and the start guard');
   await ev(() => window.__t.resetGame());
-  const banner = async doc => { store['save/expansion-africa-oceania-1960'] = doc; await ev(() => window.__t.refreshResumeBanner()); return ev(() => ({ hidden: document.getElementById('resumeBanner').classList.contains('hidden'), text: document.getElementById('resumeText').textContent })); };
+  const banner = async doc => { store['save/province-africa-oceania-1960'] = doc; await ev(() => window.__t.refreshResumeBanner()); return ev(() => ({ hidden: document.getElementById('resumeBanner').classList.contains('hidden'), text: document.getElementById('resumeText').textContent })); };
   let bn = await banner({ v: 3, changes: {}, game: { nation: 'Italia', year: '1962', over: false } });
   check('a good saved game is offered with its nation and date', !bn.hidden && bn.text.includes('Italia') && bn.text.includes('1962'), bn);
   bn = await banner({ v: 3, changes: {}, game: 'oops' });

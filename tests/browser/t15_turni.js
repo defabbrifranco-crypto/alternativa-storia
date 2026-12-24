@@ -542,7 +542,7 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
   await advance();
   await send('Azione ancora in attesa');
   await page.waitForTimeout(150);
-  const doc = JSON.parse(JSON.stringify(store['save/expansion-africa-oceania-1960']));
+  const doc = JSON.parse(JSON.stringify(store['save/province-africa-oceania-1960']));
   check('il salvataggio automatico ha la coda e il contatore dei turni', doc.game && JSON.stringify(doc.game.pending) === JSON.stringify(['Azione ancora in attesa']) && doc.game.turn === 1, doc.game && { pending: doc.game.pending, turn: doc.game.turn });
   check('…e il blocco delle altre nazioni nella cronaca', doc.game.log.some(e => e.k === 'n' && e.lines[0] === 'Francia: Mossa salvata.'));
   check('la versione del salvataggio non cambia (schemaVersion 3): i salvataggi di prima restano validi', doc.schemaVersion === 3 && doc.v === 3);

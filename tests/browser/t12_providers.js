@@ -7,7 +7,7 @@ const { launch, check, summary, playTurn } = require('./harness');
 const TURN = (extra = {}) => Object.assign({
   evento_titolo: 'Titolo manuale', narrativa: 'Narrativa manuale.', riepilogo_mondo: 'Riepilogo manuale.', nuovo_anno: 'marzo 1961',
   stabilita: 61, economia: 62, esercito: 63, prestigio: 64, cambi_territoriali: [], cambi_controllo: [], segnaposto: [] }, extra);
-const SAVE_KEY = 'pax-historia-expansion-1960:save/expansion-africa-oceania-1960';
+const SAVE_KEY = 'pax-historia-province-1960:save/province-africa-oceania-1960';
 
 (async () => {
   // =============================================================== A. senza Claude, servita da http (come GitHub Pages)
@@ -24,7 +24,7 @@ const SAVE_KEY = 'pax-historia-expansion-1960:save/expansion-africa-oceania-1960
 
   check('nessun errore al caricamento', errors.length === 0, errors);
   check('window.claude non esiste', await ev(() => typeof window.claude === 'undefined'));
-  check('la mappa c\'è: 1111 province', (await ev(() => Object.keys(window.__t.provinces).length)) === 1111);
+  check('la mappa c\'è: 1190 province', (await ev(() => Object.keys(window.__t.provinces).length)) === 1190);
   check('i salvataggi vanno nel browser', (await ev(() => window.__t.getStorageKind())) === 'browser');
   check('la pagina dice dove si salva', /in questo browser/.test(await txt('#saveWhere')), await txt('#saveWhere'));
   check('i pulsanti Esporta e Importa ci sono', await ev(() => !!document.getElementById('exportBtn') && !!document.getElementById('importBtn')));
@@ -266,7 +266,7 @@ const SAVE_KEY = 'pax-historia-expansion-1960:save/expansion-africa-oceania-1960
   await playTurn(pd, 'Prima mossa con l\'AI');
   await pd.waitForFunction(() => window.__prompts.length === 1 && document.getElementById('thinking').classList.contains('hidden'));
   check('la mossa passa dall\'AI di Claude: nessuna finestra', !(await evd(() => document.getElementById('manualDialog').open)) && /Titolo di prova/.test(await txd('#log')));
-  check('il salvataggio va nel db di Claude, non nel browser', !!store['save/expansion-africa-oceania-1960'] && (await evd(k => localStorage.getItem(k), SAVE_KEY)) === null && store['save/expansion-africa-oceania-1960'].schemaVersion === 3);
+  check('il salvataggio va nel db di Claude, non nel browser', !!store['save/province-africa-oceania-1960'] && (await evd(k => localStorage.getItem(k), SAVE_KEY)) === null && store['save/province-africa-oceania-1960'].schemaVersion === 3);
   await pd.click('#manualToggle');
   check('acceso l\'interruttore: l\'AI di Claude non è più usata', (await evd(() => window.__t.aiViaClaude())) === false && (await evd(() => window.__t.getManualForced())) === true);
   await playTurn(pd, 'Seconda mossa a mano');
@@ -274,7 +274,7 @@ const SAVE_KEY = 'pax-historia-expansion-1960:save/expansion-africa-oceania-1960
   check('con l\'interruttore acceso si apre la finestra e l\'AI non viene chiamata', (await evd(() => window.__prompts.length)) === 1 && /Hai scelto la modalità manuale/.test(await txd('#manualWhy')));
   await pd.click('#manualCancel');
   await pd.waitForFunction(() => !document.getElementById('manualDialog').open && document.getElementById('thinking').classList.contains('hidden'));
-  check('la scelta resta dopo aver ricaricato la pagina', await (async () => { await pd.reload(); await pd.waitForFunction(() => window.__t); return evd(() => window.__t.getManualForced() === true && localStorage.getItem('pax-historia-expansion-1960:manual') === '1'); })());
+  check('la scelta resta dopo aver ricaricato la pagina', await (async () => { await pd.reload(); await pd.waitForFunction(() => window.__t); return evd(() => window.__t.getManualForced() === true && localStorage.getItem('pax-historia-province-1960:manual') === '1'); })());
   await pd.waitForFunction(() => !document.getElementById('resumeBanner').classList.contains('hidden'));
   await pd.click('#resumeBtn');
   check('ricaricata: la partita si riprende dal db di Claude e l\'interruttore è ancora acceso', (await evd(() => document.getElementById('manualToggle').checked)) && /Titolo di prova/.test(await txd('#log')));

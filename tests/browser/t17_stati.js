@@ -75,7 +75,7 @@ const NOTA_LEGENDA = (c, a, f = N_FORM) => `Capitali verificate: ${c} su ${FILE.
   const flagSenzaTesto = await ev(l => l.filter(x => !Object.prototype.hasOwnProperty.call(window.__t.STATE_FLAG_TEXT, x)), [...new Set(FILE.states.flatMap(s => s.flags))]);
   check('ogni avvertenza (flag) usata dal file ha una frase per chi legge', flagSenzaTesto.length === 0, flagSenzaTesto);
   const main = await ev(() => Object.keys(window.__t.provinces).filter(id => /_MAIN$/.test(id)).map(id => { const p = window.__t.provinces[id]; return [id, p.owner, p.capital, p.capitalOf]; }));
-  check('le ' + main.length + ' province degli Stati senza suddivisioni hanno la capitale del file e sanno di chi è', main.length === 127 && main.every(([id, o, cap, di]) => id === o + '_MAIN' && STATO[o] && cap === STATO[o].capital && di === o), main.filter(([id, o, cap, di]) => !(STATO[o] && cap === STATO[o].capital && di === o)).slice(0, 4));
+  check('le ' + main.length + ' province degli Stati senza suddivisioni hanno la capitale del file e sanno di chi è', main.length === 112 && main.every(([id, o, cap, di]) => id === o + '_MAIN' && STATO[o] && cap === STATO[o].capital && di === o), main.filter(([id, o, cap, di]) => !(STATO[o] && cap === STATO[o].capital && di === o)).slice(0, 4));
 
   console.log('— per ogni provincia la scheda dice ciò che dice il file (tutte le schede)');
   const tutte = await ev(() => {
@@ -113,8 +113,8 @@ const NOTA_LEGENDA = (c, a, f = N_FORM) => `Capitali verificate: ${c} su ${FILE.
     if (c.det.hidden || c.det.open || c.det.summary !== 'Capitale, status e alleanza: fonte e verifica') sbagliate.dettagli.push(id + ' ' + JSON.stringify(c.det));
   }
   check('tutte le ' + ids.length + ' schede: «Status o alleanza del proprietario» è l\'alleanza del file, «non verificata» dove il file non dice altro', ids.length > 1000 && sbagliate.alleanza.length === 0, sbagliate.alleanza.slice(0, 4));
-  check('le ' + nMain + ' province di Stati senza suddivisioni: «Capoluogo» è la capitale del file, «non verificato», e non c\'è una seconda riga uguale', nMain === 127 && sbagliate.capoluogo.length === 0, sbagliate.capoluogo.slice(0, 4));
-  check('le ' + nUnita + ' unità regionali: «Capoluogo» resta «da verificare» e «Capitale del proprietario» è la capitale del file, «non verificata»', nUnita === 984 && sbagliate.capitale.length === 0, sbagliate.capitale.slice(0, 4));
+  check('le ' + nMain + ' province di Stati senza suddivisioni: «Capoluogo» è la capitale del file, «non verificato», e non c\'è una seconda riga uguale', nMain === 112 && sbagliate.capoluogo.length === 0, sbagliate.capoluogo.slice(0, 4));
+  check('le ' + nUnita + ' unità regionali: «Capoluogo» resta «da verificare» e «Capitale del proprietario» è la capitale del file, «non verificata»', nUnita === 1078 && sbagliate.capitale.length === 0, sbagliate.capitale.slice(0, 4));
   check('ogni scheda ha la nota su fonte e verifica come la prevede il file (fonti, verifica, avvertenze, nota, avvertenza generale)', sbagliate.nota.length === 0, sbagliate.nota.slice(0, 3));
   check('la nota «Capitale, status e alleanza: fonte e verifica» c\'è su ogni scheda ed è chiusa finché non la si apre', sbagliate.dettagli.length === 0, sbagliate.dettagli.slice(0, 3));
   check('nessuna scheda mostra «undefined», «null», «NaN» o «[object»', (await ev(() => {

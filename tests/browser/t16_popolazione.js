@@ -62,6 +62,7 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
       else if (recs.length > 1) want = { own: 'da verificare', shown: true, label: 'Popolazione dello Stato', sp: recs.map(r => r.entity + ': ' + fmt(r.value)).join(' · ') };
       else if (howMany[home] === 1) want = { own: fmt(recs[0].value), shown: false, label: 'Popolazione dello Stato', sp: '' };
       else want = { own: 'da verificare', shown: true, label: 'Popolazione dello Stato', sp: T.countries[home].name + ': ' + fmt(recs[0].value) };
+      if (home !== 'PAK' && T.countries[home].record.expansion && T.provinces[id].region) want.label = 'Popolazione dell’entità di origine (non della provincia)';
       if (want.broken) { bad.push(id + ': ' + want.broken); continue; }
       if (got.own !== want.own || got.shown !== want.shown || got.label !== want.label || got.sp !== want.sp) bad.push(id + ' ' + JSON.stringify(got) + ' ≠ ' + JSON.stringify(want));
     }

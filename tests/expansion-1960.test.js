@@ -4,6 +4,9 @@ const fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto'),
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('src/storia-alternativa-prototipo.html'),STATES=JSON.parse(read('src/data/states_1960.json')),POP=JSON.parse(read('src/data/population_1960.json'));
 const g=JSON.parse(read('src/data/expansion-geometry-1960.json'));
+const G=JSON.parse(read('src/data/province-geometry-private-1960.json'));
+const children=c=>G.child[c+'_MAIN']||[c+'_MAIN'];
+const PROVINCE_1960_AUDIT=G.notes;
 const d=require('../scripts/censimento-dati').leggiPagina(html);
 const ids=d.ordine, where=new Map(ids.map((id,i)=>[id,i]));
 const exp=STATES.states.filter(r=>r.expansion);
@@ -25,16 +28,17 @@ test('base audit v41: tutti i record originali identici; nessuna correzione pers
 test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania; tutte le unità hanno geometria, scheda e provincia',()=>{
  assert.equal(exp.filter(r=>r.expansion==='Africa').length,59);
  assert.equal(exp.filter(r=>r.expansion==='Oceania').length,32);
- assert.equal(STATES.states.length,174);assert.equal(ids.length,1111);
+ assert.equal(STATES.states.length,174);assert.equal(ids.length,G.lotto==='Africa'?1152:1190);
  assert.equal(new Set(ids).size,ids.length);
  assert.equal(Object.keys(map.provincePolys).length,ids.length);
  for(const r of exp){
   assert.ok(g.units[r.id],r.id);assert.ok(map.labels[r.id]);assert.ok(map.countryBoxes[r.id].length);
-  assert.equal(provinces[r.id+'_MAIN'].owner,r.id);assert.equal(provinces[r.id+'_MAIN'].controller,r.id);
-  for(const s of map.provincePolys[r.id+'_MAIN']){
+  for(const id of children(r.id)){assert.equal(provinces[id].owner,r.id);assert.equal(provinces[id].controller,r.id);
+  for(const s of map.provincePolys[id]){
    const ps=s.split(' ').map(p=>p.split(',').map(Number));assert.ok(new Set(s.split(' ')).size>=3,r.id);
    assert.ok(ps.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=6800&&y>=0&&y<=3200),r.id);
    assert.ok(ps.reduce((a,[x,y],i)=>{const [u,v]=ps[(i+1)%ps.length];return a+x*v-y*u},0)!==0,r.id+' area zero');
+  }
   }
   if(g.units[r.id].kind==='cshapes'&&!['PAP','NGU'].includes(r.id)){
    const p=g.units[r.id].feature.properties;assert.ok(p.cshapes_first_day<='1960-12-31'&&p.cshapes_last_day>='1960-12-31',r.id);
@@ -46,8 +50,8 @@ test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania; tutte le unità hanno 
 test('topologia: reciproca e raggiungibile; separazione dei territori del 1960',()=>{
  for(const id of ids){assert.ok(provinces[id].neighbors.length,id+' isolato');for(const n of provinces[id].neighbors)assert.ok(provinces[n].neighbors.includes(id),id+'→'+n)}
  const seen=new Set(), stack=['ISR_MAIN'];while(stack.length){let k=stack.pop();if(seen.has(k))continue;seen.add(k);stack.push(...provinces[k].neighbors)}
- assert.ok(exp.every(r=>seen.has(r.id+'_MAIN')),'nuova unità non collegata alla mappa esistente');
- for(const [a,b] of [['EGY','SDN'],['PAP','NGU'],['WNG','PAP'],['AUS','NZL'],['MAR','SAH']])assert.ok(provinces[a+'_MAIN'].neighbors.includes(b+'_MAIN'));
+ assert.ok(exp.every(r=>children(r.id).every(id=>seen.has(id))),'nuova unità non collegata alla mappa esistente');
+ for(const [a,b] of [['EGY','SDN'],['PAP','NGU'],['WNG','PAP'],['AUS','NZL'],['MAR','SAH']])assert.ok(children(a).some(id=>provinces[id].neighbors.some(n=>children(b).includes(n))),a+'→'+b);
  for(const id of ['TAN','ZNZ','BCM','CMR','WNG','PAP','NGU','RUA','RHF','HAW','CEN','GEL','NHB','TTP'])assert.ok(countries[id]);
 });
 test('status e popolazioni: nessuna alleanza dedotta, nessun numero senza fonte, perimetri distinti',()=>{
@@ -68,7 +72,7 @@ test('status e popolazioni: nessuna alleanza dedotta, nessun numero senza fonte,
 });
 test('VM, codice effettivo HTML: controllo, sovranità, turni, relazioni, contesto e parametri economia',()=>{
  const ctx=vm.createContext({STATES,countries,provinces,initialTerritory,selectedCountryId:'GHA',mapGameStarted:true,
- state:{turn:0},own:(o,k)=>Object.hasOwn(o,k),MAX_CHANGES:20,console,
+ PROVINCE_1960_AUDIT,state:{turn:0},own:(o,k)=>Object.hasOwn(o,k),MAX_CHANGES:20,console,
  flashProvince(){},transferProvince(id,c){provinces[id].owner=c;provinces[id].controller=c},changeProvinceController(id,c){provinces[id].controller=c},
  getCountryProvinces:id=>Object.keys(provinces).filter(k=>provinces[k].owner===id),getControlledProvinces:id=>Object.keys(provinces).filter(k=>provinces[k].controller===id),provName:id=>provinces[id].name});
  vm.runInContext(slice('  const COUNTRY_ALIASES = ','  /* ---- relations between the states')+slice('  const REL = ','  const relGet =')+slice('  function bordersHolder(','  function checkGameOver(')+slice('  function spotlightCodes(','  // What the other nations did')+slice('  function freshState()','  let state = freshState();'),ctx);
@@ -84,6 +88,6 @@ test('VM, codice effettivo HTML: controllo, sovranità, turni, relazioni, contes
  E("applyControlChanges([{provincia:'TGO_MAIN',nuovo_controllore:'TGO'}])");assert.equal(provinces.TGO_MAIN.controller,'TGO');
  assert.match(E("applyTerritoryChanges([{provincia:'NGA_MAIN',nuovo_proprietario:'NZL'}]).join(' ')"),/Non applicato/);
  E("applyTerritoryChanges([{provincia:'TGO_MAIN',nuovo_proprietario:'GHA'}])");assert.equal(provinces.TGO_MAIN.owner,'GHA');
- assert.equal(E('freshState().stats.economia'),50);assert.match(html,/SAVE_PATH = 'save\/expansion-africa-oceania-1960'/);
+ assert.equal(E('freshState().stats.economia'),50);assert.match(html,/SAVE_PATH = 'save\/province-africa-oceania-1960'/);
  provinces.TGO_MAIN.owner='TGO';provinces.TGO_MAIN.controller='TGO';
 });

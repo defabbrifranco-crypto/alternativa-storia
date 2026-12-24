@@ -168,10 +168,11 @@ test('nel codice della pagina non resta nessuna tabella degli Stati scritta a ma
 
 test('le province degli Stati senza suddivisioni prendono la capitale dal file: nessuna è scritta nella provincia', () => {
   const codice = codiceSenzaDati();
+  const split = Object.keys(JSON.parse(censimento.letterale(html, 'const PROVINCE_1960_PARENT = '))).length;
   const chiamate = codice.match(/\bmkMain\("/g) || [];
-  assert.strictEqual(chiamate.length, 36 + data.states.filter(s => s.expansion).length, `«mkMain(» compare ${chiamate.length} volte invece di 36`);
+  assert.strictEqual(chiamate.length, 36 + data.states.filter(s => s.expansion).length - split, `«mkMain(» compare ${chiamate.length} volte invece di 36`);
   const senzaCapitale = codice.match(/\bmkMain\("[^"]+","[A-Z]{3,4}",\d+,\d+,\d+/g) || [];
-  assert.strictEqual(senzaCapitale.length, 36 + data.states.filter(s => s.expansion).length, 'ogni chiamata di mkMain deve passare il proprietario e poi tre numeri, senza capitale');
+  assert.strictEqual(senzaCapitale.length, 36 + data.states.filter(s => s.expansion).length - split, 'ogni chiamata di mkMain deve passare il proprietario e poi tre numeri, senza capitale');
   assert.ok(!/\bmkProv\("/.test(codice), 'resta una chiamata di mkProv con testo scritto a mano (la capitale delle province degli Stati senza suddivisioni va letta dal file)');
   // la capitale di ogni provincia così costruita è quella dello Stato, e solo lì viene segnata «di quale Stato»
   assert.ok(/mkProv\(name, owner, countries\[owner\] \? countries\[owner\]\.capital : null,/.test(codice), 'mkMain non prende la capitale dallo Stato');

@@ -17,18 +17,18 @@ const { launch, check, summary } = require('./harness');
     return { n: ids.length, polys: polys.length, uniqueDataIds: dataIds.size, withoutEl: withoutEl.length, noNb: noNb.length, asym,
              badOwner: badOwner.length, labels, ITA: byOwner.ITA, FRA: byOwner.FRA, URSS: byOwner.URSS, TUR: byOwner.TUR, THA: byOwner.THA, GBR: byOwner.GBR,
              viewBox: document.getElementById('euroSvg').getAttribute('viewBox'), VBW: t.VBW,
-             texts: document.querySelectorAll('#mapLayer text').length, titles: document.querySelectorAll('#mapLayer polygon > title').length };
+             texts: document.querySelectorAll('#mapLayer text').length, titles: document.querySelectorAll('#mapLayer .province-poly > title').length };
   });
   console.log(r);
-  check('1111 provinces', r.n === 1111, r.n);
-  check('every province has polygon element(s) with data-id', r.withoutEl === 0 && r.uniqueDataIds === 1111, r);
-  check('polygon count >= 1111', r.polys >= 1111, r.polys);
+  check('1190 provinces', r.n === 1190, r.n);
+  check('every province has polygon element(s) with data-id', r.withoutEl === 0 && r.uniqueDataIds === 1190, r);
+  check('polygon count >= 1190', r.polys >= 1190, r.polys);
   check('every province has neighbours', r.noNb === 0, r.noNb);
   check('adjacency symmetric and valid', r.asym === 0, r.asym);
   check('all owners are known countries', r.badOwner === 0);
   check('ITA 19, FRA 21, URSS 20, TUR 65, THA 69, GBR 4', r.ITA === 19 && r.FRA === 21 && r.URSS === 20 && r.TUR === 65 && r.THA === 69 && r.GBR === 4, r);
   check('viewBox widened for the Azores', r.viewBox === '0 0 6800 3200' && r.VBW === 6800, r);
-  check('labels: 174 states + 984 regions', r.labels === 174 + 984, r.labels);
+  check('labels: 174 states + 1078 regions', r.labels === 174 + 1078, r.labels);
   check('text nodes created lazily (far fewer than labels at start)', r.texts < 400, r.texts);
   const hd = await page.evaluate(() => {
     const t = window.__t, cards = {};

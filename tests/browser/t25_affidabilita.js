@@ -33,7 +33,7 @@ const TESTO1 = 'Proponiamo un patto di amicizia.', TESTO2 = 'Attendiamo i docume
 const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2), MSG('GBR', 'colloquio', 2, TESTO3)];
 
 (async () => {
-  const store = {};                                                // ciò che la pagina scrive nel «database» finto: store['save/expansion-africa-oceania-1960'] è l'ultimo salvataggio
+  const store = {};                                                // ciò che la pagina scrive nel «database» finto: store['save/province-africa-oceania-1960'] è l'ultimo salvataggio
   const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store });
   page.setDefaultTimeout(8000);
   const ev = (fn, arg) => page.evaluate(fn, arg);
@@ -382,7 +382,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   // il tetto deve essere lo stesso di una partita mai interrotta. `salvate` sono le trattative scritte nei salvataggi, `riprese` quelle ritrovate dopo «Continua».
   const ricaricata = async () => {
     await page.waitForFunction(() => { const c = window.__t.getSaveCounters(); return !c.saving && c.asked === c.written; });     // il salvataggio automatico è finito
-    const scritta = JSON.parse(JSON.stringify(store['save/expansion-africa-oceania-1960'].game.neg || []));
+    const scritta = JSON.parse(JSON.stringify(store['save/province-africa-oceania-1960'].game.neg || []));
     await page.reload();
     await page.waitForFunction(() => window.__t && !document.getElementById('resumeBanner').classList.contains('hidden'));
     await page.click('#resumeBtn');
@@ -488,7 +488,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   manomesso.game.neg = [NB({ left: 96, age: 5000 }), NP2({ left: 90, age: 70 })];
   manomesso.game.negSeq = 5; manomesso.game.msgSeq = 5;
   const copiaManomessa = JSON.parse(JSON.stringify(manomesso));
-  const L = await launch({ width: 640, height: 1100, mobile: false, store: { 'save/expansion-africa-oceania-1960': manomesso } });
+  const L = await launch({ width: 640, height: 1100, mobile: false, store: { 'save/province-africa-oceania-1960': manomesso } });
   L.page.setDefaultTimeout(8000);
   await L.page.waitForFunction(() => !document.getElementById('resumeBanner').classList.contains('hidden'));
   await L.page.click('#resumeBtn');
@@ -683,7 +683,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
       const settPrima = st.neg.map(n => n.left);
       await turn({ messaggi: [MSG('GBR', 'colloquio', 2, 'Un nuovo messaggio.')] });
       const dopo = await ev(() => { const s = window.__t.getState(); return { turn: s.turn, neg: JSON.parse(JSON.stringify(s.neg)) }; });
-      const scritto = store['save/expansion-africa-oceania-1960'];
+      const scritto = store['save/province-africa-oceania-1960'];
       const settDopo = dopo.neg.filter(n => st.neg.some(x => x.id === n.id)).map(n => n.left);
       const trattativeOk = JSON.stringify(settDopo) === JSON.stringify(settPrima.map(w => w - 4));       // un mese = 4 settimane in meno, nessun'altra variazione
       const ragioni = [];
@@ -710,7 +710,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
   })());
   // la strada vera: salvataggio nel «database», banner «Partita salvata», «Continua»
   for (const f of [FIX.find(x => x.versione === 33 && x.passo === 's3_colloquio'), FIX.find(x => x.versione === 37 && x.passo === 's3_colloquio'), v40]) {
-    const store2 = { 'save/expansion-africa-oceania-1960': copia(f.save) };
+    const store2 = { 'save/province-africa-oceania-1960': copia(f.save) };
     const L = await launch({ width: 640, height: 1100, mobile: false, store: store2 });
     L.page.setDefaultTimeout(8000);
     await L.page.waitForFunction(() => !document.getElementById('resumeBanner').classList.contains('hidden'));

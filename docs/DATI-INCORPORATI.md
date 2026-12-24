@@ -28,18 +28,18 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
 | Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 84 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 98 su 174 |
-| Province in tutto | `provinces` | 1.111 |
-| Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 127 |
-| Unità regionali | `REGION_UNITS` | 984 |
-| Stati suddivisi in unità regionali | `REGION_UNITS` | 47 |
-| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 39 |
-| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 7 |
+| Province in tutto | `provinces` | 1.190 |
+| Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
+| Unità regionali | `REGION_UNITS` | 1.078 |
+| Stati suddivisi in unità regionali | `REGION_UNITS` | 62 |
+| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 50 |
+| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 9 |
 | Stati con una nota sull'estensione | `TERRITORY_NOTES` | 7 |
 | Unità con una nota | `UNIT_NOTES` | 2 |
 | Stati suddivisi con le note dei file | `COUNTRY_NOTES` | 47 |
 | Stati non suddivisi con la spiegazione del perché | `SINGLE_NOTES` | 11 |
-| Province con l'elenco dei vicini | `PROV_ORDER` | 1.111 |
-| Coppie di province confinanti | `ADJ` | 3.110 |
+| Province con l'elenco dei vicini | `PROV_ORDER` | 1.190 |
+| Coppie di province confinanti | `ADJ` | 3.280 |
 | Vecchi identificativi di province (salvataggi precedenti) | `LEGACY` | 59 |
 | Divisioni del Pakistan: ala occidentale / ala orientale | `WING_UNITS` | 9 / 3 |
 
@@ -47,7 +47,7 @@ Forma sulla mappa delle unità regionali (`REGION_KINDS`):
 
 | Forma | Come la descrive la scheda | Unità |
 |---|---|---|
-| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 939 |
+| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 1033 |
 | `marker` | marcatore convenzionale (isola o unità senza contorno) | 24 |
 | `blob` | forma disegnata a mano (non è un confine reale) | 2 |
 | `disc` | cerchio convenzionale (città) | 19 |
@@ -63,6 +63,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Capoluogo della prefettura storica | 30 |
 | Centro indicativo della contea storica | 23 |
 | Punto storico / centro regionale | 17 |
+| Ricostruzione cartografica documentata; limiti approssimati | 83 |
+| Arcipelaghi: geografia Natural Earth, raggruppamento storico | 11 |
 <!-- CENSIMENTO contatori FINE -->
 
 ## 1. Stati: nome, capitale, alleanza, colore
@@ -151,7 +153,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `AGO` | Angola | Luanda (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `SAU` | Arabia Saudita | Riyad | Lega araba (appartenenza politica) | sì / sì | 1 | 35/60/75 | — |
 | `ARM` | Armenia | Erevan | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
-| `AUS` | Australia | Canberra | ANZUS e SEATO | sì / sì | 1 | 50/50/50 | — |
+| `AUS` | Australia | Canberra | ANZUS e SEATO | sì / sì | 8 | 50/50/50 | — |
 | `AUT` | Austria | Vienna | Neutralità permanente (legge del 1955) | sì / sì | 9 | 55/68/40 | — |
 | `AZE` | Azerbaigian | Baku | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `BHR` | Bahrein | Manama | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
@@ -177,7 +179,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CLP` | Clipperton | Nessuna sede accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `COM` | Comore | Dzaoudzi (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `COG` | Congo (Brazzaville) | Brazzaville (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
-| `COD` | Congo (Léopoldville) | Léopoldville (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `COD` | Congo (Léopoldville) | Léopoldville (da verificare) | Alleanze e orientamento da verificare | no / no | 6 | 50/50/50 | capitale e alleanza |
 | `PRK` | Corea del Nord | Pyongyang (sede effettiva; Seul capitale costituzionale) | Blocco comunista | sì / sì | 13 | 40/55/65 | — |
 | `KOR` | Corea del Sud | Seul | Alleata USA | sì / sì | 10 | 45/40/70 | — |
 | `CIV` | Costa d’Avorio | Abidjan (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
@@ -186,7 +188,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `DNK` | Danimarca | Copenaghen | NATO | sì / sì | 22 | 55/68/45 | — |
 | `EST` | Estonia | Tallinn | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | sì / sì | 1 | 40/50/55 | — |
 | `ETH` | Etiopia | Addis Abeba (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
-| `RHF` | Federazione della Rhodesia e del Nyasaland | Salisbury (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `RHF` | Federazione della Rhodesia e del Nyasaland | Salisbury (da verificare) | Status amministrativo da verificare | no / no | 3 | 50/50/50 | capitale e alleanza |
 | `FJI` | Figi | Suva (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `PHL` | Filippine | Quezon City (capitale ufficiale dal 1948 al 1976; molte funzioni di governo restavano a Manila) | SEATO | sì / sì | 54 | 40/55/55 | — |
 | `FIN` | Finlandia | Helsinki | Neutralità e trattato di assistenza condizionata con URSS (1948) | sì / sì | 12 | 45/60/50 | — |
@@ -196,7 +198,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `GEO` | Georgia | Tbilisi | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `GDR` | Germania Est | Berlino Est (capitale per la RDT; non riconosciuta dalle potenze occidentali) | Patto di Varsavia | sì / sì | 15 | più valori (2) | — |
 | `FRG` | Germania Ovest | Bonn (capitale provvisoria dal 1949) | NATO | sì / sì | 11 | più valori (2) | — |
-| `GHA` | Ghana | Accra (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `GHA` | Ghana | Accra (da verificare) | Alleanze e orientamento da verificare | no / no | 8 | 50/50/50 | capitale e alleanza |
 | `JPN` | Giappone | Tokyo | Alleata USA | sì / sì | 46 | 75/70/80 | — |
 | `GEL` | Gilbert ed Ellice | Tarawa (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `JOR` | Giordania | Amman | Lega araba (appartenenza politica) | sì / sì | 8 | 35/50/40 | — |
@@ -243,7 +245,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `MEL` | Melilla | Melilla (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `MDA` | Moldavia | Kishinev (oggi Chișinău) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/45/35 | — |
 | `MNG` | Mongolia | Ulan Bator | Blocco comunista | sì / sì | 19 | 35/50/40 | — |
-| `MOZ` | Mozambico | Lourenço Marques (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `MOZ` | Mozambico | Lourenço Marques (da verificare) | Status amministrativo da verificare | no / no | 9 | 50/50/50 | capitale e alleanza |
 | `NRU` | Nauru | Sede amministrativa da verificare | Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) | no / sì | 1 | 50/50/50 | capitale |
 | `NPL` | Nepal | Kathmandu | Trattato di pace e amicizia con India (1950) | sì / sì | 1 | 35/50/40 | — |
 | `NER` | Niger | Niamey (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
@@ -253,29 +255,29 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `NOR` | Norvegia | Oslo | NATO | sì / sì | 20 | 50/65/45 | — |
 | `NCL` | Nuova Caledonia | Nouméa (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `WNG` | Nuova Guinea olandese | Hollandia (da verificare) | Territorio olandese | no / sì | 1 | 50/50/50 | capitale |
-| `NZL` | Nuova Zelanda | Wellington | ANZUS e SEATO | sì / sì | 1 | 50/50/50 | — |
+| `NZL` | Nuova Zelanda | Wellington | ANZUS e SEATO | sì / sì | 10 | 50/50/50 | — |
 | `NHB` | Nuove Ebridi | Port Vila (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
 | `PCN` | Pitcairn | Adamstown (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
-| `PYF` | Polinesia francese | Papeete (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `PYF` | Polinesia francese | Papeete (da verificare) | Status amministrativo da verificare | no / no | 5 | 50/50/50 | capitale e alleanza |
 | `POL` | Polonia | Varsavia | Patto di Varsavia | sì / sì | 22 | 45/55/65 | — |
 | `PRT` | Portogallo | Lisbona | NATO | sì / sì | 22 | 45/60/40 | — |
 | `QAT` | Qatar | Doha | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `EGY` | Regione egiziana della RAU | Il Cairo (da verificare) | Regione egiziana della Repubblica Araba Unita (RAU) | no / sì | 1 | 50/50/50 | capitale |
 | `GNQ` | Regione equatoriale spagnola | Santa Isabel (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
-| `LBY` | Regno di Libia | Tripoli / Bengasi (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `LBY` | Regno di Libia | Tripoli / Bengasi (da verificare) | Alleanze e orientamento da verificare | no / no | 3 | 50/50/50 | capitale e alleanza |
 | `GBR` | Regno Unito | Londra | NATO | sì / sì | 4 | 65/65/70 | — |
 | `CAF` | Repubblica Centrafricana | Bangui (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `CMR` | Repubblica del Camerun | Yaoundé (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `MLI` | Repubblica del Mali | Bamako (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `TWN` | Repubblica di Cina (Taiwan) | Taipei (sede provvisoria del governo dal 1949) | Alleata USA | sì / sì | 18 | 50/60/70 | — |
-| `MDG` | Repubblica Malgascia | Tananarive (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `MDG` | Repubblica Malgascia | Tananarive (da verificare) | Alleanze e orientamento da verificare | no / no | 6 | 50/50/50 | capitale e alleanza |
 | `SOM` | Repubblica Somala | Mogadiscio (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `REU` | Riunione | Saint-Denis (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `ROU` | Romania | Bucarest | Patto di Varsavia | sì / sì | 18 | 45/50/50 | — |
-| `RUA` | Ruanda-Urundi | Usumbura (da verificare) | Territorio fiduciario ONU sotto amministrazione belga | no / sì | 1 | 50/50/50 | capitale |
+| `RUA` | Ruanda-Urundi | Usumbura (da verificare) | Territorio fiduciario ONU sotto amministrazione belga | no / sì | 2 | 50/50/50 | capitale |
 | `SAH` | Sahara spagnolo | El Aaiún (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `ASM` | Samoa americane | Pago Pago (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `WSM` | Samoa occidentali | Apia (da verificare) | Territorio fiduciario ONU sotto amministrazione neozelandese | no / sì | 1 | 50/50/50 | capitale |
@@ -288,16 +290,16 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `SYR` | Siria | Damasco (centro regionale; capitale della RAU: Cairo) | Regione siriana della Repubblica Araba Unita (RAU) | sì / sì | 1 | 35/40/55 | — |
 | `ESP` | Spagna | Madrid | Accordi di Madrid con USA (cooperazione militare, non NATO) | sì / sì | 50 | 40/55/45 | — |
 | `ARE` | Stati della Tregua (Emirati Arabi Uniti) | Nessuna capitale unica (sette sceiccati distinti) | Stati protetti britannici | sì / sì | 1 | 35/50/40 | — |
-| `SDN` | Sudan | Khartoum (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `SDN` | Sudan | Khartoum (da verificare) | Alleanze e orientamento da verificare | no / no | 9 | 50/50/50 | capitale e alleanza |
 | `SWE` | Svezia | Stoccolma | Non allineamento militare in pace; neutralità in guerra | sì / sì | 25 | 55/70/40 | — |
 | `CHE` | Svizzera | Berna (città federale; sede del governo) | Neutralità permanente | sì / sì | 25 | 65/80/35 | — |
 | `SWZ` | Swaziland | Mbabane (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `TJK` | Tagikistan | Stalinabad (oggi Dušanbe) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `TAN` | Tanganica | Dar es Salaam (da verificare) | Territorio fiduciario ONU sotto amministrazione britannica | no / sì | 1 | 50/50/50 | capitale |
 | `TAA` | Terre australi francesi (isole) | Sede amministrativa da verificare | Territorio d’oltremare autonomo amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
-| `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) (da verificare) | Territorio fiduciario ONU sotto amministrazione australiana | no / sì | 1 | 50/50/50 | capitale |
-| `PAP` | Territorio di Papua | Port Moresby (da verificare) | Territorio australiano di Papua | no / sì | 1 | 50/50/50 | capitale |
-| `TTP` | Territorio fiduciario delle Isole del Pacifico | Sede amministrativa da verificare | Territorio fiduciario strategico ONU sotto amministrazione statunitense | no / sì | 1 | 50/50/50 | capitale |
+| `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) (da verificare) | Territorio fiduciario ONU sotto amministrazione australiana | no / sì | 9 | 50/50/50 | capitale |
+| `PAP` | Territorio di Papua | Port Moresby (da verificare) | Territorio australiano di Papua | no / sì | 6 | 50/50/50 | capitale |
+| `TTP` | Territorio fiduciario delle Isole del Pacifico | Sede amministrativa da verificare | Territorio fiduciario strategico ONU sotto amministrazione statunitense | no / sì | 6 | 50/50/50 | capitale |
 | `THA` | Thailandia | Bangkok | SEATO | sì / sì | 69 | 40/60/55 | — |
 | `TLS` | Timor Portoghese | Dili | Colonia portoghese | sì / sì | 1 | 35/50/40 | — |
 | `TGO` | Togo | Lomé (da verificare) | Alleanze e orientamento da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
@@ -310,7 +312,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `UGA` | Uganda | Entebbe (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `HUN` | Ungheria | Budapest | Patto di Varsavia | sì / sì | 20 | 45/50/50 | — |
 | `URSS` | Unione Sovietica | Mosca | Patto di Varsavia | sì / sì | 20 | 50/55/90 | — |
-| `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Alleanze e orientamento da verificare | sì / no | 1 | 50/50/50 | alleanza |
+| `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Alleanze e orientamento da verificare | sì / no | 4 | 50/50/50 | alleanza |
 | `UZB` | Uzbekistan | Tashkent | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `VNN` | Vietnam del Nord | Hanoi | Blocco comunista | sì / sì | 1 | 30/55/55 | — |
 | `VNS` | Vietnam del Sud | Saigon | Protocollo SEATO (non membro; sostegno USA) | sì / sì | 1 | 35/40/60 | — |
@@ -398,18 +400,18 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 
 | Testo | Province | Quali | Dice «da verificare» |
 |---|---|---|---|
-| Unità territoriale iniziale; parametri ludici provvisori. | 91 | Capo Verde, Guinea portoghese, Regione equatoriale spagnola, Gambia, Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Sierra Leone, Ghana, Togo, Repubblica del Camerun, Camerun britannico, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Congo (Léopoldville), Uganda, Kenya, Tanganica, Zanzibar, Ruanda-Urundi, Repubblica Somala, Costa francese dei Somali, Etiopia, Angola, Mozambico, Federazione della Rhodesia e del Nyasaland, Unione Sudafricana, Africa del Sud-Ovest, Basutoland, Bechuanaland, Swaziland, Repubblica Malgascia, Comore, Riunione, Mauritius, Marocco, Sahara spagnolo, Algeria, Tunisia, Regno di Libia, Sudan, Regione egiziana della RAU, São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha, Ifni, Ceuta, Melilla, Terre australi francesi (isole), Isole sparse francesi dell’Oceano Indiano, Nuova Guinea olandese, Australia, Territorio di Papua, Territorio della Nuova Guinea, Nuova Zelanda, Nuova Caledonia, Isole Salomone britanniche, Figi, Polinesia francese, Tonga, Samoa occidentali, Nauru, Territorio fiduciario delle Isole del Pacifico, Guam, Samoa americane, Hawaii, Gilbert ed Ellice, Nuove Ebridi, Isole Cook, Niue, Tokelau, Pitcairn, Wallis e Futuna, Norfolk, Isola di Natale, Isole Cocos (Keeling), Isole minori statunitensi del Pacifico, Isola di Pasqua, Clipperton, Canton ed Enderbury, Isole Ashmore e Cartier, Isole Heard e McDonald | no |
-| Dettagli storici da verificare. | 32 | Guinea portoghese, Gambia, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Togo, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Costa francese dei Somali, Mozambico, Basutoland, Repubblica Malgascia, Tunisia, Nuova Caledonia, Isole Salomone britanniche, Figi, Polinesia francese, Guam, Samoa americane, Isole Cook, Niue, Tokelau, Pitcairn, Norfolk, Isola di Natale, Isole Cocos (Keeling) | sì |
-| Stato indipendente | 24 | Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Ghana, Togo, Repubblica del Camerun, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Congo (Léopoldville), Repubblica Somala, Repubblica Malgascia, Marocco, Tunisia, Regno di Libia, Sudan | no |
+| Unità territoriale iniziale; parametri ludici provvisori. | 76 | Capo Verde, Guinea portoghese, Regione equatoriale spagnola, Gambia, Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Sierra Leone, Togo, Repubblica del Camerun, Camerun britannico, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Tanganica, Zanzibar, Repubblica Somala, Costa francese dei Somali, Etiopia, Angola, Africa del Sud-Ovest, Basutoland, Bechuanaland, Swaziland, Comore, Riunione, Mauritius, Marocco, Sahara spagnolo, Algeria, Tunisia, Regione egiziana della RAU, São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha, Ifni, Ceuta, Melilla, Terre australi francesi (isole), Isole sparse francesi dell’Oceano Indiano, Nuova Guinea olandese, Nuova Caledonia, Isole Salomone britanniche, Figi, Tonga, Samoa occidentali, Nauru, Guam, Samoa americane, Hawaii, Gilbert ed Ellice, Nuove Ebridi, Isole Cook, Niue, Tokelau, Pitcairn, Wallis e Futuna, Norfolk, Isola di Natale, Isole Cocos (Keeling), Isole minori statunitensi del Pacifico, Isola di Pasqua, Clipperton, Canton ed Enderbury, Isole Ashmore e Cartier, Isole Heard e McDonald | no |
+| Dettagli storici da verificare. | 29 | Guinea portoghese, Gambia, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Togo, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Costa francese dei Somali, Basutoland, Tunisia, Nuova Caledonia, Isole Salomone britanniche, Figi, Guam, Samoa americane, Isole Cook, Niue, Tokelau, Pitcairn, Norfolk, Isola di Natale, Isole Cocos (Keeling) | sì |
+| Stato indipendente | 19 | Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Togo, Repubblica del Camerun, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Repubblica Somala, Marocco, Tunisia | no |
 | Repubblica dell’URSS nel 1960, non firmataria autonoma del Patto di Varsavia (fonte nella scheda); separazione sulla mappa = convenzione di gioco | 11 | Ucraina, Bielorussia, Moldavia, Georgia, Armenia, Azerbaigian, Kazakistan, Uzbekistan, Turkmenistan, Tagikistan, Kirghizistan | no |
 | Protettorato britannico | 5 | Uganda, Zanzibar, Bechuanaland, Swaziland, Isole Salomone britanniche | no |
-| Provincia d’oltremare portoghese | 5 | Capo Verde, Guinea portoghese, Angola, Mozambico, São Tomé e Príncipe | no |
 | Colonia britannica | 4 | Mauritius, Seychelles, Figi, Gilbert ed Ellice | no |
-| Territorio d’oltremare francese | 4 | Costa francese dei Somali, Comore, Nuova Caledonia, Polinesia francese | no |
+| Provincia d’oltremare portoghese | 4 | Capo Verde, Guinea portoghese, Angola, São Tomé e Príncipe | no |
 | Colonia e protettorato britannici | 3 | Gambia, Sierra Leone, Kenya | no |
 | Marcatori insulari convenzionali. | 3 | São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha | no |
 | RSS sotto controllo sovietico; annessione non universalmente riconosciuta (fonte nella scheda); separazione sulla mappa = convenzione di gioco | 3 | Estonia, Lettonia, Lituania | no |
 | Stato protetto britannico nel 1960 (fonte nella scheda); status, non alleanza | 3 | Stati della Tregua (Emirati Arabi Uniti), Qatar, Bahrein | no |
+| Territorio d’oltremare francese | 3 | Costa francese dei Somali, Comore, Nuova Caledonia | no |
 | Territorio esterno australiano | 3 | Norfolk, Isola di Natale, Isole Cocos (Keeling) | no |
 | Città sotto sovranità spagnola | 2 | Ceuta, Melilla | no |
 | Colonia britannica e dipendenze | 2 | Sant’Elena, Ascensione e Tristan da Cunha, Pitcairn | no |
@@ -422,10 +424,8 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Atto del 1933, territorio esterno; amministrazione puntuale da verificare. | 1 | Isole Ashmore e Cartier | sì |
 | Atto del 1953, art. 3 e allegato; isole subantartiche nell’Oceano Indiano, non continente antartico. | 1 | Isole Heard e McDonald | no |
 | Colonie britanniche fino al 1963 | 1 | Borneo Britannico (Sarawak e Nord Borneo) | no |
-| Commonwealth indipendente | 1 | Australia | no |
 | Condominio anglo-francese | 1 | Nuove Ebridi | no |
 | Condominio anglo-statunitense | 1 | Canton ed Enderbury | no |
-| Confine internazionale de iure. Secessioni e controllo effettivo del Katanga e del Kasai meridionale da verificare; non rappresentati come Stati sovrani. | 1 | Congo (Léopoldville) | sì |
 | Confini attuali usati come approssimazione (nel 1960 le alture del Golan erano siriane) — da verificare | 1 | Israele | sì |
 | Crozet, Kerguelen, Saint-Paul e Amsterdam; Terre Adélie in Antartide fuori mappa. Le isole sparse non ne facevano parte nel 1960. | 1 | Terre australi francesi (isole) | no |
 | Dal 1 ottobre 1960; esclude il Camerun britannico. | 1 | Nigeria | no |
@@ -437,17 +437,10 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Distinzione capitale ufficiale e sede effettiva da verificare. | 1 | Dahomey | sì |
 | Divisione dal Vietnam del Nord al 17° parallelo (approssimata) | 1 | Vietnam del Sud | no |
 | Divisione dal Vietnam del Sud al 17° parallelo (approssimata) | 1 | Vietnam del Nord | no |
-| Dominion indipendente | 1 | Nuova Zelanda | no |
-| Dominion indipendente del Commonwealth | 1 | Unione Sudafricana | no |
-| Doppia sede e status legale da verificare. | 1 | Regno di Libia | sì |
-| Esclude dipendenze rappresentate separatamente. | 1 | Nuova Zelanda | no |
 | Esclude il Camerun britannico. | 1 | Repubblica del Camerun | no |
 | Esclude Sahara spagnolo e Ifni. | 1 | Marocco | no |
-| Esclude territori esterni rappresentati separatamente. | 1 | Australia | no |
-| Federazione sotto sovranità britannica | 1 | Federazione della Rhodesia e del Nyasaland | no |
 | Impero indipendente con federazione eritrea | 1 | Etiopia | no |
 | Include Cabinda. | 1 | Angola | no |
-| Include il Sudan meridionale; Sudan del Sud non indipendente. | 1 | Sudan | no |
 | Include la Crimea, passata dalla RSFSR alla RSS Ucraina nel 1954 | 1 | Ucraina | no |
 | Include Mayotte, non Stato indipendente. | 1 | Comore | no |
 | Include Rodrigues e Chagos (non ancora BIOT). Isole minori da verificare. | 1 | Mauritius | sì |
@@ -460,12 +453,9 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Mandato della Società delle Nazioni amministrato dall’Unione Sudafricana | 1 | Africa del Sud-Ovest | no |
 | Marcatore convenzionale, limite territoriale da verificare. | 1 | Ifni | sì |
 | Marcatore di isola disabitata; classificazione amministrativa puntuale da verificare. | 1 | Clipperton | sì |
-| Marianne settentrionali, Caroline e Marshall; non Stati moderni. Guam esclusa. Marcatori esemplificativi. | 1 | Territorio fiduciario delle Isole del Pacifico | no |
-| Non ancora Repubblica. Ripartizione delle sedi documentata dal South Africa Act 1909 (artt. 18, 23, 109); Walvis Bay da verificare. | 1 | Unione Sudafricana | sì |
 | Non annesso e non territorio fiduciario ONU; mandato contestato. | 1 | Africa del Sud-Ovest | no |
 | Non colonia. USA continentali fuori dall’area rappresentata. | 1 | Hawaii | no |
 | Non confondere con colonia Gilbert ed Ellice; la serie statistica ONU del 1964 le aggrega. | 1 | Canton ed Enderbury | no |
-| Non due repubbliche indipendenti. | 1 | Ruanda-Urundi | no |
 | Non Kiribati e Tuvalu indipendenti; marcatori esemplificativi. | 1 | Gilbert ed Ellice | no |
 | Non Vanuatu indipendente, amministrazione congiunta. | 1 | Nuove Ebridi | no |
 | Parte del Cile; stato amministrativo puntuale da verificare. | 1 | Isola di Pasqua | sì |
@@ -480,8 +470,6 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Regione meridionale della Repubblica Araba Unita | 1 | Regione egiziana della RAU | no |
 | Regno autonomo sotto protezione; non colonia né alleanza formale. Marcatori. | 1 | Tonga | no |
 | Regno di Tonga sotto protezione britannica | 1 | Tonga | no |
-| Repubblica dal luglio 1960. | 1 | Ghana | no |
-| Rhodesia del Sud autogovernata; Rhodesia del Nord e Nyasaland protettorati. Unità amministrativa federale, non Stato sovrano. | 1 | Federazione della Rhodesia e del Nyasaland | no |
 | Sede amministrativa; sede reale distinta da verificare. | 1 | Swaziland | sì |
 | Separato dalla Federazione del Mali nell’agosto 1960. | 1 | Senegal | no |
 | Sovranità contestata dall’Indonesia; non provincia indonesiana nel 1960. | 1 | Nuova Guinea olandese | no |
@@ -495,18 +483,12 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Territorio amministrato dalla Nuova Zelanda | 1 | Tokelau | no |
 | Territorio australiano delle isole Heard e McDonald | 1 | Isole Heard e McDonald | no |
 | Territorio australiano di Ashmore e Cartier | 1 | Isole Ashmore e Cartier | no |
-| Territorio australiano di Papua | 1 | Territorio di Papua | no |
 | Territorio britannico | 1 | Basutoland | no |
 | Territorio cileno | 1 | Isola di Pasqua | no |
 | Territorio d’oltremare autonomo amministrato dalla Francia | 1 | Terre australi francesi (isole) | no |
 | Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) | 1 | Nauru | no |
-| Territorio fiduciario ONU sotto amministrazione australiana | 1 | Territorio della Nuova Guinea | no |
-| Territorio fiduciario ONU sotto amministrazione belga | 1 | Ruanda-Urundi | no |
 | Territorio fiduciario ONU sotto amministrazione neozelandese | 1 | Samoa occidentali | no |
-| Territorio fiduciario strategico ONU sotto amministrazione statunitense | 1 | Territorio fiduciario delle Isole del Pacifico | no |
 | Territorio olandese | 1 | Nuova Guinea olandese | no |
-| Unione amministrativa con la Nuova Guinea dal 1949, ma status legale distinto; geometria della serie precedente (fino al 1949), da verificare nei dettagli. | 1 | Territorio di Papua | sì |
-| Unione amministrativa con Papua, sovranità distinta; geometria della serie precedente (fino al 1949), da verificare nei dettagli. | 1 | Territorio della Nuova Guinea | sì |
 | Unione dell’ex Somaliland britannico e dell’ex Somalia fiduciaria italiana, 1 luglio 1960. | 1 | Repubblica Somala | no |
 | Unita alla Siria (regione settentrionale); unità di gioco non seconda sovranità; Gaza non ricostruita. | 1 | Regione egiziana della RAU | no |
 | Wake, Midway, Johnston, Palmyra, Jarvis, Baker, Howland e Kingman; non unità sovrana, marcatori convenzionali. | 1 | Isole minori statunitensi del Pacifico | no |
@@ -570,3 +552,7 @@ Non corretti qui (questo documento non cambia la pagina):
 - Se si cambia `src/data/states_1960.json`, la copia nella pagina si aggiorna con `npm run dati:incorpora` (`node scripts/incorpora-stati.js`; lo stesso comando aggiorna anche la copia della popolazione); `npm run dati:controlla` controlla senza scrivere. Poi si lancia `npm run censimento`, perché le tabelle di questo documento si leggono dalla copia nella pagina. Se ci si dimentica, `tests/stati-pagina.test.js` si ferma e dice come rimediare.
 - La prova `tests/dati-incorporati.test.js` controlla anche che ogni tabella di dati della pagina sia nominata in questo documento, che i colori degli Stati siano tutti diversi, che ogni provincia abbia un proprietario noto e che le province confinanti siano coerenti. Il file degli Stati ha le sue prove: `tests/stati.test.js` (schema, fonti, nessun valore «verificato» senza fonte vera), `tests/stati-pagina.test.js` (copia nella pagina, strumento, niente dati scritti a mano) e `tests/browser/t17_stati.js` (la scheda di ogni provincia, la legenda, i guasti messi apposta).
 - Se si aggiunge alla pagina una nuova tabella di dati, va descritta qui (sezione, da dove viene, livello) e il suo nome va aggiunto all'elenco in `tests/dati-incorporati.test.js`.
+
+### Lotto province Africa/Oceania (v41 sperimentale, uso privato)
+
+Le tre tabelle nuove, `PROVINCE_1960_AUDIT` (fonti, livello, perimetro approssimato, sede candidata e controllo storico), `PROVINCE_1960_PARENT` (vecchio ID → nuove unità, senza ripartizione automatica di salvataggi) e `PROVINCE_1960_LINKS` (natura dei confini/passaggi), sono generate da `scripts/integra-province-1960.py` a partire da `src/data/province-plan-1960.json` e `src/data/province-geometry-private-1960.json`. Le note di queste unità non sono nel CSV originario e non appartengono a `COUNTRY_NOTES`. I buchi dei poligoni sono in `window.MAP_SVG.provinceHoles`. I poligoni derivati dai contorni CShapes restano CC BY-NC-SA 4.0. Nessuna popolazione provinciale attribuita; il totale dell’entità d'origine non è la popolazione della provincia. Le valutazioni ludiche provvisorie restano 50/100 e non alimentano l'economia con statistiche fittizie.

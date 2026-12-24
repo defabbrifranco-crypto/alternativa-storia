@@ -60,11 +60,11 @@ const STATO_TRATT = 'In trattativa: resta aperta anche dopo «Avanza», finché 
 const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o testo non validi, due messaggi dallo stesso Stato, uno Stato con cui hai già una trattativa aperta, oppure oltre il massimo di 3 per periodo)`;
 
 (async () => {
-  const store = {};                                                // ciò che la pagina scrive nel «database» finto: store['save/expansion-africa-oceania-1960'] è l'ultimo salvataggio
+  const store = {};                                                // ciò che la pagina scrive nel «database» finto: store['save/province-africa-oceania-1960'] è l'ultimo salvataggio
   const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store });
   page.setDefaultTimeout(8000);
   const ev = (fn, arg) => page.evaluate(fn, arg);
-  const salvato = async () => { await page.waitForTimeout(150); return JSON.parse(JSON.stringify(store['save/expansion-africa-oceania-1960'] || null)); };      // l'ultimo salvataggio scritto (dopo che la scrittura è finita)
+  const salvato = async () => { await page.waitForTimeout(150); return JSON.parse(JSON.stringify(store['save/province-africa-oceania-1960'] || null)); };      // l'ultimo salvataggio scritto (dopo che la scrittura è finita)
   const restart = c => ev(c => { window.__queue.length = 0; window.__textQueue.length = 0; window.__prompts.length = 0; window.__t.resetGame(); window.__t.startFixedScenarioGame(c); }, c);
   const restartLibera = async () => { await ev(() => { window.__queue.length = 0; window.__textQueue.length = 0; window.__prompts.length = 0; window.__t.resetGame(); });
     await page.fill('#nation', 'Impero Romano'); await page.fill('#startYear', '400 d.C.'); await page.click('#startBtn'); };

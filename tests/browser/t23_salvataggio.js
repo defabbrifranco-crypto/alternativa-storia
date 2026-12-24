@@ -12,7 +12,7 @@ const { launch, check, summary } = require('./harness');
   const stato = () => page.textContent('#saveStatus');
   const conta = () => ev(() => window.__t.getSaveCounters());
   const nScritture = () => ev(() => window.__w.calls.length);
-  const documento = () => JSON.parse(JSON.stringify(store['save/expansion-africa-oceania-1960'] || null));
+  const documento = () => JSON.parse(JSON.stringify(store['save/province-africa-oceania-1960'] || null));
   const ordiniScritti = () => { const d = documento(); return d && d.game ? d.game.pending : null; };
   const ordiniInCoda = () => ev(() => window.__t.getState().pending.slice());
   const ordiniDellaScrittura = i => ev(i => JSON.parse(window.__w.calls[i].j).game.pending, i);
