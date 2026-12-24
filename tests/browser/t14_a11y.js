@@ -122,7 +122,7 @@ function scanTargets() {
   check('one main landmark, with the whole page inside it (no stray banner or footer outside)', byRole('main').length === 1 && byRole('banner').length === 0 && byRole('contentinfo').length === 0,
     { main: byRole('main').length, banner: byRole('banner').length, footer: byRole('contentinfo').length });
   const regions = byRole('region').map(nameOf);
-  check('the two panels of the start page are regions with a name', regions.includes('Scenario fisso — Europa, 31 dicembre 1960') && regions.includes('Scenario libero'), regions);
+  check('the two panels of the start page are regions with a name', regions.includes('Scenario fisso — 31 dicembre 1960 · Espansione geografica') && regions.includes('Scenario libero'), regions);
   const heads = await ev(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')].filter(h => h.checkVisibility()).map(h => ({ t: h.textContent.trim().slice(0, 30), l: +(h.getAttribute('aria-level') || h.tagName[1]) })));
   check('one h1, first, and the levels never skip', heads.filter(h => h.l === 1).length === 1 && heads[0].l === 1 && heads.every((h, i) => i === 0 || h.l <= heads[i - 1].l + 1), heads);
   const INTERACTIVE = ['button', 'textbox', 'searchbox', 'combobox', 'checkbox', 'radio', 'listbox', 'tab', 'link', 'spinbutton', 'slider', 'switch', 'menuitem', 'option'];
@@ -160,7 +160,7 @@ function scanTargets() {
   console.log('— the map by keyboard');
   await ev(() => window.__t.goHome());
   const home = await ev(() => ({ s: window.__t.scale, id: document.querySelector('#mapLayer .province-poly[tabindex="0"]').dataset.id }));
-  await page.focus('#worldBtn');
+  await page.focus('#oceaniaBtn');
   await page.keyboard.press('Tab');
   const f1 = await ev(() => { const a = document.activeElement; return { id: a.dataset.id, role: a.getAttribute('role'), label: a.getAttribute('aria-label'), ring: document.querySelectorAll('#mapLayer .foc-ring').length,
     rings: (window.MAP_SVG.provincePolys[a.dataset.id] || []).length }; });

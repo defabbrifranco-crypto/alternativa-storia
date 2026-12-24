@@ -531,7 +531,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('lo schema della risposta ha il campo «relazioni» con le sue quattro chiavi', /"relazioni": \[\{"nazione_a": "CODICE", "nazione_b": "CODICE", "variazione": numero intero da -30 a 30, "motivo": "frase breve"\}\]/.test(p0));
   const parte = await ev(() => ({ ctx: window.__t.relationsContext('', []).length, rules: window.__t.relationsRules().length }));
   check('la parte sulle relazioni è breve: contesto sotto 1.000 caratteri e regole sotto 1.000 (insieme sotto 2.000)', parte.ctx < 1000 && parte.rules < 1000 && parte.ctx + parte.rules < 2000, parte);
-  check('la richiesta intera resta moderata (sotto 12.000 caratteri)', p0.length < 12000, p0.length);       // 11.000 fino alla versione 34; i contatti fra altre nazioni (versione 35) aggiungono circa 900 caratteri
+  check('la richiesta intera resta moderata (sotto 12.500 caratteri)', p0.length < 12500, p0.length);       // 11.000 fino alla versione 34; i contatti fra altre nazioni (versione 35) aggiungono circa 900 caratteri
   // dopo qualche cambiamento: le coppie fra altri Stati e le relazioni nominate negli ordini
   await ev(() => { const T = window.__t; T.relSet('FRA', 'GBR', 60); T.relSet('GDR', 'URSS', 20); T.relSet('ITA', 'AUT', 15); T.relSet('ITA', 'POL', 5); });
   await page.fill('#actionInput', 'Mando un ambasciatore in Polonia'); await page.click('#sendBtn');
@@ -573,19 +573,23 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
       return start + JSON.stringify(data) + end;
     });
   };
+  // cambia le relazioni dentro i dati incorporati, senza dipendere da come è impaginato il JSON
+  const relazioni = f => h => h.replace(/(<script type="application\/json" id="states-1960-data">)([\s\S]*?)(<\/script>)/, (tutto, prima, json, dopo) => {
+    const data = JSON.parse(json); f(data.meta.relations); return prima + JSON.stringify(data) + dopo;
+  });
   const varianti = [
     ['senza «relations»', cambia('"relations": {', '"relazioni_rinominate": {'), 'nel file dei dati manca «relations», i valori di partenza delle relazioni'],
     ['con «verified» scritto come testo', cambia('"verified": false,\n      "basis"', '"verified": "no",\n      "basis"'), '«relations.verified» manca o non è vero/falso'],
     ['senza «basis»', cambia('"basis": "Valori di partenza', '"base": "Valori di partenza'), '«relations.basis» manca'],
     ['senza «blocs»', cambia('"blocs": {', '"blocchi": {'), '«relations.blocs» manca o è vuoto'],
-    ['con un\'alleanza che non sta in nessun blocco', cambia('"alliances": ["NATO", ', '"alliances": ['), 'non sta in nessun blocco delle relazioni'],
+    ['con un\'alleanza che non sta in nessun blocco', relazioni(r => { r.blocs.west.alliances = r.blocs.west.alliances.filter(a => a !== 'NATO'); }), 'non sta in nessun blocco delle relazioni'],
     ['con un\'alleanza in due blocchi', duplicaNATO, 'l\'alleanza «NATO» sta in due blocchi delle relazioni'],
     ['senza «bloc_values»', cambia('"bloc_values": {', '"valori_blocchi": {'), '«relations.bloc_values» manca'],
     ['con un valore fra blocchi mancante', cambia('"west|west": 35', '"west|west2": 35'), 'il valore «west|west» fra blocchi manca o non è un intero da -100 a 100'],
     ['con un valore fuori da ±100', cambia('"east|west": -60', '"east|west": -160'), 'il valore «east|west» fra blocchi manca o non è un intero da -100 a 100'],
     ['con un valore con la virgola', cambia('"east|east": 45', '"east|east": 45.5'), 'il valore «east|east» fra blocchi manca o non è un intero da -100 a 100'],
-    ['con un gruppo che nomina uno Stato che non c\'è', cambia('"TJK", "KGZ"], "value": 80', '"TJK", "KGX"], "value": 80'), 'un gruppo delle relazioni non è valido'],
-    ['con un gruppo a 800', cambia('"value": 80}', '"value": 800}'), 'un gruppo delle relazioni non è valido'],
+    ['con un gruppo che nomina uno Stato che non c\'è', relazioni(r => { r.groups[0].members = r.groups[0].members.map(c => c === 'KGZ' ? 'KGX' : c); }), 'un gruppo delle relazioni non è valido'],
+    ['con un gruppo a 800', relazioni(r => { r.groups[0].value = 800; }), 'un gruppo delle relazioni non è valido'],
     ['con una madrepatria che non c\'è', cambia('"Colonia portoghese": "PRT"', '"Colonia portoghese": "XXX"'), '«relations.metropoles» non è valido'],
     ['con una colonia di un\'alleanza che non esiste', cambia('"Colonia portoghese": "PRT"', '"Colonia lusitana": "PRT"'), '«relations.metropoles» non è valido'],
     ['con «metropole_value» scritto come testo', cambia('"metropole_value": 60', '"metropole_value": "60"'), '«relations.metropole_value» non è un intero da -100 a 100'],

@@ -485,7 +485,7 @@ const INBOX3 = M3.map((m, i) => ({ id: 'm' + (i + 1), from: m.da, type: m.tipo, 
   check('le regole sono brevi (sotto 1.100 caratteri), la parte sulle risposte con 3 messaggi lunghi sotto 1.800, quella sui colloqui sotto 2.900', mis.rules < 1100 && mis.ctx < 1800 && mis.talks < 2900, mis);
   // i limiti erano 11.500 e 15.000 fino alla versione 34; i contatti fra altre nazioni (versione 35) aggiungono circa 900 caratteri a tutte e due le misure;
   // le regole del quaderno (versione 36) circa 650 a quella senza messaggi, e il quaderno stesso (qui: 10 voci di colloquio di Francia, ne passano 3) altri 600 al caso peggiore
-  check('la richiesta intera resta moderata: sotto 12.000 caratteri senza messaggi, sotto 17.500 nel caso peggiore (3 messaggi da 360 caratteri e 5 colloqui lunghi)', mis.vuoto < 12000 && mis.pieno < 17500, mis);
+  check('la richiesta intera resta moderata: sotto 12.500 caratteri senza messaggi, sotto 17.500 nel caso peggiore (3 messaggi da 360 caratteri e 5 colloqui lunghi)', mis.vuoto < 12500 && mis.pieno < 17500, mis);
   const scelto = await ev(() => { const T = window.__t, S = T.getState(); S.inbox = []; S.talks.length = 0;
     const cand = ['LKA', 'THA', 'NPL', 'PRK', 'BTN', 'MNG']; const senza = T.turnPrompt([], '1 mese', true);
     const c = cand.find(x => !senza.includes('(' + x + ')'));

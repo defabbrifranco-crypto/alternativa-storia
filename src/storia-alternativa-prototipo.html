@@ -405,7 +405,7 @@
         <input id="terrSearch" type="search" placeholder="🔍 Cerca uno Stato o una regione" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-label="Cerca uno Stato o una regione" aria-autocomplete="list" aria-expanded="false" aria-controls="terrResults">
         <div class="search-results hidden" id="terrResults" role="listbox"></div>
       </div>
-      <p class="sub" id="regionNote">Gli Stati più grandi sono divisi nelle loro regioni del 1960. I confini interni preesistenti sono approssimati. Africa e Oceania: confini internazionali de iure CShapes 2.0 (CC BY-NC-SA 4.0), isole minori come marcatori convenzionali; province aggiunte con confini interni approssimati, alcune entità ancora indivise. Controllo effettivo da verificare; collegamenti insulari convenzionali. Build privata non commerciale.</p>
+      <p class="sub" id="regionNote">Gli Stati più grandi sono divisi nelle loro regioni del 1960. I confini interni preesistenti sono approssimati. Africa e Oceania: confini internazionali de iure CShapes 2.0 (CC BY-NC-SA 4.0), isole minori come marcatori convenzionali; province aggiunte con confini interni approssimati, alcune entità ancora indivise. Controllo effettivo da verificare; collegamenti insulari convenzionali. Quei contorni sono solo per uso non commerciale: autori e modifiche nel file ATTRIBUZIONI.md del progetto.</p>
       <p class="sr-only" id="mapHint">Mappa interattiva con oltre mille territori, un solo punto di sosta. Con le frecce passi al territorio vicino nella direzione scelta, con Invio o Spazio ne apri la scheda, con più e meno cambi lo zoom, con zero torni all'Europa. In alternativa usa la ricerca o l'elenco dei territori.</p>
       <div class="map-wrap">
         <div class="map-controls" role="group" aria-label="Controlli della mappa">
@@ -16691,8 +16691,12 @@ const ECO = (() => {
   }
   // Reference lists the model needs to describe a change of sovereignty with valid ids.
   function territoryRules(extraText) {
-    const cs = Object.keys(countries).map(c => `${c}=${countries[c].name}`).join(', ');
     const R = relevantProvinces(extraText);
+    // The states added with Africa and Oceania are listed only when the scene comes near them: all of them would weigh on every request.
+    const near = new Set([selectedCountryId, ...mentionedCountries(extraText)]);
+    R.own.concat(R.front, R.named, R.changed).forEach(id => [id].concat(provinces[id].neighbors || []).forEach(n => { if (provinces[n]) near.add(provinces[n].owner).add(provinces[n].controller); }));
+    const listed = Object.keys(countries).filter(c => !countries[c].record.expansion || near.has(c));
+    const cs = listed.map(c => `${c}=${countries[c].name}`).join(', ');
     const f = id => `${id}=${provName(id)} [${provinces[id].owner}${provinces[id].controller !== provinces[id].owner ? '; controllo: ' + provinces[id].controller : ''}]`;
     let s = '';
     if (R.own.length) s += `Territori del giocatore (ID=nome): ${R.own.slice(0, 90).map(id => `${id}=${provName(id)}`).join('; ')}.\n`;
@@ -16700,12 +16704,13 @@ const ECO = (() => {
     if (R.named.length) s += `Province degli Stati citati nella scena (ID=nome [proprietario]): ${R.named.slice(0, 120).map(f).join('; ')}.\n`;
     if (R.changed.length) s += `Già cambiate di mano in questa partita (ID=nome [proprietario attuale]): ${R.changed.slice(-40).map(f).join('; ')}.\n`;
     s += `Codici paesi: ${cs}.\n`;
+    if (listed.length < Object.keys(countries).length) s += 'Un altro Stato di Africa o Oceania, non in elenco, si indica col nome per esteso.\n';
     const exp = [...new Set(R.front.concat(R.named).map(id => provinces[id].owner))].map(id => countries[id]).filter(c => c && c.record.expansion).slice(0, 25);
     if (exp.length) s += 'Status delle nuove entità citate o confinanti: ' + exp.map(c => c.name + ': ' + c.record.status_1960 + (c.record.status_verified ? '' : ' (da verificare)') + (c.record.administered_by.length ? ' [autorità ' + c.record.administered_by.join(', ') + ']' : '')).join('; ') + '.\n';
     const hist = [...new Set(R.own.concat(R.front,R.named))].filter(id => PROVINCE_1960_AUDIT[id]?.control_1960).slice(0,20);
     if (hist.length) s += 'Situazione storica 31/12/1960 (non equivale ai controller di gioco): ' + hist.map(id => id + ': ' + PROVINCE_1960_AUDIT[id].control_1960).join('; ') + '.\n';
     if (R.own.concat(R.front,R.named).some(id => PROVINCE_1960_AUDIT[id])) s += 'Confini interni approssimati; popolazioni provinciali da verificare. Non attribuire a una provincia il totale nazionale.\n';
-    s += "Le nuove unità amministrate figurano come proprietari convenzionali di gioco, non Stati indipendenti: non dedurre sovranità, trattati o popolazione dal codice o colore. I collegamenti insulari sono passaggi marittimi di gioco.\n";
+    if (listed.some(c => countries[c].record.expansion)) s += "Le nuove unità amministrate figurano come proprietari convenzionali di gioco, non Stati indipendenti: non dedurre sovranità, trattati o popolazione dal codice o colore. I collegamenti insulari sono passaggi marittimi di gioco.\n";
     s += `Se, e solo se, la narrazione descrive un vero passaggio di sovranità su un territorio (conquista, annessione, secessione, cessione, unificazione), elencalo in "cambi_territoriali" con l'ID della provincia e il codice del nuovo proprietario, usando SOLO gli ID elencati sopra: al massimo ${MAX_CHANGES} per turno e sempre coerenti con la narrazione. Ogni provincia ceduta deve confinare con un territorio che il nuovo proprietario già possiede o controlla, altrimenti il cambio viene ignorato: per annessioni ampie procedi per tappe, dal confine verso l'interno. Altrimenti "cambi_territoriali" deve essere un array vuoto.\n`;
     s += `Se una provincia viene solo occupata (il proprietario legittimo resta lo stesso) o torna sotto il controllo del suo proprietario, usa invece "cambi_controllo" con l'ID e il codice del nuovo controllore: stesse regole di confine, tranne la restituzione al proprietario, che è sempre ammessa. Altrimenti "cambi_controllo" deve essere un array vuoto.\n`;
     return s;
@@ -16824,7 +16829,7 @@ const ECO = (() => {
     const res = { events: [], refused: 0 };
     if (!Array.isArray(list)) return res;
     res.refused = Math.max(0, list.length - MAX_REL_CHANGES);
-    const code = v => { const c = typeof v === 'string' ? v.trim().toUpperCase() : ''; return own(countries, c) ? c : null; };
+    const code = v => { const c = typeof v === 'string' ? v.trim().toUpperCase() : ''; return own(countries, c) ? c : codeByName(v) || null; };
     const pairs = new Map();
     for (const item of list.slice(0, MAX_REL_CHANGES)) {
       const ok = !!item && typeof item === 'object' && !Array.isArray(item);
@@ -17294,7 +17299,7 @@ const ECO = (() => {
       if (res.added.length >= MAX_NEW_MESSAGES) { res.refused++; return; }
       const ok = !!item && typeof item === 'object' && !Array.isArray(item);
       const raw = ok ? pickKey(item, 'da', 'mittente', 'nazione', 'paese') : undefined;
-      const from = typeof raw === 'string' && own(countries, raw.trim().toUpperCase()) ? raw.trim().toUpperCase() : '';
+      const from = typeof raw === 'string' && own(countries, raw.trim().toUpperCase()) ? raw.trim().toUpperCase() : codeByName(raw);
       const type = ok ? msgTypeOf(pickKey(item, 'tipo', 'genere')) : '';
       const text = ok ? cleanText(pickKey(item, 'testo', 'messaggio', 'contenuto'), MAX_MSG_LEN) : '';
       if (!from || from === selectedCountryId || !alive[from] || !type || !text || seen.has(from)) { res.refused++; return; }
@@ -17577,7 +17582,7 @@ const ECO = (() => {
     const res = { events: [], lines: [], list: [], refused: 0 };      // list: who, with whom and what happened, for the notebook
     if (!Array.isArray(list)) return res;
     const alive = provinceCounts(), seen = new Set(), P = selectedCountryId;
-    const code = v => { const c = typeof v === 'string' ? v.trim().toUpperCase() : ''; return own(countries, c) ? c : ''; };
+    const code = v => { const c = typeof v === 'string' ? v.trim().toUpperCase() : ''; return own(countries, c) ? c : codeByName(v); };
     list.slice(0, MAX_CONTACT_READ).forEach(item => {
       if (res.lines.length >= MAX_NEW_CONTACTS) { res.refused++; return; }
       const ok = !!item && typeof item === 'object' && !Array.isArray(item);
@@ -18420,6 +18425,11 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
   const MAX_THREADS = 10, THREAD_LAST = 18, MAX_BUBBLES = 30, THREAD_MSG_LEN = 1500, THREAD_FIRST_LEN = 12000, THREAD_INTRO_LEN = 700;
   // The state of the map a name stands for: its code, its exact name, or words that name one state only. It does not depend on the game running (a save is checked
   // before the game is set up), so the player's own nation counts like any other here.
+  // The exact full name of a state, as the model writes it for a state that was not in the list of codes.
+  function codeByName(raw) {
+    const k = typeof raw === 'string' ? foldName(raw.trim()) : '';
+    return (k && Object.keys(countries).find(c => foldName(countries[c].name) === k)) || '';
+  }
   function stateOfName(raw) {
     const up = raw.toUpperCase();
     if (own(countries, up)) return up;

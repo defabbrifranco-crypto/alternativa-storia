@@ -98,6 +98,8 @@ Il lavoro prosegue per issue. Da fare, in ordine:
 
 Il codice e i testi del progetto sono distribuiti con licenza **MIT** (vedi [`LICENSE`](LICENSE)). La licenza non cambia le condizioni dei dati di terzi (contorni degli Stati, elenchi di unità, dati di popolazione): da dove vengono e che cosa resta da chiarire è in [`ATTRIBUZIONI.md`](ATTRIBUZIONI.md). Una licenza separata per i dati è stata valutata in [`docs/LICENZA-DATI.md`](docs/LICENZA-DATI.md): il 3 novembre 2026 l'autore ha scelto di restare con la sola MIT, quindi non ce n'è una.
 
+**Africa e Oceania hanno una licenza diversa.** I contorni di quei territori e delle loro province derivano da CShapes 2.0 e sono distribuiti con licenza **CC BY-NC-SA 4.0** (attribuzione, uso non commerciale, stessa licenza per le modifiche), non con la MIT del codice: i dettagli sono in [`ATTRIBUZIONI.md`](ATTRIBUZIONI.md). Per una versione interamente MIT, o per un uso commerciale, quei contorni vanno sostituiti. Inventario e limiti: [registro Africa/Oceania 1960](docs/ESPANSIONE-1960.md).
+
 ## Come citare
 
 Il file [`CITATION.cff`](CITATION.cff) contiene una **bozza** di citazione: mancano ancora la versione e la data di rilascio e non è stata controllata con lo strumento ufficiale. Se GitHub la accetta, sulla pagina del progetto compare il pulsante «Cite this repository».
@@ -107,6 +109,3 @@ Il file [`CITATION.cff`](CITATION.cff) contiene una **bozza** di citazione: manc
 Il progetto è sviluppato con l'aiuto di strumenti di intelligenza artificiale.
 
 Ulteriori riferimenti: [inventario dei dati](docs/DATI-INCORPORATI.md) e [licenza dei dati](docs/LICENZA-DATI.md).
-
-### Ramo sperimentale Africa/Oceania, scenario v41
-La nuova geometria storica in questa copia privata è derivata da CShapes 2.0 ed è soggetta alla licenza CC BY-NC-SA 4.0; l'eccezione non modifica la licenza MIT del codice preesistente. Non pubblicare né usare commercialmente la build senza aver sostituito la geometria o chiarito i diritti. Inventario e limiti: [registro Africa/Oceania 1960](docs/ESPANSIONE-1960.md).

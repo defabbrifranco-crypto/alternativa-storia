@@ -246,7 +246,9 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
     const singapore = { name: C.SGP.name, label: document.getElementById('pp-statealliance').textContent,
       lines: [...document.getElementById('pp-statenote').children].map(el => el.textContent) };
     const excluded = [...colonyNames, singapore.name];
-    const expected = Object.keys(C).filter(c => owners.has(c) && c !== 'FRG' && c !== 'SGP' && !colonyCodes.includes(c)).map(c => C[c].name);
+    // di Africa e Oceania non ruotano le dipendenze (amministrazioni, territori fiduciari)
+    const dipendente = c => C[c].record.autonomous_turns === false || /^colonia/i.test(C[c].alliance || '');
+    const expected = Object.keys(C).filter(c => owners.has(c) && c !== 'FRG' && c !== 'SGP' && !colonyCodes.includes(c) && !dipendente(c)).map(c => C[c].name);
     const out = { lists: [], player: C.FRG.name, colonies, singapore, excluded, expected, total: Object.keys(C).length, owners: owners.size };
     for (let t = 0; t < 60; t++) { S.turn = t; out.lists.push(T.spotlightNations(3)); }
     S.turn = 7; out.again = [T.spotlightNations(3), T.spotlightNations(3)];
@@ -266,7 +268,7 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
     sp.excluded.length === 5 && new Set(sp.excluded).size === 5 &&
     [...sp.lists.flat(), ...sp.all].every(n => !sp.excluded.includes(n)), { colonies: sp.colonies, singapore: sp.singapore, excluded: sp.excluded });
   check('chiedendo più nazioni di quelle possibili si ottengono esattamente tutte quelle ammissibili, una volta sola',
-    sp.all.length === sp.total - 1 - sp.excluded.length && new Set(sp.all).size === sp.all.length &&
+    sp.all.length === sp.expected.length && new Set(sp.all).size === sp.all.length &&
     sp.lists.every(list => list.every(n => sp.expected.includes(n))) &&
     JSON.stringify([...sp.all].sort()) === JSON.stringify([...sp.expected].sort()), { all: sp.all, expected: sp.expected, total: sp.total });
   check('con n più piccolo si prendono le prime della stessa classifica; con 0 la lista è vuota', JSON.stringify(sp.two) === JSON.stringify(sp.all.slice(0, 2)) && sp.zero.length === 0, sp.two);

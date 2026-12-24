@@ -4,6 +4,8 @@
 
 La licenza [MIT](LICENSE) copre **il codice del gioco e i testi scritti per il progetto** (pagine, script, prove, documenti). Il titolare indicato è il nome utente GitHub dell'autore.
 
+**Eccezione importante:** i contorni di Africa e Oceania (e delle loro province) sono **CC BY-NC-SA 4.0**, solo per uso non commerciale: vedi le due sezioni in fondo.
+
 La licenza **non cambia le condizioni dei dati di terzi** che il progetto contiene: i contorni degli Stati, gli elenchi delle unità regionali e i dati di popolazione. Qui sotto, per ciascuno, è scritto cosa si sa e cosa resta da verificare. I contorni sono scritti dentro i file `.html` di `src/` e `archive/`, accanto al codice. Una licenza separata per i dati è stata valutata in [`docs/LICENZA-DATI.md`](docs/LICENZA-DATI.md): il 3 novembre 2026 l'autore ha scelto di restare con la sola MIT.
 
 ## Confini della mappa
@@ -38,11 +40,11 @@ Le condizioni d'uso dei file effettivamente usati **non sono accertate**. Per la
 
 Vedi [`CITATION.cff`](CITATION.cff) (GitHub mostra il pulsante «Cite this repository»). Il file è ancora una bozza: mancano versione e data di rilascio.
 
-## Espansione Africa/Oceania 1960 (copia privata)
-Geometria derivata da Schvitz, Girardin, Rüegger, Weidmann, Cederman e Gleditsch, *Mapping The International System, 1886–2019: The CShapes 2.0 Dataset*, Journal of Conflict Resolution, DOI 10.1177/00220027211013563, https://icr.ethz.ch/data/cshapes/ ; copia tecnica https://github.com/borderdrift-org/borderdrift/tree/main/data/imports/cshapes-2-0 . Geometria in `src/data/expansion-geometry-1960.json` e copia SVG incorporata: **CC BY-NC-SA 4.0**, https://creativecommons.org/licenses/by-nc-sa/4.0/ . Modifiche: proiezione equirettangolare, conversione in anelli SVG, selezione per data, marcatori convenzionali aggiunti. Non distribuire questa geometria come MIT, né commercialmente. Il codice preesistente mantiene la propria licenza. Nessuna pubblicazione effettuata.
+## Espansione Africa/Oceania 1960
+Geometria derivata da Schvitz, Girardin, Rüegger, Weidmann, Cederman e Gleditsch, *Mapping The International System, 1886–2019: The CShapes 2.0 Dataset*, Journal of Conflict Resolution, DOI 10.1177/00220027211013563, https://icr.ethz.ch/data/cshapes/ ; copia tecnica https://github.com/borderdrift-org/borderdrift/tree/main/data/imports/cshapes-2-0 . Geometria in `src/data/expansion-geometry-1960.json` e copia SVG incorporata: **CC BY-NC-SA 4.0**, https://creativecommons.org/licenses/by-nc-sa/4.0/ . Modifiche: proiezione equirettangolare, conversione in anelli SVG, selezione per data, marcatori convenzionali aggiunti. Non distribuire questa geometria come MIT, né commercialmente. Il codice preesistente mantiene la propria licenza.
 
-## Province Africa/Oceania 1960 (copia privata separata)
+## Province Africa/Oceania 1960
 
 - Riferimenti vettoriali indipendenti in `src/data/province-references/`: Natural Earth, dominio pubblico, https://www.naturalearthdata.com/about/terms-of-use/ ; mirror BenPortner/geojson-atlas https://github.com/BenPortner/geojson-atlas (CC0), file e SHA nei metadati. I poligoni moderni costituiscono **solo appoggio geometrico** ai raggruppamenti storici.
 - Sudafrica: afrith/historical-boundary-data, provinces-1910.geojson, CC0, https://github.com/afrith/historical-boundary-data ; semplificato, fonte primaria di alcuni tratti non accertata.
-- La geometria composita del gioco, asset `province-geometry-private-1960.json` e copia in HTML, ritaglia e modifica i contorni ereditati CShapes: **CC BY-NC-SA 4.0**, https://creativecommons.org/licenses/by-nc-sa/4.0/ . I riferimenti indipendenti non vengono rietichettati; TTP usa contorni indipendenti Natural Earth. Il codice non cambia licenza. Non idonea a pubblicazione commerciale/MIT; per una distribuzione libera occorre sostituire i contorni CShapes e rivalidare la topologia. Nessun push o pubblicazione.
+- La geometria composita del gioco, asset `province-geometry-private-1960.json` e copia in HTML, ritaglia e modifica i contorni ereditati CShapes: **CC BY-NC-SA 4.0**, https://creativecommons.org/licenses/by-nc-sa/4.0/ . I riferimenti indipendenti non vengono rietichettati; TTP usa contorni indipendenti Natural Earth. Il codice non cambia licenza. Non idonea a pubblicazione commerciale/MIT; per una distribuzione libera occorre sostituire i contorni CShapes e rivalidare la topologia.

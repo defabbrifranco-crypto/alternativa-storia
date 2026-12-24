@@ -249,7 +249,7 @@ const NOTA_LEGENDA = (c, a, f = N_FORM) => `Capitali verificate: ${c} su ${FILE.
   // Replace only the matching one-line record; preserve the rest of the embedded JSON.
   const modifica = (id, f) => h => {
     const blocco = BLOCCO.exec(h)[0], data = JSON.parse(blocco.slice(blocco.indexOf('>')+1, blocco.lastIndexOf('</script>')));
-    f(data.states.find(s => s.id === id));
+    f(data.states.find(s => s.id === id), data.states);
     return h.replace(BLOCCO, '<script type="application/json" id="states-1960-data">\n'+JSON.stringify(data)+'\n</script>');
   };
   const v1 = await launch({ width: 390, height: 844, transform: modifica('FRA', s => {s.capital_verified=false;}) });
@@ -287,17 +287,16 @@ const NOTA_LEGENDA = (c, a, f = N_FORM) => `Capitali verificate: ${c} su ${FILE.
   await v4.browser.close();
 
   console.log('— guasti messi apposta nella pagina: dati degli Stati assenti o rotti → avviso chiaro, non una pagina vuota');
-  const pezzo = '{"id": "FRA", "name": "Francia"';
   const varianti = [
     ['senza il blocco dei dati', h => h.replace(BLOCCO, ''), 'nella pagina manca il blocco dei dati degli Stati'],
     ['con un blocco che non è JSON', h => h.replace(BLOCCO, '<script type="application/json" id="states-1960-data">{ rotto</script>'), 'JSON'],
     ['con un blocco senza «states»', h => h.replace(BLOCCO, '<script type="application/json" id="states-1960-data">{"meta":{},"states":5}</script>'), "nel file dei dati manca l'elenco «states»"],
     ['con l\'elenco degli Stati vuoto', h => h.replace(BLOCCO, '<script type="application/json" id="states-1960-data">{"meta":{},"states":[]}</script>'), "nel file dei dati manca l'elenco «states»"],
-    ['con una capitale mancante nel primo Stato', cambia('"name": "Francia", "capital": "Parigi", ', '"name": "Francia", '), 'lo Stato n. 1: il campo «capital» manca o non è valido'],
-    ['con «playable» scritto come testo', cambia('"color": "#3b6ea5", "playable": true', '"color": "#3b6ea5", "playable": "sì"'), 'lo Stato n. 1: il campo «playable» manca o non è valido'],
-    ['con un identificativo in minuscolo', cambia(pezzo, '{"id": "fra", "name": "Francia"'), 'lo Stato n. 1: il campo «id» manca o non è valido'],
-    ['con l\'identificativo «__proto__»', cambia(pezzo, '{"id": "__proto__", "name": "Francia"'), 'lo Stato n. 1: il campo «id» manca o non è valido'],
-    ['con uno Stato scritto due volte', cambia('{"id": "BEL"', '{"id": "FRA", "name": "Doppione", "capital": "X", "alliance": "Y", "color": "#000000", "playable": true},\n    {"id": "BEL"'), 'lo Stato «FRA» compare due volte'],
+    ['con una capitale mancante nel primo Stato', modifica('FRA', s => { delete s.capital; }), 'lo Stato n. 1: il campo «capital» manca o non è valido'],
+    ['con «playable» scritto come testo', modifica('FRA', s => { s.playable = 'sì'; }), 'lo Stato n. 1: il campo «playable» manca o non è valido'],
+    ['con un identificativo in minuscolo', modifica('FRA', s => { s.id = 'fra'; }), 'lo Stato n. 1: il campo «id» manca o non è valido'],
+    ['con l\'identificativo «__proto__»', modifica('FRA', s => { s.id = '__proto__'; }), 'lo Stato n. 1: il campo «id» manca o non è valido'],
+    ['con uno Stato scritto due volte', modifica('BEL', (s, tutti) => { tutti.splice(tutti.indexOf(s), 0, { id: 'FRA', name: 'Doppione', capital: 'X', alliance: 'Y', color: '#000000', playable: true }); }), 'lo Stato «FRA» compare due volte'],
   ];
   for (const [nome, transform, atteso] of varianti) {
     const v = await launch({ width: 390, height: 844, transform, waitForHook: false });

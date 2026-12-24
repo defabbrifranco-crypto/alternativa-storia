@@ -364,8 +364,8 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await ev(() => { const T = window.__t; T.memAdd('FRA', 'o', 'Parigi manda osservatori'); T.memAdd('FRA', 'c', 'Patto con Londra'); T.memAdd('FRA', 'e', 'Promessa di aiuti'); T.memAdd('BEL', 'e', 'Debito di guerra'); });
   const elenco = await ev(() => [...document.querySelectorAll('#diploNations option')].map(o => o.value));
   const ordinato = await ev(l => l.slice().sort((a, b) => a.localeCompare(b, 'it')), elenco);
-  check('in una partita sulla mappa il campo del nome del colloquio ha l\'elenco degli Stati (tutti tranne il tuo: 82), in ordine alfabetico, e una nota che dice di scrivere il nome di uno Stato per usare i suoi ricordi',
-    elenco.length === 82 && !elenco.includes('Italia') && elenco.includes('Francia') && uguali(ordinato, elenco) && uguali(elenco.slice().sort(), altri.map(c => NOME[c]).sort())
+  check('in una partita sulla mappa il campo del nome del colloquio ha l\'elenco degli Stati (tutti tranne il tuo: 173), in ordine alfabetico, e una nota che dice di scrivere il nome di uno Stato per usare i suoi ricordi',
+    elenco.length === 173 && !elenco.includes('Italia') && elenco.includes('Francia') && uguali(ordinato, elenco) && uguali(elenco.slice().sort(), altri.map(c => NOME[c]).sort())
     && (await testoDi('#diploTargetNote')) === 'Scrivi il nome di uno Stato (per esempio «Francia») per usare i suoi ricordi nel quaderno; con altri nomi, come un capo di governo, il colloquio ha un quaderno suo.', [elenco.length, elenco.slice(0, 3)]);
   await tabDiplo();
   await apriColloquio('Francia');
