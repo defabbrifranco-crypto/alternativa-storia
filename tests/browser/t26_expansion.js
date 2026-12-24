@@ -19,7 +19,7 @@ const {launch,check,summary,playTurn}=require('./harness');
  await page.waitForFunction(()=>window.__t.getState().turn>0);
  check('primo turno effettivo nella UI, risposta AI di prova',await ev(()=>window.__t.getState().stats.economia===55&&window.__prompts.some(p=>p.includes('ANZUS e SEATO'))));
  check('turni non assegnati ai territori fiduciari',await ev(()=>!window.__t.spotlightCodes(1000).includes('NGU')&&!window.__t.spotlightCodes(1000).includes('AUS')));
- check('salvataggio isolato',await (async()=>{await ev(()=>window.__t.saveGame());return !!store['save/province-africa-oceania-1960']&&!store['save/state']})());
+ check('salvataggio isolato',await (async()=>{await ev(()=>window.__t.saveGame());return !!store['save/state']&&!store['save/state']})());
  check('nessun errore browser',errors.length===0,errors);
  await browser.close();process.exitCode=summary()?1:0;
 })().catch(e=>{console.error(e);process.exitCode=1});

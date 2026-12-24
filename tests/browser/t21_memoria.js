@@ -951,7 +951,7 @@ const M3 = [MSG('FRA', 'accordo', 4, 'Proponiamo un patto di amicizia.'), MSG('U
   await restart(PL); await tabAzioni();
   await queueText('Rafforza il fronte orientale'); await page.click('#advisorBtn'); await spinnerOff();
   await page.waitForTimeout(250);
-  const SALVATO = store['save/province-africa-oceania-1960'] && store['save/province-africa-oceania-1960'].game ? store['save/province-africa-oceania-1960'].game.advice : null;
+  const SALVATO = store['save/state'] && store['save/state'].game ? store['save/state'].game.advice : null;
   check('dopo un consiglio la partita si salva da sola, con il consiglio appena dato', uguali(SALVATO, [{ w: PARTENZA, x: 'Rafforza il fronte orientale' }]), SALVATO);
 
   check('nessun errore della pagina in tutta la prova', errors.length === 0, errors);

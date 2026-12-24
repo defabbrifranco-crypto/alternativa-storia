@@ -7,14 +7,14 @@ const { launch, check, summary, playTurn } = require('./harness');
   const savedGame = { v: 3, schemaVersion: 3, changes: {}, savedAt: '2026-10-01T10:00:00.000Z',
     game: { mode: 'fixed', over: false, nation: 'Italia', year: 'marzo 1961', premise: 'p', worldSummary: 'w', stats: { stabilita: 51, economia: 52, esercito: 53, prestigio: 54 },
       log: [{ k: 't', year: 'marzo 1961', headline: 'T', narr: 'N' }], diplo: { target: '', history: [], bubbles: [] } } };
-  const store = { 'save/province-africa-oceania-1960': JSON.parse(JSON.stringify(savedGame)) };
+  const store = { 'save/state': JSON.parse(JSON.stringify(savedGame)) };
   const { browser, page, errors } = await launch({ width: 640, height: 1100, mobile: false, store });
   const ev = (fn, arg) => page.evaluate(fn, arg);
   const txt = sel => page.evaluate(s => document.querySelector(s).textContent, sel);
   const hid = sel => page.evaluate(s => document.querySelector(s).classList.contains('hidden'), sel);
   const CTL = ['pp-transferSelect', 'pp-transferBtn', 'pp-controlBtn', 'pp-markerType', 'pp-markerBtn'];
   const shown = ids => ev(l => l.map(i => document.getElementById(i).offsetParent !== null), ids);
-  const unchangedSlot = () => JSON.stringify(store['save/province-africa-oceania-1960']) === JSON.stringify(savedGame);
+  const unchangedSlot = () => JSON.stringify(store['save/state']) === JSON.stringify(savedGame);
 
   const geo = await ev(() => {
     const P = window.__t.provinces;
@@ -95,7 +95,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   await page.click('#pp-markerBtn');
   const d3 = await ev(() => ({ n: window.__t.getMarkers().length, origin: window.__t.getMarkers()[0] && window.__t.getMarkers()[0].origine, summary: document.getElementById('editorSummary').textContent }));
   check('a marker added in the editor counts as a change', d3.n === 1 && d3.origin === 'giocatore' && d3.summary === 'Modifiche rispetto al 31 dicembre 1960: 2 province, 1 segnaposto.', d3);
-  check('the editor writes nothing by itself: the saved game is untouched', unchangedSlot(), store['save/province-africa-oceania-1960']);
+  check('the editor writes nothing by itself: the saved game is untouched', unchangedSlot(), store['save/state']);
 
   // ------------------------------------------------------------------ back to «Gioco»
   console.log('— back to «Gioco»: the scenario stays on the map');
@@ -136,7 +136,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   const r2 = await ev(() => ({ armed: document.getElementById('editorResetBtn').classList.contains('armed'), edits: window.__t.scenarioEdits(), markers: window.__t.getMarkers().length,
     summary: document.getElementById('editorSummary').textContent, status: document.getElementById('saveStatus').textContent, occHidden: document.getElementById('occNote').classList.contains('hidden') }));
   check('the second press restores the 1960 start: map, markers, occupations', r2.edits === 0 && r2.markers === 0 && r2.occHidden && r2.summary === 'Nessuna modifica rispetto al 31 dicembre 1960.' && r2.status === 'Scenario di partenza ripristinato.' && !r2.armed, r2);
-  check('the saved game is still untouched', unchangedSlot(), store['save/province-africa-oceania-1960']);
+  check('the saved game is still untouched', unchangedSlot(), store['save/state']);
 
   // ------------------------------------------------------------------ the scenario comes back from the file
   console.log('— the scenario comes back from the file');
@@ -148,7 +148,7 @@ const { launch, check, summary, playTurn } = require('./harness');
     status: document.getElementById('saveStatus').textContent, open: document.getElementById('transferDialog').open, occ: document.getElementById('occSummary').textContent }), geo.G);
   check('the import restores map, occupation and marker; no game starts; the editor stays as it was', i1.edits === 2 && i1.c === 'FRG' && i1.markers === 1 && i1.mode === null && i1.ed === true && !i1.open && i1.occ === 'Territori occupati (1)', i1);
   check('the page says it was a scenario', /^Scenario importato/.test(i1.status), i1.status);
-  check('and the saved game was not overwritten by it', unchangedSlot(), store['save/province-africa-oceania-1960']);
+  check('and the saved game was not overwritten by it', unchangedSlot(), store['save/state']);
 
   // ------------------------------------------------------------------ playing from the edited scenario
   console.log('— playing from the edited scenario');
@@ -260,7 +260,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   const fs = require('fs');
   const ob = await launch({ width: 900, height: 1000, mobile: false, withClaude: false, serve: true });
   const oev = (fn, a) => ob.page.evaluate(fn, a);
-  const keys = () => oev(() => Object.keys(localStorage).filter(k => k.startsWith('pax-historia-province-1960:save/')));
+  const keys = () => oev(() => Object.keys(localStorage).filter(k => k.startsWith('storia-alternativa:save/')));
   await ob.page.click('#modeEditBtn');
   await oev(u => window.__t.selectProvince(u), 'URSS_01');
   await ob.page.selectOption('#pp-transferSelect', 'FIN');

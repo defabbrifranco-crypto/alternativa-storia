@@ -88,6 +88,6 @@ test('VM, codice effettivo HTML: controllo, sovranità, turni, relazioni, contes
  E("applyControlChanges([{provincia:'TGO_MAIN',nuovo_controllore:'TGO'}])");assert.equal(provinces.TGO_MAIN.controller,'TGO');
  assert.match(E("applyTerritoryChanges([{provincia:'NGA_MAIN',nuovo_proprietario:'NZL'}]).join(' ')"),/Non applicato/);
  E("applyTerritoryChanges([{provincia:'TGO_MAIN',nuovo_proprietario:'GHA'}])");assert.equal(provinces.TGO_MAIN.owner,'GHA');
- assert.equal(E('freshState().stats.economia'),50);assert.match(html,/SAVE_PATH = 'save\/province-africa-oceania-1960'/);
+ assert.equal(E('freshState().stats.economia'),50);assert.match(html,/SAVE_PATH = 'save\/state'/);
  provinces.TGO_MAIN.owner='TGO';provinces.TGO_MAIN.controller='TGO';
 });

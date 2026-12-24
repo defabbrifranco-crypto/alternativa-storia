@@ -15556,7 +15556,7 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
      The rest of the page keeps calling dbCap.doc(path).set/get, sample(...) and sample.json(...).
      ========================================================= */
   const claudeDb = dbCap, claudeSample = sample;
-  const LS_PREFIX = 'pax-historia-province-1960:';
+  const LS_PREFIX = 'storia-alternativa:';
   const lsGet = k => { try { return window.localStorage.getItem(LS_PREFIX + k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { window.localStorage.setItem(LS_PREFIX + k, v); return true; } catch (e) { return false; } };
   const lsOk = (() => { try { const k = LS_PREFIX + 'probe'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); return true; } catch (e) { return false; } })();
@@ -16614,16 +16614,42 @@ const ECO = (() => {
     YUG: ['jugoslavia', 'iugoslavia'], CHN: ['cina', 'cinese'], TWN: ['taiwan', 'formosa']
   };
   const GENERIC_WORDS = new Set(['unione', 'repubblica', 'regno', 'stati', 'della', 'federazione', 'britannico', 'portoghese']);
+  // The states added with Africa and Oceania count only by their whole name or by an everyday short form: their codes and the
+  // single words of their long names are also ordinary Italian words ("aus" in "austriaco", "mar" in "marzo", "isole", "costa").
+  const EXPANSION_ALIASES = {
+    MLI: ['mali'], CMR: ['camerun'], SOM: ['somal'], MDG: ['madagascar', 'malgasc'], LBY: ['libia', 'libic'], EGY: ['egitto', 'egizian'],
+    DZA: ['algerin'], MAR: ['marocchin'], TUN: ['tunisin'], ETH: ['etiop'], CAF: ['centrafric'], ZAF: ['sudafric'],
+    RUA: ['ruanda', 'burundi'], RHF: ['rhodesi', 'nyasaland'], CIV: ['ivorian']
+  };
+  const plainLetters = s => s.replace(/[’‘]/g, "'").replace(/[à-ÿ]/g, ch => ch.normalize('NFD')[0]);     // same length as s
   function mentionedCountries(text, except = selectedCountryId) {      // except: the state left out (the player's own nation, unless told otherwise)
-    const t = String(text || '').toLowerCase();
+    let rest = String(text || '').toLowerCase(), plain = plainLetters(rest);
+    const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const names = new Map();
+    for (const c in countries) {
+      if (!countries[c].record.expansion) continue;
+      const whole = plainLetters(countries[c].name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase());
+      for (const k of [whole].concat(EXPANSION_ALIASES[c] || [])) names.set(k, (names.get(k) || []).concat(c));
+    }
+    const added = new Set();
+    // Longest name first, blanking what matched: "Guinea portoghese" is not also "Guinea", nor a mention of Portugal.
+    [...names].sort((x, y) => y[0].length - x[0].length).forEach(([k, codes]) => {
+      // A single word of five letters or more also covers its adjective ("australiano"); "niger" does not ("nigeriano").
+      const open = !k.includes(' ') && k.length >= 5 && k !== 'niger';
+      const hits = [];
+      plain.replace(new RegExp('(^|[^a-z])' + esc(k) + (open ? '[a-z]*' : '(?![a-z])'), 'g'), (all, pre, at) => { hits.push([at + pre.length, at + all.length]); return all; });
+      if (!hits.length) return;
+      codes.forEach(c => added.add(c));
+      hits.forEach(([a, b]) => { const gap = ' '.repeat(b - a); plain = plain.slice(0, a) + gap + plain.slice(b); rest = rest.slice(0, a) + gap + rest.slice(b); });
+    });
     const found = [];
     for (const c in countries) {
       if (c === except) continue;
+      if (countries[c].record.expansion) { if (added.has(c)) found.push(c); continue; }
       const words = countries[c].name.replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[^a-zà-ÿ']+/)
         .filter(w => w.length >= 5 && !GENERIC_WORDS.has(w));
-      const extra = countries[c].record.expansion ? [c.toLowerCase(), countries[c].name.toLowerCase(), ...countries[c].name.toLowerCase().split(/[^a-zà-ÿ']+/).filter(w => w.length >= 4 && !GENERIC_WORDS.has(w))] : [];
-      const keys = words.concat(COUNTRY_ALIASES[c] || [], extra);
-      if (keys.some(w => new RegExp('(^|[^a-zà-ÿ])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t))) found.push(c);
+      const keys = words.concat(COUNTRY_ALIASES[c] || []);
+      if (keys.some(w => new RegExp('(^|[^a-zà-ÿ])' + esc(w)).test(rest))) found.push(c);
     }
     return found;
   }
@@ -18736,7 +18762,7 @@ Genera le conseguenze narrative, plausibili e coerenti con quanto già accaduto,
   /* ---- save / continue ----------------------------------------------
      One document holds the territorial state and, if a game is running,
      the whole game (nation, date, stats, story log, diplomacy).          */
-  const SAVE_PATH = 'save/province-africa-oceania-1960';
+  const SAVE_PATH = 'save/state';
   // The writes of the save go one at a time, and «saved» is said only for a document that has really been written. Every request has a number; a write that starts
   // after request n carries everything asked up to n (the document is built from the game as it is when the write starts), and only when it has succeeded is n done.
   // Requests made while a write is on its way are folded into the next one and their callers wait for it. If a write fails, everyone waiting is told so and nothing is

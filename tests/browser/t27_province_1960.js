@@ -25,7 +25,7 @@ const {launch,check,summary,playTurn}=require('./harness');
  await ev(()=>window.__t.applyTerritoryChanges([{provincia:'RHF_NR',nuovo_proprietario:'COD'}]));
  check('trasferimento effettivo di una provincia sola',await ev(()=>window.__t.provinces.RHF_NR.owner==='COD'&&window.__t.provinces.RHF_SR.owner==='RHF'&&window.__t.getCountryProvinces('COD').length===7));
  await ev(()=>window.__t.saveGame());
- check('salvataggio isolato con ID provinciale',!!store['save/province-africa-oceania-1960']&&!store['save/expansion-africa-oceania-1960']&&store['save/province-africa-oceania-1960'].changes.RHF_NR.owner==='COD');
+ check('salvataggio isolato con ID provinciale',!!store['save/state']&&!store['save/expansion-africa-oceania-1960']&&store['save/state'].changes.RHF_NR.owner==='COD');
  check('nessun errore browser',errors.length===0,errors);
  await browser.close();process.exitCode=summary()?1:0;
 })().catch(e=>{console.error(e);process.exitCode=1});

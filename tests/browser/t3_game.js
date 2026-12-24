@@ -116,7 +116,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   check('prompt size is moderate', turn.prompt.length < 13200, turn.prompt.length);       // 8.8k before the relations, 10.2k with them, 11.2k with the rules for the messages, 12.1k with the contacts, 12.8k with the rules for the notebook of the nations
   const saved = await page.evaluate(() => null); // read the store from node
   await page.waitForTimeout(100);
-  const doc = store['save/province-africa-oceania-1960'];
+  const doc = store['save/state'];
   check('autosave wrote a v3 document with only the changed province', doc && doc.v === 3 && Object.keys(doc.changes).length === 1 && doc.changes[geo.A].owner === 'FRG' && !doc.provinces, doc && { v: doc.v, changes: Object.keys(doc.changes || {}) });
   check('autosave status shown', (await txt('#saveStatus')) === 'Salvata automaticamente.', await txt('#saveStatus'));
   check('the saved document includes the game', doc.game && doc.game.mode === 'fixed' && doc.game.nation === 'Germania Ovest' && doc.game.log.length >= 2, doc.game && { mode: doc.game.mode, n: doc.game.log.length });

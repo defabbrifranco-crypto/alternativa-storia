@@ -42,7 +42,7 @@ test('la pagina funziona anche senza Claude: sono previsti il salvataggio nel br
   for (const id of ['manualDialog', 'transferDialog', 'exportBtn', 'importBtn', 'manualToggle']) {
     assert.ok(html.includes(`id="${id}"`), `manca l'elemento ${id}`);
   }
-  assert.ok(html.includes("const LS_PREFIX = 'pax-historia-province-1960:'"));
+  assert.ok(html.includes("const LS_PREFIX = 'storia-alternativa:'"));
 });
 
 test('Gioco ed Editor scenario sono modalità separate, e la legenda di proprietà e controllo c\'è sempre', () => {
