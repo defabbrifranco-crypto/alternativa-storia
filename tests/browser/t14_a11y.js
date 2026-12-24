@@ -333,6 +333,13 @@ function scanTargets() {
               let c = this; while (c && c.parentElement !== a) c = c.parentElement;
               closed = !(c && c.tagName === 'SUMMARY' && c === a.querySelector(':scope > summary'));
             }
+            // scrolled out, even in part, of a box that scrolls: not painted there, so the audit would measure whatever lies underneath
+            const r = this.getBoundingClientRect();
+            for (let a = this.parentElement; a && !closed; a = a.parentElement) {
+              if (!/auto|scroll/.test(getComputedStyle(a).overflowY) || a === document.body || a === document.documentElement) continue;
+              const b = a.getBoundingClientRect();
+              closed = r.top < b.top - 1 || r.bottom > b.bottom + 1;
+            }
             return { text: (this.textContent || '').trim().slice(0, 50), parent: this.parentElement ? this.parentElement.tagName + '#' + this.parentElement.id : '', closed };
           }` })).result.value;
       } catch (e) { what = { text: '?', parent: String(e).slice(0, 60) }; }
@@ -390,7 +397,7 @@ function scanTargets() {
     await page.click('#ownHelp > summary');
     await page.click('#terrListSummary');
     await page.waitForFunction(() => document.querySelectorAll('#terrList .tl-state').length > 0, null, { timeout: 5000 });
-    await ev(() => { document.querySelector('#terrList .tl-state').open = true; });
+    await ev(() => { document.querySelector('#terrList .tl-state').open = true; document.getElementById('terrList').scrollTop = 0; });
     await scan(scheme + ', help, marker list and territory list open');
     await page.click('#terrListSummary');
     await page.click('#markerBox > summary');

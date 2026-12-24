@@ -10,6 +10,7 @@ const { launch, check, summary } = require('./harness');
 
   // screen position of a point in map units
   const screenOf = (x, y) => page.evaluate(([x, y]) => {
+    document.querySelector('.map-wrap').scrollIntoView({ block: 'center' });      // a tap outside the screen goes nowhere
     const svg = document.getElementById('euroSvg'), g = document.getElementById('mapLayer');
     const p = svg.createSVGPoint(); p.x = x; p.y = y; const s = p.matrixTransform(g.getScreenCTM()); return { x: s.x, y: s.y };
   }, [x, y]);
@@ -69,6 +70,10 @@ const { launch, check, summary } = require('./harness');
 
   console.log('— buttons and wheel');
   await page.evaluate(() => window.__t.goHome());
+  check('i comandi della mappa stanno tutti dentro la mappa', await page.evaluate(() => {
+    const m = document.querySelector('.map-wrap').getBoundingClientRect();
+    return [...document.querySelectorAll('.map-controls button')].every(b => { const r = b.getBoundingClientRect(); return r.top >= m.top && r.bottom <= m.bottom && r.left >= m.left && r.right <= m.right; });
+  }));
   await page.click('#zoomInBtn'); await page.click('#zoomInBtn');
   const z = await page.evaluate(() => window.__t.scale);
   check('zoom-in button x1.3 twice', Math.abs(z - homeScale * 1.69) < 0.02, z);

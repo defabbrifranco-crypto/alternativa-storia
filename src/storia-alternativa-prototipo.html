@@ -185,7 +185,8 @@
   .border-coast, .border-land { fill:none; vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
   .border-coast { stroke:#3a3022; stroke-width:.8px; }
   .border-land { stroke:#20180f; stroke-width:1.6px; }
-  .map-controls { position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:5px; z-index:5; }
+  .map-controls { position:absolute; top:6px; bottom:6px; right:8px; display:flex; flex-direction:column; gap:4px; z-index:5; pointer-events:none; }
+  .map-controls .zoom-btn { flex:0 1 34px; min-height:24px; pointer-events:auto; }   /* six buttons: on a phone they shrink to fit the height of the map */
   .zoom-btn { width:34px; height:34px; border-radius:7px; border:1px solid var(--border); background:var(--panel);
     color:var(--ink); font-size:1.15rem; cursor:pointer; line-height:1; }
   .pp-row { display:flex; justify-content:space-between; gap:8px; font-size:0.85rem; padding:4px 0;
@@ -405,7 +406,7 @@
         <input id="terrSearch" type="search" placeholder="🔍 Cerca uno Stato o una regione" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-label="Cerca uno Stato o una regione" aria-autocomplete="list" aria-expanded="false" aria-controls="terrResults">
         <div class="search-results hidden" id="terrResults" role="listbox"></div>
       </div>
-      <p class="sub" id="regionNote">Gli Stati più grandi sono divisi nelle loro regioni del 1960. I confini interni preesistenti sono approssimati. Africa e Oceania: confini internazionali de iure CShapes 2.0 (CC BY-NC-SA 4.0), isole minori come marcatori convenzionali; province aggiunte con confini interni approssimati, alcune entità ancora indivise. Controllo effettivo da verificare; collegamenti insulari convenzionali. Quei contorni sono solo per uso non commerciale: autori e modifiche nel file ATTRIBUZIONI.md del progetto.</p>
+      <p class="sub" id="regionNote">Gli Stati più grandi sono divisi nelle loro regioni del 1960. I confini interni preesistenti sono approssimati. Africa e Oceania: confini internazionali de iure CShapes 2.0 (CC BY-NC-SA 4.0), isole minori come marcatori convenzionali; province aggiunte con confini interni approssimati, alcune entità ancora indivise. Controllo effettivo da verificare; collegamenti insulari convenzionali. Solo uso non commerciale.</p>
       <p class="sr-only" id="mapHint">Mappa interattiva con oltre mille territori, un solo punto di sosta. Con le frecce passi al territorio vicino nella direzione scelta, con Invio o Spazio ne apri la scheda, con più e meno cambi lo zoom, con zero torni all'Europa. In alternativa usa la ricerca o l'elenco dei territori.</p>
       <div class="map-wrap">
         <div class="map-controls" role="group" aria-label="Controlli della mappa">
