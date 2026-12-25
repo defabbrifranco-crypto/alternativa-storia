@@ -2,60 +2,179 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Popolazione 1960",
   "type": "object",
-  "required": ["meta", "records"],
+  "required": [
+    "meta",
+    "records"
+  ],
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["reference_date", "global_warning", "sources", "status_policy", "status_sources"],
+      "required": [
+        "reference_date",
+        "global_warning",
+        "sources",
+        "status_policy",
+        "status_sources"
+      ],
       "properties": {
-        "reference_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-        "global_warning": {"type": "string", "minLength": 1},
-        "verification_policy": {"type": "string"},
-        "status_policy": {"type": "string", "minLength": 1},
+        "reference_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "global_warning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_policy": {
+          "type": "string"
+        },
+        "status_policy": {
+          "type": "string",
+          "minLength": 1
+        },
         "status_check": {
           "type": "object",
-          "required": ["date", "method"],
+          "required": [
+            "date",
+            "method"
+          ],
           "properties": {
-            "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-            "method": {"type": "string", "minLength": 1},
-            "details": {"type": "string"}
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "details": {
+              "type": "string"
+            }
           }
         },
-        "sources": {"type": "object", "additionalProperties": {"type": "string"}},
-        "status_sources": {"type": "object", "additionalProperties": {"type": "string"}}
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "status_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
       }
     },
     "records": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "entity", "map_id", "value", "source_id", "verified", "flags"],
+        "required": [
+          "id",
+          "entity",
+          "map_id",
+          "value",
+          "source_id",
+          "verified",
+          "flags"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "entity": {"type": "string"},
-          "map_id": {"type": ["string", "null"]},
-          "value": {"type": "integer", "minimum": 1},
-          "status_1960_12_31": {"type": ["string", "null"]},
-          "status_origin": {"enum": ["file", "revisione", null]},
-          "status_sources": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-          "perimeter": {"type": ["string", "null"]},
-          "source_id": {"type": "string"},
-          "verified": {"type": "boolean"},
-          "aggregation": {"enum": ["show_not_sum"]},
+          "id": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "map_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status_1960_12_31": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status_origin": {
+            "enum": [
+              "file",
+              "revisione",
+              null
+            ]
+          },
+          "status_review_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "status_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "perimeter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "aggregation": {
+            "enum": [
+              "show_not_sum"
+            ]
+          },
           "alternative_values": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["value", "source_id"],
+              "required": [
+                "value",
+                "source_id"
+              ],
               "properties": {
-                "value": {"type": "integer", "minimum": 1},
-                "source_id": {"type": "string"},
-                "note": {"type": "string"}
+                "value": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "source_id": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
               }
             }
           },
-          "flags": {"type": "array", "items": {"type": "string"}},
-          "note": {"type": ["string", "null"]}
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference_date": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }

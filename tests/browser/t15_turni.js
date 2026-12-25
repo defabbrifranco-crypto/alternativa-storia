@@ -239,8 +239,17 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
   const sp = await ev(() => {
     const T = window.__t, S = T.getState(), C = T.countries, P = T.provinces;
     const owners = new Set(Object.keys(P).map(i => P[i].owner));
-    const colonyNames = Object.keys(C).filter(c => /^colonia/i.test(C[c].alliance || '')).map(c => C[c].name);
-    const out = { lists: [], player: C.FRG.name, colonyNames, total: Object.keys(C).length, owners: owners.size };
+    const colonyCodes = ['HKG', 'MAC', 'BRB', 'TLS'];
+    const colonyNames = colonyCodes.map(c => C[c].name);
+    const colonies = colonyCodes.map(c => [c, C[c].alliance]);
+    T.openProvincePanel(Object.keys(P).find(id => P[id].owner === 'SGP'));
+    const singapore = { name: C.SGP.name, label: document.getElementById('pp-statealliance').textContent,
+      lines: [...document.getElementById('pp-statenote').children].map(el => el.textContent) };
+    const excluded = [...colonyNames, singapore.name];
+    // di Africa e Oceania non ruotano le dipendenze (amministrazioni, territori fiduciari)
+    const dipendente = c => C[c].record.autonomous_turns === false || /^colonia/i.test(C[c].alliance || '');
+    const expected = Object.keys(C).filter(c => owners.has(c) && c !== 'FRG' && c !== 'SGP' && !colonyCodes.includes(c) && !dipendente(c)).map(c => C[c].name);
+    const out = { lists: [], player: C.FRG.name, colonies, singapore, excluded, expected, total: Object.keys(C).length, owners: owners.size };
     for (let t = 0; t < 60; t++) { S.turn = t; out.lists.push(T.spotlightNations(3)); }
     S.turn = 7; out.again = [T.spotlightNations(3), T.spotlightNations(3)];
     S.turn = 8; out.next = T.spotlightNations(3);
@@ -252,12 +261,20 @@ const lines = (n, base = 'Ordine numero ') => Array.from({ length: n }, (_, i) =
   check('la lista cambia da un turno all\'altro (ruota)', JSON.stringify(sp.again[0]) !== JSON.stringify(sp.next) && new Set(sp.lists.map(l => l.join())).size >= 50, new Set(sp.lists.map(l => l.join())).size);
   check('in 60 turni compaiono molte nazioni diverse, non sempre le stesse', new Set(sp.lists.flat()).size >= 40, new Set(sp.lists.flat()).size);
   check('la nazione del giocatore non è mai nella lista', !sp.lists.flat().includes(sp.player) && !sp.all.includes(sp.player), sp.player);
-  check('le colonie non sono mai nella lista', sp.colonyNames.length === 5 && !sp.lists.flat().some(n => sp.colonyNames.includes(n)) && sp.all.every(n => !sp.colonyNames.includes(n)), sp.colonyNames);
-  check('chiedendo più nazioni di quelle possibili si ottengono tutte quelle possibili, una volta sola', sp.all.length === sp.total - 1 - sp.colonyNames.length && new Set(sp.all).size === sp.all.length, { all: sp.all.length, total: sp.total });
+  check('Singapore è autonoma sotto autorità britannica (non colonia); Singapore e le quattro colonie restano escluse dalla rotazione',
+    JSON.stringify(sp.colonies) === JSON.stringify([['HKG', 'Colonia britannica'], ['MAC', 'Colonia portoghese'], ['BRB', 'Colonia britannica'], ['TLS', 'Colonia portoghese']]) &&
+    sp.singapore.label === 'Stato autonomo di Singapore sotto autorità britannica' &&
+    sp.singapore.lines.includes('Natura dell’etichetta: Status politico-territoriale') &&
+    sp.excluded.length === 5 && new Set(sp.excluded).size === 5 &&
+    [...sp.lists.flat(), ...sp.all].every(n => !sp.excluded.includes(n)), { colonies: sp.colonies, singapore: sp.singapore, excluded: sp.excluded });
+  check('chiedendo più nazioni di quelle possibili si ottengono esattamente tutte quelle ammissibili, una volta sola',
+    sp.all.length === sp.expected.length && new Set(sp.all).size === sp.all.length &&
+    sp.lists.every(list => list.every(n => sp.expected.includes(n))) &&
+    JSON.stringify([...sp.all].sort()) === JSON.stringify([...sp.expected].sort()), { all: sp.all, expected: sp.expected, total: sp.total });
   check('con n più piccolo si prendono le prime della stessa classifica; con 0 la lista è vuota', JSON.stringify(sp.two) === JSON.stringify(sp.all.slice(0, 2)) && sp.zero.length === 0, sp.two);
   const sp2 = await ev(() => {
     const T = window.__t, P = T.provinces, C = T.countries;
-    const one = Object.keys(C).find(c => c !== 'FRG' && !/^colonia/i.test(C[c].alliance || '') && Object.keys(P).filter(i => P[i].owner === c).length === 1);
+    const one = Object.keys(C).find(c => c !== 'FRG' && c !== 'SGP' && !/^colonia/i.test(C[c].alliance || '') && Object.keys(P).filter(i => P[i].owner === c).length === 1);
     const prov = Object.keys(P).find(i => P[i].owner === one);
     const before = T.spotlightNations(1000).includes(C[one].name);
     T.changeProvinceOwner(prov, 'FRG'); T.changeProvinceController(prov, 'FRG');

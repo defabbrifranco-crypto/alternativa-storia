@@ -166,12 +166,13 @@ test('nel codice della pagina non resta nessuna tabella degli Stati scritta a ma
   assert.ok(!/\bplayable\s*:\s*(true|false)\b/.test(codice), 'nel codice resta un valore «playable» scritto a mano');
 });
 
-test('le 36 province degli Stati senza suddivisioni prendono la capitale dal file: nessuna è scritta nella provincia', () => {
+test('le province degli Stati senza suddivisioni prendono la capitale dal file: nessuna è scritta nella provincia', () => {
   const codice = codiceSenzaDati();
+  const split = Object.keys(JSON.parse(censimento.letterale(html, 'const PROVINCE_1960_PARENT = '))).length;
   const chiamate = codice.match(/\bmkMain\("/g) || [];
-  assert.strictEqual(chiamate.length, 36, `«mkMain(» compare ${chiamate.length} volte invece di 36`);
+  assert.strictEqual(chiamate.length, 36 + data.states.filter(s => s.expansion).length - split, `«mkMain(» compare ${chiamate.length} volte invece di 36`);
   const senzaCapitale = codice.match(/\bmkMain\("[^"]+","[A-Z]{3,4}",\d+,\d+,\d+/g) || [];
-  assert.strictEqual(senzaCapitale.length, 36, 'ogni chiamata di mkMain deve passare il proprietario e poi tre numeri, senza capitale');
+  assert.strictEqual(senzaCapitale.length, 36 + data.states.filter(s => s.expansion).length - split, 'ogni chiamata di mkMain deve passare il proprietario e poi tre numeri, senza capitale');
   assert.ok(!/\bmkProv\("/.test(codice), 'resta una chiamata di mkProv con testo scritto a mano (la capitale delle province degli Stati senza suddivisioni va letta dal file)');
   // la capitale di ogni provincia così costruita è quella dello Stato, e solo lì viene segnata «di quale Stato»
   assert.ok(/mkProv\(name, owner, countries\[owner\] \? countries\[owner\]\.capital : null,/.test(codice), 'mkMain non prende la capitale dallo Stato');
@@ -196,8 +197,8 @@ test('la scheda del territorio, la legenda e l\'avviso hanno gli elementi che il
     assert.strictEqual(html.split(`id="${id}"`).length - 1, 1, `nella pagina l'elemento «${id}» deve esserci una volta sola`);
   }
   assert.ok(/id="statesError" role="alert"/.test(html), 'l\'avviso «dati degli Stati non letti» deve essere un role="alert"');
-  assert.ok(/<summary>Capitale e alleanza: fonte e verifica<\/summary>/.test(html), 'manca il titolo «Capitale e alleanza: fonte e verifica»');
-  assert.ok(/<span>Capitale del proprietario<\/span>/.test(html) && /<span>Alleanza del proprietario<\/span>/.test(html), 'mancano le righe «Capitale del proprietario» e «Alleanza del proprietario»');
+  assert.ok(/<summary>Capitale, status e alleanza: fonte e verifica<\/summary>/.test(html), 'manca il titolo «Capitale, status e alleanza: fonte e verifica»');
+  assert.ok(/<span>Capitale del proprietario<\/span>/.test(html) && /<span>Status o alleanza del proprietario<\/span>/.test(html), 'mancano le righe «Capitale del proprietario» e «Status o alleanza del proprietario»');
   assert.ok(/id="statesError"[^>]*><\/div>\s*\n\s*<div id="setup">/.test(html), 'l\'avviso deve stare prima di tutto il resto della pagina');
 });
 

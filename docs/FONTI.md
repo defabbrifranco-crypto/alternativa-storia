@@ -69,13 +69,13 @@ Cercate e non concluse. Restano «non verificate»; la ricerca è scritta qui pe
 | Oman | Mascate | countrystudies.us: dopo il 1958 il sultano Said bin Taimur risiedeva ad Al Hisn, presso Salalah. Mascate compare come capitale solo nella scheda di una copia di Wikipedia (11 novembre 2026, letta da un assistente) | Nessuna frase letta dice che Mascate fosse la capitale al 31 dicembre 1960; non è stato accertato se il sultano governasse da Salalah |
 | Stati della Tregua (Emirati Arabi Uniti) | da verificare | Wikipedia (11 novembre 2026, letta da un assistente): l'agente politico britannico stava a Dubai dal 20 maggio 1953 (prima a Sharjah); il Consiglio degli Stati della Tregua era presieduto dall'agente politico; la scheda della voce indica Abu Dhabi come capitale | Nessuna pagina dice che non ci fosse una capitale comune; la scheda che indica Abu Dhabi non è confermata altrove |
 
-Le altre 68 capitali non sono ancora state cercate: sono quelle senza un dubbio evidente (Parigi, Roma, Mosca...), ma restano «non verificate» finché non hanno una fonte registrata.
+Le informazioni della sezione precedente descrivono il controllo storico di novembre (non lo stato corrente). Il riesame del 17 dicembre 2026, con riferimenti per 83 entità e tutte le fonti consultate, è in [AUDIT-1960.md](AUDIT-1960.md) e in `src/data/states_1960.json`. Il [riesame mirato del 20 dicembre 2026](AUDIT-1960-politico.md) lascia 2 capitali e 2 etichette politico-militari non verificate.
 
 ## Da fare
 
 - Sostituire JetPunk con la fonte primaria ONU.
 - Reperire la fonte del secondo CSV.
-- Compilare con fonte i 32 status mancanti (record europei), controllare Cina, Coree, Vietnam, Mongolia e Palestina e confermare l'Oman su fonti primarie.
+- Compilare gli 8 status ancora nulli e verificare gli 8 status senza fonti specifiche; chiarire la controversia sull’Oman.
 - Confrontare con la fonte il perimetro dell'ala occidentale del Pakistan (`PAK_W`).
-- Controllare con una fonte, una per una, le capitali rimaste (75 su 83), le alleanze e le note degli Stati della pagina (otto capitali sono già verificate: vedi sopra): l'elenco, con il livello di ciascuno, è in [`DATI-INCORPORATI.md`](DATI-INCORPORATI.md). Per ogni capitale o alleanza controllata si registra la fonte (con la data di consultazione) in `meta.sources` di `src/data/states_1960.json`, si mette `capital_verified` o `alliance_verified` a `true` con l'identificativo della fonte, poi si lancia `npm run dati:incorpora`. La costruzione della mappa è in [`CONFINI-MAPPA.md`](CONFINI-MAPPA.md).
+- Completare le capitali, le etichette e le note aperte elencate in [AUDIT-1960.md](AUDIT-1960.md). Registrare ogni nuova fonte e rigenerare le tabelle.
 - Chiarire le condizioni d'uso delle fonti dei numeri (sono accertate per nessuna delle quattro): [`LICENZA-DATI.md`](LICENZA-DATI.md).

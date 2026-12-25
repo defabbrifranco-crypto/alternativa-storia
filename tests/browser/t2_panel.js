@@ -58,7 +58,7 @@ const { launch, check, summary } = require('./harness');
   await page.evaluate(() => window.__t.selectProvince('SYR_MAIN'));
   check('Syria own population 4.574.000', (await txt('#pp-population')) === '4.574.000', await txt('#pp-population'));
   await page.evaluate(() => window.__t.selectProvince('UKR_MAIN'));
-  check('Ukraine (kept single) still has the Soviet-republic note', (await txt('#pp-units')).includes('Repubblica sovietica'));
+  check('Ukraine (kept single) still has the Soviet-republic note', (await txt('#pp-units')).includes('Repubblica dell’URSS'));
 
   console.log('— status at 31 December 1960 (checked online, docs/STATUS-1960.md): Kuwait, Oman, Syria, Yemen, Cyprus, Bhutan');
   // the whole panel text, collapsed notes included
@@ -66,7 +66,7 @@ const { launch, check, summary } = require('./harness');
   const cypId = await page.evaluate(() => window.__t.REGION_UNITS.find(u => u[2] === 'CYP')[0]);
   const btnId = await page.evaluate(() => window.__t.REGION_UNITS.find(u => u[2] === 'BTN')[0]);
   for (const [label, id, pop, status] of [
-    ['Kuwait', 'KWT_MAIN', '321.000', 'Protettorato britannico (indipendente dal 19 giugno 1961)'],
+    ['Kuwait', 'KWT_MAIN', '321.000', 'Stato protetto britannico (indipendente dal 19 giugno 1961)'],
     ['Oman', 'OMN_MAIN', '552.000', 'Stato sovrano (sotto forte influenza britannica)'],
     ['Syria', 'SYR_MAIN', '4.574.000', 'Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)']]) {
     await page.evaluate(i => window.__t.selectProvince(i), id);

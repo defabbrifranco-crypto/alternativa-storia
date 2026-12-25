@@ -32,7 +32,7 @@ test('le tabelle di docs/DATI-INCORPORATI.md coincidono con quelle ricavate dall
 });
 
 test('lo strumento di censimento aggiorna un documento rimasto indietro e poi lo trova a posto', t => {
-  const stantio = doc.replace('| Stati | `states_1960.json` | 83 |', '| Stati | `states_1960.json` | 84 |');
+  const stantio = doc.replace(/(\| Stati \| `states_1960\.json` \| )(\d+)( \|)/, (_, a, n, b) => a + (Number(n)+1) + b);
   assert.notStrictEqual(stantio, doc, 'la prova non ha trovato la riga da guastare: il formato della tabella è cambiato');
   const { d, env } = copie(t, { docTesto: stantio });
   const prima = lancia(['--check'], env);
@@ -120,7 +120,7 @@ test('ogni tabella di dati della pagina è nominata nel documento, e il document
   // Se si aggiunge una tabella di dati alla pagina: descriverla in docs/DATI-INCORPORATI.md e aggiungerla qui.
   const TABELLE = ['countries', 'provinces', 'REGION_UNITS', 'REGION_TYPES', 'REGION_METHODS', 'REGION_KINDS', 'TERRITORY_NOTES', 'UNIT_NOTES',
     'COUNTRY_NOTES', 'SINGLE_NOTES', 'PROV_ORDER', 'ADJ', 'WING_UNITS', 'LEGACY', 'COLD_WAR_PREMISE', 'COUNTRY_ALIASES', 'GENERIC_WORDS',
-    'MARKER_TYPES', 'MARKER_ALIASES', 'MAPPROJ'];
+    'MARKER_TYPES', 'MARKER_ALIASES', 'MAPPROJ', 'PROVINCE_1960_AUDIT', 'PROVINCE_1960_PARENT', 'PROVINCE_1960_LINKS'];
   for (const nome of TABELLE) {
     assert.ok(new RegExp(`\\b(const|let) ${nome} =`).test(pagina), `nella pagina non c'è più «${nome}»: aggiornare il documento e l'elenco di questa prova`);
     assert.ok(doc.includes('`' + nome + '`'), `docs/DATI-INCORPORATI.md non nomina «${nome}»`);
@@ -170,7 +170,9 @@ test('i dati incorporati sono coerenti fra loro: Stati, province, unità regiona
 });
 
 test('le note sono coerenti con le unità: conteggi, Stati e unità esistenti', () => {
-  const suddivisi = [...new Set(dati.unita.map(u => u[2]))].sort();
+  const audit = JSON.parse(censimento.letterale(pagina, 'const PROVINCE_1960_AUDIT = '));
+  const suddivisi = [...new Set(dati.unita.filter(u => !audit[u[0]]).map(u => u[2]))].sort();
+  for(const [id,a] of Object.entries(audit)) assert.ok(dati.unita.some(u => u[0]===id && u[2]===a.parent) && a.source && a.note, id);
   assert.deepStrictEqual(Object.keys(dati.noteStati).sort(), suddivisi, 'COUNTRY_NOTES deve avere una voce per ogni Stato suddiviso e nessun\'altra');
   for (const [id, n] of Object.entries(dati.noteStati)) {
     assert.strictEqual(n.nUnits, dati.unita.filter(u => u[2] === id).length, `${id}: nUnits non coincide con le unità disegnate`);

@@ -1,5 +1,7 @@
 # Una licenza separata per i dati? Valutazione e decisione
 
+> **Nota del 24 dicembre 2026.** Con l'espansione Africa/Oceania il progetto contiene contorni con licenza CC BY-NC-SA 4.0 (vedi [`ATTRIBUZIONI.md`](../ATTRIBUZIONI.md)), che la MIT non copre. La valutazione qui sotto è precedente: prima di distribuire l'espansione conviene riesaminare la scelta.
+
 Questo documento **valuta** se il progetto debba avere una licenza separata per i dati, oltre alla licenza del codice. Risponde al punto «Valutare una licenza separata per codice e dati» della #3. **Non è un parere legale**: chi scrive non è un avvocato. La licenza la sceglie l'autore, titolare del progetto: il **3 novembre 2026 ha scelto l'opzione A, restare con la sola MIT** (vedi «Decisione dell'autore»). Le letture online citate sono del **2 novembre 2026**.
 
 ## In breve

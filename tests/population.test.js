@@ -55,3 +55,15 @@ test('nessun valore verificato=true senza fonte primaria', () => {
     if (r.verified) assert.notStrictEqual(r.source_id, 'UN_VIA_JETPUNK', `${r.id}: JetPunk non e fonte primaria`);
   }
 });
+
+test('audit 1960: status ricontrollato non significa popolazione verificata', () => {
+  const revisioni = data.records.filter(r => r.status_review_date === '2026-12-17');
+  assert.strictEqual(revisioni.length, 30);
+  for (const r of revisioni) {
+    assert.strictEqual(r.status_origin, 'revisione');
+    assert.ok(r.status_sources.length);
+    assert.strictEqual(r.verified, false);
+  }
+  assert.strictEqual(data.records.filter(r => r.status_1960_12_31 == null).length, 8);
+  assert.strictEqual(data.records.filter(r => !r.status_sources?.length).length, 16);
+});

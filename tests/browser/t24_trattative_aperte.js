@@ -252,8 +252,8 @@ const AVVISO_SCARTI = n => `⚠️ Messaggi scartati: ${n} (mittente, tipo o tes
     const dopo = JSON.parse(prima); S.neg = dopo.neg; S.inbox = dopo.inbox;                     // il resto della prova ritrova lo stato com'era
     return { nessuna, una, tre };
   });
-  check('quanto pesa la richiesta: senza trattative è di meno di 12.000 caratteri (come prima), con una trattativa dal testo più lungo possibile (360 caratteri) ne ha meno di 1.100 in più e con tre meno di 2.200 in più',
-    PESO.nessuna < 12000 && PESO.una - PESO.nessuna > 0 && PESO.una - PESO.nessuna < 1100 && PESO.tre - PESO.nessuna > PESO.una - PESO.nessuna && PESO.tre - PESO.nessuna < 2200, PESO);
+  check('quanto pesa la richiesta: senza trattative è di meno di 12.500 caratteri (come prima), con una trattativa dal testo più lungo possibile (360 caratteri) ne ha meno di 1.100 in più e con tre meno di 2.200 in più',
+    PESO.nessuna < 12500 && PESO.una - PESO.nessuna > 0 && PESO.una - PESO.nessuna < 1100 && PESO.tre - PESO.nessuna > PESO.una - PESO.nessuna && PESO.tre - PESO.nessuna < 2200, PESO);
 
   console.log('— la lettura sicura delle trattative nei salvataggi');
   const NG = (extra = {}) => Object.assign({ id: 'm1', from: 'PAK', origin: 'nation', type: 'accordo', weight: 3, text: 'Un patto.', decision: '', left: 12, since: 'gennaio 1961' }, extra);

@@ -95,7 +95,7 @@ const { launch, check, summary, playTurn } = require('./harness');
   check('old German simplified region: nothing invented', mg.frgChanged === 0, mg);
   check('Berlin East carried to the Berlin East shape', mg.gdrB === 'FRG' && mg.gdrBc === 'FRG', mg);
   check('invalid owner ignored', mg.itaRegions === 19, mg);
-  check('the user is told what could not be carried over', mg.note.some(x => x.includes('1 provincia della vecchia Germania semplificata non ha')), mg.note);
+  check('the user is told what could not be carried over', mg.note.some(x => x.includes('1 provincia della mappa precedente non ha')), mg.note);
   check('game restored', mg.nat === 'Italia' && mg.logN >= 3, mg);
   check('no page errors during migration', errors.length === 0, errors);
   await browser.close();

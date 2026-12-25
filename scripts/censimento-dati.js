@@ -139,7 +139,7 @@ function contatori(d) {
     ['Stati', '`states_1960.json`', nStati],
     ['Stati giocabili (`playable: true`)', '`states_1960.json`', giocabili],
     ['Capitali verificate su una fonte (`capital_verified`)', '`states_1960.json`', `${capVerificate} su ${nStati}`],
-    ['Alleanze verificate su una fonte (`alliance_verified`)', '`states_1960.json`', `${allVerificate} su ${nStati}`],
+    ['Etichette politico-militari verificate su una fonte (`alliance_verified`)', '`states_1960.json`', `${allVerificate} su ${nStati}`],
     ['Province in tutto', '`provinces`', nSingole + d.unita.length],
     ['Province di Stati senza suddivisioni', '`provinces` (`mkMain`)', nSingole],
     ['Unità regionali', '`REGION_UNITS`', d.unita.length],

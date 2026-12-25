@@ -652,7 +652,7 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
       solo: misura(big, {}), mt: misura(big, { messaggi: true, trattative: true }), tutto: misura(big, { messaggi: true, trattative: true, resto: true }), mtIta: misura('ITA', { messaggi: true, trattative: true }), tuttoIta: misura('ITA', { messaggi: true, trattative: true, resto: true }) };
   });
   console.log(`   misure (caratteri): primo turno da ${RQ.small} a ${RQ.bigBase} (${RQ.big}), Italia ${RQ.ita}; con 3 messaggi e 3 trattative di 360: ${RQ.mt.len} (${RQ.big}), ${RQ.mtIta.len} (Italia); tutti i tetti pieni: ${RQ.tutto.len} (${RQ.big}), ${RQ.tuttoIta.len} (Italia)`);
-  check('il primo turno di ogni nazione che si può guidare pesa tra 10.000 e 13.500 caratteri (oggi da 10.601 a 13.215; Italia 11.783)', RQ.small >= 10000 && RQ.bigBase <= 13500, [RQ.small, RQ.bigBase]);
+  check('il primo turno di ogni nazione che si può guidare pesa tra 10.000 e 14.000 caratteri (oggi da 10.601 a 13.215; Italia 11.783)', RQ.small >= 10000 && RQ.bigBase <= 14000, [RQ.small, RQ.bigBase]);
   check('con tre messaggi e tre trattative, tutti di 360 caratteri (il massimo), la richiesta cresce di meno di 5.000 caratteri sulla nazione più grande e resta sotto i 18.500 (oggi 4.327 in più: 17.542 per la Tailandia, 16.110 per l\'Italia)',
     RQ.mt.ok && RQ.mt.conta.inbox === 3 && RQ.mt.conta.neg === 3 && RQ.mt.len - RQ.solo.len < 5000 && RQ.mt.len < 18500, [RQ.solo.len, RQ.mt.len, RQ.mt.conta]);
   check('…e tutti e sei i testi, interi, sono nella richiesta: niente viene tagliato di nascosto', RQ.mt.tutti === true && RQ.mtIta.tutti === true);

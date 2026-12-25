@@ -1,0 +1,92 @@
+id	geometry	name	seat	kind	admin	status	notes
+CPV	402	Capo Verde	Praia	dependency	PRT	Provincia d’oltremare portoghese	Sovranità portoghese, non Stato indipendente.
+GNB	404	Guinea portoghese	Bissau	dependency	PRT	Provincia d’oltremare portoghese	
+GNQ	411	Regione equatoriale spagnola	Santa Isabel	dependency	ESP	Province spagnole di Fernando Poo e Río Muni	Accorpate in un’unica unità di gioco; sede comune da verificare.
+GMB	420	Gambia	Bathurst	dependency	GBR	Colonia e protettorato britannici	
+MLI	432	Repubblica del Mali	Bamako	state		Stato indipendente	Dal 22 settembre 1960; non Federazione del Mali.
+SEN	433	Senegal	Dakar	state		Stato indipendente	Separato dalla Federazione del Mali nell’agosto 1960.
+DAH	434	Dahomey	Porto-Novo / Cotonou	state		Stato indipendente	Distinzione capitale ufficiale e sede effettiva da verificare.
+MRT	435	Mauritania	Nouakchott	state		Stato indipendente	Dal 28 novembre 1960; non ancora membro ONU.
+NER	436	Niger	Niamey	state		Stato indipendente	
+CIV	437	Costa d’Avorio	Abidjan	state		Stato indipendente	
+GIN	438	Guinea	Conakry	state		Stato indipendente	
+VOL	439	Alto Volta	Ouagadougou	state		Stato indipendente	
+LBR	450	Liberia	Monrovia	state		Stato indipendente	
+SLE	451	Sierra Leone	Freetown	dependency	GBR	Colonia e protettorato britannici	Indipendenza nel 1961.
+GHA	452	Ghana	Accra	state		Stato indipendente	Repubblica dal luglio 1960.
+TGO	461	Togo	Lomé	state		Stato indipendente	
+CMR	471	Repubblica del Camerun	Yaoundé	state		Stato indipendente	Esclude il Camerun britannico.
+BCM	472	Camerun britannico	Buea (parte meridionale)	dependency	GBR	Territorio fiduciario ONU sotto amministrazione britannica	Parti settentrionale e meridionale distinte, accorpate in questa unità; sede settentrionale da verificare. Non territorio camerunese indipendente nel 1960.
+NGA	475	Nigeria	Lagos	state		Stato indipendente	Dal 1 ottobre 1960; esclude il Camerun britannico.
+GAB	481	Gabon	Libreville	state		Stato indipendente	
+CAF	482	Repubblica Centrafricana	Bangui	state		Stato indipendente	
+TCD	483	Ciad	Fort-Lamy	state		Stato indipendente	
+COG	484	Congo (Brazzaville)	Brazzaville	state		Stato indipendente	
+COD	490	Congo (Léopoldville)	Léopoldville	state		Stato indipendente	Confine internazionale de iure. Secessioni e controllo effettivo del Katanga e del Kasai meridionale da verificare; non rappresentati come Stati sovrani.
+UGA	500	Uganda	Entebbe	dependency	GBR	Protettorato britannico	
+KEN	501	Kenya	Nairobi	dependency	GBR	Colonia e protettorato britannici	
+TAN	510	Tanganica	Dar es Salaam	dependency	GBR	Territorio fiduciario ONU sotto amministrazione britannica	Indipendenza successiva; non Tanzania.
+ZNZ	511	Zanzibar	Zanzibar	dependency	GBR	Protettorato britannico	Zanzibar e Pemba; non ancora unito al Tanganica.
+RUA	515	Ruanda-Urundi	Usumbura	dependency	BEL	Territorio fiduciario ONU sotto amministrazione belga	Non due repubbliche indipendenti.
+SOM	520	Repubblica Somala	Mogadiscio	state		Stato indipendente	Unione dell’ex Somaliland britannico e dell’ex Somalia fiduciaria italiana, 1 luglio 1960.
+DJI	522	Costa francese dei Somali	Gibuti	dependency	FRA	Territorio d’oltremare francese	
+ETH	530	Etiopia	Addis Abeba	state		Impero indipendente con federazione eritrea	L’Eritrea è federata, non annessa né indipendente.
+AGO	540	Angola	Luanda	dependency	PRT	Provincia d’oltremare portoghese	Include Cabinda.
+MOZ	541	Mozambico	Lourenço Marques	dependency	PRT	Provincia d’oltremare portoghese	
+RHF	550	Federazione della Rhodesia e del Nyasaland	Salisbury	dependency	GBR	Federazione sotto sovranità britannica	Rhodesia del Sud autogovernata; Rhodesia del Nord e Nyasaland protettorati. Unità amministrativa federale, non Stato sovrano.
+ZAF	560	Unione Sudafricana	Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division)	state		Dominion indipendente del Commonwealth	Non ancora Repubblica. Ripartizione delle sedi documentata dal South Africa Act 1909 (artt. 18, 23, 109); Walvis Bay da verificare.
+SWA	565	Africa del Sud-Ovest	Windhoek	dependency	ZAF	Mandato della Società delle Nazioni amministrato dall’Unione Sudafricana	Non annesso e non territorio fiduciario ONU; mandato contestato.
+BAS	570	Basutoland	Maseru	dependency	GBR	Territorio britannico	
+BEC	571	Bechuanaland	Mafeking (sede esterna)	dependency	GBR	Protettorato britannico	La sede amministrativa non è nel territorio.
+SWZ	572	Swaziland	Mbabane	dependency	GBR	Protettorato britannico	Sede amministrativa; sede reale distinta da verificare.
+MDG	580	Repubblica Malgascia	Tananarive	state		Stato indipendente	
+COM	581	Comore	Dzaoudzi	dependency	FRA	Territorio d’oltremare francese	Include Mayotte, non Stato indipendente.
+REU	585	Riunione	Saint-Denis	dependency	FRA	Dipartimento d’oltremare francese	Parte della Francia, non colonia indipendente.
+MUS	590	Mauritius	Port Louis	dependency	GBR	Colonia britannica	Include Rodrigues e Chagos (non ancora BIOT). Isole minori da verificare.
+MAR	600	Marocco	Rabat	state		Stato indipendente	Esclude Sahara spagnolo e Ifni.
+SAH	609	Sahara spagnolo	El Aaiún	dependency	ESP	Provincia spagnola del Sahara	Status contestato; non integrato nel Marocco.
+DZA	615	Algeria	Algeri	dependency	FRA	Dipartimenti francesi in guerra d’indipendenza	Sovranità rivendicata e lotta indipendentista; confini de iure nella serie, controllo effettivo non ricostruito.
+TUN	616	Tunisia	Tunisi	state		Stato indipendente	
+LBY	620	Regno di Libia	Tripoli / Bengasi	state		Stato indipendente	Doppia sede e status legale da verificare.
+SDN	625	Sudan	Khartoum	state		Stato indipendente	Include il Sudan meridionale; Sudan del Sud non indipendente.
+EGY	651	Regione egiziana della RAU	Il Cairo	union		Regione meridionale della Repubblica Araba Unita	Unita alla Siria (regione settentrionale); unità di gioco non seconda sovranità; Gaza non ricostruita.
+STP	point:0.34,6.73;-1.62,7.4	São Tomé e Príncipe	São Tomé	dependency	PRT	Provincia d’oltremare portoghese	Marcatori insulari convenzionali.
+SYC	point:-4.62,55.45;-4.31,55.73;-9.42,46.36	Seychelles	Victoria	dependency	GBR	Colonia britannica	Marcatori insulari convenzionali.
+SHL	point:-15.95,-5.7;-7.95,-14.35;-37.1,-12.29	Sant’Elena, Ascensione e Tristan da Cunha	Jamestown	dependency	GBR	Colonia britannica e dipendenze	Marcatori insulari convenzionali.
+IFN	point:29.38,-10.17	Ifni	Sidi Ifni	dependency	ESP	Provincia spagnola	Marcatore convenzionale, limite territoriale da verificare.
+CEU	point:35.89,-5.31	Ceuta	Ceuta	dependency	ESP	Città sotto sovranità spagnola	Non Stato autonomo; marcatore convenzionale.
+MEL	point:35.29,-2.94	Melilla	Melilla	dependency	ESP	Città sotto sovranità spagnola	Non Stato autonomo; marcatore convenzionale.
+TAA	point:-46.43,51.86;-49.35,69.2;-38.72,77.52;-37.83,77.55	Terre australi francesi (isole)	Sede amministrativa da verificare	dependency	FRA	Territorio d’oltremare autonomo amministrato dalla Francia	Crozet, Kerguelen, Saint-Paul e Amsterdam; Terre Adélie in Antartide fuori mappa. Le isole sparse non ne facevano parte nel 1960.
+EPR	point:-15.89,54.52;-11.55,47.3;-17.05,42.73;-22.35,40.34;-21.49,39.7	Isole sparse francesi dell’Oceano Indiano	Sede amministrativa da verificare	dependency	FRA	Isole sotto autorità del ministro francese d’oltremare	Decreto 60-555, art. 1, in vigore dal 14 giugno 1960. Sovranità rivendicata e status contestati da approfondire; non parte delle TAAF fino al 2007.
+WNG	851	Nuova Guinea olandese	Hollandia	dependency	NLD	Territorio olandese	Sovranità contestata dall’Indonesia; non provincia indonesiana nel 1960.
+AUS	900	Australia	Canberra	state		Commonwealth indipendente	Esclude territori esterni rappresentati separatamente.
+PAP	911	Territorio di Papua	Port Moresby	dependency	AUS	Territorio australiano di Papua	Unione amministrativa con la Nuova Guinea dal 1949, ma status legale distinto; geometria della serie precedente (fino al 1949), da verificare nei dettagli.
+NGU	912	Territorio della Nuova Guinea	Port Moresby (sede comune)	dependency	AUS	Territorio fiduciario ONU sotto amministrazione australiana	Unione amministrativa con Papua, sovranità distinta; geometria della serie precedente (fino al 1949), da verificare nei dettagli.
+NZL	920	Nuova Zelanda	Wellington	state		Dominion indipendente	Esclude dipendenze rappresentate separatamente.
+NCL	930	Nuova Caledonia	Nouméa	dependency	FRA	Territorio d’oltremare francese	
+SLB	940	Isole Salomone britanniche	Honiara	dependency	GBR	Protettorato britannico	
+FJI	950	Figi	Suva	dependency	GBR	Colonia britannica	
+PYF	960	Polinesia francese	Papeete	dependency	FRA	Territorio d’oltremare francese	
+TON	point:-21.14,-175.2;-18.65,-173.98	Tonga	Nuku’alofa	protected	GBR	Regno di Tonga sotto protezione britannica	Regno autonomo sotto protezione; non colonia né alleanza formale. Marcatori.
+WSM	point:-13.83,-171.76;-13.63,-172.47	Samoa occidentali	Apia	dependency	NZL	Territorio fiduciario ONU sotto amministrazione neozelandese	Indipendenza nel 1962; marcatori.
+NRU	point:-0.53,166.92	Nauru	Sede amministrativa da verificare	dependency	AUS,NZL,GBR	Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito)	Amministrazione effettiva australiana; nessuna capitale ufficiale presunta.
+TTP	point:15.18,145.75;7.33,134.48;7.45,151.85;6.91,158.2;5.32,163.03;7.09,171.38;11.58,165.38	Territorio fiduciario delle Isole del Pacifico	Sede amministrativa da verificare	dependency	USA	Territorio fiduciario strategico ONU sotto amministrazione statunitense	Marianne settentrionali, Caroline e Marshall; non Stati moderni. Guam esclusa. Marcatori esemplificativi.
+GUM	point:13.45,144.75	Guam	Agana	dependency	USA	Territorio non incorporato degli Stati Uniti	
+ASM	point:-14.27,-170.7	Samoa americane	Pago Pago	dependency	USA	Territorio non incorporato degli Stati Uniti	
+HAW	point:21.31,-157.86;19.73,-155.07;20.8,-156.33;22.07,-159.5	Hawaii	Honolulu	dependency	USA	Stato federato degli Stati Uniti dal 1959	Non colonia. USA continentali fuori dall’area rappresentata.
+GEL	point:1.45,173.0;-8.52,179.2;-0.87,169.54;1.87,-157.4	Gilbert ed Ellice	Tarawa	dependency	GBR	Colonia britannica	Non Kiribati e Tuvalu indipendenti; marcatori esemplificativi.
+NHB	point:-17.73,168.32;-15.38,166.97	Nuove Ebridi	Port Vila	dependency	GBR,FRA	Condominio anglo-francese	Non Vanuatu indipendente, amministrazione congiunta.
+COK	point:-21.21,-159.77;-10.42,-161.02	Isole Cook	Avarua	dependency	NZL	Dipendenza neozelandese	
+NIU	point:-19.06,-169.92	Niue	Alofi	dependency	NZL	Dipendenza neozelandese	
+TKL	point:-9.2,-171.85;-8.55,-172.5;-9.37,-171.2	Tokelau	Sede amministrativa da verificare	dependency	NZL	Territorio amministrato dalla Nuova Zelanda	
+PCN	point:-25.07,-130.1;-24.37,-128.33;-23.92,-130.73	Pitcairn	Adamstown	dependency	GBR	Colonia britannica e dipendenze	
+WLF	point:-13.28,-176.18;-14.29,-178.12	Wallis e Futuna	Mata-Utu	dependency	FRA	Protettorati sotto amministrazione francese	Status preciso e sede da verificare: territorio d’oltremare dal 1961.
+NFK	point:-29.03,167.95	Norfolk	Kingston	dependency	AUS	Territorio esterno australiano	
+CXR	point:-10.49,105.63	Isola di Natale	Flying Fish Cove	dependency	AUS	Territorio esterno australiano	
+CCK	point:-12.12,96.9	Isole Cocos (Keeling)	West Island	dependency	AUS	Territorio esterno australiano	
+USI	point:19.3,166.63;28.2,-177.38;16.73,-169.53;5.89,-162.08;0.38,-160.02;0.19,-176.48;0.81,-176.62;6.4,-162.38	Isole minori statunitensi del Pacifico	Nessuna sede comune accertata	dependency	USA	Possedimenti insulari statunitensi	Wake, Midway, Johnston, Palmyra, Jarvis, Baker, Howland e Kingman; non unità sovrana, marcatori convenzionali.
+RAP	point:-27.12,-109.35	Isola di Pasqua	Hanga Roa	dependency	CHL	Territorio cileno	Parte del Cile; stato amministrativo puntuale da verificare.
+CLP	point:10.3,-109.22	Clipperton	Nessuna sede accertata	dependency	FRA	Possedimento francese	Marcatore di isola disabitata; classificazione amministrativa puntuale da verificare.
+CEN	point:-2.77,-171.72;-3.13,-171.07	Canton ed Enderbury	Nessuna sede comune accertata	dependency	GBR,USA	Condominio anglo-statunitense	Non confondere con colonia Gilbert ed Ellice; la serie statistica ONU del 1964 le aggrega.
+ACI	point:-12.25,123.05;-12.53,123.55	Isole Ashmore e Cartier	Nessuna sede accertata	dependency	AUS	Territorio australiano di Ashmore e Cartier	Atto del 1933, territorio esterno; amministrazione puntuale da verificare.
+HMI	point:-53.1,73.51;-53.03,72.6	Isole Heard e McDonald	Nessuna sede accertata	dependency	AUS	Territorio australiano delle isole Heard e McDonald	Atto del 1953, art. 3 e allegato; isole subantartiche nell’Oceano Indiano, non continente antartico.

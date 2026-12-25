@@ -20,7 +20,7 @@ function instrument(html) {
     labelEls, provinceEls, get scale(){return scale}, get tx(){return tx}, get ty(){return ty}, get VBW(){return VBW},
     getState: () => state, getMapGameStarted: () => mapGameStarted, getGameMode: () => gameMode, getSelectedProvince: () => selectedProvinceId,
     legacyTargets, LEGACY, MAX_CHANGES, REGION_UNITS, searchTerritories, focusCountry, stateBounds, mainProvinceOf, foldName,
-    setView: (x, y, s) => { scale = s; tx = VBW / 2 - s * x; ty = 1029 - s * y; updateTransform(); updateLabels(); } };
+    setView: (x, y, s) => { scale = s; tx = VBW / 2 - s * x; ty = 1600 - s * y; updateTransform(); updateLabels(); } };
   if (typeof POP !== 'undefined') Object.assign(window.__t, { POP, popUnplaced, popCardLines, fillPopulationCard, POP_FLAG_TEXT, POP_SOVIET_STATES, fmtPop,
     getPopLoadError: () => popLoadError });
   if (typeof STATES !== 'undefined') Object.assign(window.__t, { STATES, STATE_FLAG_TEXT, stateCardLines, fillStateCard, capoluogoText, renderLegendNote });

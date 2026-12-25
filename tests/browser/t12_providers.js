@@ -24,7 +24,7 @@ const SAVE_KEY = 'storia-alternativa:save/state';
 
   check('nessun errore al caricamento', errors.length === 0, errors);
   check('window.claude non esiste', await ev(() => typeof window.claude === 'undefined'));
-  check('la mappa c\'è: 1020 province', (await ev(() => Object.keys(window.__t.provinces).length)) === 1020);
+  check('la mappa c\'è: 1190 province', (await ev(() => Object.keys(window.__t.provinces).length)) === 1190);
   check('i salvataggi vanno nel browser', (await ev(() => window.__t.getStorageKind())) === 'browser');
   check('la pagina dice dove si salva', /in questo browser/.test(await txt('#saveWhere')), await txt('#saveWhere'));
   check('i pulsanti Esporta e Importa ci sono', await ev(() => !!document.getElementById('exportBtn') && !!document.getElementById('importBtn')));

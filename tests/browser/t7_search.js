@@ -7,7 +7,7 @@ const { launch, check, summary } = require('./harness');
   const idOf = (name, state) => page.evaluate(([n, s]) => Object.keys(window.__t.provinces).find(id => window.__t.provinces[id].name === n && (!s || window.__t.provinces[id].owner === s)), [name, state]);
   // where the view is, in map units: the box of the map the screen shows
   const view = () => page.evaluate(() => { const t = window.__t, r = document.getElementById('euroSvg').getBoundingClientRect(), vh = t.VBW * r.height / r.width;
-    return { x0: -t.tx / t.scale, x1: (t.VBW - t.tx) / t.scale, y0: (1029 - vh / 2 - t.ty) / t.scale, y1: (1029 + vh / 2 - t.ty) / t.scale, scale: t.scale }; });
+    return { x0: -t.tx / t.scale, x1: (t.VBW - t.tx) / t.scale, y0: (1600 - vh / 2 - t.ty) / t.scale, y1: (1600 + vh / 2 - t.ty) / t.scale, scale: t.scale }; });
   const inView = (v, b) => b.x0 >= v.x0 - 1 && b.x1 <= v.x1 + 1 && b.y0 >= v.y0 - 1 && b.y1 <= v.y1 + 1;
   // how much of the screen the box takes along its tighter side (0..1)
   const fill = (v, b) => Math.max((b.x1 - b.x0) / (v.x1 - v.x0), (b.y1 - b.y0) / (v.y1 - v.y0));

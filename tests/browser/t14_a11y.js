@@ -122,7 +122,7 @@ function scanTargets() {
   check('one main landmark, with the whole page inside it (no stray banner or footer outside)', byRole('main').length === 1 && byRole('banner').length === 0 && byRole('contentinfo').length === 0,
     { main: byRole('main').length, banner: byRole('banner').length, footer: byRole('contentinfo').length });
   const regions = byRole('region').map(nameOf);
-  check('the two panels of the start page are regions with a name', regions.includes('Scenario fisso — Europa, 31 dicembre 1960') && regions.includes('Scenario libero'), regions);
+  check('the two panels of the start page are regions with a name', regions.includes('Scenario fisso — 31 dicembre 1960 · Espansione geografica') && regions.includes('Scenario libero'), regions);
   const heads = await ev(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')].filter(h => h.checkVisibility()).map(h => ({ t: h.textContent.trim().slice(0, 30), l: +(h.getAttribute('aria-level') || h.tagName[1]) })));
   check('one h1, first, and the levels never skip', heads.filter(h => h.l === 1).length === 1 && heads[0].l === 1 && heads.every((h, i) => i === 0 || h.l <= heads[i - 1].l + 1), heads);
   const INTERACTIVE = ['button', 'textbox', 'searchbox', 'combobox', 'checkbox', 'radio', 'listbox', 'tab', 'link', 'spinbutton', 'slider', 'switch', 'menuitem', 'option'];
@@ -160,7 +160,7 @@ function scanTargets() {
   console.log('— the map by keyboard');
   await ev(() => window.__t.goHome());
   const home = await ev(() => ({ s: window.__t.scale, id: document.querySelector('#mapLayer .province-poly[tabindex="0"]').dataset.id }));
-  await page.focus('#worldBtn');
+  await page.focus('#oceaniaBtn');
   await page.keyboard.press('Tab');
   const f1 = await ev(() => { const a = document.activeElement; return { id: a.dataset.id, role: a.getAttribute('role'), label: a.getAttribute('aria-label'), ring: document.querySelectorAll('#mapLayer .foc-ring').length,
     rings: (window.MAP_SVG.provincePolys[a.dataset.id] || []).length }; });
@@ -207,7 +207,7 @@ function scanTargets() {
   const z0 = await ev(() => window.__t.scale);
   await page.keyboard.press('+');
   const z1 = await ev(id => { const T = window.__t, c = T.provCenter(id); return { s: T.scale, vx: T.tx + T.scale * c.x, vy: T.ty + T.scale * c.y }; }, bId);
-  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 2556) < 2 && Math.abs(z1.vy - 1029) < 2, { z0, z1 });
+  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 3400) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
   await page.keyboard.press('-');
   check('− zooms out', (await ev(() => window.__t.scale)) < z1.s);
   await page.keyboard.press('0');
@@ -227,20 +227,20 @@ function scanTargets() {
     check('the same message twice in a row changes the live region (so it is announced again) and reads the same', raw1 !== raw2 && raw2.replace(/ $/, '') === raw1.replace(/ $/, ''), { raw1, raw2 });
   }
   // a territory that is off the visible part of the map is brought into view (the zoom does not change)
-  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 5112 * (rect.height / rect.width);
+  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
     const D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
     const ids = Object.keys(T.provinces).filter(i => (T.provinces[i].neighbors || []).length >= 3).slice(0, 300);
     for (const id of ids) { const c = T.provCenter(id); T.setView(c.x, c.y, 14);
       for (const k in D) { const n = T.nextProvince(id, D[k]); if (!n) continue; const q = T.provCenter(n), vx = T.tx + T.scale * q.x, vy = T.ty + T.scale * q.y;
-        if (vx < 511 || vx > 4601 || vy < 1029 - viewH / 2 + viewH * 0.1 || vy > 1029 + viewH / 2 - viewH * 0.1) return { id, k, n }; } }
+        if (vx < 680 || vx > 6120 || vy < 1600 - viewH / 2 + viewH * 0.1 || vy > 1600 + viewH / 2 - viewH * 0.1) return { id, k, n }; } }
     return null; });
   check('a start can be found from which the next territory lies out of view at high zoom', !!pan, pan);
   if (pan) {
     await ev(o => { const T = window.__t, c = T.provCenter(o.id); T.setView(c.x, c.y, 14); T.provinceEls[o.id][0].focus(); }, pan);
     await page.keyboard.press(pan.k);
-    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 5112 * (rect.height / rect.width);
+    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
       const vx = T.tx + T.scale * q.x, vy = T.ty + T.scale * q.y;
-      return { at: document.activeElement.dataset.id, s: T.scale, inX: vx >= 511 && vx <= 4601, inY: vy >= 1029 - viewH / 2 && vy <= 1029 + viewH / 2 }; }, pan);
+      return { at: document.activeElement.dataset.id, s: T.scale, inX: vx >= 680 && vx <= 6120, inY: vy >= 1600 - viewH / 2 && vy <= 1600 + viewH / 2 }; }, pan);
     check('the territory that gets the focus is in view afterwards, at the same zoom', pv.at === pan.n && pv.s === 14 && pv.inX && pv.inY, pv);
   }
   await ev(() => window.__t.goHome());
@@ -333,6 +333,13 @@ function scanTargets() {
               let c = this; while (c && c.parentElement !== a) c = c.parentElement;
               closed = !(c && c.tagName === 'SUMMARY' && c === a.querySelector(':scope > summary'));
             }
+            // scrolled out, even in part, of a box that scrolls: not painted there, so the audit would measure whatever lies underneath
+            const r = this.getBoundingClientRect();
+            for (let a = this.parentElement; a && !closed; a = a.parentElement) {
+              if (!/auto|scroll/.test(getComputedStyle(a).overflowY) || a === document.body || a === document.documentElement) continue;
+              const b = a.getBoundingClientRect();
+              closed = r.top < b.top - 1 || r.bottom > b.bottom + 1;
+            }
             return { text: (this.textContent || '').trim().slice(0, 50), parent: this.parentElement ? this.parentElement.tagName + '#' + this.parentElement.id : '', closed };
           }` })).result.value;
       } catch (e) { what = { text: '?', parent: String(e).slice(0, 60) }; }
@@ -390,7 +397,7 @@ function scanTargets() {
     await page.click('#ownHelp > summary');
     await page.click('#terrListSummary');
     await page.waitForFunction(() => document.querySelectorAll('#terrList .tl-state').length > 0, null, { timeout: 5000 });
-    await ev(() => { document.querySelector('#terrList .tl-state').open = true; });
+    await ev(() => { document.querySelector('#terrList .tl-state').open = true; document.getElementById('terrList').scrollTop = 0; });
     await scan(scheme + ', help, marker list and territory list open');
     await page.click('#terrListSummary');
     await page.click('#markerBox > summary');
