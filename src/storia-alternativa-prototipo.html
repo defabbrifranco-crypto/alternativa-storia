@@ -6338,7 +6338,12 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "CAP_SOVRANI_1960": "Due raccolte concordanti sul 31 dicembre 1960: CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026) e peacesciencer, capitali degli Stati, https://github.com/svmiller/peacesciencer (pagina letta il 25 dicembre 2026).",
       "CAP_DIP_1960": "Due fonti concordanti sulla città: carta ONU-ECA «Country Capitals», https://digitallibrary.un.org/record/813864/files/E_CN.14_97_11-EN.pdf#page=3 (pagina letta il 22 dicembre 2026) e CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026).",
       "CAP_NGA_1960": "Due fonti concordanti: carta ONU-ECA «Country Capitals», https://digitallibrary.un.org/record/813864/files/E_CN.14_97_11-EN.pdf#page=3 (pagina letta il 22 dicembre 2026) e peacesciencer, capitali degli Stati, https://github.com/svmiller/peacesciencer (pagina letta il 25 dicembre 2026). CShapes riporta la capitale attuale e non è usata.",
-      "ALLEANZE_1960": "Due raccolte di trattati, dati per anno (1960): ATOP, https://github.com/svmiller/peacesciencer (pagina letta il 25 dicembre 2026); Correlates of War Formal Alliances, https://github.com/cran/peacesciencer (pagina letta il 25 dicembre 2026). Il testo riporta solo ciò su cui concordano."
+      "ALLEANZE_1960": "Due raccolte di trattati, dati per anno (1960): ATOP, https://github.com/svmiller/peacesciencer (pagina letta il 25 dicembre 2026); Correlates of War Formal Alliances, https://github.com/cran/peacesciencer (pagina letta il 25 dicembre 2026). Il testo riporta solo ciò su cui concordano.",
+      "AMM_1960": "Due fonti concordanti sulla potenza amministratrice: carta ONU dello status politico a fine 1960, https://digitallibrary.un.org/record/3868600 (pagina letta il 22 dicembre 2026); CShapes 2.0, campo owner, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026).",
+      "ONU_EX": "Due fonti concordanti: elenco ONU dei territori fiduciari e non autonomi, copia depositata presso la Corte Suprema USA, https://www.supremecourt.gov/opinions/URLs_Cited/OT2015/15-108/15-108-1.pdf (pagina letta il 25 dicembre 2026), e carta ONU dello status politico a fine 1960, https://digitallibrary.un.org/record/3868600/files/75_Years_Presentation_-_compressed_10MB_Final.pdf?ln=es#page=16 (pagina letta il 22 dicembre 2026).",
+      "ONU_NSGT": "Due fonti concordanti: elenco dei territori non autonomi, https://en.wikipedia.org/wiki/United_Nations_list_of_non-self-governing_territories (pagina letta il 25 dicembre 2026), e carta ONU dello status politico a fine 1960, https://digitallibrary.un.org/record/3868600/files/75_Years_Presentation_-_compressed_10MB_Final.pdf?ln=es#page=16 (pagina letta il 22 dicembre 2026).",
+      "CS_STATUS": "CShapes 2.0, campi status e owner, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026).",
+      "TON_1960": "Due fonti concordanti: Office of the Historian, Tonga, https://history.state.gov/countries/tonga (pagina letta il 22 dicembre 2026), e carta ONU dello status politico a fine 1960, https://digitallibrary.un.org/record/3868600/files/75_Years_Presentation_-_compressed_10MB_Final.pdf?ln=es#page=16 (pagina letta il 22 dicembre 2026)."
     },
     "origin": "Valori copiati senza modifiche dalla tabella degli Stati che la pagina aveva scritta nel codice fino alla versione 29. Nella versione 30 la pagina li legge da questo file. Nella versione 31 otto capitali (Paesi Bassi, Germania Ovest, Germania Est, Filippine, Laos, Israele, Yemen, Borneo Britannico) sono state controllate su fonti e segnate verificate, e quella del Bhutan è stata riscritta con le fonti consultate ma resta non verificata; tutto il resto è ancora come nella versione 29. Audit separato del 17 dicembre 2026: revisione documentata di capitali ed etichette politico-militari (vedi docs/AUDIT-1960.md).",
     "relations": {
@@ -6407,7 +6412,18 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
             "Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito)",
             "Territorio fiduciario strategico ONU sotto amministrazione statunitense",
             "Territorio australiano di Ashmore e Cartier",
-            "Territorio australiano delle isole Heard e McDonald"
+            "Territorio australiano delle isole Heard e McDonald",
+            "Amministrato dal Portogallo",
+            "Amministrato dalla Spagna",
+            "Amministrato dal Regno Unito",
+            "Amministrato dalla Francia",
+            "Amministrato dal Sudafrica",
+            "Protezione britannica",
+            "Amministrato dagli Stati Uniti",
+            "Stato federato degli Stati Uniti",
+            "Condominio anglo-francese",
+            "Amministrato dalla Nuova Zelanda",
+            "Amministrato dall’Australia"
           ]
         },
         "unknown": {
@@ -7746,15 +7762,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Praia",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Portogallo",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#bfb097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Sovranità portoghese, non Stato indipendente. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Provincia d’oltremare portoghese",
@@ -7775,15 +7789,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Bissau",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Portogallo",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c0b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Provincia d’oltremare portoghese",
@@ -7804,15 +7816,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Santa Isabel",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Spagna",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c1b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Accorpate in un’unica unità di gioco; sede comune da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Province spagnole di Fernando Poo e Río Muni",
@@ -7833,15 +7843,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Bathurst",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c2b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Colonia e protettorato britannici",
@@ -8089,15 +8097,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Freetown",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c3b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Indipendenza nel 1961. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Colonia e protettorato britannici",
@@ -8373,23 +8379,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Entebbe (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c5b097",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Protettorato britannico",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -8403,15 +8410,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Nairobi",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c6b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Colonia e protettorato britannici",
@@ -8462,22 +8467,22 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Zanzibar",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c8b097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Zanzibar e Pemba; non ancora unito al Tanganica. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Protettorato britannico",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -8544,15 +8549,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Gibuti",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#cab097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Territorio d’oltremare francese",
@@ -8598,15 +8601,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Luanda",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Portogallo",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#cbb097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Include Cabinda. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Provincia d’oltremare portoghese",
@@ -8627,15 +8628,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Lourenço Marques",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Portogallo",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#ccb097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Provincia d’oltremare portoghese",
@@ -8656,15 +8655,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Salisbury",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#cdb097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Rhodesia del Sud autogovernata; Rhodesia del Nord e Nyasaland protettorati. Unità amministrativa federale, non Stato sovrano. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Candidato demografico non importato: 8.330.000 (1 luglio 1960; NZ1963; Federazione della Rhodesia e del Nyasaland). Perimetro federale, non sommare alle tre componenti.",
       "expansion": "Africa",
       "status_1960": "Federazione sotto sovranità britannica",
@@ -8712,22 +8709,22 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Windhoek",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Sudafrica",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#ceb097",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Non annesso e non territorio fiduciario ONU; mandato contestato. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Mandato della Società delle Nazioni amministrato dall’Unione Sudafricana",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "ZAF"
@@ -8741,22 +8738,22 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Maseru",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#beb197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Territorio britannico",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -8770,23 +8767,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Mafeking (sede esterna) (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#bfb197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "La sede amministrativa non è nel territorio. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Protettorato britannico",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -8800,15 +8798,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Mbabane",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c0b197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Sede amministrativa; sede reale distinta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Protettorato britannico",
@@ -8856,15 +8852,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Dzaoudzi (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c1b197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Include Mayotte, non Stato indipendente. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
@@ -8886,15 +8881,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Saint-Denis",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c2b197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Parte della Francia, non colonia indipendente. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Dipartimento d’oltremare francese",
@@ -8915,22 +8908,22 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Port Louis",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c3b197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Include Rodrigues e Chagos (non ancora BIOT). Isole minori da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Colonia britannica",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -8969,15 +8962,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "El Aaiún",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Spagna",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c4b197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Status contestato; non integrato nel Marocco. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Provincia spagnola del Sahara",
@@ -8998,15 +8989,13 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Algeri",
       "capital_verified": true,
       "capital_source_id": "CAP_DIP_1960",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c5b197",
       "playable": true,
-      "flags": [
-        "alleanza_da_verificare"
-      ],
+      "flags": [],
       "note": "Sovranità rivendicata e lotta indipendentista; confini de iure nella serie, controllo effettivo non ricostruito. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Dipartimenti francesi in guerra d’indipendenza",
@@ -9130,15 +9119,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "São Tomé (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Portogallo",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#c6b197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Marcatori insulari convenzionali. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
@@ -9159,15 +9147,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Victoria (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#c7b197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Marcatori insulari convenzionali. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
@@ -9188,15 +9175,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Jamestown (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#c8b197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Marcatori insulari convenzionali. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
@@ -9217,15 +9203,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Sidi Ifni (da verificare)",
       "capital_verified": false,
       "capital_source_id": "AF_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "AF_MAP",
+      "alliance": "Amministrato dalla Spagna",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#c9b197",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Marcatore convenzionale, limite territoriale da verificare. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
@@ -9504,23 +9489,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Nouméa (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c0b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Oceania",
       "status_1960": "Territorio d’oltremare francese",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "FRA"
@@ -9534,23 +9520,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Honiara (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c1b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Oceania",
       "status_1960": "Protettorato britannico",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -9564,23 +9551,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Suva (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c2b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Oceania",
       "status_1960": "Colonia britannica",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "GBR"
@@ -9594,23 +9582,24 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Papeete (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
       "color": "#c3b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Oceania",
       "status_1960": "Territorio d’oltremare francese",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "CS_STATUS",
+        "ONU_EX"
       ],
       "administered_by": [
         "FRA"
@@ -9624,23 +9613,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Nuku’alofa (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "TON_EXP",
+      "alliance": "Protezione britannica",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "TON_1960",
       "color": "#c4b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Regno autonomo sotto protezione; non colonia né alleanza formale. Marcatori. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Regno di Tonga sotto protezione britannica",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "TON_EXP",
-        "AF_MAP"
+        "AF_MAP",
+        "TON_1960"
       ],
       "administered_by": [
         "GBR"
@@ -9743,15 +9732,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Agana (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dagli Stati Uniti",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#c8b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
@@ -9773,15 +9761,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Pago Pago (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dagli Stati Uniti",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#c9b297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
@@ -9803,23 +9790,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Honolulu (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Stato federato degli Stati Uniti",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#cab297",
       "playable": false,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Non colonia. USA continentali fuori dall’area rappresentata. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Stato federato degli Stati Uniti dal 1959",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "ONU_EX"
       ],
       "administered_by": [
         "USA"
@@ -9833,15 +9820,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Tarawa (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#cbb297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Non Kiribati e Tuvalu indipendenti; marcatori esemplificativi. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini. Candidato demografico non importato: 46.000 (metà 1960; DYB1964; Gilbert ed Ellice con Canton e Enderbury). Nota 91: comprende il condominio; non attribuibile solo alla colonia.",
       "expansion": "Oceania",
@@ -9863,23 +9849,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Port Vila (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Condominio anglo-francese",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#ccb297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Non Vanuatu indipendente, amministrazione congiunta. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Condominio anglo-francese",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "ONU_NSGT"
       ],
       "administered_by": [
         "GBR",
@@ -9894,23 +9880,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Avarua (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dalla Nuova Zelanda",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#cdb297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Dipendenza neozelandese",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "ONU_EX"
       ],
       "administered_by": [
         "NZL"
@@ -9924,23 +9910,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Alofi (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dalla Nuova Zelanda",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#ceb297",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Dipendenza neozelandese",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "ONU_EX"
       ],
       "administered_by": [
         "NZL"
@@ -9954,23 +9940,23 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Sede amministrativa da verificare",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dalla Nuova Zelanda",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#beb397",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Territorio amministrato dalla Nuova Zelanda",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "CSHAPES",
-        "AF_MAP"
+        "AF_MAP",
+        "ONU_NSGT"
       ],
       "administered_by": [
         "NZL"
@@ -9984,15 +9970,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "Adamstown (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_NSGT",
       "color": "#bfb397",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
@@ -10104,15 +10089,14 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "capital": "West Island (da verificare)",
       "capital_verified": false,
       "capital_source_id": "PAC_SEATS",
-      "alliance": "Status amministrativo da verificare",
-      "alliance_kind": "incerto",
-      "alliance_verified": false,
-      "alliance_source_id": "CSHAPES",
+      "alliance": "Amministrato dall’Australia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_EX",
       "color": "#c3b397",
       "playable": true,
       "flags": [
-        "capitale_da_verificare",
-        "alleanza_da_verificare"
+        "capitale_da_verificare"
       ],
       "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
