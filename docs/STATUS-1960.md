@@ -179,3 +179,12 @@ Fonte inventariale ONU: https://www.un.org/dppa/decolonization/sites/www.un.org.
 - Tokelau: Territorio amministrato dalla Nuova Zelanda (dettagli giuridici da verificare)
 - Tonga: Regno di Tonga sotto protezione britannica (dettagli giuridici da verificare)
 - Samoa occidentali: Territorio fiduciario ONU sotto amministrazione neozelandese (dettagli giuridici da verificare)
+
+## 26 dicembre 2026: tolta la dicitura «dettagli giuridici da verificare»
+
+Per 60 voci lo stesso status risulta già documentato nella scheda dello Stato. Nella parte popolazione la dicitura è stata tolta e le fonti sono quelle della scheda, conservate in https://github.com/defabbrifranco-crypto/alternativa-storia/blob/main/src/data/states_1960.json
+
+Restano aperte 13 voci:
+
+- status della scheda non ancora documentato: Algeria, Sant’Elena, Seychelles, Swaziland, Norfolk;
+- nessuno status nei file: Germania Ovest, Germania Est, Svizzera, Monaco, Liechtenstein, San Marino, Andorra, Vaticano.

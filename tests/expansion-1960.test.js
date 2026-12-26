@@ -70,7 +70,9 @@ test('status e popolazioni: nessuna alleanza dedotta, nessun numero senza fonte,
  }
  assert.equal(POP.records.find(r=>r.map_id==='NZL').value,2403600);
  assert.ok(!POP.records.some(r=>['AUS','GEL','TTP','NGA','RHF','ETH','GHA','ZAF','LBR'].includes(r.map_id)));
- assert.equal(POP.records.find(r=>r.map_id==='EGY').value,25952000);
+ assert.equal(POP.records.find(r=>r.map_id==='EGY').value,27601000);
+ // Restano alla stima o al censimento d'epoca solo i territori senza un dato ONU separato.
+ assert.deepEqual(POP.records.filter(p=>!p.verified&&['ECA_B9','US1964','DYB1964'].includes(p.source_id)).map(p=>p.map_id).sort(),['CCK','CXR','HAW','IFN','NFK','NGU','PAP','TAN','ZNZ']);
 });
 test('VM, codice effettivo HTML: controllo, sovranità, turni, relazioni, contesto e parametri economia',()=>{
  const ctx=vm.createContext({STATES,countries,provinces,initialTerritory,selectedCountryId:'GHA',mapGameStarted:true,
