@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 135 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 145 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 161 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -222,7 +222,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `FRG` | Germania Ovest | Bonn (capitale provvisoria dal 1949) | NATO | sì / sì | 11 | più valori (2) | — |
 | `GHA` | Ghana | Accra | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 8 | 50/50/50 | — |
 | `JPN` | Giappone | Tokyo | Alleata USA | sì / sì | 46 | 75/70/80 | — |
-| `GEL` | Gilbert ed Ellice | Tarawa (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `GEL` | Gilbert ed Ellice | Tarawa | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `JOR` | Giordania | Amman | Lega araba (appartenenza politica) | sì / sì | 8 | 35/50/40 | — |
 | `GRC` | Grecia | Atene | NATO | sì / sì | 49 | 45/55/60 | — |
 | `GUM` | Guam | Agana | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
@@ -244,7 +244,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `COK` | Isole Cook | Avarua (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
-| `SLB` | Isole Salomone britanniche | Honiara (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `EPR` | Isole sparse francesi dell’Oceano Indiano | Sede amministrativa da verificare | Isole sotto autorità del ministro francese d’oltremare | no / sì | 1 | 50/50/50 | capitale |
 | `ISR` | Israele | Gerusalemme (sede del governo; status contestato; ambasciate a Tel Aviv) | Orientamento da verificare | sì / no | 1 | 60/65/70 | alleanza |
 | `ITA` | Italia | Roma | NATO | sì / sì | 19 | 55/55/60 | — |
@@ -275,15 +275,15 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `NIU` | Niue | Alofi (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
 | `NFK` | Norfolk | Kingston (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `NOR` | Norvegia | Oslo | NATO | sì / sì | 20 | 50/65/45 | — |
-| `NCL` | Nuova Caledonia | Nouméa (da verificare) | Amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
-| `WNG` | Nuova Guinea olandese | Hollandia (da verificare) | Territorio olandese | no / sì | 1 | 50/50/50 | capitale |
+| `NCL` | Nuova Caledonia | Nouméa | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
+| `WNG` | Nuova Guinea olandese | Hollandia | Territorio olandese | sì / sì | 1 | 50/50/50 | — |
 | `NZL` | Nuova Zelanda | Wellington | ANZUS e SEATO | sì / sì | 10 | 50/50/50 | — |
 | `NHB` | Nuove Ebridi | Port Vila (da verificare) | Condominio anglo-francese | no / sì | 1 | 50/50/50 | capitale |
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
 | `PCN` | Pitcairn | Adamstown (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
-| `PYF` | Polinesia francese | Papeete (da verificare) | Amministrato dalla Francia | no / sì | 5 | 50/50/50 | capitale |
+| `PYF` | Polinesia francese | Papeete | Amministrato dalla Francia | sì / sì | 5 | 50/50/50 | — |
 | `POL` | Polonia | Varsavia | Patto di Varsavia | sì / sì | 22 | 45/55/65 | — |
 | `PRT` | Portogallo | Lisbona | NATO | sì / sì | 22 | 45/60/40 | — |
 | `QAT` | Qatar | Doha | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
@@ -302,7 +302,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `RUA` | Ruanda-Urundi | Usumbura | Territorio fiduciario ONU sotto amministrazione belga | sì / sì | 2 | 50/50/50 | — |
 | `SAH` | Sahara spagnolo | El Aaiún | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
 | `ASM` | Samoa americane | Pago Pago (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
-| `WSM` | Samoa occidentali | Apia (da verificare) | Territorio fiduciario ONU sotto amministrazione neozelandese | no / sì | 1 | 50/50/50 | capitale |
+| `WSM` | Samoa occidentali | Apia | Territorio fiduciario ONU sotto amministrazione neozelandese | sì / sì | 1 | 50/50/50 | — |
 | `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
 | `STP` | São Tomé e Príncipe | São Tomé (da verificare) | Amministrato dal Portogallo | no / sì | 1 | 50/50/50 | capitale |
 | `SEN` | Senegal | Dakar | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
@@ -319,14 +319,14 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `TJK` | Tagikistan | Stalinabad (oggi Dušanbe) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `TAN` | Tanganica | Dar es Salaam | Territorio fiduciario ONU sotto amministrazione britannica | sì / sì | 1 | 50/50/50 | — |
 | `TAA` | Terre australi francesi (isole) | Sede amministrativa da verificare | Territorio d’oltremare autonomo amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
-| `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) (da verificare) | Territorio fiduciario ONU sotto amministrazione australiana | no / sì | 9 | 50/50/50 | capitale |
-| `PAP` | Territorio di Papua | Port Moresby (da verificare) | Territorio australiano di Papua | no / sì | 6 | 50/50/50 | capitale |
-| `TTP` | Territorio fiduciario delle Isole del Pacifico | Sede amministrativa da verificare | Territorio fiduciario strategico ONU sotto amministrazione statunitense | no / sì | 6 | 50/50/50 | capitale |
+| `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) | Territorio fiduciario ONU sotto amministrazione australiana | sì / sì | 9 | 50/50/50 | — |
+| `PAP` | Territorio di Papua | Port Moresby | Territorio australiano di Papua | sì / sì | 6 | 50/50/50 | — |
+| `TTP` | Territorio fiduciario delle Isole del Pacifico | Guam (sede esterna; a Saipan dal 1962) | Territorio fiduciario strategico ONU sotto amministrazione statunitense | sì / sì | 6 | 50/50/50 | — |
 | `THA` | Thailandia | Bangkok | SEATO | sì / sì | 69 | 40/60/55 | — |
 | `TLS` | Timor Portoghese | Dili | Colonia portoghese | sì / sì | 1 | 35/50/40 | — |
 | `TGO` | Togo | Lomé | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `TKL` | Tokelau | Sede amministrativa da verificare | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
-| `TON` | Tonga | Nuku’alofa (da verificare) | Protezione britannica | no / sì | 1 | 50/50/50 | capitale |
+| `TON` | Tonga | Nuku’alofa | Protezione britannica | sì / sì | 1 | 50/50/50 | — |
 | `TUN` | Tunisia | Tunisi | Patto di difesa con la Libia; non aggressione e consultazione con i Paesi arabi | sì / sì | 1 | 50/50/50 | — |
 | `TUR` | Turchia | Ankara | NATO | sì / sì | 65 | 35/50/75 | — |
 | `TKM` | Turkmenistan | Ashkhabad (oggi Aşgabat) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
