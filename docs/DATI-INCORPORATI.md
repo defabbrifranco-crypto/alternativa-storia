@@ -84,8 +84,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 |---|---|---|
 | Amministrato dal Regno Unito | 16 | `BAS`, `BEC`, `FJI`, `GEL`, `GMB`, `KEN`, `MUS`, `PCN`, `RHF`, `SHL`, `SLB`, `SLE`, `SWZ`, `SYC`, `UGA`, `ZNZ` |
 | NATO | 13 | `BEL`, `DNK`, `FRA`, `FRG`, `GBR`, `GRC`, `ISL`, `ITA`, `LUX`, `NLD`, `NOR`, `PRT`, `TUR` |
-| Nessun trattato di alleanza registrato nel 1960 | 11 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SEN`, `SOM`, `TGO`, `VOL` |
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
+| Nessun trattato di alleanza registrato nel 1960 | 10 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SOM`, `TGO`, `VOL` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
 | Status amministrativo da verificare | 8 | `CEN`, `CEU`, `CLP`, `MEL`, `NFK`, `RAP`, `USI`, `WLF` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
@@ -105,6 +105,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Colonia britannica | 2 | `BRB`, `HKG` |
 | Colonia portoghese | 2 | `MAC`, `TLS` |
 | Nessun patto di difesa registrato nel 1960 | 2 | `ETH`, `GIN` |
+| Patto di difesa con la Francia | 2 | `GAB`, `SEN` |
 | SEATO | 2 | `PHL`, `THA` |
 | Territorio fiduciario ONU sotto amministrazione britannica | 2 | `BCM`, `TAN` |
 | Accordi di Madrid con USA (cooperazione militare, non NATO) | 1 | `ESP` |
@@ -128,7 +129,6 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Patto di difesa con Francia, Ciad e Congo | 1 | `CAF` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | 1 | `COG` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Congo | 1 | `TCD` |
-| Patto di difesa con la Francia | 1 | `GAB` |
 | Patto di difesa con la Libia; non aggressione e consultazione con i Paesi arabi | 1 | `TUN` |
 | Protezione britannica | 1 | `TON` |
 | Protocollo SEATO (non membro; sostegno USA) | 1 | `VNS` |
@@ -305,7 +305,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `WSM` | Samoa occidentali | Apia | Territorio fiduciario ONU sotto amministrazione neozelandese | sì / sì | 1 | 50/50/50 | — |
 | `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
 | `STP` | São Tomé e Príncipe | São Tomé (da verificare) | Amministrato dal Portogallo | no / sì | 1 | 50/50/50 | capitale |
-| `SEN` | Senegal | Dakar | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
+| `SEN` | Senegal | Dakar | Patto di difesa con la Francia | sì / sì | 1 | 50/50/50 | — |
 | `SYC` | Seychelles | Victoria (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
 | `SLE` | Sierra Leone | Freetown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `SGP` | Singapore | Singapore | Stato autonomo di Singapore sotto autorità britannica | sì / sì | 1 | 65/60/70 | — |
