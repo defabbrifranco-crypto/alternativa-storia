@@ -26,8 +26,8 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 129 su 174 |
-| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 160 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 135 su 174 |
+| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 161 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
 | Unità regionali | `REGION_UNITS` | 1.078 |
@@ -86,8 +86,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | NATO | 13 | `BEL`, `DNK`, `FRA`, `FRG`, `GBR`, `GRC`, `ISL`, `ITA`, `LUX`, `NLD`, `NOR`, `PRT`, `TUR` |
 | Nessun trattato di alleanza registrato nel 1960 | 11 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SEN`, `SOM`, `TGO`, `VOL` |
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
-| Status amministrativo da verificare | 9 | `CEN`, `CEU`, `CLP`, `CXR`, `MEL`, `NFK`, `RAP`, `USI`, `WLF` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
+| Status amministrativo da verificare | 8 | `CEN`, `CEU`, `CLP`, `MEL`, `NFK`, `RAP`, `USI`, `WLF` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
 | Amministrato dalla Francia | 6 | `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU` |
 | Amministrato dal Portogallo | 5 | `AGO`, `CPV`, `GNB`, `MOZ`, `STP` |
@@ -100,6 +100,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Blocco comunista | 3 | `MNG`, `PRK`, `VNN` |
 | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | 3 | `EST`, `LTU`, `LVA` |
 | Amministrato dagli Stati Uniti | 2 | `ASM`, `GUM` |
+| Amministrato dall’Australia | 2 | `CCK`, `CXR` |
 | ANZUS e SEATO | 2 | `AUS`, `NZL` |
 | Colonia britannica | 2 | `BRB`, `HKG` |
 | Colonia portoghese | 2 | `MAC`, `TLS` |
@@ -111,7 +112,6 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Alleanza sino-sovietica (trattato del 1950) | 1 | `CHN` |
 | Alleata del Regno Unito | 1 | `MYS` |
 | Amministrato dal Sudafrica | 1 | `SWA` |
-| Amministrato dall’Australia | 1 | `CCK` |
 | CENTO | 1 | `IRN` |
 | Condominio anglo-francese | 1 | `NHB` |
 | Intesa di consultazione con gli Stati Uniti; nessun patto di difesa registrato | 1 | `LBR` |
@@ -180,7 +180,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `AZE` | Azerbaigian | Baku | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `BHR` | Bahrein | Manama | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `BAS` | Basutoland | Maseru | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
-| `BEC` | Bechuanaland | Mafeking (sede esterna) (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `BEC` | Bechuanaland | Mafeking (sede esterna) | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `BEL` | Belgio | Bruxelles | NATO | sì / sì | 9 | 60/65/55 | — |
 | `BTN` | Bhutan | Thimphu / Punakha (data e natura del trasferimento da verificare) | Trattato di amicizia con India (1949; guida negli affari esteri) | no / sì | 7 | 35/50/40 | capitale |
 | `BLR` | Bielorussia | Minsk | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 40/50/45 | — |
@@ -225,19 +225,19 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `GEL` | Gilbert ed Ellice | Tarawa (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
 | `JOR` | Giordania | Amman | Lega araba (appartenenza politica) | sì / sì | 8 | 35/50/40 | — |
 | `GRC` | Grecia | Atene | NATO | sì / sì | 49 | 45/55/60 | — |
-| `GUM` | Guam | Agana (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
+| `GUM` | Guam | Agana | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `GIN` | Guinea | Conakry | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `GNB` | Guinea portoghese | Bissau | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `HAW` | Hawaii | Honolulu (da verificare) | Stato federato degli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `HKG` | Hong Kong | Victoria | Colonia britannica | sì / sì | 1 | 65/60/55 | — |
-| `IFN` | Ifni | Sidi Ifni (da verificare) | Amministrato dalla Spagna | no / sì | 1 | 50/50/50 | capitale |
+| `IFN` | Ifni | Sidi Ifni | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
 | `IND` | India | Nuova Delhi | Non allineata | sì / sì | 18 | 40/60/80 | — |
 | `IDN` | Indonesia | Giacarta | Non allineata | sì / sì | 21 | 35/50/65 | — |
 | `IRN` | Iran | Teheran | CENTO | sì / sì | 1 | 40/55/75 | — |
 | `IRQ` | Iraq | Baghdad | Lega araba (appartenenza politica) | sì / sì | 10 | 40/40/65 | — |
 | `IRL` | Irlanda | Dublino | Neutralità militare (non NATO; orientamento occidentale) | sì / sì | 27 | 45/65/25 | — |
 | `ISL` | Islanda | Reykjavík | NATO | sì / sì | 23 | 40/70/50 | — |
-| `CXR` | Isola di Natale | Flying Fish Cove (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `CXR` | Isola di Natale | Flying Fish Cove (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
 | `RAP` | Isola di Pasqua | Hanga Roa (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `ACI` | Isole Ashmore e Cartier | Nessuna sede accertata (da verificare) | Territorio australiano di Ashmore e Cartier | no / sì | 1 | 50/50/50 | capitale |
 | `CCK` | Isole Cocos (Keeling) | West Island (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
@@ -289,7 +289,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `QAT` | Qatar | Doha | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `EGY` | Regione egiziana della RAU | Il Cairo | Regione egiziana della Repubblica Araba Unita (RAU) | sì / sì | 1 | 50/50/50 | — |
 | `GNQ` | Regione equatoriale spagnola | Santa Isabel | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
-| `LBY` | Regno di Libia | Tripoli / Bengasi (da verificare) | Patti di difesa con Regno Unito e Tunisia; consultazione con la Francia | no / sì | 3 | 50/50/50 | capitale |
+| `LBY` | Regno di Libia | Tripoli / Bengasi | Patti di difesa con Regno Unito e Tunisia; consultazione con la Francia | sì / sì | 3 | 50/50/50 | — |
 | `GBR` | Regno Unito | Londra | NATO | sì / sì | 4 | 65/65/70 | — |
 | `CAF` | Repubblica Centrafricana | Bangui | Patto di difesa con Francia, Ciad e Congo | sì / sì | 1 | 50/50/50 | — |
 | `CMR` | Repubblica del Camerun | Yaoundé | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
@@ -317,7 +317,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CHE` | Svizzera | Berna (città federale; sede del governo) | Neutralità permanente | sì / sì | 25 | 65/80/35 | — |
 | `SWZ` | Swaziland | Mbabane | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `TJK` | Tagikistan | Stalinabad (oggi Dušanbe) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
-| `TAN` | Tanganica | Dar es Salaam (da verificare) | Territorio fiduciario ONU sotto amministrazione britannica | no / sì | 1 | 50/50/50 | capitale |
+| `TAN` | Tanganica | Dar es Salaam | Territorio fiduciario ONU sotto amministrazione britannica | sì / sì | 1 | 50/50/50 | — |
 | `TAA` | Terre australi francesi (isole) | Sede amministrativa da verificare | Territorio d’oltremare autonomo amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
 | `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) (da verificare) | Territorio fiduciario ONU sotto amministrazione australiana | no / sì | 9 | 50/50/50 | capitale |
 | `PAP` | Territorio di Papua | Port Moresby (da verificare) | Territorio australiano di Papua | no / sì | 6 | 50/50/50 | capitale |
@@ -331,7 +331,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `TUR` | Turchia | Ankara | NATO | sì / sì | 65 | 35/50/75 | — |
 | `TKM` | Turkmenistan | Ashkhabad (oggi Aşgabat) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `UKR` | Ucraina | Kiev | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 45/50/60 | — |
-| `UGA` | Uganda | Entebbe (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `UGA` | Uganda | Entebbe | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `HUN` | Ungheria | Budapest | Patto di Varsavia | sì / sì | 20 | 45/50/50 | — |
 | `URSS` | Unione Sovietica | Mosca | Patto di Varsavia | sì / sì | 20 | 50/55/90 | — |
 | `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Alleanze e orientamento da verificare | sì / no | 4 | 50/50/50 | alleanza |
