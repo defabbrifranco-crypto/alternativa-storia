@@ -21,7 +21,8 @@
       "ABS2012": "Australian Bureau of Statistics, Year Book Australia 2012, tab. 7.3, 30 giugno (note a–c), https://www.abs.gov.au/ausstats/abs%40.nsf/Lookup/by%20Subject/1301.0~2012~Main%20Features~Population%20size%20and%20growth~47",
       "NZ1992": "New Zealand Official Year-Book 1992, Total population at 31 December, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1992/NZOYB_1992.html",
       "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
-      "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8"
+      "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
+      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -69,21 +70,28 @@
       "id": "urss",
       "entity": "Unione Sovietica",
       "map_id": "URSS",
-      "value": 213780000,
+      "value": 217264000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": "Intero Stato, inclusa la parte asiatica",
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 213780000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "frg",
@@ -105,155 +113,211 @@
       "id": "gbr",
       "entity": "Regno Unito",
       "map_id": "GBR",
-      "value": 52372000,
+      "value": 52885000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 52372000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "ita",
       "entity": "Italia",
       "map_id": "ITA",
-      "value": 50198000,
+      "value": 49815000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 50198000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_1955"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "fra",
       "entity": "Francia",
       "map_id": "FRA",
-      "value": 45670000,
+      "value": 46894000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 45670000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "esp",
       "entity": "Spagna",
       "map_id": "ESP",
-      "value": 30641000,
+      "value": 30700000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 30641000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_1955"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "pol",
       "entity": "Polonia",
       "map_id": "POL",
-      "value": 29590000,
+      "value": 29980000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 29590000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "tur",
       "entity": "Turchia",
       "map_id": "TUR",
-      "value": 28217000,
+      "value": 29119000,
       "status_1960_12_31": "Stato transcontinentale",
       "status_origin": "file",
       "perimeter": "Intero Stato, inclusa la parte asiatica",
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 28217000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Presente in entrambi i file con lo stesso valore."
+        }
+      ],
       "flags": [],
-      "note": "Presente in entrambi i file con lo stesso valore."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "rou",
       "entity": "Romania",
       "map_id": "ROU",
-      "value": 18403000,
+      "value": 18423000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 18403000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_1955"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "yug",
       "entity": "Jugoslavia",
       "map_id": "YUG",
-      "value": 18133000,
+      "value": 18906000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 18133000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "gdr",
@@ -275,301 +339,406 @@
       "id": "tch",
       "entity": "Cecoslovacchia",
       "map_id": "TCH",
-      "value": 13654000,
+      "value": 13759000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 13654000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "nld",
       "entity": "Paesi Bassi",
       "map_id": "NLD",
-      "value": 11486000,
+      "value": 11639000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 11486000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "hun",
       "entity": "Ungheria",
       "map_id": "HUN",
-      "value": 9984000,
+      "value": 10027000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 9984000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "bel",
       "entity": "Belgio",
       "map_id": "BEL",
-      "value": 9119000,
+      "value": 9158000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 9119000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "prt",
       "entity": "Portogallo",
       "map_id": "PRT",
-      "value": 9037000,
+      "value": 8888000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 9037000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_1955"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "grc",
       "entity": "Grecia",
       "map_id": "GRC",
-      "value": 8327000,
+      "value": 8447000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 8327000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "bgr",
       "entity": "Bulgaria",
       "map_id": "BGR",
-      "value": 7867000,
+      "value": 7938000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 7867000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "swe",
       "entity": "Svezia",
       "map_id": "SWE",
-      "value": 7480000,
+      "value": 7520000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 7480000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_MEMBERS_2023"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "aut",
       "entity": "Austria",
       "map_id": "AUT",
-      "value": 7047000,
+      "value": 7086000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 7047000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "che",
       "entity": "Svizzera",
       "map_id": "CHE",
-      "value": 5362000,
+      "value": 5434000,
       "status_1960_12_31": null,
       "status_origin": null,
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 5362000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "dnk",
       "entity": "Danimarca",
       "map_id": "DNK",
-      "value": 4581000,
+      "value": 4611000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 4581000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "fin",
       "entity": "Finlandia",
       "map_id": "FIN",
-      "value": 4430000,
+      "value": 4461000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 4430000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "nor",
       "entity": "Norvegia",
       "map_id": "NOR",
-      "value": 3581000,
+      "value": 3610000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 3581000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "irl",
       "entity": "Irlanda",
       "map_id": "IRL",
-      "value": 2832000,
+      "value": 2825000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 2832000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_1955"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "alb",
       "entity": "Albania",
       "map_id": "ALB",
-      "value": 1623000,
+      "value": 1699000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "MADDISON",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 1623000,
+          "source_id": "MADDISON",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "cyp",
       "entity": "Cipro",
       "map_id": "CYP",
-      "value": 573000,
+      "value": 596000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
@@ -578,125 +747,163 @@
         "WP_CYPRUS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
+      "source_id": "WPP2024",
+      "verified": true,
       "alternative_values": [
         {
           "value": 580000,
           "source_id": "UN_VIA_JETPUNK",
           "note": "Primo CSV: incluso per convenzione politica"
+        },
+        {
+          "value": 573000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Il secondo CSV indicava 'Stato sovrano': confermato al 31 dicembre 1960. Cipro è indipendente dal 16 agosto 1960 (membro dell'ONU dal 20 settembre 1960); il Regno Unito conserva le basi sovrane di Akrotiri e Dhekelia."
         }
       ],
       "flags": [
         "valori_discordanti"
       ],
-      "note": "Il secondo CSV indicava 'Stato sovrano': confermato al 31 dicembre 1960. Cipro è indipendente dal 16 agosto 1960 (membro dell'ONU dal 20 settembre 1960); il Regno Unito conserva le basi sovrane di Akrotiri e Dhekelia."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "lux",
       "entity": "Lussemburgo",
       "map_id": "LUX",
-      "value": 313000,
+      "value": 316000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 313000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
-        "fonte_secondaria",
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_GROWTH"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "isl",
       "entity": "Islanda",
       "map_id": "ISL",
-      "value": 174000,
+      "value": 179000,
       "status_1960_12_31": "Stato membro delle Nazioni Unite al 31 dicembre 1960",
       "status_origin": "revisione",
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 174000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico."
+        }
+      ],
       "flags": [
-        "fonte_secondaria",
         "status_precisato"
       ],
-      "note": "Status specifico di membro ONU documentato; non costituisce una verifica del perimetro statistico.",
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
         "UN_ROSTER_1960"
       ],
-      "status_review_date": "2026-12-17"
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mco",
       "entity": "Monaco",
       "map_id": null,
-      "value": 22000,
+      "value": 21900,
       "status_1960_12_31": null,
       "status_origin": null,
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "fonte_secondaria"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 22000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Nessuna entità sulla mappa."
+        }
       ],
-      "note": "Nessuna entità sulla mappa."
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "lie",
       "entity": "Liechtenstein",
       "map_id": null,
-      "value": 16000,
+      "value": 16900,
       "status_1960_12_31": null,
       "status_origin": null,
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "fonte_secondaria"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 16000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Nessuna entità sulla mappa."
+        }
       ],
-      "note": "Nessuna entità sulla mappa."
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "smr",
       "entity": "San Marino",
       "map_id": null,
-      "value": 15000,
+      "value": 15800,
       "status_1960_12_31": null,
       "status_origin": null,
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "fonte_secondaria"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 15000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Nessuna entità sulla mappa."
+        }
       ],
-      "note": "Nessuna entità sulla mappa."
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "and",
       "entity": "Andorra",
       "map_id": null,
-      "value": 9000,
+      "value": 10300,
       "status_1960_12_31": null,
       "status_origin": null,
       "perimeter": null,
-      "source_id": "UN_VIA_JETPUNK",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "fonte_secondaria"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 9000,
+          "source_id": "UN_VIA_JETPUNK",
+          "note": "Valore precedente. Nessuna entità sulla mappa."
+        }
       ],
-      "note": "Nessuna entità sulla mappa."
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "vat",
@@ -718,32 +925,46 @@
       "id": "chn",
       "entity": "Cina",
       "map_id": "CHN",
-      "value": 667070000,
+      "value": 655773000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 667070000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "ind",
       "entity": "India",
       "map_id": "IND",
-      "value": 450548000,
+      "value": 446565000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 450548000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Comprende Goa, Daman, Diu e Sikkim (circa lo 0,2%).",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "idn",
@@ -824,18 +1045,25 @@
       "id": "phl",
       "entity": "Filippine",
       "map_id": "PHL",
-      "value": 27210000,
+      "value": 28793000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 27210000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "vnn",
@@ -873,131 +1101,187 @@
       "id": "tha",
       "entity": "Thailandia",
       "map_id": "THA",
-      "value": 26839000,
+      "value": 27650000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 26839000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "irn",
       "entity": "Iran",
       "map_id": "IRN",
-      "value": 21907000,
+      "value": 22126000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 21907000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "kor",
       "entity": "Corea del Sud",
       "map_id": "KOR",
-      "value": 25012000,
+      "value": 26853000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 25012000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "prk",
       "entity": "Corea del Nord",
       "map_id": "PRK",
-      "value": 11404000,
+      "value": 11991000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 11404000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mmr",
       "entity": "Birmania (Myanmar)",
       "map_id": "MMR",
-      "value": 21747000,
+      "value": 22211000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 21747000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "irq",
       "entity": "Iraq",
       "map_id": "IRQ",
-      "value": 7271000,
+      "value": 7195000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 7271000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "afg",
       "entity": "Afghanistan",
       "map_id": "AFG",
-      "value": 8622000,
+      "value": 9214000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 8622000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "sau",
       "entity": "Arabia Saudita",
       "map_id": "SAU",
-      "value": 4087000,
+      "value": 2526000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 4087000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "yem_n",
@@ -1051,7 +1335,7 @@
       "id": "syr",
       "entity": "Siria",
       "map_id": "SYR",
-      "value": 4574000,
+      "value": 4815000,
       "status_1960_12_31": "Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1062,13 +1346,20 @@
         "SORBY_UAR"
       ],
       "perimeter": "Regione siriana",
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 4574000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Il file indicava 'Stato sovrano'. Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui formava la Regione settentrionale; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961."
+        }
+      ],
       "flags": [
         "status_corretto"
       ],
-      "note": "Il file indicava 'Stato sovrano'. Dal febbraio 1958 la Siria era unita all'Egitto nella Repubblica Araba Unita (RAU), di cui formava la Regione settentrionale; ne uscì il 28 settembre 1961. All'ONU la RAU era un solo membro: la Siria riprese il proprio seggio il 13 ottobre 1961."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "jor",
@@ -1110,54 +1401,73 @@
       "id": "lbn",
       "entity": "Libano",
       "map_id": "LBN",
-      "value": 1900000,
+      "value": 1850000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "cifra_arrotondata"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 1900000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
       ],
-      "note": null
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "npl",
       "entity": "Nepal",
       "map_id": "NPL",
-      "value": 10116000,
+      "value": 10318000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 10116000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "lka",
       "entity": "Sri Lanka (Ceylon)",
       "map_id": "LKA",
-      "value": 10150000,
+      "value": 9899000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 10150000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mys",
@@ -1184,7 +1494,7 @@
       "id": "sgp",
       "entity": "Singapore",
       "map_id": "SGP",
-      "value": 1651000,
+      "value": 1670000,
       "status_1960_12_31": "Stato autonomo di Singapore sotto autorità britannica (difesa ed esteri)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1193,68 +1503,96 @@
         "SGP_NA"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 1651000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Dal 3 giugno 1959 cessò la denominazione formale di colonia; difesa e affari esteri rimasero britannici."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Dal 3 giugno 1959 cessò la denominazione formale di colonia; difesa e affari esteri rimasero britannici.",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "khm",
       "entity": "Cambogia",
       "map_id": "KHM",
-      "value": 5728000,
+      "value": 5571000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 5728000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "lao",
       "entity": "Laos",
       "map_id": "LAO",
-      "value": 2056000,
+      "value": 2170000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "status_sources": [
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 2056000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mng",
       "entity": "Mongolia",
       "map_id": "MNG",
-      "value": 982000,
+      "value": 1009000,
       "status_1960_12_31": "Stato sovrano",
       "status_origin": "file",
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 982000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "btn",
       "entity": "Bhutan",
       "map_id": "BTN",
-      "value": 224000,
+      "value": 231000,
       "status_1960_12_31": "Stato sovrano, con la politica estera guidata dall'India (trattato del 1949)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1262,19 +1600,26 @@
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 224000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Il file indicava 'Stato sovrano': resta valido, ma con il trattato del 1949 il Bhutan accettava la guida dell'India nelle relazioni esterne. Membro dell'ONU dal 21 settembre 1971."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Il file indicava 'Stato sovrano': resta valido, ma con il trattato del 1949 il Bhutan accettava la guida dell'India nelle relazioni esterne. Membro dell'ONU dal 21 settembre 1971."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "kwt",
       "entity": "Kuwait",
       "map_id": "KWT",
-      "value": 321000,
+      "value": 346000,
       "status_1960_12_31": "Stato protetto britannico (indipendente dal 19 giugno 1961)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1285,20 +1630,27 @@
         "UN_UK_LAW"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 321000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Terminologia giuridica precisata: protected state, non colonia. Il file indicava 'Stato sovrano'. Fino al 19 giugno 1961 Kuwait era uno Stato protetto britannico; membro dell'ONU dal 14 maggio 1963."
+        }
+      ],
       "flags": [
         "status_corretto"
       ],
-      "note": "Terminologia giuridica precisata: protected state, non colonia. Il file indicava 'Stato sovrano'. Fino al 19 giugno 1961 Kuwait era uno Stato protetto britannico; membro dell'ONU dal 14 maggio 1963.",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "qat",
       "entity": "Qatar",
       "map_id": "QAT",
-      "value": 48000,
+      "value": 39700,
       "status_1960_12_31": "Stato protetto britannico",
       "status_origin": "revisione",
       "status_sources": [
@@ -1307,20 +1659,27 @@
         "UN_UK_LAW"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 48000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Terminologia giuridica precisata: protected state, non colonia."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "bhr",
       "entity": "Bahrein",
       "map_id": "BHR",
-      "value": 162000,
+      "value": 172000,
       "status_1960_12_31": "Stato protetto britannico",
       "status_origin": "revisione",
       "status_sources": [
@@ -1329,20 +1688,27 @@
         "UN_UK_LAW"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 162000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Terminologia giuridica precisata: protected state, non colonia."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "are",
       "entity": "Emirati della Costa dei Pirati (futuri EAU)",
       "map_id": "ARE",
-      "value": 90000,
+      "value": 138000,
       "status_1960_12_31": "Stati protetti britannici",
       "status_origin": "revisione",
       "status_sources": [
@@ -1352,21 +1718,27 @@
         "UN_UK_LAW"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 90000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Terminologia giuridica precisata: protected state, non colonia."
+        }
+      ],
       "flags": [
-        "cifra_arrotondata",
         "status_precisato"
       ],
-      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "omn",
       "entity": "Oman",
       "map_id": "OMN",
-      "value": 552000,
+      "value": 540000,
       "status_1960_12_31": "Stato sovrano (sotto forte influenza britannica)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1376,19 +1748,26 @@
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 552000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Il file indicava 'Stato sovrano': resta valido in senso formale (indipendenza riconosciuta dal Regno Unito nel 1951), ma le fonti non concordano sul resto: alcune descrivono Muscat e Oman come protettorato britannico dal 1891 e con l'aiuto militare del Regno Unito il Sultano represse le rivolte dell'Imam. Membro dell'ONU dal 7 ottobre 1971."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Il file indicava 'Stato sovrano': resta valido in senso formale (indipendenza riconosciuta dal Regno Unito nel 1951), ma le fonti non concordano sul resto: alcune descrivono Muscat e Oman come protettorato britannico dal 1891 e con l'aiuto militare del Regno Unito il Sultano represse le rivolte dell'Imam. Membro dell'ONU dal 7 ottobre 1971."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "brn",
       "entity": "Brunei",
       "map_id": "BRN",
-      "value": 83000,
+      "value": 92500,
       "status_1960_12_31": "Stato protetto britannico",
       "status_origin": "revisione",
       "status_sources": [
@@ -1397,54 +1776,75 @@
         "UN_UK_LAW"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 83000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Terminologia giuridica precisata: protected state, non colonia."
+        }
+      ],
       "flags": [
         "status_precisato"
       ],
-      "note": "Terminologia giuridica precisata: protected state, non colonia. ",
-      "status_review_date": "2026-12-17"
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_review_date": "2026-12-17",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "hkg",
       "entity": "Hong Kong",
       "map_id": "HKG",
-      "value": 3076000,
+      "value": 3077000,
       "status_1960_12_31": "Territorio britannico",
       "status_origin": "file",
       "status_sources": [
         "WP_HONG_KONG"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 3076000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mac",
       "entity": "Macao",
       "map_id": "MAC",
-      "value": 169000,
+      "value": 173000,
       "status_1960_12_31": "Territorio portoghese",
       "status_origin": "file",
       "status_sources": [
         "WP_MACAU"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 169000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "twn",
       "entity": "Taiwan (Repubblica di Cina)",
       "map_id": "TWN",
-      "value": 10920000,
+      "value": 11454000,
       "status_1960_12_31": "Stato de facto",
       "status_origin": "file",
       "status_sources": [
@@ -1452,34 +1852,48 @@
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 10920000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Nel 1960 la Repubblica di Cina (governo a Taipei) occupava all'ONU il seggio della Cina, di cui era membro originario dal 1945, fino al 25 ottobre 1971; controllava soltanto Taiwan e alcune isole minori."
+        }
+      ],
       "flags": [],
-      "note": "Nel 1960 la Repubblica di Cina (governo a Taipei) occupava all'ONU il seggio della Cina, di cui era membro originario dal 1945, fino al 25 ottobre 1971; controllava soltanto Taiwan e alcune isole minori."
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "tls",
       "entity": "Timor portoghese",
       "map_id": "TLS",
-      "value": 517000,
+      "value": 475000,
       "status_1960_12_31": "Territorio portoghese",
       "status_origin": "file",
       "status_sources": [
         "WP_TIMOR"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 517000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente."
+        }
+      ],
       "flags": [],
-      "note": null
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "mdv",
       "entity": "Maldive",
       "map_id": null,
-      "value": 90000,
+      "value": 93400,
       "status_1960_12_31": "Stato protetto britannico con autogoverno interno (fino al 1965)",
       "status_origin": "revisione",
       "status_sources": [
@@ -1487,14 +1901,20 @@
         "UN_MEMBERS"
       ],
       "perimeter": null,
-      "source_id": "FILE_B_UNSPECIFIED",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "status_corretto",
-        "cifra_arrotondata"
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 90000,
+          "source_id": "FILE_B_UNSPECIFIED",
+          "note": "Valore precedente. Il file indicava 'Sultanato indipendente'. Dal 1887 al 26 luglio 1965 le Maldive furono uno Stato protetto britannico: il Regno Unito controllava politica estera e difesa, l'amministrazione interna restava locale. Membro dell'ONU dal 21 settembre 1965. Nessuna entità sulla mappa."
+        }
       ],
-      "note": "Il file indicava 'Sultanato indipendente'. Dal 1887 al 26 luglio 1965 le Maldive furono uno Stato protetto britannico: il Regno Unito controllava politica estera e difesa, l'amministrazione interna restava locale. Membro dell'ONU dal 21 settembre 1965. Nessuna entità sulla mappa."
+      "flags": [
+        "status_corretto"
+      ],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "pse",

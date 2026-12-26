@@ -52,7 +52,7 @@ const { launch, check, summary } = require('./harness');
   check('page title unchanged', hd.pageTitle === 'Storia Alternativa — prototipo', hd.pageTitle);
   check('legend: five game colour families, not legal memberships',
     JSON.stringify(hd.legend) === JSON.stringify(['Blocco occidentale', 'Blocco orientale', 'Altri orientamenti', 'Amministrati o protetti', 'Blocco non definito']) &&
-    hd.note === 'Capitali verificate: 84 su 174. Etichette politico-militari verificate: 98 su 174 (di cui 33 alleanze formali). Le altre restano non verificate. I colori sono raggruppamenti di gioco, non appartenenze giuridiche.', hd);
+    hd.note === 'Capitali verificate: 148 su 174. Etichette politico-militari verificate: 161 su 174 (di cui 41 alleanze formali). Le altre restano non verificate. I colori sono raggruppamenti di gioco, non appartenenze giuridiche.', hd);
   // Fixed colours/blocs are game conventions; the card separately describes the documented political status.
   const expected = {
     KWT: ['#ab9e78', 'colonial', 'Stato protetto britannico', 'Status politico-territoriale'],
