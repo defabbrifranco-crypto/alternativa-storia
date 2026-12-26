@@ -94,10 +94,12 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
 
   console.log('— che cosa dice la scheda: fonte, verifica, status, perimetro, avvertenze, altro valore');
   const lom = await card(await idOf('Lombardia', 'ITA'));
-  check('Italia (primo file): fonte con il nome del registro', (L(lom, 'Fonte:') || '').startsWith('Fonte: Maddison Project / Maddison Historical Statistics'), L(lom, 'Fonte:'));
-  check('Italia: «non ricontrollato sulla fonte primaria» (verified è false)', (L(lom, 'Verifica:') || '').includes('non ricontrollato sulla fonte primaria'), L(lom, 'Verifica:'));
+  check('Italia: fonte con il nome del registro (ONU WPP 2024)', (L(lom, 'Fonte:') || '') === 'Fonte: ' + FILE.meta.sources.WPP2024, L(lom, 'Fonte:'));
+  check('Italia: valore ricontrollato sulla fonte primaria', L(lom, 'Verifica:') === 'Verifica: ricontrollato sulla fonte primaria', L(lom, 'Verifica:'));
+  const jpn = await card(await firstOf('JPN'));
+  check('Giappone: «non ricontrollato sulla fonte primaria» (verified è false)', (L(jpn, 'Verifica:') || '').includes('non ricontrollato sulla fonte primaria'), L(jpn, 'Verifica:'));
   check('Italia: status membro ONU documentato, non verifica del numero', L(lom, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato membro delle Nazioni Unite al 31 dicembre 1960 (fonti documentate; riesame il 17 dicembre 2026)', L(lom, 'Status al 31 dicembre 1960:'));
-  check('Italia: nessun perimetro o altro valore inventato; nota sulla fonte dello status', !L(lom, 'Perimetro:') && !!L(lom, 'Avvertenze:') && !!L(lom, 'Nota:') && !L(lom, 'Altro valore:'), lom.lines);
+  check('Italia: nessun perimetro inventato; il valore di prima resta come «Altro valore»', !L(lom, 'Perimetro:') && !!L(lom, 'Avvertenze:') && !!L(lom, 'Nota:') && (L(lom, 'Altro valore:') || '').startsWith('Altro valore: 50.198.000 (fonte: Maddison'), lom.lines);
   check('l\'avvertenza generale viene da meta.global_warning, una sola volta', L(lom, 'Avvertenza generale:') === 'Avvertenza generale: ' + FILE.meta.global_warning && lom.lines.filter(t => t.startsWith('Avvertenza generale:')).length === 1, L(lom, 'Avvertenza generale:'));
   check('l\'avvertenza generale non è ripetuta nei record del file', FILE.records.every(r => !JSON.stringify(r).includes(FILE.meta.global_warning.slice(0, 40))));
   const frg = await card(await firstOf('FRG'));
@@ -107,12 +109,12 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   const mys = await card(await firstOf('MYS'));
   check('Malaysia: doppio conteggio con Singapore segnalato', (L(mys, 'Avvertenze:') || '').includes('possibile doppio conteggio con Singapore') && (L(mys, 'Perimetro:') || '').includes('Malaya sola'), mys.lines);
   const cyp = await card(await firstOf('CYP'));
-  check('Cipro: 573.000 come valore, 580.000 come «Altro valore» con la sua fonte e la sua nota', cyp.statepop === 'Cipro: 573.000' && (L(cyp, 'Altro valore:') || '').startsWith('Altro valore: 580.000 (fonte: ONU retrospettiva tramite JetPunk') && (L(cyp, 'Altro valore:') || '').includes('Primo CSV: incluso per convenzione politica'), cyp.lines);
+  check('Cipro: 596.000 come valore, 573.000 (di prima), 580.000 come «Altro valore» con la sua fonte e la sua nota', cyp.statepop === 'Cipro: 596.000' && cyp.lines.some(t => t.startsWith('Altro valore: 573.000')) && (L(cyp, 'Altro valore:') || '').startsWith('Altro valore: 580.000 (fonte: ONU retrospettiva tramite JetPunk') && (L(cyp, 'Altro valore:') || '').includes('Primo CSV: incluso per convenzione politica'), cyp.lines);
   check('Cipro: i due valori discordanti sono segnalati e lo status è quello del 31 dicembre 1960', (L(cyp, 'Avvertenze:') || '').includes('valori diversi') && (L(cyp, 'Status al 31 dicembre 1960:') || '').startsWith('Status al 31 dicembre 1960: Stato sovrano (controllato online'), cyp.lines);
   const kwt = await card('KWT_MAIN');
   check('Kuwait: status protetto documentato, riesame del 17 dicembre', L(kwt, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato protetto britannico (indipendente dal 19 giugno 1961) (fonti documentate; riesame il 17 dicembre 2026)', L(kwt, 'Status al 31 dicembre 1960:'));
   check('Kuwait: l\'avvertenza dice che lo status del file è stato corretto', (L(kwt, 'Avvertenze:') || '').includes('lo status del file era sbagliato per il 31 dicembre 1960 ed è stato corretto'), L(kwt, 'Avvertenze:'));
-  check('secondo file: la fonte è quella del registro («nessuna colonna fonte fornita»), mai «undefined»', (L(kwt, 'Fonte:') || '') === 'Fonte: ' + FILE.meta.sources.FILE_B_UNSPECIFIED && !kwt.note.includes('undefined'), L(kwt, 'Fonte:'));
+  check('secondo file: la fonte è quella del registro («nessuna colonna fonte fornita»), mai «undefined»', (L(jpn, 'Fonte:') || '') === 'Fonte: ' + FILE.meta.sources.FILE_B_UNSPECIFIED && !jpn.note.includes('undefined'), L(jpn, 'Fonte:'));
   const chn = await card(await firstOf('CHN'));
   check('Cina: status del file, non ricontrollato su una fonte (la scheda non finge un controllo)', L(chn, 'Status al 31 dicembre 1960:') === 'Status al 31 dicembre 1960: Stato sovrano (come nel file fornito, non ricontrollato)', L(chn, 'Status al 31 dicembre 1960:'));
   const bth = await card(await firstOf('BTN'));

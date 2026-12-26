@@ -22,7 +22,7 @@
       "NZ1992": "New Zealand Official Year-Book 1992, Total population at 31 December, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1992/NZOYB_1992.html",
       "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
       "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
-      "WPP2024": "ONU, World Population Prospects 2024, pacchetto dati wpp2024 (popAge1dt), https://github.com/PPgp/wpp2024 (letto il 25 dicembre 2026); revisione retrospettiva sui confini attuali. Valore al 31 dicembre 1960 = media di metà 1960 e metà 1961."
+      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -761,7 +761,9 @@
           "note": "Valore precedente. Il secondo CSV indicava 'Stato sovrano': confermato al 31 dicembre 1960. Cipro è indipendente dal 16 agosto 1960 (membro dell'ONU dal 20 settembre 1960); il Regno Unito conserva le basi sovrane di Akrotiri e Dhekelia."
         }
       ],
-      "flags": [],
+      "flags": [
+        "valori_discordanti"
+      ],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "reference_date": "31 dicembre 1960"
     },

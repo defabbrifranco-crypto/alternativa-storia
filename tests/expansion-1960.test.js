@@ -21,7 +21,7 @@ const map=mapctx.window.MAP_SVG;
 const hash=a=>crypto.createHash('sha256').update(JSON.stringify(a)).digest('hex');
 test('base audit v41: tutti i record originali identici; nessuna correzione persa',()=>{
  assert.equal(hash(STATES.states.filter(r=>!r.expansion)),'f8f79b73705deb0f42af486b26242e260655a8307307e478fd53d0744ee9188e');
- assert.equal(hash(POP.records.filter(r=>!r.id.startsWith('exp_'))),'8488be6ce9b4901fe81223ddd36ba3674ab4c08503a8778569891db78e407e81');
+ assert.equal(hash(POP.records.filter(r=>!r.id.startsWith('exp_'))),'ecace1098209fd19ea39f795077c8838a001193510efe7ecf4130d8175107efd');
  // 25/12/2026: 62 valori di popolazione ripresi da WPP 2024; il valore di prima resta nell'alternativa.
  for(const r of POP.records.filter(p=>p.source_id==='WPP2024')){const a=r.alternative_values.at(-1);assert.ok(a&&a.value>0&&POP.meta.sources[a.source_id],r.id);}
  assert.equal(countries.ISR.alliance,'Orientamento da verificare');
