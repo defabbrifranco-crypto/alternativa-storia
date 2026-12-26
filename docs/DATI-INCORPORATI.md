@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 145 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 148 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 161 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -211,7 +211,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `EST` | Estonia | Tallinn | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | sì / sì | 1 | 40/50/55 | — |
 | `ETH` | Etiopia | Addis Abeba | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `RHF` | Federazione della Rhodesia e del Nyasaland | Salisbury | Amministrato dal Regno Unito | sì / sì | 3 | 50/50/50 | — |
-| `FJI` | Figi | Suva (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `FJI` | Figi | Suva | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `PHL` | Filippine | Quezon City (capitale ufficiale dal 1948 al 1976; molte funzioni di governo restavano a Manila) | SEATO | sì / sì | 54 | 40/55/55 | — |
 | `FIN` | Finlandia | Helsinki | Neutralità e trattato di assistenza condizionata con URSS (1948) | sì / sì | 12 | 45/60/50 | — |
 | `FRA` | Francia | Parigi | NATO | sì / sì | 21 | 58/70/75 | — |
@@ -245,7 +245,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
 | `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
-| `EPR` | Isole sparse francesi dell’Oceano Indiano | Sede amministrativa da verificare | Isole sotto autorità del ministro francese d’oltremare | no / sì | 1 | 50/50/50 | capitale |
+| `EPR` | Isole sparse francesi dell’Oceano Indiano | Prefettura della Riunione (sede esterna, dal 1960) | Isole sotto autorità del ministro francese d’oltremare | sì / sì | 1 | 50/50/50 | — |
 | `ISR` | Israele | Gerusalemme (sede del governo; status contestato; ambasciate a Tel Aviv) | Orientamento da verificare | sì / no | 1 | 60/65/70 | alleanza |
 | `ITA` | Italia | Roma | NATO | sì / sì | 19 | 55/55/60 | — |
 | `YUG` | Iugoslavia | Belgrado | Non allineata | sì / sì | 8 | più valori (4) | — |
@@ -318,7 +318,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `SWZ` | Swaziland | Mbabane | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `TJK` | Tagikistan | Stalinabad (oggi Dušanbe) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `TAN` | Tanganica | Dar es Salaam | Territorio fiduciario ONU sotto amministrazione britannica | sì / sì | 1 | 50/50/50 | — |
-| `TAA` | Terre australi francesi (isole) | Sede amministrativa da verificare | Territorio d’oltremare autonomo amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
+| `TAA` | Terre australi francesi (isole) | Parigi (sede esterna fino al 2000) | Territorio d’oltremare autonomo amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `NGU` | Territorio della Nuova Guinea | Port Moresby (sede comune) | Territorio fiduciario ONU sotto amministrazione australiana | sì / sì | 9 | 50/50/50 | — |
 | `PAP` | Territorio di Papua | Port Moresby | Territorio australiano di Papua | sì / sì | 6 | 50/50/50 | — |
 | `TTP` | Territorio fiduciario delle Isole del Pacifico | Guam (sede esterna; a Saipan dal 1962) | Territorio fiduciario strategico ONU sotto amministrazione statunitense | sì / sì | 6 | 50/50/50 | — |
