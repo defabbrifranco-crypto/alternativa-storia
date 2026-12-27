@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 151 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 156 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -232,7 +232,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `GUM` | Guam | Agana | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `GIN` | Guinea | Conakry | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `GNB` | Guinea portoghese | Bissau | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
-| `HAW` | Hawaii | Honolulu (da verificare) | Stato federato degli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
+| `HAW` | Hawaii | Honolulu | Stato federato degli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `HKG` | Hong Kong | Victoria | Colonia britannica | sì / sì | 1 | 65/60/55 | — |
 | `IFN` | Ifni | Sidi Ifni | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
 | `IND` | India | Nuova Delhi | Non allineata | sì / sì | 18 | 40/60/80 | — |
@@ -276,7 +276,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `NPL` | Nepal | Kathmandu | Trattato di pace e amicizia con India (1950) | sì / sì | 1 | 35/50/40 | — |
 | `NER` | Niger | Niamey | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `NGA` | Nigeria | Lagos | Patto di difesa con il Regno Unito firmato solo nel 1961 | sì / sì | 1 | 50/50/50 | — |
-| `NIU` | Niue | Alofi (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
+| `NIU` | Niue | Alofi (villaggio principale) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
 | `NFK` | Norfolk | Kingston (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
 | `NOR` | Norvegia | Oslo | NATO | sì / sì | 20 | 50/65/45 | — |
 | `NCL` | Nuova Caledonia | Nouméa | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
@@ -286,7 +286,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
-| `PCN` | Pitcairn | Adamstown (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `PCN` | Pitcairn | Adamstown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `PYF` | Polinesia francese | Papeete | Amministrato dalla Francia | sì / sì | 5 | 50/50/50 | — |
 | `POL` | Polonia | Varsavia | Patto di Varsavia | sì / sì | 22 | 45/55/65 | — |
 | `PRT` | Portogallo | Lisbona | NATO | sì / sì | 22 | 45/60/40 | — |
@@ -307,7 +307,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `SAH` | Sahara spagnolo | El Aaiún | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
 | `ASM` | Samoa americane | Pago Pago (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `WSM` | Samoa occidentali | Apia | Territorio fiduciario ONU sotto amministrazione neozelandese | sì / sì | 1 | 50/50/50 | — |
-| `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `STP` | São Tomé e Príncipe | São Tomé (da verificare) | Amministrato dal Portogallo | no / sì | 1 | 50/50/50 | capitale |
 | `SEN` | Senegal | Dakar | Patto di difesa con la Francia | sì / sì | 1 | 50/50/50 | — |
 | `SYC` | Seychelles | Victoria (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
@@ -329,7 +329,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `THA` | Thailandia | Bangkok | SEATO | sì / sì | 69 | 40/60/55 | — |
 | `TLS` | Timor Portoghese | Dili | Colonia portoghese | sì / sì | 1 | 35/50/40 | — |
 | `TGO` | Togo | Lomé | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
-| `TKL` | Tokelau | Sede amministrativa da verificare | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
+| `TKL` | Tokelau | Nessuna sede propria (amministrate da Apia) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
 | `TON` | Tonga | Nuku’alofa | Protezione britannica | sì / sì | 1 | 50/50/50 | — |
 | `TUN` | Tunisia | Tunisi | Patto di difesa con la Libia; non aggressione e consultazione con i Paesi arabi | sì / sì | 1 | 50/50/50 | — |
 | `TUR` | Turchia | Ankara | NATO | sì / sì | 65 | 35/50/75 | — |

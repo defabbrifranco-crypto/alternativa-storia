@@ -2459,7 +2459,7 @@
       "entity": "Sant’Elena, Ascensione e Tristan da Cunha",
       "map_id": "SHL",
       "value": 5400,
-      "status_1960_12_31": "Colonia britannica e dipendenze (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Colonia britannica e dipendenze",
       "status_origin": "revisione",
       "perimeter": "Sant’Elena con dipendenze, 400 km²",
       "source_id": "WPP2024",
@@ -2474,9 +2474,9 @@
       "flags": [],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960. Per l’ONU il dato comprende Ascensione e Tristan da Cunha.",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "31 dicembre 1960"
     },
     {
