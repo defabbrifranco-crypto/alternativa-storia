@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 158 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 165 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -203,7 +203,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CHN` | Cina | Pechino | Alleanza sino-sovietica (trattato del 1950) | sì / sì | 28 | 45/55/90 | — |
 | `CYP` | Cipro | Nicosia | Trattato di alleanza con Grecia e Turchia | sì / sì | 6 | 45/50/55 | — |
 | `CLP` | Clipperton | Nessuna sede propria (dipendeva da Papeete) | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
-| `COM` | Comore | Dzaoudzi (da verificare) | Amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
+| `COM` | Comore | Dzaoudzi | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `COG` | Congo (Brazzaville) | Brazzaville | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | sì / sì | 1 | 50/50/50 | — |
 | `COD` | Congo (Léopoldville) | Léopoldville | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 6 | 50/50/50 | — |
 | `PRK` | Corea del Nord | Pyongyang (sede effettiva; Seul capitale costituzionale) | Blocco comunista | sì / sì | 13 | 40/55/65 | — |
@@ -241,9 +241,9 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `IRQ` | Iraq | Baghdad | Lega araba (appartenenza politica) | sì / sì | 10 | 40/40/65 | — |
 | `IRL` | Irlanda | Dublino | Neutralità militare (non NATO; orientamento occidentale) | sì / sì | 27 | 45/65/25 | — |
 | `ISL` | Islanda | Reykjavík | NATO | sì / sì | 23 | 40/70/50 | — |
-| `CXR` | Isola di Natale | Flying Fish Cove (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
-| `RAP` | Isola di Pasqua | Hanga Roa (da verificare) | Amministrato dal Cile | no / sì | 1 | 50/50/50 | capitale |
-| `ACI` | Isole Ashmore e Cartier | Nessuna sede accertata (da verificare) | Territorio australiano di Ashmore e Cartier | no / sì | 1 | 50/50/50 | capitale |
+| `CXR` | Isola di Natale | Flying Fish Cove | Amministrato dall’Australia | sì / sì | 1 | 50/50/50 | — |
+| `RAP` | Isola di Pasqua | Hanga Roa | Amministrato dal Cile | sì / sì | 1 | 50/50/50 | — |
+| `ACI` | Isole Ashmore e Cartier | Nessuna (isole disabitate, unite al Territorio del Nord) | Territorio australiano di Ashmore e Cartier | sì / sì | 1 | 50/50/50 | — |
 | `CCK` | Isole Cocos (Keeling) | West Island (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
 | `COK` | Isole Cook | Rarotonga (isola sede dell’amministrazione) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
@@ -277,12 +277,12 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `NER` | Niger | Niamey | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `NGA` | Nigeria | Lagos | Patto di difesa con il Regno Unito firmato solo nel 1961 | sì / sì | 1 | 50/50/50 | — |
 | `NIU` | Niue | Alofi (villaggio principale) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
-| `NFK` | Norfolk | Kingston (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
+| `NFK` | Norfolk | Kingston | Amministrato dall’Australia | sì / sì | 1 | 50/50/50 | — |
 | `NOR` | Norvegia | Oslo | NATO | sì / sì | 20 | 50/65/45 | — |
 | `NCL` | Nuova Caledonia | Nouméa | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `WNG` | Nuova Guinea olandese | Hollandia | Territorio olandese | sì / sì | 1 | 50/50/50 | — |
 | `NZL` | Nuova Zelanda | Wellington | ANZUS e SEATO | sì / sì | 10 | 50/50/50 | — |
-| `NHB` | Nuove Ebridi | Port Vila (da verificare) | Condominio anglo-francese | no / sì | 1 | 50/50/50 | capitale |
+| `NHB` | Nuove Ebridi | Port Vila | Condominio anglo-francese | sì / sì | 1 | 50/50/50 | — |
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
@@ -342,7 +342,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `UZB` | Uzbekistan | Tashkent | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `VNN` | Vietnam del Nord | Hanoi | Blocco comunista | sì / sì | 1 | 30/55/55 | — |
 | `VNS` | Vietnam del Sud | Saigon | Protocollo SEATO (non membro; sostegno USA) | sì / sì | 1 | 35/40/60 | — |
-| `WLF` | Wallis e Futuna | Mata-Utu (da verificare) | Amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
+| `WLF` | Wallis e Futuna | Mata-Utu | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `YEM` | Yemen | Taiz (capitale dal 1948 al 1962; Sana'a prima e dopo) | Lega araba (appartenenza politica) | sì / sì | 1 | 35/50/40 | — |
 | `ZNZ` | Zanzibar | Zanzibar | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 <!-- CENSIMENTO stati FINE -->
