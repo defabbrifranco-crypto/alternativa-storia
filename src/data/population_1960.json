@@ -23,8 +23,8 @@
       "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
       "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
       "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)",
-      "DDR_SJ1961": "Documento d'epoca: Statistisches Jahrbuch der DDR 1961, popolazione residente al 31 dicembre 1960 per distretto, Berlino compresa (le 15 righe sommano al totale), https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1961/pdf/514402644_0039.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
-      "BRD_FSA_1960": "Documento d'epoca: Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960 in migliaia, con e senza Saarland e Berlino Ovest, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
+      "DDR_SJ1961": "Statistisches Jahrbuch der DDR 1961, popolazione al 31 dicembre 1960, https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1961/pdf/514402644_0039.pdf",
+      "BRD_FSA_1960": "Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",

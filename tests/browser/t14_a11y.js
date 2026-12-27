@@ -247,6 +247,7 @@ function scanTargets() {
   // a tap or a click selects without drawing the keyboard ring; the tab stop follows
   const lombId = await ev(() => { const T = window.__t, id = Object.keys(T.provinces).find(i => T.provinces[i].name === 'Lombardia' && T.provinces[i].owner === 'ITA'); T.focusProvince(id); return id; });
   await settleView();                                        // focusProvince slides the map: measure only when it has stopped
+  await ev(() => document.getElementById('euroSvg').scrollIntoView({ block: 'center', behavior: 'instant' }));   // the card may have scrolled the page: the map has to be on screen to be clicked
   const tap = await ev(id => { const T = window.__t, els = T.provinceEls[id], b = els[0].getBoundingClientRect();
     for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) { const x = b.x + b.width * i / 12, y = b.y + b.height * j / 12; const hit = document.elementFromPoint(x, y); if (hit && hit.dataset && hit.dataset.id === id) return { id, x, y }; }
     return { id, x: null, y: null }; }, lombId);
