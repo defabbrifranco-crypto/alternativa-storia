@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 156 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 158 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -245,7 +245,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `RAP` | Isola di Pasqua | Hanga Roa (da verificare) | Amministrato dal Cile | no / sì | 1 | 50/50/50 | capitale |
 | `ACI` | Isole Ashmore e Cartier | Nessuna sede accertata (da verificare) | Territorio australiano di Ashmore e Cartier | no / sì | 1 | 50/50/50 | capitale |
 | `CCK` | Isole Cocos (Keeling) | West Island (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
-| `COK` | Isole Cook | Avarua (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
+| `COK` | Isole Cook | Rarotonga (isola sede dell’amministrazione) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
@@ -310,7 +310,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `STP` | São Tomé e Príncipe | São Tomé (da verificare) | Amministrato dal Portogallo | no / sì | 1 | 50/50/50 | capitale |
 | `SEN` | Senegal | Dakar | Patto di difesa con la Francia | sì / sì | 1 | 50/50/50 | — |
-| `SYC` | Seychelles | Victoria (da verificare) | Amministrato dal Regno Unito | no / sì | 1 | 50/50/50 | capitale |
+| `SYC` | Seychelles | Victoria | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `SLE` | Sierra Leone | Freetown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `SGP` | Singapore | Singapore | Stato autonomo di Singapore sotto autorità britannica | sì / sì | 1 | 65/60/70 | — |
 | `SYR` | Siria | Damasco (centro regionale; capitale della RAU: Cairo) | Regione siriana della Repubblica Araba Unita (RAU) | sì / sì | 1 | 35/40/55 | — |

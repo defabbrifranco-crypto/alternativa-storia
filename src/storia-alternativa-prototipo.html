@@ -2962,7 +2962,9 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "NZ1992": "New Zealand Official Year-Book 1992, Total population at 31 December, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1992/NZOYB_1992.html",
       "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
       "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
-      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)"
+      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)",
+      "DDR_SJ1961": "Documento d'epoca: Statistisches Jahrbuch der DDR 1961, popolazione residente al 31 dicembre 1960 per distretto, Berlino compresa (le 15 righe sommano al totale), https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1961/pdf/514402644_0039.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "BRD_FSA_1960": "Documento d'epoca: Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960 in migliaia, con e senza Saarland e Berlino Ovest, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -3002,7 +3004,6 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "UN_UK_LAW": "Raccolta legislativa ONU del Regno Unito, protected states: https://legal.un.org/legislativeseries/pdfs/chapters/book4/book4_uk.pdf#page=27",
       "SGP_COURT": "Corte d’appello di Singapore, cessazione dello status formale di colonia nel 1959: https://www.elitigation.sg/gd/s/2011_SGCA_9",
       "SGP_NA": "National Archives britannici, autonomia di Singapore: https://cdn.nationalarchives.gov.uk/documents/migrated-archives-7-tranche-guide.pdf#page=13",
-      "EXP_UN": "ONU, inventario territori, https://www.un.org/dppa/decolonization/sites/www.un.org.dppa.decolonization/files/decon_num_6-2.pdf",
       "SCHEDA_STATO": "Le stesse indicate nella scheda dello Stato alla voce «Fonti dello status», conservate in https://github.com/defabbrifranco-crypto/alternativa-storia/blob/main/src/data/states_1960.json"
     }
   },
@@ -3038,17 +3039,27 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "id": "frg",
       "entity": "Repubblica Federale Tedesca",
       "map_id": "FRG",
-      "value": 56589000,
+      "value": 55958000,
       "status_1960_12_31": null,
       "status_origin": null,
-      "perimeter": "Germania Ovest",
-      "source_id": "STATISTICS_AND_DATA",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "serie_diversa"
+      "perimeter": "Germania Ovest con Saarland e Berlino Ovest",
+      "source_id": "BRD_FSA_1960",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 53756000,
+          "source_id": "BRD_FSA_1960",
+          "note": "Stessa tavola, senza Berlino Ovest."
+        },
+        {
+          "value": 56589000,
+          "source_id": "STATISTICS_AND_DATA",
+          "note": "Valore precedente, serie diversa."
+        }
       ],
-      "note": "Serie diversa da Maddison."
+      "flags": [],
+      "note": "Dato ufficiale in migliaia. Berlino Ovest era sotto statuto alleato; sulla mappa è una provincia della Germania Ovest.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "gbr",
@@ -3264,17 +3275,22 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "id": "gdr",
       "entity": "Repubblica Democratica Tedesca",
       "map_id": "GDR",
-      "value": 17188000,
+      "value": 17188488,
       "status_1960_12_31": null,
       "status_origin": null,
-      "perimeter": "Germania Est",
-      "source_id": "STATISTICS_AND_DATA",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "serie_diversa"
+      "perimeter": "Germania Est con Berlino Est",
+      "source_id": "DDR_SJ1961",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 17188000,
+          "source_id": "STATISTICS_AND_DATA",
+          "note": "Valore precedente, arrotondato."
+        }
       ],
-      "note": "Serie diversa da Maddison."
+      "flags": [],
+      "note": "Popolazione residente al 31 dicembre 1960, Berlino Est compresa.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "tch",
@@ -4953,7 +4969,7 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "entity": "Algeria",
       "map_id": "DZA",
       "value": 11629000,
-      "status_1960_12_31": "Dipartimenti francesi in guerra d’indipendenza (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Dipartimenti francesi in guerra d’indipendenza",
       "status_origin": "revisione",
       "perimeter": "Algeria, 2.382.000 km²",
       "source_id": "WPP2024",
@@ -4968,9 +4984,9 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "flags": [],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "31 dicembre 1960"
     },
     {
@@ -6619,7 +6635,10 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "PCN_SEDE": "Due fonti concordanti: Statesman’s Year-Book, Adamstown unico insediamento, https://rd.springer.com/content/pdf/10.1057/9780230271173_132.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); atlante delle Pitcairn, capoluogo Adamstown, https://commons.wikimedia.org/wiki/Atlas_of_the_Pitcairn_Islands (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "HAW_SEDE": "Due fonti concordanti: Costituzione dello Stato delle Hawaii, in vigore dal 21 agosto 1959, https://data.capitol.hawaii.gov/hrsarchive/hrs1999/Vol01/Const/CONST.htm (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); articolo XV sulla capitale Honolulu (testo rinumerato nel 1978), https://webarchive.library.unt.edu/eot2008/20080924185626/http:/hawaii.gov/lrb/con/conart15.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "NIU_SEDE": "Documento d'epoca: rapporto ONU A/4088/Add.4 su Niue, Alofi villaggio principale, https://digitallibrary.un.org/record/840648/files/A_4088_Add.4-EN.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); enciclopedia della Nuova Zelanda del 1966, https://teara.govt.nz/en/1966/island-territories/page-3 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
-      "TKL_SEDE": "Documento d'epoca: enciclopedia della Nuova Zelanda del 1966, l’amministratore delle Tokelau risiedeva ad Apia, https://teara.govt.nz/mi/1966/island-territories (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
+      "TKL_SEDE": "Documento d'epoca: enciclopedia della Nuova Zelanda del 1966, l’amministratore delle Tokelau risiedeva ad Apia, https://teara.govt.nz/mi/1966/island-territories (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "DZA_1960": "Documento d'epoca: Sénat, progetto di legge n. 101 depositato il 13 dicembre 1960, applicabile ai dipartimenti algerini, delle Oasi e della Saoura, https://www.senat.fr/leg/1960-1961/i1960_1961_0101.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Assemblée nationale, seduta del 7 dicembre 1960, dibattito sulla guerra e il cessate il fuoco, https://archives.assemblee-nationale.fr/1/cri/1960-1961-ordinaire1/074.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "SYC_SEDE": "Documento d'epoca: ONU, A/5401/Add.8 (1963), Seychelles: Victoria indicata come capitale, https://digitallibrary.un.org/record/846716/files/A_5401_Add.8-EN.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "COK_SEDE": "Documento d'epoca: rapporto annuale neozelandese sulle Isole Cook (1950), Rarotonga sede dell’amministrazione, https://dynamic-rsnz.natlib.govt.nz/imageserver/parliamentary/P29pZD1BSkhSMTk1MC1JLjEuMjQ3JmdldHBkZj10cnVl (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Te Ara, enciclopedia neozelandese del 1966, voce Cook Islands, Rarotonga centro amministrativo, https://teara.govt.nz/en/1966/27964/print (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
     },
     "origin": "Valori copiati senza modifiche dalla tabella degli Stati che la pagina aveva scritta nel codice fino alla versione 29. Nella versione 30 la pagina li legge da questo file. Nella versione 31 otto capitali (Paesi Bassi, Germania Ovest, Germania Est, Filippine, Laos, Israele, Yemen, Borneo Britannico) sono state controllate su fonti e segnate verificate, e quella del Bhutan è stata riscritta con le fonti consultate ma resta non verificata; tutto il resto è ancora come nella versione 29. Audit separato del 17 dicembre 2026: revisione documentata di capitali ed etichette politico-militari (vedi docs/AUDIT-1960.md).",
     "relations": {
@@ -9282,10 +9301,11 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
       "note": "Sovranità rivendicata e lotta indipendentista; confini de iure nella serie, controllo effettivo non ricostruito. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Dipartimenti francesi in guerra d’indipendenza",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "DZA_1960"
       ],
       "administered_by": [
         "FRA"
@@ -9426,19 +9446,17 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
     {
       "id": "SYC",
       "name": "Seychelles",
-      "capital": "Victoria (da verificare)",
-      "capital_verified": false,
-      "capital_source_id": "AF_SEATS",
+      "capital": "Victoria",
+      "capital_verified": true,
+      "capital_source_id": "SYC_SEDE",
       "alliance": "Amministrato dal Regno Unito",
       "alliance_kind": "status",
       "alliance_verified": true,
       "alliance_source_id": "ONU_EX",
       "color": "#c7b197",
       "playable": true,
-      "flags": [
-        "capitale_da_verificare"
-      ],
-      "note": "Marcatori insulari convenzionali. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
+      "flags": [],
+      "note": "Marcatori insulari convenzionali. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
       "status_1960": "Colonia britannica",
       "status_verified": true,
@@ -10127,19 +10145,17 @@ Object.assign(window.MAP_SVG.countryBoxes, {"COD":[[970.4,1687.1,1413.6,2124.5]]
     {
       "id": "COK",
       "name": "Isole Cook",
-      "capital": "Avarua (da verificare)",
-      "capital_verified": false,
-      "capital_source_id": "PAC_SEATS",
+      "capital": "Rarotonga (isola sede dell’amministrazione)",
+      "capital_verified": true,
+      "capital_source_id": "COK_SEDE",
       "alliance": "Amministrato dalla Nuova Zelanda",
       "alliance_kind": "status",
       "alliance_verified": true,
       "alliance_source_id": "ONU_EX",
       "color": "#cdb297",
       "playable": true,
-      "flags": [
-        "capitale_da_verificare"
-      ],
-      "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
+      "flags": [],
+      "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Le fonti lette indicano l’isola di Rarotonga, senza nominare il villaggio di Avarua. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Dipendenza neozelandese",
       "status_verified": true,

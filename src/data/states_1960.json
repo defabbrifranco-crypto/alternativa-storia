@@ -153,7 +153,10 @@
       "PCN_SEDE": "Due fonti concordanti: Statesman’s Year-Book, Adamstown unico insediamento, https://rd.springer.com/content/pdf/10.1057/9780230271173_132.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); atlante delle Pitcairn, capoluogo Adamstown, https://commons.wikimedia.org/wiki/Atlas_of_the_Pitcairn_Islands (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "HAW_SEDE": "Due fonti concordanti: Costituzione dello Stato delle Hawaii, in vigore dal 21 agosto 1959, https://data.capitol.hawaii.gov/hrsarchive/hrs1999/Vol01/Const/CONST.htm (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); articolo XV sulla capitale Honolulu (testo rinumerato nel 1978), https://webarchive.library.unt.edu/eot2008/20080924185626/http:/hawaii.gov/lrb/con/conart15.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "NIU_SEDE": "Documento d'epoca: rapporto ONU A/4088/Add.4 su Niue, Alofi villaggio principale, https://digitallibrary.un.org/record/840648/files/A_4088_Add.4-EN.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); enciclopedia della Nuova Zelanda del 1966, https://teara.govt.nz/en/1966/island-territories/page-3 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
-      "TKL_SEDE": "Documento d'epoca: enciclopedia della Nuova Zelanda del 1966, l’amministratore delle Tokelau risiedeva ad Apia, https://teara.govt.nz/mi/1966/island-territories (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
+      "TKL_SEDE": "Documento d'epoca: enciclopedia della Nuova Zelanda del 1966, l’amministratore delle Tokelau risiedeva ad Apia, https://teara.govt.nz/mi/1966/island-territories (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "DZA_1960": "Documento d'epoca: Sénat, progetto di legge n. 101 depositato il 13 dicembre 1960, applicabile ai dipartimenti algerini, delle Oasi e della Saoura, https://www.senat.fr/leg/1960-1961/i1960_1961_0101.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Assemblée nationale, seduta del 7 dicembre 1960, dibattito sulla guerra e il cessate il fuoco, https://archives.assemblee-nationale.fr/1/cri/1960-1961-ordinaire1/074.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "SYC_SEDE": "Documento d'epoca: ONU, A/5401/Add.8 (1963), Seychelles: Victoria indicata come capitale, https://digitallibrary.un.org/record/846716/files/A_5401_Add.8-EN.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "COK_SEDE": "Documento d'epoca: rapporto annuale neozelandese sulle Isole Cook (1950), Rarotonga sede dell’amministrazione, https://dynamic-rsnz.natlib.govt.nz/imageserver/parliamentary/P29pZD1BSkhSMTk1MC1JLjEuMjQ3JmdldHBkZj10cnVl (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Te Ara, enciclopedia neozelandese del 1966, voce Cook Islands, Rarotonga centro amministrativo, https://teara.govt.nz/en/1966/27964/print (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
     },
     "origin": "Valori copiati senza modifiche dalla tabella degli Stati che la pagina aveva scritta nel codice fino alla versione 29. Nella versione 30 la pagina li legge da questo file. Nella versione 31 otto capitali (Paesi Bassi, Germania Ovest, Germania Est, Filippine, Laos, Israele, Yemen, Borneo Britannico) sono state controllate su fonti e segnate verificate, e quella del Bhutan è stata riscritta con le fonti consultate ma resta non verificata; tutto il resto è ancora come nella versione 29. Audit separato del 17 dicembre 2026: revisione documentata di capitali ed etichette politico-militari (vedi docs/AUDIT-1960.md).",
     "relations": {
@@ -2816,10 +2819,11 @@
       "note": "Sovranità rivendicata e lotta indipendentista; confini de iure nella serie, controllo effettivo non ricostruito. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
       "expansion": "Africa",
       "status_1960": "Dipartimenti francesi in guerra d’indipendenza",
-      "status_verified": false,
+      "status_verified": true,
       "status_source_ids": [
         "AF_MAP",
-        "CSHAPES"
+        "CSHAPES",
+        "DZA_1960"
       ],
       "administered_by": [
         "FRA"
@@ -2960,19 +2964,17 @@
     {
       "id": "SYC",
       "name": "Seychelles",
-      "capital": "Victoria (da verificare)",
-      "capital_verified": false,
-      "capital_source_id": "AF_SEATS",
+      "capital": "Victoria",
+      "capital_verified": true,
+      "capital_source_id": "SYC_SEDE",
       "alliance": "Amministrato dal Regno Unito",
       "alliance_kind": "status",
       "alliance_verified": true,
       "alliance_source_id": "ONU_EX",
       "color": "#c7b197",
       "playable": true,
-      "flags": [
-        "capitale_da_verificare"
-      ],
-      "note": "Marcatori insulari convenzionali. Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
+      "flags": [],
+      "note": "Marcatori insulari convenzionali. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Africa",
       "status_1960": "Colonia britannica",
       "status_verified": true,
@@ -3661,19 +3663,17 @@
     {
       "id": "COK",
       "name": "Isole Cook",
-      "capital": "Avarua (da verificare)",
-      "capital_verified": false,
-      "capital_source_id": "PAC_SEATS",
+      "capital": "Rarotonga (isola sede dell’amministrazione)",
+      "capital_verified": true,
+      "capital_source_id": "COK_SEDE",
       "alliance": "Amministrato dalla Nuova Zelanda",
       "alliance_kind": "status",
       "alliance_verified": true,
       "alliance_source_id": "ONU_EX",
       "color": "#cdb297",
       "playable": true,
-      "flags": [
-        "capitale_da_verificare"
-      ],
-      "note": "Capitale/sede amministrativa candidata; natura e data esatta da verificare. Unità amministrativa separata per il gioco, non sovranità indipendente. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
+      "flags": [],
+      "note": "Unità amministrativa separata per il gioco, non sovranità indipendente. Le fonti lette indicano l’isola di Rarotonga, senza nominare il villaggio di Avarua. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche. Geometria: marcatori convenzionali, non confini.",
       "expansion": "Oceania",
       "status_1960": "Dipendenza neozelandese",
       "status_verified": true,
