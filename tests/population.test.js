@@ -62,7 +62,8 @@ test('audit 1960: status ricontrollato non significa popolazione verificata', ()
   for (const r of revisioni) {
     assert.strictEqual(r.status_origin, 'revisione');
     assert.ok(r.status_sources.length);
-    assert.strictEqual(r.verified, false);
+    // Diventa «verified» solo un valore ripreso in seguito da una fonte di popolazione (WPP 2024, 25/12/2026).
+    assert.ok(!r.verified || r.source_id === 'WPP2024', `${r.id}: verificato senza una fonte di popolazione`);
   }
   assert.strictEqual(data.records.filter(r => r.status_1960_12_31 == null).length, 8);
   assert.strictEqual(data.records.filter(r => !r.status_sources?.length).length, 16);

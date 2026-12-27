@@ -22,9 +22,9 @@ const { launch, check, summary } = require('./harness');
   check('unit type row shown', (await vis('#pp-type-row')) && (await txt('#pp-type')).length > 3, await txt('#pp-type'));
   check('capital da verificare', (await txt('#pp-capital')) === 'da verificare');
   check('own population da verificare', (await txt('#pp-population')) === 'da verificare');
-  check('state population row shows Italy 50.198.000', (await vis('#pp-statepop-row')) && (await txt('#pp-statepop')) === 'Italia: 50.198.000', await txt('#pp-statepop'));
+  check('state population row shows Italy 49.815.000', (await vis('#pp-statepop-row')) && (await txt('#pp-statepop')) === 'Italia: 49.815.000', await txt('#pp-statepop'));
   check('state-pop label is "Popolazione dello Stato"', (await txt('#pp-statepop-label')) === 'Popolazione dello Stato');
-  check('source note present', (await txt('#pp-popnote')).includes('Fonte: Maddison'), await txt('#pp-popnote'));
+  check('source note present', (await txt('#pp-popnote')).includes('Fonte: ONU, World Population Prospects 2024'), await txt('#pp-popnote'));
   check('ratings marked provvisorio', (await txt('#pp-infra')).includes('provvisorio') && (await txt('#pp-stability')).includes('provvisorio') && (await txt('#pp-strategic')).includes('provvisorio'));
   check('units nessuna', (await txt('#pp-units')) === 'nessuna');
   check('method + shape rows shown', (await vis('#pp-method-row')) && (await vis('#pp-shape-row')) && (await txt('#pp-shape')).includes('approssimato'), [await txt('#pp-method'), await txt('#pp-shape')]);
@@ -56,7 +56,7 @@ const { launch, check, summary } = require('./harness');
   check('Yemen: why not subdivided', (await page.evaluate(() => document.getElementById('pp-detbody').textContent)).includes('Perché non è suddiviso'));
   check('Yemen: no region rows', !(await vis('#pp-type-row')) && !(await vis('#pp-method-row')));
   await page.evaluate(() => window.__t.selectProvince('SYR_MAIN'));
-  check('Syria own population 4.574.000', (await txt('#pp-population')) === '4.574.000', await txt('#pp-population'));
+  check('Syria own population 4.815.000', (await txt('#pp-population')) === '4.815.000', await txt('#pp-population'));
   await page.evaluate(() => window.__t.selectProvince('UKR_MAIN'));
   check('Ukraine (kept single) still has the Soviet-republic note', (await txt('#pp-units')).includes('Repubblica dell’URSS'));
 
@@ -66,9 +66,9 @@ const { launch, check, summary } = require('./harness');
   const cypId = await page.evaluate(() => window.__t.REGION_UNITS.find(u => u[2] === 'CYP')[0]);
   const btnId = await page.evaluate(() => window.__t.REGION_UNITS.find(u => u[2] === 'BTN')[0]);
   for (const [label, id, pop, status] of [
-    ['Kuwait', 'KWT_MAIN', '321.000', 'Stato protetto britannico (indipendente dal 19 giugno 1961)'],
-    ['Oman', 'OMN_MAIN', '552.000', 'Stato sovrano (sotto forte influenza britannica)'],
-    ['Syria', 'SYR_MAIN', '4.574.000', 'Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)']]) {
+    ['Kuwait', 'KWT_MAIN', '346.000', 'Stato protetto britannico (indipendente dal 19 giugno 1961)'],
+    ['Oman', 'OMN_MAIN', '540.000', 'Stato sovrano (sotto forte influenza britannica)'],
+    ['Syria', 'SYR_MAIN', '4.815.000', 'Regione settentrionale della Repubblica Araba Unita (febbraio 1958 - 28 settembre 1961)']]) {
     await page.evaluate(i => window.__t.selectProvince(i), id);
     check(label + ': own population as in the sheet', (await txt('#pp-population')) === pop, await txt('#pp-population'));
     check(label + ': status at 31 December 1960', (await txt('#pp-popnote')).includes('Status al 31 dicembre 1960: ' + status), await txt('#pp-popnote'));
@@ -80,12 +80,12 @@ const { launch, check, summary } = require('./harness');
   check('Yemen: each part has its own status in the notes', (await txt('#pp-popnote')).includes('Status al 31 dicembre 1960: Stato sovrano') && (await txt('#pp-popnote')).includes('Status al 31 dicembre 1960: Colonia di Aden e protettorati britannici (indipendenza il 30 novembre 1967)'), await txt('#pp-popnote'));
   check('Yemen: the only unit note says the map does not tell north from south', (await txt('#pp-units')).includes('non sono distinti sulla mappa'), await txt('#pp-units'));
   await page.evaluate(i => window.__t.selectProvince(i), cypId);
-  check('Cyprus (a district): state figure and status "Stato sovrano"', (await txt('#pp-statepop')) === 'Cipro: 573.000' && (await txt('#pp-popnote')).includes('Status al 31 dicembre 1960: Stato sovrano'), [await txt('#pp-statepop'), await txt('#pp-popnote')]);
+  check('Cyprus (a district): state figure and status "Stato sovrano"', (await txt('#pp-statepop')) === 'Cipro: 596.000' && (await txt('#pp-popnote')).includes('Status al 31 dicembre 1960: Stato sovrano'), [await txt('#pp-statepop'), await txt('#pp-popnote')]);
   const cypDet = await page.evaluate(() => document.getElementById('pp-detbody').textContent);
   check('Cyprus: file level kept, no colonial note of mine', cypDet.includes('6 distretti') && !cypDet.includes('Estensione dello Stato'), cypDet.slice(0, 300));
   check('Cyprus: the status of 1 January ("Colonia britannica") is not shown', !(await panelText()).includes('Colonia britannica'), await txt('#pp-popnote'));
   await page.evaluate(i => window.__t.selectProvince(i), btnId);
-  check('Bhutan (a district): state figure and status with the 1949 treaty', (await txt('#pp-statepop')) === 'Bhutan: 224.000' && (await txt('#pp-popnote')).includes("Status al 31 dicembre 1960: Stato sovrano, con la politica estera guidata dall'India (trattato del 1949)"), [await txt('#pp-statepop'), await txt('#pp-popnote')]);
+  check('Bhutan (a district): state figure and status with the 1949 treaty', (await txt('#pp-statepop')) === 'Bhutan: 231.000' && (await txt('#pp-popnote')).includes("Status al 31 dicembre 1960: Stato sovrano, con la politica estera guidata dall'India (trattato del 1949)"), [await txt('#pp-statepop'), await txt('#pp-popnote')]);
 
   console.log('— special shapes and inherited notes');
   await page.evaluate(() => window.__t.selectProvince('FRG_11'));
@@ -95,7 +95,7 @@ const { launch, check, summary } = require('./harness');
   await page.evaluate(id => window.__t.selectProvince(id), ru);
   const ruDet = await page.evaluate(() => document.getElementById('pp-detbody').textContent);
   check('USSR details carry the RSFSR extent note', ruDet.includes('Rappresenta il territorio della Russia') && ruDet.includes('Estensione dello Stato'), ruDet.slice(0, 300));
-  check('USSR population: state figure only', (await txt('#pp-statepop')).includes('Unione Sovietica: 213.780.000'), await txt('#pp-statepop'));
+  check('USSR population: state figure only', (await txt('#pp-statepop')).includes('Unione Sovietica: 217.264.000'), await txt('#pp-statepop'));
   const mag = await idOf('Madeira', null) || await idOf('Funchal', 'PRT');
   await page.evaluate(id => window.__t.selectProvince(id), mag);
   check('Funchal marker described as conventional', (await txt('#pp-shape')).includes('marcatore convenzionale'), await txt('#pp-shape'));
