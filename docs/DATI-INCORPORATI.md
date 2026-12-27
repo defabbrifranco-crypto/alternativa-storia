@@ -26,7 +26,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 165 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 168 su 174 |
 | Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
@@ -244,7 +244,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CXR` | Isola di Natale | Flying Fish Cove | Amministrato dall’Australia | sì / sì | 1 | 50/50/50 | — |
 | `RAP` | Isola di Pasqua | Hanga Roa | Amministrato dal Cile | sì / sì | 1 | 50/50/50 | — |
 | `ACI` | Isole Ashmore e Cartier | Nessuna (isole disabitate, unite al Territorio del Nord) | Territorio australiano di Ashmore e Cartier | sì / sì | 1 | 50/50/50 | — |
-| `CCK` | Isole Cocos (Keeling) | West Island (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
+| `CCK` | Isole Cocos (Keeling) | West Island (sede del governo australiano) | Amministrato dall’Australia | sì / sì | 1 | 50/50/50 | — |
 | `COK` | Isole Cook | Rarotonga (isola sede dell’amministrazione) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
@@ -305,10 +305,10 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `ROU` | Romania | Bucarest | Patto di Varsavia | sì / sì | 18 | 45/50/50 | — |
 | `RUA` | Ruanda-Urundi | Usumbura | Territorio fiduciario ONU sotto amministrazione belga | sì / sì | 2 | 50/50/50 | — |
 | `SAH` | Sahara spagnolo | El Aaiún | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
-| `ASM` | Samoa americane | Pago Pago (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
+| `ASM` | Samoa americane | Pago Pago | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `WSM` | Samoa occidentali | Apia | Territorio fiduciario ONU sotto amministrazione neozelandese | sì / sì | 1 | 50/50/50 | — |
 | `SHL` | Sant’Elena, Ascensione e Tristan da Cunha | Jamestown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
-| `STP` | São Tomé e Príncipe | São Tomé (da verificare) | Amministrato dal Portogallo | no / sì | 1 | 50/50/50 | capitale |
+| `STP` | São Tomé e Príncipe | São Tomé | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `SEN` | Senegal | Dakar | Patto di difesa con la Francia | sì / sì | 1 | 50/50/50 | — |
 | `SYC` | Seychelles | Victoria | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `SLE` | Sierra Leone | Freetown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
