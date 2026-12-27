@@ -27,7 +27,7 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
 | Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 148 su 174 |
-| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 161 su 174 |
+| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 167 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
 | Unità regionali | `REGION_UNITS` | 1.078 |
@@ -87,34 +87,36 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
 | Nessun trattato di alleanza registrato nel 1960 | 10 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SOM`, `TGO`, `VOL` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
-| Status amministrativo da verificare | 8 | `CEN`, `CEU`, `CLP`, `MEL`, `NFK`, `RAP`, `USI`, `WLF` |
+| Amministrato dalla Francia | 7 | `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU`, `WLF` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
-| Amministrato dalla Francia | 6 | `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU` |
 | Amministrato dal Portogallo | 5 | `AGO`, `CPV`, `GNB`, `MOZ`, `STP` |
 | Lega araba (appartenenza politica) | 5 | `IRQ`, `JOR`, `LBN`, `SAU`, `YEM` |
-| Alleanze e orientamento da verificare | 4 | `MDG`, `MLI`, `NGA`, `ZAF` |
+| Status amministrativo da verificare | 5 | `CEU`, `CLP`, `MEL`, `RAP`, `USI` |
 | Stato protetto britannico | 4 | `BHR`, `BRN`, `KWT`, `QAT` |
 | Alleata USA | 3 | `JPN`, `KOR`, `TWN` |
 | Amministrato dalla Nuova Zelanda | 3 | `COK`, `NIU`, `TKL` |
 | Amministrato dalla Spagna | 3 | `GNQ`, `IFN`, `SAH` |
+| Amministrato dall’Australia | 3 | `CCK`, `CXR`, `NFK` |
 | Blocco comunista | 3 | `MNG`, `PRK`, `VNN` |
+| Patto di difesa con la Francia | 3 | `GAB`, `MDG`, `SEN` |
 | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | 3 | `EST`, `LTU`, `LVA` |
 | Amministrato dagli Stati Uniti | 2 | `ASM`, `GUM` |
-| Amministrato dall’Australia | 2 | `CCK`, `CXR` |
 | ANZUS e SEATO | 2 | `AUS`, `NZL` |
 | Colonia britannica | 2 | `BRB`, `HKG` |
 | Colonia portoghese | 2 | `MAC`, `TLS` |
 | Nessun patto di difesa registrato nel 1960 | 2 | `ETH`, `GIN` |
-| Patto di difesa con la Francia | 2 | `GAB`, `SEN` |
 | SEATO | 2 | `PHL`, `THA` |
 | Territorio fiduciario ONU sotto amministrazione britannica | 2 | `BCM`, `TAN` |
 | Accordi di Madrid con USA (cooperazione militare, non NATO) | 1 | `ESP` |
+| Accordi di Simonstown con il Regno Unito (difesa delle rotte marittime) | 1 | `ZAF` |
 | Accordo di assistenza con il Regno Unito (1958) | 1 | `OMN` |
 | Alleanza sino-sovietica (trattato del 1950) | 1 | `CHN` |
+| Alleanze e orientamento da verificare | 1 | `MLI` |
 | Alleata del Regno Unito | 1 | `MYS` |
 | Amministrato dal Sudafrica | 1 | `SWA` |
 | CENTO | 1 | `IRN` |
 | Condominio anglo-francese | 1 | `NHB` |
+| Condominio anglo-statunitense | 1 | `CEN` |
 | Intesa di consultazione con gli Stati Uniti; nessun patto di difesa registrato | 1 | `LBR` |
 | Isole sotto autorità del ministro francese d’oltremare | 1 | `EPR` |
 | Neutralità e trattato di assistenza condizionata con URSS (1948) | 1 | `FIN` |
@@ -129,6 +131,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Patto di difesa con Francia, Ciad e Congo | 1 | `CAF` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | 1 | `COG` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Congo | 1 | `TCD` |
+| Patto di difesa con il Regno Unito firmato solo nel 1961 | 1 | `NGA` |
 | Patto di difesa con la Libia; non aggressione e consultazione con i Paesi arabi | 1 | `TUN` |
 | Protezione britannica | 1 | `TON` |
 | Protocollo SEATO (non membro; sostegno USA) | 1 | `VNS` |
@@ -190,7 +193,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `BGR` | Bulgaria | Sofia | Patto di Varsavia | sì / sì | 30 | 45/55/45 | — |
 | `KHM` | Cambogia | Phnom Penh | Non allineata | sì / sì | 14 | 35/50/40 | — |
 | `BCM` | Camerun britannico | Buea (parte meridionale) | Territorio fiduciario ONU sotto amministrazione britannica | sì / sì | 1 | 50/50/50 | — |
-| `CEN` | Canton ed Enderbury | Nessuna sede comune accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `CEN` | Canton ed Enderbury | Nessuna sede comune accertata (da verificare) | Condominio anglo-statunitense | no / sì | 1 | 50/50/50 | capitale |
 | `CPV` | Capo Verde | Praia | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `TCH` | Cecoslovacchia | Praga | Patto di Varsavia | sì / sì | 11 | più valori (2) | — |
 | `CEU` | Ceuta | Ceuta (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
@@ -271,9 +274,9 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `NRU` | Nauru | Sede amministrativa da verificare | Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) | no / sì | 1 | 50/50/50 | capitale |
 | `NPL` | Nepal | Kathmandu | Trattato di pace e amicizia con India (1950) | sì / sì | 1 | 35/50/40 | — |
 | `NER` | Niger | Niamey | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
-| `NGA` | Nigeria | Lagos | Alleanze e orientamento da verificare | sì / no | 1 | 50/50/50 | alleanza |
+| `NGA` | Nigeria | Lagos | Patto di difesa con il Regno Unito firmato solo nel 1961 | sì / sì | 1 | 50/50/50 | — |
 | `NIU` | Niue | Alofi (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
-| `NFK` | Norfolk | Kingston (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `NFK` | Norfolk | Kingston (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
 | `NOR` | Norvegia | Oslo | NATO | sì / sì | 20 | 50/65/45 | — |
 | `NCL` | Nuova Caledonia | Nouméa | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `WNG` | Nuova Guinea olandese | Hollandia | Territorio olandese | sì / sì | 1 | 50/50/50 | — |
@@ -295,7 +298,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CMR` | Repubblica del Camerun | Yaoundé | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `MLI` | Repubblica del Mali | Bamako | Alleanze e orientamento da verificare | sì / no | 1 | 50/50/50 | alleanza |
 | `TWN` | Repubblica di Cina (Taiwan) | Taipei (sede provvisoria del governo dal 1949) | Alleata USA | sì / sì | 18 | 50/60/70 | — |
-| `MDG` | Repubblica Malgascia | Tananarive | Alleanze e orientamento da verificare | sì / no | 6 | 50/50/50 | alleanza |
+| `MDG` | Repubblica Malgascia | Tananarive | Patto di difesa con la Francia | sì / sì | 6 | 50/50/50 | — |
 | `SOM` | Repubblica Somala | Mogadiscio | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `REU` | Riunione | Saint-Denis | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `ROU` | Romania | Bucarest | Patto di Varsavia | sì / sì | 18 | 45/50/50 | — |
@@ -334,11 +337,11 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `UGA` | Uganda | Entebbe | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `HUN` | Ungheria | Budapest | Patto di Varsavia | sì / sì | 20 | 45/50/50 | — |
 | `URSS` | Unione Sovietica | Mosca | Patto di Varsavia | sì / sì | 20 | 50/55/90 | — |
-| `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Alleanze e orientamento da verificare | sì / no | 4 | 50/50/50 | alleanza |
+| `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Accordi di Simonstown con il Regno Unito (difesa delle rotte marittime) | sì / sì | 4 | 50/50/50 | — |
 | `UZB` | Uzbekistan | Tashkent | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `VNN` | Vietnam del Nord | Hanoi | Blocco comunista | sì / sì | 1 | 30/55/55 | — |
 | `VNS` | Vietnam del Sud | Saigon | Protocollo SEATO (non membro; sostegno USA) | sì / sì | 1 | 35/40/60 | — |
-| `WLF` | Wallis e Futuna | Mata-Utu (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `WLF` | Wallis e Futuna | Mata-Utu (da verificare) | Amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
 | `YEM` | Yemen | Taiz (capitale dal 1948 al 1962; Sana'a prima e dopo) | Lega araba (appartenenza politica) | sì / sì | 1 | 35/50/40 | — |
 | `ZNZ` | Zanzibar | Zanzibar | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 <!-- CENSIMENTO stati FINE -->

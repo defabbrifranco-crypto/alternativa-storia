@@ -3406,7 +3406,7 @@
       "entity": "Norfolk",
       "map_id": "NFK",
       "value": 1000,
-      "status_1960_12_31": "Territorio esterno australiano (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Territorio esterno australiano",
       "status_origin": "revisione",
       "perimeter": "Norfolk",
       "source_id": "DYB1964",
@@ -3417,9 +3417,9 @@
       ],
       "note": "Data del dato: metà 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. ",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "metà 1960"
     },
     {
