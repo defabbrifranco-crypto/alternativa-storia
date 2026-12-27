@@ -26,8 +26,8 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 |---|---|---|
 | Stati | `states_1960.json` | 174 |
 | Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 148 su 174 |
-| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 167 su 174 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 151 su 174 |
+| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
 | Province in tutto | `provinces` | 1.190 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
 | Unità regionali | `REGION_UNITS` | 1.078 |
@@ -86,33 +86,34 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | NATO | 13 | `BEL`, `DNK`, `FRA`, `FRG`, `GBR`, `GRC`, `ISL`, `ITA`, `LUX`, `NLD`, `NOR`, `PRT`, `TUR` |
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
 | Nessun trattato di alleanza registrato nel 1960 | 10 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SOM`, `TGO`, `VOL` |
+| Amministrato dalla Francia | 8 | `CLP`, `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU`, `WLF` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
-| Amministrato dalla Francia | 7 | `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU`, `WLF` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
 | Amministrato dal Portogallo | 5 | `AGO`, `CPV`, `GNB`, `MOZ`, `STP` |
 | Lega araba (appartenenza politica) | 5 | `IRQ`, `JOR`, `LBN`, `SAU`, `YEM` |
-| Status amministrativo da verificare | 5 | `CEU`, `CLP`, `MEL`, `RAP`, `USI` |
 | Stato protetto britannico | 4 | `BHR`, `BRN`, `KWT`, `QAT` |
 | Alleata USA | 3 | `JPN`, `KOR`, `TWN` |
+| Amministrato dagli Stati Uniti | 3 | `ASM`, `GUM`, `USI` |
 | Amministrato dalla Nuova Zelanda | 3 | `COK`, `NIU`, `TKL` |
 | Amministrato dalla Spagna | 3 | `GNQ`, `IFN`, `SAH` |
 | Amministrato dall’Australia | 3 | `CCK`, `CXR`, `NFK` |
 | Blocco comunista | 3 | `MNG`, `PRK`, `VNN` |
 | Patto di difesa con la Francia | 3 | `GAB`, `MDG`, `SEN` |
 | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | 3 | `EST`, `LTU`, `LVA` |
-| Amministrato dagli Stati Uniti | 2 | `ASM`, `GUM` |
 | ANZUS e SEATO | 2 | `AUS`, `NZL` |
 | Colonia britannica | 2 | `BRB`, `HKG` |
 | Colonia portoghese | 2 | `MAC`, `TLS` |
 | Nessun patto di difesa registrato nel 1960 | 2 | `ETH`, `GIN` |
 | SEATO | 2 | `PHL`, `THA` |
 | Territorio fiduciario ONU sotto amministrazione britannica | 2 | `BCM`, `TAN` |
+| Territorio spagnolo (piazza di sovranità) | 2 | `CEU`, `MEL` |
 | Accordi di Madrid con USA (cooperazione militare, non NATO) | 1 | `ESP` |
 | Accordi di Simonstown con il Regno Unito (difesa delle rotte marittime) | 1 | `ZAF` |
 | Accordo di assistenza con il Regno Unito (1958) | 1 | `OMN` |
 | Alleanza sino-sovietica (trattato del 1950) | 1 | `CHN` |
 | Alleanze e orientamento da verificare | 1 | `MLI` |
 | Alleata del Regno Unito | 1 | `MYS` |
+| Amministrato dal Cile | 1 | `RAP` |
 | Amministrato dal Sudafrica | 1 | `SWA` |
 | CENTO | 1 | `IRN` |
 | Condominio anglo-francese | 1 | `NHB` |
@@ -196,12 +197,12 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CEN` | Canton ed Enderbury | Nessuna sede comune accertata (da verificare) | Condominio anglo-statunitense | no / sì | 1 | 50/50/50 | capitale |
 | `CPV` | Capo Verde | Praia | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `TCH` | Cecoslovacchia | Praga | Patto di Varsavia | sì / sì | 11 | più valori (2) | — |
-| `CEU` | Ceuta | Ceuta (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `CEU` | Ceuta | Ceuta | Territorio spagnolo (piazza di sovranità) | sì / sì | 1 | 50/50/50 | — |
 | `LKA` | Ceylon | Colombo | Non allineata | sì / sì | 1 | 35/50/40 | — |
 | `TCD` | Ciad | Fort-Lamy | Patto di difesa con Francia, Repubblica Centrafricana e Congo | sì / sì | 1 | 50/50/50 | — |
 | `CHN` | Cina | Pechino | Alleanza sino-sovietica (trattato del 1950) | sì / sì | 28 | 45/55/90 | — |
 | `CYP` | Cipro | Nicosia | Trattato di alleanza con Grecia e Turchia | sì / sì | 6 | 45/50/55 | — |
-| `CLP` | Clipperton | Nessuna sede accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `CLP` | Clipperton | Nessuna sede propria (dipendeva da Papeete) | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `COM` | Comore | Dzaoudzi (da verificare) | Amministrato dalla Francia | no / sì | 1 | 50/50/50 | capitale |
 | `COG` | Congo (Brazzaville) | Brazzaville | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | sì / sì | 1 | 50/50/50 | — |
 | `COD` | Congo (Léopoldville) | Léopoldville | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 6 | 50/50/50 | — |
@@ -241,12 +242,12 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `IRL` | Irlanda | Dublino | Neutralità militare (non NATO; orientamento occidentale) | sì / sì | 27 | 45/65/25 | — |
 | `ISL` | Islanda | Reykjavík | NATO | sì / sì | 23 | 40/70/50 | — |
 | `CXR` | Isola di Natale | Flying Fish Cove (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
-| `RAP` | Isola di Pasqua | Hanga Roa (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `RAP` | Isola di Pasqua | Hanga Roa (da verificare) | Amministrato dal Cile | no / sì | 1 | 50/50/50 | capitale |
 | `ACI` | Isole Ashmore e Cartier | Nessuna sede accertata (da verificare) | Territorio australiano di Ashmore e Cartier | no / sì | 1 | 50/50/50 | capitale |
 | `CCK` | Isole Cocos (Keeling) | West Island (da verificare) | Amministrato dall’Australia | no / sì | 1 | 50/50/50 | capitale |
 | `COK` | Isole Cook | Avarua (da verificare) | Amministrato dalla Nuova Zelanda | no / sì | 1 | 50/50/50 | capitale |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
-| `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `EPR` | Isole sparse francesi dell’Oceano Indiano | Prefettura della Riunione (sede esterna, dal 1960) | Isole sotto autorità del ministro francese d’oltremare | sì / sì | 1 | 50/50/50 | — |
 | `ISR` | Israele | Gerusalemme (sede del governo; status contestato; ambasciate a Tel Aviv) | Orientamento da verificare | sì / no | 1 | 60/65/70 | alleanza |
@@ -267,7 +268,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `MAR` | Marocco | Rabat | Non aggressione e consultazione con i Paesi arabi; intesa con la Francia | sì / sì | 1 | 50/50/50 | — |
 | `MRT` | Mauritania | Nouakchott | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `MUS` | Mauritius | Port Louis | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
-| `MEL` | Melilla | Melilla (da verificare) | Status amministrativo da verificare | no / no | 1 | 50/50/50 | capitale e alleanza |
+| `MEL` | Melilla | Melilla | Territorio spagnolo (piazza di sovranità) | sì / sì | 1 | 50/50/50 | — |
 | `MDA` | Moldavia | Kishinev (oggi Chișinău) | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/45/35 | — |
 | `MNG` | Mongolia | Ulan Bator | Blocco comunista | sì / sì | 19 | 35/50/40 | — |
 | `MOZ` | Mozambico | Lourenço Marques | Amministrato dal Portogallo | sì / sì | 9 | 50/50/50 | — |

@@ -2926,7 +2926,7 @@
       "entity": "Seychelles",
       "map_id": "SYC",
       "value": 44100,
-      "status_1960_12_31": "Colonia britannica (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Colonia britannica",
       "status_origin": "revisione",
       "perimeter": "Seychelles, 400 km²",
       "source_id": "WPP2024",
@@ -2941,9 +2941,9 @@
       "flags": [],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "31 dicembre 1960"
     },
     {
@@ -3051,7 +3051,7 @@
       "entity": "Swaziland",
       "map_id": "SWZ",
       "value": 353000,
-      "status_1960_12_31": "Protettorato britannico (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Protettorato britannico",
       "status_origin": "revisione",
       "perimeter": "Swaziland, 17.000 km²",
       "source_id": "WPP2024",
@@ -3066,9 +3066,9 @@
       "flags": [],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "31 dicembre 1960"
     },
     {
