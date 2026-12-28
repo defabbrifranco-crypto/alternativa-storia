@@ -165,7 +165,16 @@
       "RAP_SEDE": "Legge cilena 16.441 del 1966: capitale del nuovo dipartimento Hanga Roa, https://www.bcn.cl/leychile/navegar?idLey=16441 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Cuadernos de Historia (Universidad de Chile): l’isola sotto la Marina, popolazione confinata a Hanga Roa, https://cuadernosdehistoria.uchile.cl/index.php/CDH/article/download/41475/43003 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "STP_SEDE": "Portogallo, decreto 45373 del 1963 (Statuto della provincia): capitale è la città di S. Tomé, https://diariodarepublica.pt/dr/detalhe/decreto/45373-1963-611507 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Wikipedia inglese, cronologia di São Tomé: capoluogo provinciale dal 1951, https://en.wikipedia.org/wiki/Timeline_of_S%C3%A3o_Tom%C3%A9 (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
       "ASM_SEDE": "World Statesmen: capitale Pago Pago; Fagatogo sede del governo dal 1967, https://worldstatesmen.org/AmSamoa.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); Wikipedia inglese: Fagatogo è il centro di Pago Pago, capitale del territorio, https://en.wikipedia.com/wiki/Fagatogo (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
-      "CCK_SEDE": "Contea delle isole Cocos, cronologia: presenza permanente del governo australiano a West Island dal 1955, https://www.shire.cc/en/history.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); World Statesmen: amministratori a West Island 1953-1978, https://worldstatesmen.org/Cocos_Islands.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
+      "CCK_SEDE": "Contea delle isole Cocos, cronologia: presenza permanente del governo australiano a West Island dal 1955, https://www.shire.cc/en/history.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca); World Statesmen: amministratori a West Island 1953-1978, https://worldstatesmen.org/Cocos_Islands.html (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "CAP_BOL_1960": "Due fonti concordanti sulla sede del governo: Wikipedia (inglese), Bolivia: La Paz sede del governo, Sucre capitale costituzionale, https://www.Wikipedia.org/wiki/Bolivia (pagina letta il 28 dicembre 2026 nell’estratto restituito dalla ricerca); CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026).",
+      "CAP_GUY_1960": "Due fonti concordanti: CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026); Wikipedia (inglese), British Guiana, https://en.wikipedia.org/wiki/British_Guiana (pagina letta il 28 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "CAP_SUR_1960": "Due fonti concordanti: CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026); Wikipedia (inglese), colonizzazione olandese delle Guiane, https://www.wikipedia.org/wiki/Dutch_colonization_of_Guiana (pagina letta il 28 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "CAP_GUF_1960": "Due fonti concordanti: CShapes 2.0, campo capname, https://github.com/cran/cshapes (pagina letta il 25 dicembre 2026); World Statesmen, French Guiana, https://worldstatesmen.org/Fr_Guiana.html (pagina letta il 28 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "CAP_FLK_1959": "Documento d'epoca: Nazioni Unite, A/4089/Add.5 (1959), informazioni sulle Isole Falkland, https://digitallibrary.un.org/record/840664/files/A_4089_Add-5-EN.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "TIAR_1960": "Trattato interamericano di assistenza reciproca (Rio de Janeiro, 1947): Organizzazione degli Stati americani, firme e ratifiche, https://oas.org/juridico/english/sigs/b-29.html (pagina letta il 28 dicembre 2026); patto di difesa con gli Stati Uniti nel 1960 secondo ATOP, https://github.com/svmiller/peacesciencer (pagina letta il 25 dicembre 2026), e Correlates of War Formal Alliances, https://github.com/cran/peacesciencer (pagina letta il 25 dicembre 2026).",
+      "ONU_ANNUARIO_1960": "Documento d'epoca: Nazioni Unite, Yearbook 1960, territori non autonomi, https://cdn.un.org/unyearbook/yun/chapter_pdf/1960YUN/1960_P1_SEC3_CH4.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "SUR_STATUTO_1954": "Documento d'epoca: Statuto del Regno dei Paesi Bassi, 15 dicembre 1954, https://zoek.officielebekendmakingen.nl/stb-1954-596.pdf (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca).",
+      "GUF_LEGGE_1946": "Documento d'epoca: Francia, legge n. 46-451 del 19 marzo 1946 sui dipartimenti d'oltremare, https://mjp.univ-perp.fr/france/loi1946-451.htm (pagina letta il 27 dicembre 2026 nell’estratto restituito dalla ricerca)."
     },
     "origin": "Valori copiati senza modifiche dalla tabella degli Stati che la pagina aveva scritta nel codice fino alla versione 29. Nella versione 30 la pagina li legge da questo file. Nella versione 31 otto capitali (Paesi Bassi, Germania Ovest, Germania Est, Filippine, Laos, Israele, Yemen, Borneo Britannico) sono state controllate su fonti e segnate verificate, e quella del Bhutan è stata riscritta con le fonti consultate ma resta non verificata; tutto il resto è ancora come nella versione 29. Audit separato del 17 dicembre 2026: revisione documentata di capitali ed etichette politico-militari (vedi docs/AUDIT-1960.md).",
     "relations": {
@@ -182,7 +191,8 @@
             "SEATO",
             "Protocollo SEATO (non membro; sostegno USA)",
             "Alleata del Regno Unito",
-            "ANZUS e SEATO"
+            "ANZUS e SEATO",
+            "Trattato di Rio (TIAR)"
           ]
         },
         "east": {
@@ -247,7 +257,8 @@
             "Amministrato dall’Australia",
             "Condominio anglo-statunitense",
             "Territorio spagnolo (piazza di sovranità)",
-            "Amministrato dal Cile"
+            "Amministrato dal Cile",
+            "Paese autonomo del Regno dei Paesi Bassi"
           ]
         },
         "unknown": {
@@ -4054,6 +4065,364 @@
       ],
       "administered_by": [
         "AUS"
+      ],
+      "autonomous_turns": false,
+      "entity_kind": "dependency"
+    },
+    {
+      "id": "ARG",
+      "name": "Argentina",
+      "capital": "Buenos Aires",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#6fa8d6",
+      "playable": true,
+      "flags": [],
+      "note": "22 province, la Capitale Federale e la Terra del Fuoco. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "BOL",
+      "name": "Bolivia",
+      "capital": "La Paz",
+      "capital_verified": true,
+      "capital_source_id": "CAP_BOL_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#c98d4b",
+      "playable": true,
+      "flags": [],
+      "note": "La Paz è la sede del governo; la capitale costituzionale è Sucre. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "BRA",
+      "name": "Brasile",
+      "capital": "Brasilia",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#4c9a63",
+      "playable": true,
+      "flags": [],
+      "note": "Brasilia è capitale dal 21 aprile 1960; l’ex Distretto Federale è lo Stato del Guanabara. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "CHL",
+      "name": "Cile",
+      "capital": "Santiago",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#c4616b",
+      "playable": true,
+      "flags": [],
+      "note": "L’Isola di Pasqua, cilena, è un’unità a parte. Province ricostruite dai comuni di oggi, con limiti approssimati. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "COL",
+      "name": "Colombia",
+      "capital": "Bogotá",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#d6b847",
+      "playable": true,
+      "flags": [],
+      "note": "Dipartimenti, intendenze e commissariati del 1960. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "ECU",
+      "name": "Ecuador",
+      "capital": "Quito",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#8d6db5",
+      "playable": true,
+      "flags": [],
+      "note": "Nel 1960 rivendicava terre amministrate dal Perù; la mappa segue l’amministrazione. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "PRY",
+      "name": "Paraguay",
+      "capital": "Asunción",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#cf81a8",
+      "playable": true,
+      "flags": [],
+      "note": "16 dipartimenti e la capitale. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "PER",
+      "name": "Perù",
+      "capital": "Lima",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#a87551",
+      "playable": true,
+      "flags": [],
+      "note": "23 dipartimenti e il Callao. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "URY",
+      "name": "Uruguay",
+      "capital": "Montevideo",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#5cbab1",
+      "playable": true,
+      "flags": [],
+      "note": "19 dipartimenti. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "VEN",
+      "name": "Venezuela",
+      "capital": "Caracas",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SOVRANI_1960",
+      "alliance": "Trattato di Rio (TIAR)",
+      "alliance_kind": "formale",
+      "alliance_verified": true,
+      "alliance_source_id": "TIAR_1960",
+      "color": "#b9822f",
+      "playable": true,
+      "flags": [],
+      "note": "Stati, Distretto Federale, territori e Dipendenze Federali. Confini moderni (Natural Earth): le differenze di dettaglio rispetto al 1960 non sono state controllate. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Stato indipendente",
+      "status_verified": true,
+      "status_source_ids": [
+        "AF_MAP",
+        "CSHAPES"
+      ],
+      "administered_by": [],
+      "autonomous_turns": true,
+      "entity_kind": "state"
+    },
+    {
+      "id": "GUY",
+      "name": "Guyana britannica",
+      "capital": "Georgetown",
+      "capital_verified": true,
+      "capital_source_id": "CAP_GUY_1960",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
+      "color": "#5c7db2",
+      "playable": true,
+      "flags": [],
+      "note": "Colonia britannica nel 1960. Confini da Natural Earth. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Colonia britannica",
+      "status_verified": true,
+      "status_source_ids": [
+        "ONU_ANNUARIO_1960",
+        "AF_MAP"
+      ],
+      "administered_by": [
+        "GBR"
+      ],
+      "autonomous_turns": false,
+      "entity_kind": "dependency"
+    },
+    {
+      "id": "SUR",
+      "name": "Suriname",
+      "capital": "Paramaribo",
+      "capital_verified": true,
+      "capital_source_id": "CAP_SUR_1960",
+      "alliance": "Paese autonomo del Regno dei Paesi Bassi",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "SUR_STATUTO_1954",
+      "color": "#97a1a8",
+      "playable": true,
+      "flags": [],
+      "note": "Autonomo negli affari interni dallo Statuto del 1954. Alcuni tratti di confine con le due Guiane erano contestati: la mappa segue Natural Earth. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Paese autonomo del Regno dei Paesi Bassi",
+      "status_verified": true,
+      "status_source_ids": [
+        "SUR_STATUTO_1954",
+        "AF_MAP"
+      ],
+      "administered_by": [
+        "NLD"
+      ],
+      "autonomous_turns": false,
+      "entity_kind": "dependency"
+    },
+    {
+      "id": "GUF",
+      "name": "Guyana francese",
+      "capital": "Caienna",
+      "capital_verified": true,
+      "capital_source_id": "CAP_GUF_1960",
+      "alliance": "Amministrato dalla Francia",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "AMM_1960",
+      "color": "#7d7ec2",
+      "playable": true,
+      "flags": [],
+      "note": "Dipartimento d’oltremare dal 1946. Confini da Natural Earth. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Dipartimento d’oltremare francese",
+      "status_verified": true,
+      "status_source_ids": [
+        "GUF_LEGGE_1946",
+        "AF_MAP"
+      ],
+      "administered_by": [
+        "FRA"
+      ],
+      "autonomous_turns": false,
+      "entity_kind": "dependency"
+    },
+    {
+      "id": "FLK",
+      "name": "Isole Falkland",
+      "capital": "Stanley",
+      "capital_verified": true,
+      "capital_source_id": "CAP_FLK_1959",
+      "alliance": "Amministrato dal Regno Unito",
+      "alliance_kind": "status",
+      "alliance_verified": true,
+      "alliance_source_id": "ONU_ANNUARIO_1960",
+      "color": "#8f8f5c",
+      "playable": false,
+      "flags": [],
+      "note": "Sulla mappa comprende la Georgia del Sud, dipendenza delle Falkland. L’Argentina ne rivendicava la sovranità. Economia, stabilità e infrastrutture iniziali sono parametri ludici provvisori, non statistiche.",
+      "expansion": "Sud America",
+      "status_1960": "Colonia britannica",
+      "status_verified": true,
+      "status_source_ids": [
+        "ONU_ANNUARIO_1960",
+        "AF_MAP"
+      ],
+      "administered_by": [
+        "GBR"
       ],
       "autonomous_turns": false,
       "entity_kind": "dependency"

@@ -3533,6 +3533,272 @@
       ],
       "status_review_date": "2026-12-26",
       "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_arg",
+      "entity": "Argentina",
+      "map_id": "ARG",
+      "value": 20726000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Argentina",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bol",
+      "entity": "Bolivia",
+      "map_id": "BOL",
+      "value": 3779000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Bolivia",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bra",
+      "entity": "Brasile",
+      "map_id": "BRA",
+      "value": 74605000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Brasile",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_chl",
+      "entity": "Cile",
+      "map_id": "CHL",
+      "value": 8325000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Cile",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Comprende l’Isola di Pasqua, che nel gioco è un’unità a parte.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_col",
+      "entity": "Colombia",
+      "map_id": "COL",
+      "value": 16095000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Colombia",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ecu",
+      "entity": "Ecuador",
+      "map_id": "ECU",
+      "value": 4722000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Ecuador",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_pry",
+      "entity": "Paraguay",
+      "map_id": "PRY",
+      "value": 1927000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Paraguay",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_per",
+      "entity": "Perù",
+      "map_id": "PER",
+      "value": 10475000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Perù",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ury",
+      "entity": "Uruguay",
+      "map_id": "URY",
+      "value": 2562000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Uruguay",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ven",
+      "entity": "Venezuela",
+      "map_id": "VEN",
+      "value": 8456000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Venezuela",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_guy",
+      "entity": "Guyana britannica",
+      "map_id": "GUY",
+      "value": 583000,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Guyana britannica",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_sur",
+      "entity": "Suriname",
+      "map_id": "SUR",
+      "value": 273000,
+      "status_1960_12_31": "Paese autonomo del Regno dei Paesi Bassi",
+      "status_origin": "revisione",
+      "perimeter": "Suriname",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_guf",
+      "entity": "Guyana francese",
+      "map_id": "GUF",
+      "value": 32400,
+      "status_1960_12_31": "Dipartimento d’oltremare francese",
+      "status_origin": "revisione",
+      "perimeter": "Guyana francese",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_flk",
+      "entity": "Isole Falkland",
+      "map_id": "FLK",
+      "value": 2300,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Isole Falkland",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Non comprende la Georgia del Sud.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
     }
   ]
 }
