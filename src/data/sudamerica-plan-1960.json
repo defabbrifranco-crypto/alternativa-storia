@@ -1,0 +1,1957 @@
+{
+ "reference_date": "1960-12-31",
+ "license": "Confini: Natural Earth (dominio pubblico) e geoBoundaries (CC BY 3.0 IGO, per i comuni cileni e il comune di Rio de Janeiro).",
+ "geometry_sources": {
+  "NE": "Natural Earth 10m, unità di primo livello, https://github.com/nvkelso/natural-earth-vector (dominio pubblico)",
+  "GB": "geoBoundaries, https://www.geoboundaries.org (CC BY 3.0 IGO): Cile ADM2 e ADM3 (BCN, OCHA), Brasile ADM2 (IBGE, OCHA ROLAC). Administrative boundaries courtesy of geoBoundaries.org."
+ },
+ "states": {
+  "ARG": {
+   "level": "Provincia",
+   "source": "IPUMS, divisioni del censimento argentino del 1960, https://users.pop.umn.edu/~rmccaa/ipumsla/argentina/1960/ar60divp.pdf ; Universidad Torcuato Di Tella, https://repositorio.utdt.edu/bitstreams/41472b31-469b-4900-af5e-50933ba82629/download (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "22 province, la Capitale Federale e il Territorio nazionale della Terra del Fuoco. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "ARG_01",
+     "name": "Capitale Federale",
+     "ne": [
+      "Ciudad de Buenos Aires"
+     ],
+     "seat": "Buenos Aires",
+     "type": "Distretto federale",
+     "disc": true
+    },
+    {
+     "id": "ARG_02",
+     "name": "Buenos Aires",
+     "ne": [
+      "Buenos Aires"
+     ],
+     "seat": "La Plata"
+    },
+    {
+     "id": "ARG_03",
+     "name": "Catamarca",
+     "ne": [
+      "Catamarca"
+     ],
+     "seat": "San Fernando del Valle de Catamarca"
+    },
+    {
+     "id": "ARG_04",
+     "name": "Chaco",
+     "ne": [
+      "Chaco"
+     ],
+     "seat": "Resistencia"
+    },
+    {
+     "id": "ARG_05",
+     "name": "Chubut",
+     "ne": [
+      "Chubut"
+     ],
+     "seat": "Rawson"
+    },
+    {
+     "id": "ARG_06",
+     "name": "Córdoba",
+     "ne": [
+      "Córdoba"
+     ],
+     "seat": "Córdoba"
+    },
+    {
+     "id": "ARG_07",
+     "name": "Corrientes",
+     "ne": [
+      "Corrientes"
+     ],
+     "seat": "Corrientes"
+    },
+    {
+     "id": "ARG_08",
+     "name": "Entre Ríos",
+     "ne": [
+      "Entre Ríos"
+     ],
+     "seat": "Paraná"
+    },
+    {
+     "id": "ARG_09",
+     "name": "Formosa",
+     "ne": [
+      "Formosa"
+     ],
+     "seat": "Formosa"
+    },
+    {
+     "id": "ARG_10",
+     "name": "Jujuy",
+     "ne": [
+      "Jujuy"
+     ],
+     "seat": "San Salvador de Jujuy"
+    },
+    {
+     "id": "ARG_11",
+     "name": "La Pampa",
+     "ne": [
+      "La Pampa"
+     ],
+     "seat": "Santa Rosa"
+    },
+    {
+     "id": "ARG_12",
+     "name": "La Rioja",
+     "ne": [
+      "La Rioja"
+     ],
+     "seat": "La Rioja"
+    },
+    {
+     "id": "ARG_13",
+     "name": "Mendoza",
+     "ne": [
+      "Mendoza"
+     ],
+     "seat": "Mendoza"
+    },
+    {
+     "id": "ARG_14",
+     "name": "Misiones",
+     "ne": [
+      "Misiones"
+     ],
+     "seat": "Posadas"
+    },
+    {
+     "id": "ARG_15",
+     "name": "Neuquén",
+     "ne": [
+      "Neuquén"
+     ],
+     "seat": "Neuquén"
+    },
+    {
+     "id": "ARG_16",
+     "name": "Río Negro",
+     "ne": [
+      "Río Negro"
+     ],
+     "seat": "Viedma"
+    },
+    {
+     "id": "ARG_17",
+     "name": "Salta",
+     "ne": [
+      "Salta"
+     ],
+     "seat": "Salta"
+    },
+    {
+     "id": "ARG_18",
+     "name": "San Juan",
+     "ne": [
+      "San Juan"
+     ],
+     "seat": "San Juan"
+    },
+    {
+     "id": "ARG_19",
+     "name": "San Luis",
+     "ne": [
+      "San Luis"
+     ],
+     "seat": "San Luis"
+    },
+    {
+     "id": "ARG_20",
+     "name": "Santa Cruz",
+     "ne": [
+      "Santa Cruz"
+     ],
+     "seat": "Río Gallegos"
+    },
+    {
+     "id": "ARG_21",
+     "name": "Santa Fe",
+     "ne": [
+      "Santa Fe"
+     ],
+     "seat": "Santa Fe"
+    },
+    {
+     "id": "ARG_22",
+     "name": "Santiago del Estero",
+     "ne": [
+      "Santiago del Estero"
+     ],
+     "seat": "Santiago del Estero"
+    },
+    {
+     "id": "ARG_23",
+     "name": "Tucumán",
+     "ne": [
+      "Tucumán"
+     ],
+     "seat": "San Miguel de Tucumán"
+    },
+    {
+     "id": "ARG_24",
+     "name": "Terra del Fuoco",
+     "ne": [
+      "Tierra del Fuego"
+     ],
+     "seat": "Ushuaia",
+     "type": "Territorio"
+    }
+   ]
+  },
+  "BOL": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti della Bolivia (il più recente, Pando, è del 1938), https://statoids.com/ubo.html (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "Nove dipartimenti. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "BOL_01",
+     "name": "Chuquisaca",
+     "ne": [
+      "Chuquisaca"
+     ],
+     "seat": "Sucre"
+    },
+    {
+     "id": "BOL_02",
+     "name": "Cochabamba",
+     "ne": [
+      "Cochabamba"
+     ],
+     "seat": "Cochabamba"
+    },
+    {
+     "id": "BOL_03",
+     "name": "Beni",
+     "ne": [
+      "El Beni"
+     ],
+     "seat": "Trinidad"
+    },
+    {
+     "id": "BOL_04",
+     "name": "La Paz",
+     "ne": [
+      "La Paz"
+     ],
+     "seat": "La Paz"
+    },
+    {
+     "id": "BOL_05",
+     "name": "Oruro",
+     "ne": [
+      "Oruro"
+     ],
+     "seat": "Oruro"
+    },
+    {
+     "id": "BOL_06",
+     "name": "Pando",
+     "ne": [
+      "Pando"
+     ],
+     "seat": "Cobija"
+    },
+    {
+     "id": "BOL_07",
+     "name": "Potosí",
+     "ne": [
+      "Potosí"
+     ],
+     "seat": "Potosí"
+    },
+    {
+     "id": "BOL_08",
+     "name": "Santa Cruz",
+     "ne": [
+      "Santa Cruz"
+     ],
+     "seat": "Santa Cruz de la Sierra"
+    },
+    {
+     "id": "BOL_09",
+     "name": "Tarija",
+     "ne": [
+      "Tarija"
+     ],
+     "seat": "Tarija"
+    }
+   ]
+  },
+  "BRA": {
+   "level": "Stato",
+   "source": "IBGE, censimento del 1960, volume Brasil, https://biblioteca.ibge.gov.br/visualizacao/periodicos/68/cd_1960_v1_br.pdf ; IPUMS, variabile GEO1_BR1960, https://international.ipums.org/international-action/variables/GEO1_BR1960 (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "21 Stati (compreso il Guanabara), 5 territori federali e il Distretto Federale al 1° settembre 1960. L’area contesa della Serra dos Aimorés tra Minas Gerais ed Espírito Santo, contata a parte dal censimento, non è disegnata. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "BRA_01",
+     "name": "Rondônia",
+     "ne": [
+      "Rondônia"
+     ],
+     "seat": "Porto Velho",
+     "type": "Territorio"
+    },
+    {
+     "id": "BRA_02",
+     "name": "Acre",
+     "ne": [
+      "Acre"
+     ],
+     "seat": "Rio Branco",
+     "type": "Territorio"
+    },
+    {
+     "id": "BRA_03",
+     "name": "Amazonas",
+     "ne": [
+      "Amazonas"
+     ],
+     "seat": "Manaus"
+    },
+    {
+     "id": "BRA_04",
+     "name": "Rio Branco",
+     "ne": [
+      "Roraima"
+     ],
+     "seat": "Boa Vista",
+     "type": "Territorio",
+     "more": "Oggi si chiama Roraima."
+    },
+    {
+     "id": "BRA_05",
+     "name": "Pará",
+     "ne": [
+      "Pará"
+     ],
+     "seat": "Belém"
+    },
+    {
+     "id": "BRA_06",
+     "name": "Amapá",
+     "ne": [
+      "Amapá"
+     ],
+     "seat": "Macapá",
+     "type": "Territorio"
+    },
+    {
+     "id": "BRA_07",
+     "name": "Maranhão",
+     "ne": [
+      "Maranhão"
+     ],
+     "seat": "São Luís"
+    },
+    {
+     "id": "BRA_08",
+     "name": "Piauí",
+     "ne": [
+      "Piauí"
+     ],
+     "seat": "Teresina"
+    },
+    {
+     "id": "BRA_09",
+     "name": "Ceará",
+     "ne": [
+      "Ceará"
+     ],
+     "seat": "Fortaleza"
+    },
+    {
+     "id": "BRA_10",
+     "name": "Rio Grande do Norte",
+     "ne": [
+      "Rio Grande do Norte"
+     ],
+     "seat": "Natal"
+    },
+    {
+     "id": "BRA_11",
+     "name": "Paraíba",
+     "ne": [
+      "Paraíba"
+     ],
+     "seat": "João Pessoa"
+    },
+    {
+     "id": "BRA_12",
+     "name": "Pernambuco",
+     "ne": [
+      "Pernambuco"
+     ],
+     "seat": "Recife"
+    },
+    {
+     "id": "BRA_13",
+     "name": "Alagoas",
+     "ne": [
+      "Alagoas"
+     ],
+     "seat": "Maceió"
+    },
+    {
+     "id": "BRA_14",
+     "name": "Fernando de Noronha",
+     "ne": [
+      "Rio Grande do Norte"
+     ],
+     "seat": "Vila dos Remédios",
+     "type": "Territorio",
+     "special": "noronha",
+     "marker": true
+    },
+    {
+     "id": "BRA_15",
+     "name": "Sergipe",
+     "ne": [
+      "Sergipe"
+     ],
+     "seat": "Aracaju"
+    },
+    {
+     "id": "BRA_16",
+     "name": "Bahia",
+     "ne": [
+      "Bahia"
+     ],
+     "seat": "Salvador"
+    },
+    {
+     "id": "BRA_17",
+     "name": "Minas Gerais",
+     "ne": [
+      "Minas Gerais"
+     ],
+     "seat": "Belo Horizonte"
+    },
+    {
+     "id": "BRA_18",
+     "name": "Espírito Santo",
+     "ne": [
+      "Espírito Santo"
+     ],
+     "seat": "Vitória"
+    },
+    {
+     "id": "BRA_19",
+     "name": "Rio de Janeiro",
+     "ne": [
+      "Rio de Janeiro"
+     ],
+     "seat": "Niterói",
+     "special": "rj",
+     "more": "La città di Rio non ne fa parte: è lo Stato del Guanabara."
+    },
+    {
+     "id": "BRA_20",
+     "name": "Guanabara",
+     "ne": [
+      "Rio de Janeiro"
+     ],
+     "seat": "Rio de Janeiro",
+     "special": "guanabara",
+     "more": "Il comune di Rio de Janeiro, ex Distretto Federale, Stato dal 1960."
+    },
+    {
+     "id": "BRA_21",
+     "name": "São Paulo",
+     "ne": [
+      "São Paulo"
+     ],
+     "seat": "São Paulo"
+    },
+    {
+     "id": "BRA_22",
+     "name": "Paraná",
+     "ne": [
+      "Paraná"
+     ],
+     "seat": "Curitiba"
+    },
+    {
+     "id": "BRA_23",
+     "name": "Santa Catarina",
+     "ne": [
+      "Santa Catarina"
+     ],
+     "seat": "Florianópolis"
+    },
+    {
+     "id": "BRA_24",
+     "name": "Rio Grande do Sul",
+     "ne": [
+      "Rio Grande do Sul"
+     ],
+     "seat": "Porto Alegre"
+    },
+    {
+     "id": "BRA_25",
+     "name": "Mato Grosso",
+     "ne": [
+      "Mato Grosso",
+      "Mato Grosso do Sul"
+     ],
+     "seat": "Cuiabá",
+     "more": "Comprende l’attuale Mato Grosso do Sul."
+    },
+    {
+     "id": "BRA_26",
+     "name": "Goiás",
+     "ne": [
+      "Goiás",
+      "Tocantins"
+     ],
+     "seat": "Goiânia",
+     "more": "Comprende l’attuale Tocantins."
+    },
+    {
+     "id": "BRA_27",
+     "name": "Distretto Federale",
+     "ne": [
+      "Distrito Federal"
+     ],
+     "seat": "Brasília",
+     "type": "Distretto federale"
+    }
+   ]
+  },
+  "CHL": {
+   "level": "Provincia",
+   "source": "Biblioteca del Congreso Nacional de Chile, province e dipartimenti prima della riforma, https://www.bcn.cl/siit/mapoteca/listado_1966.html ; decreti di riforma del 1975, https://www.bcn.cl/leychile/navegar?idNorma=6566 e https://www.bcn.cl/leychile/navegar?idNorma=6524 (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "Venticinque province. Ricostruite raggruppando i comuni di oggi secondo i dipartimenti di allora: i limiti sono approssimati, soprattutto lungo la costa di Colchagua e a Chiloé. L’Isola di Pasqua è un’unità a parte.",
+   "units": [
+    {
+     "id": "CHL_01",
+     "name": "Tarapacá",
+     "ne": [],
+     "seat": "Iquique",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_02",
+     "name": "Antofagasta",
+     "ne": [],
+     "seat": "Antofagasta",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_03",
+     "name": "Atacama",
+     "ne": [],
+     "seat": "Copiapó",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_04",
+     "name": "Coquimbo",
+     "ne": [],
+     "seat": "La Serena",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_05",
+     "name": "Aconcagua",
+     "ne": [],
+     "seat": "San Felipe",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_06",
+     "name": "Valparaíso",
+     "ne": [],
+     "seat": "Valparaíso",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_07",
+     "name": "Santiago",
+     "ne": [],
+     "seat": "Santiago",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_08",
+     "name": "O’Higgins",
+     "ne": [],
+     "seat": "Rancagua",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_09",
+     "name": "Colchagua",
+     "ne": [],
+     "seat": "San Fernando",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_10",
+     "name": "Curicó",
+     "ne": [],
+     "seat": "Curicó",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_11",
+     "name": "Talca",
+     "ne": [],
+     "seat": "Talca",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_12",
+     "name": "Maule",
+     "ne": [],
+     "seat": "Cauquenes",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_13",
+     "name": "Linares",
+     "ne": [],
+     "seat": "Linares",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_14",
+     "name": "Ñuble",
+     "ne": [],
+     "seat": "Chillán",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_15",
+     "name": "Concepción",
+     "ne": [],
+     "seat": "Concepción",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_16",
+     "name": "Arauco",
+     "ne": [],
+     "seat": "Lebu",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_17",
+     "name": "Biobío",
+     "ne": [],
+     "seat": "Los Ángeles",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_18",
+     "name": "Malleco",
+     "ne": [],
+     "seat": "Angol",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_19",
+     "name": "Cautín",
+     "ne": [],
+     "seat": "Temuco",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_20",
+     "name": "Valdivia",
+     "ne": [],
+     "seat": "Valdivia",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_21",
+     "name": "Osorno",
+     "ne": [],
+     "seat": "Osorno",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_22",
+     "name": "Llanquihue",
+     "ne": [],
+     "seat": "Puerto Montt",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_23",
+     "name": "Chiloé",
+     "ne": [],
+     "seat": "Ancud",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_24",
+     "name": "Aysén",
+     "ne": [],
+     "seat": "Puerto Aysén",
+     "special": "chile"
+    },
+    {
+     "id": "CHL_25",
+     "name": "Magallanes",
+     "ne": [],
+     "seat": "Punta Arenas",
+     "special": "chile"
+    }
+   ]
+  },
+  "COL": {
+   "level": "Dipartimento",
+   "source": "Sociedad Geográfica de Colombia, i territori nazionali, https://sogeocol.edu.co/documentos/088_los_terr_nac.pdf ; IPUMS, variabile GEO1_CO1964, https://international.ipums.org/international-action/variables/GEO1_CO1964 ; DANE, https://biblioteca.dane.gov.co/media/libros/LD_70034_1982_EJ_5.PDF (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "17 dipartimenti, 3 intendenze, 4 commissariati, La Guajira e il Distretto Speciale di Bogotá. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "COL_01",
+     "name": "Antioquia",
+     "ne": [
+      "Antioquia"
+     ],
+     "seat": "Medellín"
+    },
+    {
+     "id": "COL_02",
+     "name": "Atlántico",
+     "ne": [
+      "Atlántico"
+     ],
+     "seat": "Barranquilla"
+    },
+    {
+     "id": "COL_03",
+     "name": "Bolívar",
+     "ne": [
+      "Bolívar",
+      "Sucre"
+     ],
+     "seat": "Cartagena",
+     "more": "Comprende l’attuale dipartimento di Sucre."
+    },
+    {
+     "id": "COL_04",
+     "name": "Boyacá",
+     "ne": [
+      "Boyacá",
+      "Casanare"
+     ],
+     "seat": "Tunja",
+     "more": "Comprende l’attuale Casanare."
+    },
+    {
+     "id": "COL_05",
+     "name": "Caldas",
+     "ne": [
+      "Caldas",
+      "Quindío",
+      "Risaralda"
+     ],
+     "seat": "Manizales",
+     "more": "Comprende gli attuali Quindío e Risaralda."
+    },
+    {
+     "id": "COL_06",
+     "name": "Cauca",
+     "ne": [
+      "Cauca"
+     ],
+     "seat": "Popayán"
+    },
+    {
+     "id": "COL_07",
+     "name": "Chocó",
+     "ne": [
+      "Chocó"
+     ],
+     "seat": "Quibdó"
+    },
+    {
+     "id": "COL_08",
+     "name": "Córdoba",
+     "ne": [
+      "Córdoba"
+     ],
+     "seat": "Montería"
+    },
+    {
+     "id": "COL_09",
+     "name": "Cundinamarca",
+     "ne": [
+      "Cundinamarca"
+     ],
+     "seat": "Bogotá"
+    },
+    {
+     "id": "COL_10",
+     "name": "Huila",
+     "ne": [
+      "Huila"
+     ],
+     "seat": "Neiva"
+    },
+    {
+     "id": "COL_11",
+     "name": "Magdalena",
+     "ne": [
+      "Magdalena",
+      "Cesar"
+     ],
+     "seat": "Santa Marta",
+     "more": "Comprende l’attuale Cesar."
+    },
+    {
+     "id": "COL_12",
+     "name": "Meta",
+     "ne": [
+      "Meta"
+     ],
+     "seat": "Villavicencio",
+     "more": "Dipartimento dal 1959 (legge 118)."
+    },
+    {
+     "id": "COL_13",
+     "name": "Nariño",
+     "ne": [
+      "Nariño"
+     ],
+     "seat": "Pasto"
+    },
+    {
+     "id": "COL_14",
+     "name": "Norte de Santander",
+     "ne": [
+      "Norte de Santander"
+     ],
+     "seat": "Cúcuta"
+    },
+    {
+     "id": "COL_15",
+     "name": "Santander",
+     "ne": [
+      "Santander"
+     ],
+     "seat": "Bucaramanga"
+    },
+    {
+     "id": "COL_16",
+     "name": "Tolima",
+     "ne": [
+      "Tolima"
+     ],
+     "seat": "Ibagué"
+    },
+    {
+     "id": "COL_17",
+     "name": "Valle del Cauca",
+     "ne": [
+      "Valle del Cauca"
+     ],
+     "seat": "Cali"
+    },
+    {
+     "id": "COL_18",
+     "name": "Arauca",
+     "ne": [
+      "Arauca"
+     ],
+     "seat": "Arauca",
+     "type": "Intendenza"
+    },
+    {
+     "id": "COL_19",
+     "name": "Caquetá",
+     "ne": [
+      "Caquetá"
+     ],
+     "seat": "Florencia",
+     "type": "Intendenza"
+    },
+    {
+     "id": "COL_20",
+     "name": "San Andrés e Providencia",
+     "ne": [
+      "San Andrés y Providencia"
+     ],
+     "seat": "San Andrés",
+     "type": "Intendenza",
+     "marker": true
+    },
+    {
+     "id": "COL_21",
+     "name": "La Guajira",
+     "ne": [
+      "La Guajira"
+     ],
+     "seat": "Riohacha",
+     "type": "Territorio",
+     "more": "Dipartimento solo dal 1964; la sua categoria nel 1960 non è stata verificata."
+    },
+    {
+     "id": "COL_22",
+     "name": "Amazonas",
+     "ne": [
+      "Amazonas"
+     ],
+     "seat": "Leticia",
+     "type": "Commissariato"
+    },
+    {
+     "id": "COL_23",
+     "name": "Putumayo",
+     "ne": [
+      "Putumayo"
+     ],
+     "seat": "Mocoa",
+     "type": "Commissariato"
+    },
+    {
+     "id": "COL_24",
+     "name": "Vaupés",
+     "ne": [
+      "Vaupés",
+      "Guainía",
+      "Guaviare"
+     ],
+     "seat": "Mitú",
+     "type": "Commissariato",
+     "more": "Comprende gli attuali Guainía e Guaviare."
+    },
+    {
+     "id": "COL_25",
+     "name": "Vichada",
+     "ne": [
+      "Vichada"
+     ],
+     "seat": "Puerto Carreño",
+     "type": "Commissariato"
+    },
+    {
+     "id": "COL_26",
+     "name": "Bogotá (Distretto Speciale)",
+     "ne": [
+      "Bogota"
+     ],
+     "seat": "Bogotá",
+     "type": "Distretto speciale"
+    }
+   ]
+  },
+  "ECU": {
+   "level": "Provincia",
+   "source": "Statoids, province dell’Ecuador, https://statoids.com/uec.html (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "19 province e il territorio delle Galápagos (provincia dal 1973). Nel 1960 l’Ecuador dichiarò nullo il Protocollo di Rio del 1942 e rivendicava terre amministrate dal Perù: la mappa segue l’amministrazione. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "ECU_01",
+     "name": "Azuay",
+     "ne": [
+      "Azuay"
+     ],
+     "seat": "Cuenca"
+    },
+    {
+     "id": "ECU_02",
+     "name": "Bolívar",
+     "ne": [
+      "Bolivar"
+     ],
+     "seat": "Guaranda"
+    },
+    {
+     "id": "ECU_03",
+     "name": "Cañar",
+     "ne": [
+      "Cañar"
+     ],
+     "seat": "Azogues"
+    },
+    {
+     "id": "ECU_04",
+     "name": "Carchi",
+     "ne": [
+      "Carchi"
+     ],
+     "seat": "Tulcán"
+    },
+    {
+     "id": "ECU_05",
+     "name": "Chimborazo",
+     "ne": [
+      "Chimborazo"
+     ],
+     "seat": "Riobamba"
+    },
+    {
+     "id": "ECU_06",
+     "name": "Cotopaxi",
+     "ne": [
+      "Cotopaxi"
+     ],
+     "seat": "Latacunga"
+    },
+    {
+     "id": "ECU_07",
+     "name": "El Oro",
+     "ne": [
+      "El Oro"
+     ],
+     "seat": "Machala"
+    },
+    {
+     "id": "ECU_08",
+     "name": "Esmeraldas",
+     "ne": [
+      "Esmeraldas"
+     ],
+     "seat": "Esmeraldas"
+    },
+    {
+     "id": "ECU_09",
+     "name": "Guayas",
+     "ne": [
+      "Guayas",
+      "Santa Elena"
+     ],
+     "seat": "Guayaquil",
+     "more": "Comprende l’attuale Santa Elena."
+    },
+    {
+     "id": "ECU_10",
+     "name": "Imbabura",
+     "ne": [
+      "Imbabura"
+     ],
+     "seat": "Ibarra"
+    },
+    {
+     "id": "ECU_11",
+     "name": "Loja",
+     "ne": [
+      "Loja"
+     ],
+     "seat": "Loja"
+    },
+    {
+     "id": "ECU_12",
+     "name": "Los Ríos",
+     "ne": [
+      "Los Rios"
+     ],
+     "seat": "Babahoyo"
+    },
+    {
+     "id": "ECU_13",
+     "name": "Manabí",
+     "ne": [
+      "Manabi"
+     ],
+     "seat": "Portoviejo"
+    },
+    {
+     "id": "ECU_14",
+     "name": "Morona Santiago",
+     "ne": [
+      "Morona Santiago"
+     ],
+     "seat": "Macas"
+    },
+    {
+     "id": "ECU_15",
+     "name": "Napo",
+     "ne": [
+      "Napo",
+      "Sucumbios",
+      "Orellana"
+     ],
+     "seat": "Tena",
+     "more": "Comprende le attuali Sucumbíos e Orellana."
+    },
+    {
+     "id": "ECU_16",
+     "name": "Pastaza",
+     "ne": [
+      "Pastaza"
+     ],
+     "seat": "Puyo"
+    },
+    {
+     "id": "ECU_17",
+     "name": "Pichincha",
+     "ne": [
+      "Pichincha",
+      "Santo Domingo de los Tsáchilas"
+     ],
+     "seat": "Quito",
+     "more": "Comprende l’attuale Santo Domingo."
+    },
+    {
+     "id": "ECU_18",
+     "name": "Tungurahua",
+     "ne": [
+      "Tungurahua"
+     ],
+     "seat": "Ambato"
+    },
+    {
+     "id": "ECU_19",
+     "name": "Zamora Chinchipe",
+     "ne": [
+      "Zamora Chinchipe"
+     ],
+     "seat": "Zamora"
+    },
+    {
+     "id": "ECU_20",
+     "name": "Galápagos",
+     "ne": [
+      "Galápagos"
+     ],
+     "seat": "Puerto Baquerizo Moreno",
+     "type": "Territorio"
+    }
+   ]
+  },
+  "PRY": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti del Paraguay, https://statoids.com/upy.html ; Populstat, https://www.populstat.info/Americas/paraguap.htm (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "16 dipartimenti (secondo l’ordinamento del 1945) e la capitale Asunción. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "PRY_01",
+     "name": "Concepción",
+     "ne": [
+      "Concepción"
+     ],
+     "seat": "Concepción"
+    },
+    {
+     "id": "PRY_02",
+     "name": "San Pedro",
+     "ne": [
+      "San Pedro"
+     ],
+     "seat": "San Pedro de Ycuamandiyú"
+    },
+    {
+     "id": "PRY_03",
+     "name": "Cordillera",
+     "ne": [
+      "Cordillera"
+     ],
+     "seat": "Caacupé"
+    },
+    {
+     "id": "PRY_04",
+     "name": "Guairá",
+     "ne": [
+      "Guairá"
+     ],
+     "seat": "Villarrica"
+    },
+    {
+     "id": "PRY_05",
+     "name": "Caaguazú",
+     "ne": [
+      "Caaguazú"
+     ],
+     "seat": "Coronel Oviedo"
+    },
+    {
+     "id": "PRY_06",
+     "name": "Caazapá",
+     "ne": [
+      "Caazapá"
+     ],
+     "seat": "Caazapá"
+    },
+    {
+     "id": "PRY_07",
+     "name": "Itapúa",
+     "ne": [
+      "Itapúa"
+     ],
+     "seat": "Encarnación"
+    },
+    {
+     "id": "PRY_08",
+     "name": "Misiones",
+     "ne": [
+      "Misiones"
+     ],
+     "seat": "San Juan Bautista"
+    },
+    {
+     "id": "PRY_09",
+     "name": "Paraguarí",
+     "ne": [
+      "Paraguarí"
+     ],
+     "seat": "Paraguarí"
+    },
+    {
+     "id": "PRY_10",
+     "name": "Alto Paraná",
+     "ne": [
+      "Alto Paraná",
+      "Canindeyú"
+     ],
+     "seat": null,
+     "more": "Comprende, in modo approssimato, l’attuale Canindeyú."
+    },
+    {
+     "id": "PRY_11",
+     "name": "Central",
+     "ne": [
+      "Central"
+     ],
+     "seat": "Areguá"
+    },
+    {
+     "id": "PRY_12",
+     "name": "Ñeembucú",
+     "ne": [
+      "Ñeembucú"
+     ],
+     "seat": "Pilar"
+    },
+    {
+     "id": "PRY_13",
+     "name": "Amambay",
+     "ne": [
+      "Amambay"
+     ],
+     "seat": "Pedro Juan Caballero"
+    },
+    {
+     "id": "PRY_14",
+     "name": "Presidente Hayes",
+     "ne": [
+      "Presidente Hayes"
+     ],
+     "seat": "Villa Hayes"
+    },
+    {
+     "id": "PRY_15",
+     "name": "Boquerón",
+     "ne": [
+      "Boquerón"
+     ],
+     "seat": null
+    },
+    {
+     "id": "PRY_16",
+     "name": "Olimpo",
+     "ne": [
+      "Alto Paraguay"
+     ],
+     "seat": "Fuerte Olimpo",
+     "more": "Area dell’attuale Alto Paraguay (approssimata)."
+    },
+    {
+     "id": "PRY_17",
+     "name": "Asunción",
+     "ne": [
+      "Asunción"
+     ],
+     "seat": "Asunción",
+     "type": "Distretto federale",
+     "disc": true
+    }
+   ]
+  },
+  "PER": {
+   "level": "Dipartimento",
+   "source": "Congresso del Perù, creazione del dipartimento di Ucayali nel 1980, https://www3.congreso.gob.pe/biblioteca/demarcacion1904-ucayali-depucayali (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "23 dipartimenti e la Provincia costituzionale del Callao. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "PER_01",
+     "name": "Amazonas",
+     "ne": [
+      "Amazonas"
+     ],
+     "seat": "Chachapoyas"
+    },
+    {
+     "id": "PER_02",
+     "name": "Áncash",
+     "ne": [
+      "Áncash"
+     ],
+     "seat": "Huaraz"
+    },
+    {
+     "id": "PER_03",
+     "name": "Apurímac",
+     "ne": [
+      "Apurímac"
+     ],
+     "seat": "Abancay"
+    },
+    {
+     "id": "PER_04",
+     "name": "Arequipa",
+     "ne": [
+      "Arequipa"
+     ],
+     "seat": "Arequipa"
+    },
+    {
+     "id": "PER_05",
+     "name": "Ayacucho",
+     "ne": [
+      "Ayacucho"
+     ],
+     "seat": "Ayacucho"
+    },
+    {
+     "id": "PER_06",
+     "name": "Cajamarca",
+     "ne": [
+      "Cajamarca"
+     ],
+     "seat": "Cajamarca"
+    },
+    {
+     "id": "PER_07",
+     "name": "Cusco",
+     "ne": [
+      "Cusco"
+     ],
+     "seat": "Cusco"
+    },
+    {
+     "id": "PER_08",
+     "name": "Huancavelica",
+     "ne": [
+      "Huancavelica"
+     ],
+     "seat": "Huancavelica"
+    },
+    {
+     "id": "PER_09",
+     "name": "Huánuco",
+     "ne": [
+      "Huánuco"
+     ],
+     "seat": "Huánuco"
+    },
+    {
+     "id": "PER_10",
+     "name": "Ica",
+     "ne": [
+      "Ica"
+     ],
+     "seat": "Ica"
+    },
+    {
+     "id": "PER_11",
+     "name": "Junín",
+     "ne": [
+      "Junín"
+     ],
+     "seat": "Huancayo"
+    },
+    {
+     "id": "PER_12",
+     "name": "La Libertad",
+     "ne": [
+      "La Libertad"
+     ],
+     "seat": "Trujillo"
+    },
+    {
+     "id": "PER_13",
+     "name": "Lambayeque",
+     "ne": [
+      "Lambayeque"
+     ],
+     "seat": "Chiclayo"
+    },
+    {
+     "id": "PER_14",
+     "name": "Lima",
+     "ne": [
+      "Lima",
+      "Lima Province"
+     ],
+     "seat": "Lima"
+    },
+    {
+     "id": "PER_15",
+     "name": "Loreto",
+     "ne": [
+      "Loreto",
+      "Ucayali"
+     ],
+     "seat": "Iquitos",
+     "more": "Comprende l’attuale Ucayali."
+    },
+    {
+     "id": "PER_16",
+     "name": "Madre de Dios",
+     "ne": [
+      "Madre de Dios"
+     ],
+     "seat": "Puerto Maldonado"
+    },
+    {
+     "id": "PER_17",
+     "name": "Moquegua",
+     "ne": [
+      "Moquegua"
+     ],
+     "seat": "Moquegua"
+    },
+    {
+     "id": "PER_18",
+     "name": "Pasco",
+     "ne": [
+      "Pasco"
+     ],
+     "seat": "Cerro de Pasco"
+    },
+    {
+     "id": "PER_19",
+     "name": "Piura",
+     "ne": [
+      "Piura"
+     ],
+     "seat": "Piura"
+    },
+    {
+     "id": "PER_20",
+     "name": "Puno",
+     "ne": [
+      "Puno"
+     ],
+     "seat": "Puno"
+    },
+    {
+     "id": "PER_21",
+     "name": "San Martín",
+     "ne": [
+      "San Martín"
+     ],
+     "seat": "Moyobamba"
+    },
+    {
+     "id": "PER_22",
+     "name": "Tacna",
+     "ne": [
+      "Tacna"
+     ],
+     "seat": "Tacna"
+    },
+    {
+     "id": "PER_23",
+     "name": "Tumbes",
+     "ne": [
+      "Tumbes"
+     ],
+     "seat": "Tumbes"
+    },
+    {
+     "id": "PER_24",
+     "name": "Callao",
+     "ne": [
+      "Callao"
+     ],
+     "seat": "Callao",
+     "type": "Provincia",
+     "disc": true
+    }
+   ]
+  },
+  "URY": {
+   "level": "Dipartimento",
+   "source": "Wikipedia (inglese), dipartimenti dell’Uruguay (l’ultimo istituito nel 1885), https://en.wikipedia.org/wiki/Departments_of_Uruguay (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "19 dipartimenti. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "URY_01",
+     "name": "Artigas",
+     "ne": [
+      "Artigas"
+     ],
+     "seat": "Artigas"
+    },
+    {
+     "id": "URY_02",
+     "name": "Canelones",
+     "ne": [
+      "Canelones"
+     ],
+     "seat": "Canelones"
+    },
+    {
+     "id": "URY_03",
+     "name": "Cerro Largo",
+     "ne": [
+      "Cerro Largo"
+     ],
+     "seat": "Melo"
+    },
+    {
+     "id": "URY_04",
+     "name": "Colonia",
+     "ne": [
+      "Colonia"
+     ],
+     "seat": "Colonia del Sacramento"
+    },
+    {
+     "id": "URY_05",
+     "name": "Durazno",
+     "ne": [
+      "Durazno"
+     ],
+     "seat": "Durazno"
+    },
+    {
+     "id": "URY_06",
+     "name": "Flores",
+     "ne": [
+      "Flores"
+     ],
+     "seat": "Trinidad"
+    },
+    {
+     "id": "URY_07",
+     "name": "Florida",
+     "ne": [
+      "Florida"
+     ],
+     "seat": "Florida"
+    },
+    {
+     "id": "URY_08",
+     "name": "Lavalleja",
+     "ne": [
+      "Lavalleja"
+     ],
+     "seat": "Minas"
+    },
+    {
+     "id": "URY_09",
+     "name": "Maldonado",
+     "ne": [
+      "Maldonado"
+     ],
+     "seat": "Maldonado"
+    },
+    {
+     "id": "URY_10",
+     "name": "Montevideo",
+     "ne": [
+      "Montevideo"
+     ],
+     "seat": "Montevideo"
+    },
+    {
+     "id": "URY_11",
+     "name": "Paysandú",
+     "ne": [
+      "Paysandú"
+     ],
+     "seat": "Paysandú"
+    },
+    {
+     "id": "URY_12",
+     "name": "Río Negro",
+     "ne": [
+      "Río Negro"
+     ],
+     "seat": "Fray Bentos"
+    },
+    {
+     "id": "URY_13",
+     "name": "Rivera",
+     "ne": [
+      "Rivera"
+     ],
+     "seat": "Rivera"
+    },
+    {
+     "id": "URY_14",
+     "name": "Rocha",
+     "ne": [
+      "Rocha"
+     ],
+     "seat": "Rocha"
+    },
+    {
+     "id": "URY_15",
+     "name": "Salto",
+     "ne": [
+      "Salto"
+     ],
+     "seat": "Salto"
+    },
+    {
+     "id": "URY_16",
+     "name": "San José",
+     "ne": [
+      "San José"
+     ],
+     "seat": "San José de Mayo"
+    },
+    {
+     "id": "URY_17",
+     "name": "Soriano",
+     "ne": [
+      "Soriano"
+     ],
+     "seat": "Mercedes"
+    },
+    {
+     "id": "URY_18",
+     "name": "Tacuarembó",
+     "ne": [
+      "Tacuarembó"
+     ],
+     "seat": "Tacuarembó"
+    },
+    {
+     "id": "URY_19",
+     "name": "Treinta y Tres",
+     "ne": [
+      "Treinta y Tres"
+     ],
+     "seat": "Treinta y Tres"
+    }
+   ]
+  },
+  "VEN": {
+   "level": "Stato",
+   "source": "Library of Congress, Country Studies, Venezuela, https://countrystudies.us/venezuela/37.htm ; Wikipedia (inglese), https://en.wikipedia.org/wiki/States_of_Venezuela (estratto di ricerca, letto il 27 dicembre 2026).",
+   "note": "20 Stati, il Distretto Federale, i territori Delta Amacuro e Amazonas e le Dipendenze Federali. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "VEN_01",
+     "name": "Distretto Federale",
+     "ne": [
+      "Distrito Capital",
+      "Vargas"
+     ],
+     "seat": "Caracas",
+     "type": "Distretto federale",
+     "more": "Comprende l’attuale Vargas (La Guaira)."
+    },
+    {
+     "id": "VEN_02",
+     "name": "Anzoátegui",
+     "ne": [
+      "Anzoátegui"
+     ],
+     "seat": "Barcelona"
+    },
+    {
+     "id": "VEN_03",
+     "name": "Apure",
+     "ne": [
+      "Apure"
+     ],
+     "seat": "San Fernando de Apure"
+    },
+    {
+     "id": "VEN_04",
+     "name": "Aragua",
+     "ne": [
+      "Aragua"
+     ],
+     "seat": "Maracay"
+    },
+    {
+     "id": "VEN_05",
+     "name": "Barinas",
+     "ne": [
+      "Barinas"
+     ],
+     "seat": "Barinas"
+    },
+    {
+     "id": "VEN_06",
+     "name": "Bolívar",
+     "ne": [
+      "Bolívar"
+     ],
+     "seat": "Ciudad Bolívar"
+    },
+    {
+     "id": "VEN_07",
+     "name": "Carabobo",
+     "ne": [
+      "Carabobo"
+     ],
+     "seat": "Valencia"
+    },
+    {
+     "id": "VEN_08",
+     "name": "Cojedes",
+     "ne": [
+      "Cojedes"
+     ],
+     "seat": "San Carlos"
+    },
+    {
+     "id": "VEN_09",
+     "name": "Falcón",
+     "ne": [
+      "Falcón"
+     ],
+     "seat": "Coro"
+    },
+    {
+     "id": "VEN_10",
+     "name": "Guárico",
+     "ne": [
+      "Guárico"
+     ],
+     "seat": "San Juan de los Morros"
+    },
+    {
+     "id": "VEN_11",
+     "name": "Lara",
+     "ne": [
+      "Lara"
+     ],
+     "seat": "Barquisimeto"
+    },
+    {
+     "id": "VEN_12",
+     "name": "Mérida",
+     "ne": [
+      "Mérida"
+     ],
+     "seat": "Mérida"
+    },
+    {
+     "id": "VEN_13",
+     "name": "Miranda",
+     "ne": [
+      "Miranda"
+     ],
+     "seat": "Los Teques"
+    },
+    {
+     "id": "VEN_14",
+     "name": "Monagas",
+     "ne": [
+      "Monagas"
+     ],
+     "seat": "Maturín"
+    },
+    {
+     "id": "VEN_15",
+     "name": "Nueva Esparta",
+     "ne": [
+      "Nueva Esparta"
+     ],
+     "seat": "La Asunción"
+    },
+    {
+     "id": "VEN_16",
+     "name": "Portuguesa",
+     "ne": [
+      "Portuguesa"
+     ],
+     "seat": "Guanare"
+    },
+    {
+     "id": "VEN_17",
+     "name": "Sucre",
+     "ne": [
+      "Sucre"
+     ],
+     "seat": "Cumaná"
+    },
+    {
+     "id": "VEN_18",
+     "name": "Táchira",
+     "ne": [
+      "Táchira"
+     ],
+     "seat": "San Cristóbal"
+    },
+    {
+     "id": "VEN_19",
+     "name": "Trujillo",
+     "ne": [
+      "Trujillo"
+     ],
+     "seat": "Trujillo"
+    },
+    {
+     "id": "VEN_20",
+     "name": "Yaracuy",
+     "ne": [
+      "Yaracuy"
+     ],
+     "seat": "San Felipe"
+    },
+    {
+     "id": "VEN_21",
+     "name": "Zulia",
+     "ne": [
+      "Zulia"
+     ],
+     "seat": "Maracaibo"
+    },
+    {
+     "id": "VEN_22",
+     "name": "Delta Amacuro",
+     "ne": [
+      "Delta Amacuro"
+     ],
+     "seat": "Tucupita",
+     "type": "Territorio"
+    },
+    {
+     "id": "VEN_23",
+     "name": "Amazonas",
+     "ne": [
+      "Amazonas"
+     ],
+     "seat": "Puerto Ayacucho",
+     "type": "Territorio"
+    },
+    {
+     "id": "VEN_24",
+     "name": "Dipendenze Federali",
+     "ne": [
+      "Dependencias Federales"
+     ],
+     "seat": null,
+     "type": "Territorio",
+     "marker": true
+    }
+   ]
+  }
+ },
+ "singles": {
+  "GUY": [
+   "GUY"
+  ],
+  "SUR": [
+   "SUR"
+  ],
+  "GUF": [
+   "FRA"
+  ],
+  "FLK": [
+   "FLK",
+   "SGS"
+  ]
+ },
+ "chile": {
+  "provinces": {
+   "Provincia de Arica": "CHL_01",
+   "Provincia de Parinacota": "CHL_01",
+   "Provincia de Iquique": "CHL_01",
+   "Provincia del Tamarugal": "CHL_01",
+   "Provincia de Tocopilla": "CHL_02",
+   "Provincia de El Loa": "CHL_02",
+   "Provincia de Antofagasta": "CHL_02",
+   "Provincia de Chañaral": "CHL_03",
+   "Provincia de Copiapó": "CHL_03",
+   "Provincia de Huasco": "CHL_03",
+   "Provincia de Elqui": "CHL_04",
+   "Provincia de Limarí": "CHL_04",
+   "Provincia de Choapa": "CHL_04",
+   "Provincia de Petorca": "CHL_05",
+   "Provincia de San Felipe de Aconcagua": "CHL_05",
+   "Provincia de Los Andes": "CHL_05",
+   "Provincia de Valparaíso": "CHL_06",
+   "Provincia de Marga Marga": "CHL_06",
+   "Provincia de Quillota": "CHL_06",
+   "Provincia de Santiago": "CHL_07",
+   "Provincia de Cordillera": "CHL_07",
+   "Provincia de Chacabuco": "CHL_07",
+   "Provincia de Maipo": "CHL_07",
+   "Provincia de Talagante": "CHL_07",
+   "Provincia de Melipilla": "CHL_07",
+   "Provincia de San Antonio": "CHL_07",
+   "Provincia de Cachapoal": "CHL_08",
+   "Provincia de Colchagua": "CHL_09",
+   "Provincia de Cardenal Caro": "CHL_09",
+   "Provincia de Curicó": "CHL_10",
+   "Provincia de Talca": "CHL_11",
+   "Provincia de Cauquenes": "CHL_12",
+   "Provincia de Linares": "CHL_13",
+   "Provincia de Diguillín": "CHL_14",
+   "Provincia de Punilla": "CHL_14",
+   "Provincia de Itata": "CHL_14",
+   "Provincia de Concepción": "CHL_15",
+   "Provincia de Arauco": "CHL_16",
+   "Provincia de Bío-Bío": "CHL_17",
+   "Provincia de Malleco": "CHL_18",
+   "Provincia de Cautín": "CHL_19",
+   "Provincia de Valdivia": "CHL_20",
+   "Provincia de Ranco": "CHL_20",
+   "Provincia de Osorno": "CHL_21",
+   "Provincia de Llanquihue": "CHL_22",
+   "Provincia de Chiloé": "CHL_23",
+   "Provincia de Palena": "CHL_23",
+   "Provincia de Aysén": "CHL_24",
+   "Provincia de Coyhaique": "CHL_24",
+   "Provincia de Capitán Prat": "CHL_24",
+   "Provincia de General Carrera": "CHL_24",
+   "Provincia de Magallanes": "CHL_25",
+   "Provincia de Tierra del Fuego": "CHL_25",
+   "Provincia de Última Esperanza": "CHL_25",
+   "Provincia de la Antártica Chilena": "CHL_25",
+   "Easter Island Province": null
+  },
+  "communes": {
+   "Algarrobo": "CHL_06",
+   "El Quisco": "CHL_06",
+   "Navidad": "CHL_07",
+   "Constitución": "CHL_12",
+   "Empedrado": "CHL_12",
+   "Ranquil": "CHL_15",
+   "Coelemu": "CHL_15",
+   "Yumbel": "CHL_15",
+   "Cabrero": "CHL_15",
+   "Isla de Pascua": null
+  }
+ },
+ "sea_links": [
+  [
+   "BRA_10",
+   "CPV_MAIN"
+  ],
+  [
+   "BRA_10",
+   "SEN_MAIN"
+  ],
+  [
+   "BRA_14",
+   "CPV_MAIN"
+  ],
+  [
+   "CHL_06",
+   "RAP_MAIN"
+  ],
+  [
+   "FLK_MAIN",
+   "ARG_20"
+  ],
+  [
+   "FLK_MAIN",
+   "ARG_24"
+  ]
+ ]
+}
