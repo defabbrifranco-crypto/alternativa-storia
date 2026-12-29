@@ -188,3 +188,12 @@ Restano aperte 13 voci:
 
 - status della scheda non ancora documentato: Algeria, Sant’Elena, Seychelles, Swaziland, Norfolk;
 - nessuno status nei file: Germania Ovest, Germania Est, Svizzera, Monaco, Liechtenstein, San Marino, Andorra, Vaticano.
+
+## 29 dicembre 2026: Sud America
+
+Con il Sud America sono entrate 14 voci. Lo status di ciascuna è quello della scheda dello Stato, con le fonti conservate lì (`SCHEDA_STATO`).
+
+- Argentina, Bolivia, Brasile, Cile, Colombia, Ecuador, Paraguay, Perù, Uruguay, Venezuela: Stato indipendente
+- Guyana britannica, Isole Falkland: Colonia britannica
+- Suriname: Paese autonomo del Regno dei Paesi Bassi
+- Guyana francese: Dipartimento d’oltremare francese

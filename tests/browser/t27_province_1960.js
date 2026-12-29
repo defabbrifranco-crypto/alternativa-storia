@@ -2,7 +2,7 @@ const {launch,check,summary,playTurn}=require('./harness');
 (async()=>{
  const {browser,page,errors,store}=await launch({width:1100,height:840,mobile:false});
  const ev=fn=>page.evaluate(fn);
- check('1190 province, di cui 94 nuove con dati SVG',await ev(()=>Object.keys(window.__t.provinces).length===1190&&window.__t.REGION_UNITS.filter(u=>['COD','RHF','RUA','MDG','MOZ','GHA','SDN','ZAF','LBY','AUS','NGU','PAP','NZL','PYF','TTP'].includes(u[2])).length===94));
+ check('1409 province, di cui 94 di Africa e Oceania divise con dati SVG',await ev(()=>Object.keys(window.__t.provinces).length===1409&&window.__t.REGION_UNITS.filter(u=>['COD','RHF','RUA','MDG','MOZ','GHA','SDN','ZAF','LBY','AUS','NGU','PAP','NZL','PYF','TTP'].includes(u[2])).length===94));
  await page.click('#africaBtn');
  await page.fill('#terrSearch','COD_KAT');
  check('ricerca id Katanga',await ev(()=>window.__t.searchTerritories('COD_KAT').items.some(r=>r.id==='COD_KAT')));

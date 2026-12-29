@@ -22,6 +22,7 @@ Questo documento **valuta** se il progetto debba avere una licenza separata per 
 |---|---|---|---|
 | Codice della pagina, strumenti, prove | il progetto (con l'aiuto di un assistente AI, vedi il README) | MIT | la licenza del codice |
 | Documenti e testi del progetto | il progetto | MIT | la licenza dei testi |
+| Contorni del Sud America (dal 29 dicembre 2026) | rielaborazione di Natural Earth 10m e di geoBoundaries (comuni cileni, comune di Rio de Janeiro) | Natural Earth: pubblico dominio; geoBoundaries: CC BY 3.0 IGO, con attribuzione ([`ATTRIBUZIONI.md`](../ATTRIBUZIONI.md)) | niente da decidere; l'attribuzione va mantenuta |
 | Contorni degli Stati | rielaborazione di un file con gli attributi di Natural Earth | Natural Earth dichiara dati di pubblico dominio (pagina letta il 24 ottobre 2026, vedi [`ATTRIBUZIONI.md`](../ATTRIBUZIONI.md)); da dove l'autore abbia scaricato il file non è verificato | niente da decidere |
 | Celle delle regioni e adiacenze | calcolate dal progetto dai punti dei file dell'autore | dipendono dalle condizioni di quei file, non chiarite (dubbio sul dataset MPIDR: [`ATTRIBUZIONI.md`](../ATTRIBUZIONI.md)) | da chiarire prima di decidere |
 | Valori di popolazione (`src/data/population_1960.json`) | numeri di due file CSV dell'autore | miste e in parte sconosciute (vedi sotto) | niente, finché le fonti non sono chiare |

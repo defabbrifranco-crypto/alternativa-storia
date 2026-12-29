@@ -1,6 +1,6 @@
 # Alternativa Storia
 
-Prototipo di gioco di storia alternativa con mappa interattiva. Lo scenario di partenza è il **31 dicembre 1960**: si sceglie uno Stato dell'Europa o dell'Asia, si scrivono le azioni, si fa passare il tempo e un modello linguistico (l'«AI») racconta che cosa succede, comprese le mosse delle altre nazioni.
+Prototipo di gioco di storia alternativa con mappa interattiva. Lo scenario di partenza è il **31 dicembre 1960**: si sceglie uno Stato sulla mappa (Europa, Asia, Africa, Oceania o Sud America), si scrivono le azioni, si fa passare il tempo e un modello linguistico (l'«AI») racconta che cosa succede, comprese le mosse delle altre nazioni.
 
 > **Stato: prototipo in sviluppo.** I dati storici e territoriali sono verificati solo in parte e non vanno usati come riferimento storico. Le narrazioni e le mosse delle altre nazioni sono generate da un modello linguistico: sono finzione, non storia.
 
@@ -82,6 +82,7 @@ GitHub le esegue a ogni push e a ogni pull request (workflow «Prove automatiche
 | [`docs/DATI-INCORPORATI.md`](docs/DATI-INCORPORATI.md) | Inventario degli altri dati della pagina: Stati, capitali, alleanze, unità, valutazioni, note |
 | [`docs/LICENZA-DATI.md`](docs/LICENZA-DATI.md) | Una licenza separata per i dati? Valutazione e decisione dell'autore: resta la sola MIT |
 | [`docs/CONFINI-MAPPA.md`](docs/CONFINI-MAPPA.md) | Come è costruita la mappa |
+| [`docs/SUD-AMERICA-1960.md`](docs/SUD-AMERICA-1960.md) | Sud America: Stati e unità, fonti, approssimazioni, licenze |
 | [`CHANGELOG.md`](CHANGELOG.md) | Registro delle modifiche, versione per versione |
 
 ## Sviluppo
@@ -99,6 +100,8 @@ Il lavoro prosegue per issue. Da fare, in ordine:
 Il codice e i testi del progetto sono distribuiti con licenza **MIT** (vedi [`LICENSE`](LICENSE)). La licenza non cambia le condizioni dei dati di terzi (contorni degli Stati, elenchi di unità, dati di popolazione): da dove vengono e che cosa resta da chiarire è in [`ATTRIBUZIONI.md`](ATTRIBUZIONI.md). Una licenza separata per i dati è stata valutata in [`docs/LICENZA-DATI.md`](docs/LICENZA-DATI.md): il 3 novembre 2026 l'autore ha scelto di restare con la sola MIT, quindi non ce n'è una.
 
 **Africa e Oceania hanno una licenza diversa.** I contorni di quei territori e delle loro province derivano da CShapes 2.0 e sono distribuiti con licenza **CC BY-NC-SA 4.0** (attribuzione, uso non commerciale, stessa licenza per le modifiche), non con la MIT del codice: i dettagli sono in [`ATTRIBUZIONI.md`](ATTRIBUZIONI.md). Per una versione interamente MIT, o per un uso commerciale, quei contorni vanno sostituiti. Inventario e limiti: [registro Africa/Oceania 1960](docs/ESPANSIONE-1960.md).
+
+**Sud America.** I contorni vengono da Natural Earth (dominio pubblico) e geoBoundaries (CC BY 3.0 IGO, con attribuzione), non da CShapes: fonti e limiti in [`docs/SUD-AMERICA-1960.md`](docs/SUD-AMERICA-1960.md).
 
 ## Come citare
 

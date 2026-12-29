@@ -12,6 +12,7 @@ Serve shapely (usato 2.2.0). La proiezione è quella di scripts/espandi-1960.py.
 import argparse, json, math, pathlib, subprocess, tempfile
 import numpy as np
 import shapely
+from shapely import affinity
 from shapely.geometry import shape, mapping, Point, Polygon, MultiPolygon, LineString
 from shapely.ops import unary_union, linemerge, polylabel
 
@@ -262,6 +263,7 @@ def ring(coords):
 
 shapes, holes, labels = {}, {}, {}
 discs_area = unary_union([drawn[i] for i in disc_ids])
+beside_discs = unary_union([affinity.scale(centres[i].buffer(DISC + 1), xfact=13, yfact=2) for i in disc_ids])
 for i in [j for j in order if j not in disc_ids + marker_ids] + disc_ids + marker_ids:
     pp = sorted(polys(drawn[i]), key=lambda p: -p.area)
     shapes[i], holes[i] = [], []
@@ -275,7 +277,10 @@ for i in [j for j in order if j not in disc_ids + marker_ids] + disc_ids + marke
         q = centres[i]
         labels[i] = [round(q.x, 1), round(q.y, 1), DISC * 2 - .5, DISC * 2 - .5, DISC, 1, DISC]
     else:
-        free = clean(pp[0].difference(discs_area.buffer(.5)))
+        # il nome sta lontano dai dischi delle città, soprattutto in orizzontale, dove il testo si allunga
+        free = clean(pp[0].difference(beside_discs))
+        if not polys(free) or max(p.area for p in polys(free)) < 40:
+            free = clean(pp[0].difference(discs_area.buffer(.5)))
         big = max(polys(free), key=lambda p: p.area)
         q = polylabel(big, .5)
         x0, y0, x1, y1 = pp[0].bounds

@@ -24,22 +24,22 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 <!-- CENSIMENTO contatori INIZIO (generato da scripts/censimento-dati.js: non modificare a mano, si aggiorna con «npm run censimento») -->
 | Che cosa | Nome nel codice | Quanti |
 |---|---|---|
-| Stati | `states_1960.json` | 174 |
-| Stati giocabili (`playable: true`) | `states_1960.json` | 164 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 168 su 174 |
-| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 172 su 174 |
-| Province in tutto | `provinces` | 1.190 |
-| Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 112 |
-| Unità regionali | `REGION_UNITS` | 1.078 |
-| Stati suddivisi in unità regionali | `REGION_UNITS` | 62 |
-| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 50 |
-| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 9 |
+| Stati | `states_1960.json` | 188 |
+| Stati giocabili (`playable: true`) | `states_1960.json` | 177 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 182 su 188 |
+| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 186 su 188 |
+| Province in tutto | `provinces` | 1.409 |
+| Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 116 |
+| Unità regionali | `REGION_UNITS` | 1.293 |
+| Stati suddivisi in unità regionali | `REGION_UNITS` | 72 |
+| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 56 |
+| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 13 |
 | Stati con una nota sull'estensione | `TERRITORY_NOTES` | 7 |
 | Unità con una nota | `UNIT_NOTES` | 2 |
 | Stati suddivisi con le note dei file | `COUNTRY_NOTES` | 47 |
 | Stati non suddivisi con la spiegazione del perché | `SINGLE_NOTES` | 11 |
-| Province con l'elenco dei vicini | `PROV_ORDER` | 1.190 |
-| Coppie di province confinanti | `ADJ` | 3.280 |
+| Province con l'elenco dei vicini | `PROV_ORDER` | 1.409 |
+| Coppie di province confinanti | `ADJ` | 3.823 |
 | Vecchi identificativi di province (salvataggi precedenti) | `LEGACY` | 59 |
 | Divisioni del Pakistan: ala occidentale / ala orientale | `WING_UNITS` | 9 / 3 |
 
@@ -47,10 +47,10 @@ Forma sulla mappa delle unità regionali (`REGION_KINDS`):
 
 | Forma | Come la descrive la scheda | Unità |
 |---|---|---|
-| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 1033 |
-| `marker` | marcatore convenzionale (isola o unità senza contorno) | 24 |
+| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 1242 |
+| `marker` | marcatore convenzionale (isola o unità senza contorno) | 27 |
 | `blob` | forma disegnata a mano (non è un confine reale) | 2 |
-| `disc` | cerchio convenzionale (città) | 19 |
+| `disc` | cerchio convenzionale (città) | 22 |
 
 Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichiarazione dei file dell'autore):
 
@@ -65,6 +65,10 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Punto storico / centro regionale | 17 |
 | Ricostruzione cartografica documentata; limiti approssimati | 83 |
 | Arcipelaghi: geografia Natural Earth, raggruppamento storico | 11 |
+| Confini amministrativi di oggi (Natural Earth 1:10m); limiti approssimati | 182 |
+| Comuni di oggi raggruppati secondo le province del 1960; limiti approssimati | 25 |
+| Confine comunale di oggi (geoBoundaries); limiti approssimati | 2 |
+| Cerchio o marcatore convenzionale (città o isole) | 6 |
 <!-- CENSIMENTO contatori FINE -->
 
 ## 1. Stati: nome, capitale, alleanza, colore
@@ -82,11 +86,12 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 <!-- CENSIMENTO alleanze INIZIO (generato da scripts/censimento-dati.js: non modificare a mano, si aggiorna con «npm run censimento») -->
 | Etichetta di alleanza | Stati | Quali (codici) |
 |---|---|---|
-| Amministrato dal Regno Unito | 16 | `BAS`, `BEC`, `FJI`, `GEL`, `GMB`, `KEN`, `MUS`, `PCN`, `RHF`, `SHL`, `SLB`, `SLE`, `SWZ`, `SYC`, `UGA`, `ZNZ` |
+| Amministrato dal Regno Unito | 18 | `BAS`, `BEC`, `FJI`, `FLK`, `GEL`, `GMB`, `GUY`, `KEN`, `MUS`, `PCN`, `RHF`, `SHL`, `SLB`, `SLE`, `SWZ`, `SYC`, `UGA`, `ZNZ` |
 | NATO | 13 | `BEL`, `DNK`, `FRA`, `FRG`, `GBR`, `GRC`, `ISL`, `ITA`, `LUX`, `NLD`, `NOR`, `PRT`, `TUR` |
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
 | Nessun trattato di alleanza registrato nel 1960 | 10 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SOM`, `TGO`, `VOL` |
-| Amministrato dalla Francia | 8 | `CLP`, `COM`, `DJI`, `DZA`, `NCL`, `PYF`, `REU`, `WLF` |
+| Trattato di Rio (TIAR) | 10 | `ARG`, `BOL`, `BRA`, `CHL`, `COL`, `ECU`, `PER`, `PRY`, `URY`, `VEN` |
+| Amministrato dalla Francia | 9 | `CLP`, `COM`, `DJI`, `DZA`, `GUF`, `NCL`, `PYF`, `REU`, `WLF` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
 | Amministrato dal Portogallo | 5 | `AGO`, `CPV`, `GNB`, `MOZ`, `STP` |
@@ -128,6 +133,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Non aggressione e consultazione con i Paesi arabi; intesa con la Francia | 1 | `MAR` |
 | Non allineamento militare in pace; neutralità in guerra | 1 | `SWE` |
 | Orientamento da verificare | 1 | `ISR` |
+| Paese autonomo del Regno dei Paesi Bassi | 1 | `SUR` |
 | Patti di difesa con Regno Unito e Tunisia; consultazione con la Francia | 1 | `LBY` |
 | Patto di difesa con Francia, Ciad e Congo | 1 | `CAF` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | 1 | `COG` |
@@ -178,6 +184,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `VOL` | Alto Volta | Ouagadougou | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `AGO` | Angola | Luanda | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `SAU` | Arabia Saudita | Riyad | Lega araba (appartenenza politica) | sì / sì | 1 | 35/60/75 | — |
+| `ARG` | Argentina | Buenos Aires | Trattato di Rio (TIAR) | sì / sì | 24 | 50/50/50 | — |
 | `ARM` | Armenia | Erevan | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `AUS` | Australia | Canberra | ANZUS e SEATO | sì / sì | 8 | 50/50/50 | — |
 | `AUT` | Austria | Vienna | Neutralità permanente (legge del 1955) | sì / sì | 9 | 55/68/40 | — |
@@ -189,7 +196,9 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `BTN` | Bhutan | Thimphu / Punakha (data e natura del trasferimento da verificare) | Trattato di amicizia con India (1949; guida negli affari esteri) | no / sì | 7 | 35/50/40 | capitale |
 | `BLR` | Bielorussia | Minsk | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 40/50/45 | — |
 | `MMR` | Birmania | Rangoon (oggi Yangon) | Non allineata | sì / sì | 12 | 35/50/40 | — |
+| `BOL` | Bolivia | La Paz | Trattato di Rio (TIAR) | sì / sì | 9 | 50/50/50 | — |
 | `BRB` | Borneo Britannico (Sarawak e Nord Borneo) | Kuching (Sarawak); Jesselton (Borneo Settentrionale) | Colonia britannica | sì / sì | 1 | 35/50/40 | — |
+| `BRA` | Brasile | Brasilia | Trattato di Rio (TIAR) | sì / sì | 27 | 50/50/50 | — |
 | `BRN` | Brunei | Brunei Town (oggi Bandar Seri Begawan) | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `BGR` | Bulgaria | Sofia | Patto di Varsavia | sì / sì | 30 | 45/55/45 | — |
 | `KHM` | Cambogia | Phnom Penh | Non allineata | sì / sì | 14 | 35/50/40 | — |
@@ -200,9 +209,11 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CEU` | Ceuta | Ceuta | Territorio spagnolo (piazza di sovranità) | sì / sì | 1 | 50/50/50 | — |
 | `LKA` | Ceylon | Colombo | Non allineata | sì / sì | 1 | 35/50/40 | — |
 | `TCD` | Ciad | Fort-Lamy | Patto di difesa con Francia, Repubblica Centrafricana e Congo | sì / sì | 1 | 50/50/50 | — |
+| `CHL` | Cile | Santiago | Trattato di Rio (TIAR) | sì / sì | 25 | 50/50/50 | — |
 | `CHN` | Cina | Pechino | Alleanza sino-sovietica (trattato del 1950) | sì / sì | 28 | 45/55/90 | — |
 | `CYP` | Cipro | Nicosia | Trattato di alleanza con Grecia e Turchia | sì / sì | 6 | 45/50/55 | — |
 | `CLP` | Clipperton | Nessuna sede propria (dipendeva da Papeete) | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
+| `COL` | Colombia | Bogotá | Trattato di Rio (TIAR) | sì / sì | 26 | 50/50/50 | — |
 | `COM` | Comore | Dzaoudzi | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `COG` | Congo (Brazzaville) | Brazzaville | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | sì / sì | 1 | 50/50/50 | — |
 | `COD` | Congo (Léopoldville) | Léopoldville | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 6 | 50/50/50 | — |
@@ -212,6 +223,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `DJI` | Costa francese dei Somali | Gibuti | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `DAH` | Dahomey | Porto-Novo | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `DNK` | Danimarca | Copenaghen | NATO | sì / sì | 22 | 55/68/45 | — |
+| `ECU` | Ecuador | Quito | Trattato di Rio (TIAR) | sì / sì | 20 | 50/50/50 | — |
 | `EST` | Estonia | Tallinn | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | sì / sì | 1 | 40/50/55 | — |
 | `ETH` | Etiopia | Addis Abeba | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `RHF` | Federazione della Rhodesia e del Nyasaland | Salisbury | Amministrato dal Regno Unito | sì / sì | 3 | 50/50/50 | — |
@@ -232,6 +244,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `GUM` | Guam | Agana | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `GIN` | Guinea | Conakry | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `GNB` | Guinea portoghese | Bissau | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
+| `GUY` | Guyana britannica | Georgetown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
+| `GUF` | Guyana francese | Caienna | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `HAW` | Hawaii | Honolulu | Stato federato degli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `HKG` | Hong Kong | Victoria | Colonia britannica | sì / sì | 1 | 65/60/55 | — |
 | `IFN` | Ifni | Sidi Ifni | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
@@ -246,6 +260,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `ACI` | Isole Ashmore e Cartier | Nessuna (isole disabitate, unite al Territorio del Nord) | Territorio australiano di Ashmore e Cartier | sì / sì | 1 | 50/50/50 | — |
 | `CCK` | Isole Cocos (Keeling) | West Island (sede del governo australiano) | Amministrato dall’Australia | sì / sì | 1 | 50/50/50 | — |
 | `COK` | Isole Cook | Rarotonga (isola sede dell’amministrazione) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
+| `FLK` | Isole Falkland | Stanley | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `HMI` | Isole Heard e McDonald | Nessuna sede accertata (da verificare) | Territorio australiano delle isole Heard e McDonald | no / sì | 1 | 50/50/50 | capitale |
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
@@ -286,6 +301,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
+| `PRY` | Paraguay | Asunción | Trattato di Rio (TIAR) | sì / sì | 17 | 50/50/50 | — |
+| `PER` | Perù | Lima | Trattato di Rio (TIAR) | sì / sì | 24 | 50/50/50 | — |
 | `PCN` | Pitcairn | Adamstown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `PYF` | Polinesia francese | Papeete | Amministrato dalla Francia | sì / sì | 5 | 50/50/50 | — |
 | `POL` | Polonia | Varsavia | Patto di Varsavia | sì / sì | 22 | 45/55/65 | — |
@@ -317,6 +334,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `ESP` | Spagna | Madrid | Accordi di Madrid con USA (cooperazione militare, non NATO) | sì / sì | 50 | 40/55/45 | — |
 | `ARE` | Stati della Tregua (Emirati Arabi Uniti) | Nessuna capitale unica (sette sceiccati distinti) | Stati protetti britannici | sì / sì | 1 | 35/50/40 | — |
 | `SDN` | Sudan | Khartoum | Non aggressione e consultazione con i Paesi arabi | sì / sì | 9 | 50/50/50 | — |
+| `SUR` | Suriname | Paramaribo | Paese autonomo del Regno dei Paesi Bassi | sì / sì | 1 | 50/50/50 | — |
 | `SWE` | Svezia | Stoccolma | Non allineamento militare in pace; neutralità in guerra | sì / sì | 25 | 55/70/40 | — |
 | `CHE` | Svizzera | Berna (città federale; sede del governo) | Neutralità permanente | sì / sì | 25 | 65/80/35 | — |
 | `SWZ` | Swaziland | Mbabane | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
@@ -339,7 +357,9 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `HUN` | Ungheria | Budapest | Patto di Varsavia | sì / sì | 20 | 45/50/50 | — |
 | `URSS` | Unione Sovietica | Mosca | Patto di Varsavia | sì / sì | 20 | 50/55/90 | — |
 | `ZAF` | Unione Sudafricana | Pretoria (governo); Città del Capo (legislatura); Bloemfontein (Appellate Division) | Accordi di Simonstown con il Regno Unito (difesa delle rotte marittime) | sì / sì | 4 | 50/50/50 | — |
+| `URY` | Uruguay | Montevideo | Trattato di Rio (TIAR) | sì / sì | 19 | 50/50/50 | — |
 | `UZB` | Uzbekistan | Tashkent | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
+| `VEN` | Venezuela | Caracas | Trattato di Rio (TIAR) | sì / sì | 24 | 50/50/50 | — |
 | `VNN` | Vietnam del Nord | Hanoi | Blocco comunista | sì / sì | 1 | 30/55/55 | — |
 | `VNS` | Vietnam del Sud | Saigon | Protocollo SEATO (non membro; sostegno USA) | sì / sì | 1 | 35/40/60 | — |
 | `WLF` | Wallis e Futuna | Mata-Utu | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
@@ -426,12 +446,12 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 
 | Testo | Province | Quali | Dice «da verificare» |
 |---|---|---|---|
-| Unità territoriale iniziale; parametri ludici provvisori. | 76 | Capo Verde, Guinea portoghese, Regione equatoriale spagnola, Gambia, Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Sierra Leone, Togo, Repubblica del Camerun, Camerun britannico, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Tanganica, Zanzibar, Repubblica Somala, Costa francese dei Somali, Etiopia, Angola, Africa del Sud-Ovest, Basutoland, Bechuanaland, Swaziland, Comore, Riunione, Mauritius, Marocco, Sahara spagnolo, Algeria, Tunisia, Regione egiziana della RAU, São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha, Ifni, Ceuta, Melilla, Terre australi francesi (isole), Isole sparse francesi dell’Oceano Indiano, Nuova Guinea olandese, Nuova Caledonia, Isole Salomone britanniche, Figi, Tonga, Samoa occidentali, Nauru, Guam, Samoa americane, Hawaii, Gilbert ed Ellice, Nuove Ebridi, Isole Cook, Niue, Tokelau, Pitcairn, Wallis e Futuna, Norfolk, Isola di Natale, Isole Cocos (Keeling), Isole minori statunitensi del Pacifico, Isola di Pasqua, Clipperton, Canton ed Enderbury, Isole Ashmore e Cartier, Isole Heard e McDonald | no |
+| Unità territoriale iniziale; parametri ludici provvisori. | 80 | Capo Verde, Guinea portoghese, Regione equatoriale spagnola, Gambia, Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Sierra Leone, Togo, Repubblica del Camerun, Camerun britannico, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Tanganica, Zanzibar, Repubblica Somala, Costa francese dei Somali, Etiopia, Angola, Africa del Sud-Ovest, Basutoland, Bechuanaland, Swaziland, Comore, Riunione, Mauritius, Marocco, Sahara spagnolo, Algeria, Tunisia, Regione egiziana della RAU, São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha, Ifni, Ceuta, Melilla, Terre australi francesi (isole), Isole sparse francesi dell’Oceano Indiano, Nuova Guinea olandese, Nuova Caledonia, Isole Salomone britanniche, Figi, Tonga, Samoa occidentali, Nauru, Guam, Samoa americane, Hawaii, Gilbert ed Ellice, Nuove Ebridi, Isole Cook, Niue, Tokelau, Pitcairn, Wallis e Futuna, Norfolk, Isola di Natale, Isole Cocos (Keeling), Isole minori statunitensi del Pacifico, Isola di Pasqua, Guyana britannica, Suriname, Guyana francese, Isole Falkland, Clipperton, Canton ed Enderbury, Isole Ashmore e Cartier, Isole Heard e McDonald | no |
 | Dettagli storici da verificare. | 29 | Guinea portoghese, Gambia, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Togo, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Uganda, Kenya, Costa francese dei Somali, Basutoland, Tunisia, Nuova Caledonia, Isole Salomone britanniche, Figi, Guam, Samoa americane, Isole Cook, Niue, Tokelau, Pitcairn, Norfolk, Isola di Natale, Isole Cocos (Keeling) | sì |
 | Stato indipendente | 19 | Repubblica del Mali, Senegal, Dahomey, Mauritania, Niger, Costa d’Avorio, Guinea, Alto Volta, Liberia, Togo, Repubblica del Camerun, Nigeria, Gabon, Repubblica Centrafricana, Ciad, Congo (Brazzaville), Repubblica Somala, Marocco, Tunisia | no |
 | Repubblica dell’URSS nel 1960, non firmataria autonoma del Patto di Varsavia (fonte nella scheda); separazione sulla mappa = convenzione di gioco | 11 | Ucraina, Bielorussia, Moldavia, Georgia, Armenia, Azerbaigian, Kazakistan, Uzbekistan, Turkmenistan, Tagikistan, Kirghizistan | no |
+| Colonia britannica | 6 | Mauritius, Seychelles, Figi, Gilbert ed Ellice, Guyana britannica, Isole Falkland | no |
 | Protettorato britannico | 5 | Uganda, Zanzibar, Bechuanaland, Swaziland, Isole Salomone britanniche | no |
-| Colonia britannica | 4 | Mauritius, Seychelles, Figi, Gilbert ed Ellice | no |
 | Provincia d’oltremare portoghese | 4 | Capo Verde, Guinea portoghese, Angola, São Tomé e Príncipe | no |
 | Colonia e protettorato britannici | 3 | Gambia, Sierra Leone, Kenya | no |
 | Marcatori insulari convenzionali. | 3 | São Tomé e Príncipe, Seychelles, Sant’Elena, Ascensione e Tristan da Cunha | no |
@@ -441,14 +461,18 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Territorio esterno australiano | 3 | Norfolk, Isola di Natale, Isole Cocos (Keeling) | no |
 | Città sotto sovranità spagnola | 2 | Ceuta, Melilla | no |
 | Colonia britannica e dipendenze | 2 | Sant’Elena, Ascensione e Tristan da Cunha, Pitcairn | no |
+| Dipartimento d’oltremare francese | 2 | Riunione, Guyana francese | no |
 | Dipendenza neozelandese | 2 | Isole Cook, Niue | no |
 | Non Stato autonomo; marcatore convenzionale. | 2 | Ceuta, Melilla | no |
 | Territorio fiduciario ONU sotto amministrazione britannica | 2 | Camerun britannico, Tanganica | no |
 | Territorio non incorporato degli Stati Uniti | 2 | Guam, Samoa americane | no |
 | Accorpate in un’unica unità di gioco; sede comune da verificare. | 1 | Regione equatoriale spagnola | sì |
+| Amministrata dal Regno Unito, non Stato indipendente. | 1 | Guyana britannica | no |
+| Amministrate dal Regno Unito, rivendicate dall’Argentina. Il disegno include la Georgia del Sud. | 1 | Isole Falkland | no |
 | Amministrazione effettiva australiana; nessuna capitale ufficiale presunta. | 1 | Nauru | no |
 | Atto del 1933, territorio esterno; amministrazione puntuale da verificare. | 1 | Isole Ashmore e Cartier | sì |
 | Atto del 1953, art. 3 e allegato; isole subantartiche nell’Oceano Indiano, non continente antartico. | 1 | Isole Heard e McDonald | no |
+| Autonomo negli affari interni, parte del Regno dei Paesi Bassi. | 1 | Suriname | no |
 | Colonie britanniche fino al 1963 | 1 | Borneo Britannico (Sarawak e Nord Borneo) | no |
 | Condominio anglo-francese | 1 | Nuove Ebridi | no |
 | Condominio anglo-statunitense | 1 | Canton ed Enderbury | no |
@@ -459,7 +483,6 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Dal 28 novembre 1960; non ancora membro ONU. | 1 | Mauritania | no |
 | Decreto 60-555, art. 1, in vigore dal 14 giugno 1960. Sovranità rivendicata e status contestati da approfondire; non parte delle TAAF fino al 2007. | 1 | Isole sparse francesi dell’Oceano Indiano | no |
 | Dipartimenti francesi in guerra d’indipendenza | 1 | Algeria | no |
-| Dipartimento d’oltremare francese | 1 | Riunione | no |
 | Distinzione capitale ufficiale e sede effettiva da verificare. | 1 | Dahomey | sì |
 | Divisione dal Vietnam del Nord al 17° parallelo (approssimata) | 1 | Vietnam del Sud | no |
 | Divisione dal Vietnam del Sud al 17° parallelo (approssimata) | 1 | Vietnam del Nord | no |
@@ -484,8 +507,10 @@ I testi di `COUNTRY_NOTES` contengono molte affermazioni storiche precise (date 
 | Non confondere con colonia Gilbert ed Ellice; la serie statistica ONU del 1964 le aggrega. | 1 | Canton ed Enderbury | no |
 | Non Kiribati e Tuvalu indipendenti; marcatori esemplificativi. | 1 | Gilbert ed Ellice | no |
 | Non Vanuatu indipendente, amministrazione congiunta. | 1 | Nuove Ebridi | no |
+| Paese autonomo del Regno dei Paesi Bassi | 1 | Suriname | no |
 | Parte del Cile; stato amministrativo puntuale da verificare. | 1 | Isola di Pasqua | sì |
 | Parte della Francia, non colonia indipendente. | 1 | Riunione | no |
+| Parte della Francia, non Stato indipendente. | 1 | Guyana francese | no |
 | Parti settentrionale e meridionale distinte, accorpate in questa unità; sede settentrionale da verificare. Non territorio camerunese indipendente nel 1960. | 1 | Camerun britannico | sì |
 | Possedimenti insulari statunitensi | 1 | Isole minori statunitensi del Pacifico | no |
 | Possedimento francese | 1 | Clipperton | no |
