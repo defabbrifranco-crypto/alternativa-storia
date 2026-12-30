@@ -24,7 +24,8 @@
       "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
       "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)",
       "DDR_SJ1961": "Statistisches Jahrbuch der DDR 1961, popolazione al 31 dicembre 1960, https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1961/pdf/514402644_0039.pdf",
-      "BRD_FSA_1960": "Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf"
+      "BRD_FSA_1960": "Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf",
+      "US_CZ1960": "US Census Bureau, popolazione della Zona del Canale dal primo censimento al 1970, censimento del 1° aprile 1960, https://census.gov/history/pdf/1970canalzone-oct2016.pdf"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -3798,6 +3799,369 @@
         "SCHEDA_STATO"
       ],
       "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_gtm",
+      "entity": "Guatemala",
+      "map_id": "GTM",
+      "value": 4186000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Guatemala",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_hnd",
+      "entity": "Honduras",
+      "map_id": "HND",
+      "value": 2121000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Honduras",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_slv",
+      "entity": "El Salvador",
+      "map_id": "SLV",
+      "value": 2870000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "El Salvador",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_nic",
+      "entity": "Nicaragua",
+      "map_id": "NIC",
+      "value": 1836000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Nicaragua",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_cri",
+      "entity": "Costa Rica",
+      "map_id": "CRI",
+      "value": 1378000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Costa Rica",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_pan",
+      "entity": "Panama",
+      "map_id": "PAN",
+      "value": 1160000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Panama",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. La stima riguarda il Panama di oggi e potrebbe comprendere la Zona del Canale.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_cub",
+      "entity": "Cuba",
+      "map_id": "CUB",
+      "value": 7387000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Cuba",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_hti",
+      "entity": "Haiti",
+      "map_id": "HTI",
+      "value": 3929000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Haiti",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_dom",
+      "entity": "Repubblica Dominicana",
+      "map_id": "DOM",
+      "value": 3373000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Repubblica Dominicana",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_blz",
+      "entity": "Honduras britannico",
+      "map_id": "BLZ",
+      "value": 93600,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Honduras britannico",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_pcz",
+      "entity": "Zona del Canale di Panama",
+      "map_id": "PCZ",
+      "value": 42122,
+      "status_1960_12_31": "Concessione amministrata dagli Stati Uniti",
+      "status_origin": "revisione",
+      "perimeter": "Zona del Canale di Panama",
+      "source_id": "US_CZ1960",
+      "verified": false,
+      "alternative_values": [],
+      "flags": [
+        "serie_diversa"
+      ],
+      "note": "Data del dato: 1 aprile 1960 (censimento degli Stati Uniti). Non è un valore del 31 dicembre 1960; da verificare.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "1 aprile 1960"
+    },
+    {
+      "id": "exp_bwi",
+      "entity": "Federazione delle Indie Occidentali",
+      "map_id": "BWI",
+      "value": 3248000,
+      "status_1960_12_31": "Federazione di colonie britanniche",
+      "status_origin": "revisione",
+      "perimeter": "Federazione delle Indie Occidentali",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Somma dei dieci membri e delle Cayman e Turks e Caicos.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bhs",
+      "entity": "Bahamas",
+      "map_id": "BHS",
+      "value": 122200,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Bahamas",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_vgb",
+      "entity": "Isole Vergini britanniche",
+      "map_id": "VGB",
+      "value": 8000,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Isole Vergini britanniche",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ant",
+      "entity": "Antille Olandesi",
+      "map_id": "ANT",
+      "value": 200800,
+      "status_1960_12_31": "Paese autonomo del Regno dei Paesi Bassi",
+      "status_origin": "revisione",
+      "perimeter": "Antille Olandesi",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Somma delle isole.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_glp",
+      "entity": "Guadalupa",
+      "map_id": "GLP",
+      "value": 293000,
+      "status_1960_12_31": "Dipartimento d’oltremare francese",
+      "status_origin": "revisione",
+      "perimeter": "Guadalupa",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Somma di Guadalupa, Saint-Martin e Saint-Barthélemy.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_mtq",
+      "entity": "Martinica",
+      "map_id": "MTQ",
+      "value": 294600,
+      "status_1960_12_31": "Dipartimento d’oltremare francese",
+      "status_origin": "revisione",
+      "perimeter": "Martinica",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_pri",
+      "entity": "Porto Rico",
+      "map_id": "PRI",
+      "value": 2401000,
+      "status_1960_12_31": "Commonwealth associato agli Stati Uniti",
+      "status_origin": "revisione",
+      "perimeter": "Porto Rico",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_vir",
+      "entity": "Isole Vergini statunitensi",
+      "map_id": "VIR",
+      "value": 35400,
+      "status_1960_12_31": "Territorio non incorporato degli Stati Uniti",
+      "status_origin": "revisione",
+      "perimeter": "Isole Vergini statunitensi",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-30",
       "reference_date": "31 dicembre 1960"
     }
   ]
