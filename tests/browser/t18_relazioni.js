@@ -103,7 +103,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('ogni Stato ha almeno una provincia sulla mappa (sono tutti in gioco)', ID.every(c => N[c] > 0), ID.filter(c => !N[c]));
   const coppie = [];
   for (let i = 0; i < ID.length; i++) for (let j = i + 1; j < ID.length; j++) coppie.push([ID[i], ID[j]]);
-  check('ci sono 17.578 coppie (188 unità)', ID.length === 188 && coppie.length === 17578, coppie.length);
+  check('ci sono 21.321 coppie (207 unità)', ID.length === 207 && coppie.length === 21321, coppie.length);
   const pag = await ev(cp => cp.map(([a, b]) => [window.__t.relBaseline(a, b), window.__t.relBaseline(b, a), window.__t.relGet(a, b)]), coppie);
   const att = coppie.map(([a, b]) => base(a, b));
   const diversi = coppie.map((c, i) => [c, pag[i][0], att[i]]).filter(([, p, a]) => p !== a);
@@ -155,7 +155,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   let P = await panel();
   check('in una partita sulla mappa il pannello si vede: sezione con titolo «Relazioni» (h3) a cui è collegata', !P.hidden && P.tag === 'SECTION' && P.labelled === 'relTitle' && P.title === 'Relazioni' && P.titleTag === 'H3', P);
   const E0 = elenco('ITA');
-  check('l\'elenco ha tutti gli altri unità (187) e non quello del giocatore, e il titolo lo dice', P.items.length === 187 && !P.items.some(i => i.name === 'Italia') && P.summary === 'Tutte le relazioni (187)', [P.items.length, P.summary]);
+  check('l\'elenco ha tutti gli altri unità (206) e non quello del giocatore, e il titolo lo dice', P.items.length === 206 && !P.items.some(i => i.name === 'Italia') && P.summary === 'Tutte le relazioni (206)', [P.items.length, P.summary]);
   check('l\'elenco è nell\'ordine giusto: dal valore più alto, a parità per nome; con i valori giusti', JSON.stringify(P.items.map(i => [i.name, i.val])) === JSON.stringify(E0.map(x => [x.name, segno(x.v)])),
     P.items.map(i => [i.name, i.val]).slice(0, 4));
   check('ogni voce dice la fascia a parole (non solo col colore) e, all\'inizio, non dice «dall\'inizio»', P.items.every((i, k) => i.sub === banda(E0[k].v)), P.items.slice(0, 3));
@@ -186,7 +186,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   check('«Più vicine» e «Più ostili» si aggiornano (Regno Unito +100 in testa; Unione Sovietica −100 in testa), con lo stesso ordine del calcolo indipendente',
     P.best.startsWith('Più vicine: Regno Unito +100 · ') && P.worst.startsWith('Più ostili: Unione Sovietica −100 · ')
     && P.best === 'Più vicine: ' + piuVicine('ITA', DEV, 3).map(x => x.name + ' ' + segno(x.v)).join(' · ') && P.worst === 'Più ostili: ' + piuOstili('ITA', DEV, 3).map(x => x.name + ' ' + segno(x.v)).join(' · '), [P.best, P.worst]);
-  check('il titolo conta ancora 187 voci', P.summary === 'Tutte le relazioni (187)');
+  check('il titolo conta ancora 206 voci', P.summary === 'Tutte le relazioni (206)');
   const geom = await ev(() => {
     const out = {}, items = [...document.querySelectorAll('#relList li')];
     for (const name of ['Regno Unito', 'Unione Sovietica', 'Francia']) {
@@ -521,7 +521,7 @@ const AVVISO = n => `⚠️ Variazioni di relazione ignorate: ${n} (Stati o valo
   const ostili5 = elenco('ITA').filter(x => x.v <= -26).sort((x, y) => x.v - y.v || perTaglia(x, y)).slice(0, 5).map(x => x.c);
   check('…i cinque più vicini e i cinque più ostili, i più popolosi a parità: Giappone, Brasile, Germania Ovest, Regno Unito, Francia; Cina, Unione Sovietica, Polonia, Romania, Germania Est (a mano)',
     JSON.stringify(amici5) === JSON.stringify(['JPN', 'BRA', 'FRG', 'GBR', 'FRA']) && JSON.stringify(ostili5) === JSON.stringify(['CHN', 'URSS', 'POL', 'ROU', 'GDR']) && [...amici5, ...ostili5].every(c => codici.includes(c)), [amici5, ostili5, codici]);
-  check('…in più al massimo 3 Stati messi in primo piano in questo turno: da 10 a 13 voci, ognuna con il suo codice, senza doppioni (non tutti e 187)', righe.length >= 10 && righe.length <= 13 && codici.every(Boolean) && new Set(codici).size === righe.length, righe);
+  check('…in più al massimo 3 Stati messi in primo piano in questo turno: da 10 a 13 voci, ognuna con il suo codice, senza doppioni (non tutti e 206)', righe.length >= 10 && righe.length <= 13 && codici.every(Boolean) && new Set(codici).size === righe.length, righe);
   check('…non ci sono le coppie «cambiate» finché nulla è cambiato', !/Altre coppie cambiate/.test(ctx));
   const somm0 = await ev(() => window.__t.relationsSummary());
   check('il riassunto per il consigliere, all\'inizio: i tre più vicini e i tre più ostili, i più popolosi a parità (valori scritti a mano)',

@@ -2,7 +2,7 @@ const {launch,check,summary,playTurn}=require('./harness');
 (async()=>{
  const {browser,page,errors,store}=await launch({width:1000,height:840,mobile:false});
  const ev=fn=>page.evaluate(fn);
- check('nuove unità e geometrie sulla pagina',await ev(()=>Object.keys(window.__t.provinces).length===1409&&Object.keys(window.__t.countries).length===188&&!!document.querySelector('[data-id="NGU_SEP"]')));
+ check('nuove unità e geometrie sulla pagina',await ev(()=>Object.keys(window.__t.provinces).length===1557&&Object.keys(window.__t.countries).length===207&&!!document.querySelector('[data-id="NGU_SEP"]')));
  await page.click('#africaBtn');
  await page.fill('#terrSearch','Ghana');
  check('ricerca Ghana',await ev(()=>document.getElementById('terrResults').textContent.includes('Ghana')));

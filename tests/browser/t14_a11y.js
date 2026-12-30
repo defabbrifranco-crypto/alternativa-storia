@@ -160,7 +160,7 @@ function scanTargets() {
   console.log('— the map by keyboard');
   await ev(() => window.__t.goHome());
   const home = await ev(() => ({ s: window.__t.scale, id: document.querySelector('#mapLayer .province-poly[tabindex="0"]').dataset.id }));
-  await page.focus('#southAmericaBtn');
+  await page.focus('#centralAmericaBtn');
   await page.keyboard.press('Tab');
   const f1 = await ev(() => { const a = document.activeElement; return { id: a.dataset.id, role: a.getAttribute('role'), label: a.getAttribute('aria-label'), ring: document.querySelectorAll('#mapLayer .foc-ring').length,
     rings: (window.MAP_SVG.provincePolys[a.dataset.id] || []).length }; });
