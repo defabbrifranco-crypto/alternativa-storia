@@ -24,22 +24,22 @@ I documenti ([`METODOLOGIA.md`](METODOLOGIA.md)) usano tre livelli: *verificato*
 <!-- CENSIMENTO contatori INIZIO (generato da scripts/censimento-dati.js: non modificare a mano, si aggiorna con «npm run censimento») -->
 | Che cosa | Nome nel codice | Quanti |
 |---|---|---|
-| Stati | `states_1960.json` | 188 |
-| Stati giocabili (`playable: true`) | `states_1960.json` | 177 |
-| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 182 su 188 |
-| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 186 su 188 |
-| Province in tutto | `provinces` | 1.409 |
+| Stati | `states_1960.json` | 207 |
+| Stati giocabili (`playable: true`) | `states_1960.json` | 194 |
+| Capitali verificate su una fonte (`capital_verified`) | `states_1960.json` | 201 su 207 |
+| Etichette politico-militari verificate su una fonte (`alliance_verified`) | `states_1960.json` | 205 su 207 |
+| Province in tutto | `provinces` | 1.557 |
 | Province di Stati senza suddivisioni | `provinces` (`mkMain`) | 116 |
-| Unità regionali | `REGION_UNITS` | 1.293 |
-| Stati suddivisi in unità regionali | `REGION_UNITS` | 72 |
-| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 56 |
-| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 13 |
+| Unità regionali | `REGION_UNITS` | 1.441 |
+| Stati suddivisi in unità regionali | `REGION_UNITS` | 91 |
+| Tipi di unità (provincia, distretto, Land…) | `REGION_TYPES` | 63 |
+| Modi in cui è stato trovato il punto di un'unità | `REGION_METHODS` | 16 |
 | Stati con una nota sull'estensione | `TERRITORY_NOTES` | 7 |
 | Unità con una nota | `UNIT_NOTES` | 2 |
 | Stati suddivisi con le note dei file | `COUNTRY_NOTES` | 47 |
 | Stati non suddivisi con la spiegazione del perché | `SINGLE_NOTES` | 11 |
-| Province con l'elenco dei vicini | `PROV_ORDER` | 1.409 |
-| Coppie di province confinanti | `ADJ` | 3.823 |
+| Province con l'elenco dei vicini | `PROV_ORDER` | 1.557 |
+| Coppie di province confinanti | `ADJ` | 4.147 |
 | Vecchi identificativi di province (salvataggi precedenti) | `LEGACY` | 59 |
 | Divisioni del Pakistan: ala occidentale / ala orientale | `WING_UNITS` | 9 / 3 |
 
@@ -47,8 +47,8 @@ Forma sulla mappa delle unità regionali (`REGION_KINDS`):
 
 | Forma | Come la descrive la scheda | Unità |
 |---|---|---|
-| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 1242 |
-| `marker` | marcatore convenzionale (isola o unità senza contorno) | 27 |
+| `cell` | cella calcolata dal punto del file: confine approssimato, non storico | 1387 |
+| `marker` | marcatore convenzionale (isola o unità senza contorno) | 30 |
 | `blob` | forma disegnata a mano (non è un confine reale) | 2 |
 | `disc` | cerchio convenzionale (città) | 22 |
 
@@ -65,10 +65,13 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Punto storico / centro regionale | 17 |
 | Ricostruzione cartografica documentata; limiti approssimati | 83 |
 | Arcipelaghi: geografia Natural Earth, raggruppamento storico | 11 |
-| Confini amministrativi di oggi (Natural Earth 1:10m); limiti approssimati | 182 |
+| Confini amministrativi di oggi (Natural Earth 1:10m); limiti approssimati | 307 |
 | Comuni di oggi raggruppati secondo le province del 1960; limiti approssimati | 25 |
 | Confine comunale di oggi (geoBoundaries); limiti approssimati | 2 |
-| Cerchio o marcatore convenzionale (città o isole) | 6 |
+| Cerchio o marcatore convenzionale (città o isole) | 9 |
+| Unità amministrative di oggi raggruppate secondo la divisione del 1960; limiti approssimati | 16 |
+| Provincia di oggi più i distretti dell’attuale comarca Ngäbe-Buglé (Natural Earth, geoBoundaries); limiti approssimati | 3 |
+| Fascia di cinque miglia per lato attorno al Canale di Panama, ricostruita; limiti approssimati | 1 |
 <!-- CENSIMENTO contatori FINE -->
 
 ## 1. Stati: nome, capitale, alleanza, colore
@@ -86,19 +89,19 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 <!-- CENSIMENTO alleanze INIZIO (generato da scripts/censimento-dati.js: non modificare a mano, si aggiorna con «npm run censimento») -->
 | Etichetta di alleanza | Stati | Quali (codici) |
 |---|---|---|
-| Amministrato dal Regno Unito | 18 | `BAS`, `BEC`, `FJI`, `FLK`, `GEL`, `GMB`, `GUY`, `KEN`, `MUS`, `PCN`, `RHF`, `SHL`, `SLB`, `SLE`, `SWZ`, `SYC`, `UGA`, `ZNZ` |
+| Amministrato dal Regno Unito | 22 | `BAS`, `BEC`, `BHS`, `BLZ`, `BWI`, `FJI`, `FLK`, `GEL`, `GMB`, `GUY`, `KEN`, `MUS`, `PCN`, `RHF`, `SHL`, `SLB`, `SLE`, `SWZ`, `SYC`, `UGA`, `VGB`, `ZNZ` |
+| Trattato di Rio (TIAR) | 18 | `ARG`, `BOL`, `BRA`, `CHL`, `COL`, `CRI`, `DOM`, `ECU`, `GTM`, `HND`, `HTI`, `NIC`, `PAN`, `PER`, `PRY`, `SLV`, `URY`, `VEN` |
 | NATO | 13 | `BEL`, `DNK`, `FRA`, `FRG`, `GBR`, `GRC`, `ISL`, `ITA`, `LUX`, `NLD`, `NOR`, `PRT`, `TUR` |
+| Amministrato dalla Francia | 11 | `CLP`, `COM`, `DJI`, `DZA`, `GLP`, `GUF`, `MTQ`, `NCL`, `PYF`, `REU`, `WLF` |
 | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | 11 | `ARM`, `AZE`, `BLR`, `GEO`, `KAZ`, `KGZ`, `MDA`, `TJK`, `TKM`, `UKR`, `UZB` |
 | Nessun trattato di alleanza registrato nel 1960 | 10 | `CIV`, `CMR`, `COD`, `DAH`, `GHA`, `MRT`, `NER`, `SOM`, `TGO`, `VOL` |
-| Trattato di Rio (TIAR) | 10 | `ARG`, `BOL`, `BRA`, `CHL`, `COL`, `ECU`, `PER`, `PRY`, `URY`, `VEN` |
-| Amministrato dalla Francia | 9 | `CLP`, `COM`, `DJI`, `DZA`, `GUF`, `NCL`, `PYF`, `REU`, `WLF` |
 | Patto di Varsavia | 8 | `ALB`, `BGR`, `GDR`, `HUN`, `POL`, `ROU`, `TCH`, `URSS` |
 | Non allineata | 7 | `AFG`, `IDN`, `IND`, `KHM`, `LKA`, `MMR`, `YUG` |
+| Amministrato dagli Stati Uniti | 6 | `ASM`, `GUM`, `PCZ`, `PRI`, `USI`, `VIR` |
 | Amministrato dal Portogallo | 5 | `AGO`, `CPV`, `GNB`, `MOZ`, `STP` |
 | Lega araba (appartenenza politica) | 5 | `IRQ`, `JOR`, `LBN`, `SAU`, `YEM` |
 | Stato protetto britannico | 4 | `BHR`, `BRN`, `KWT`, `QAT` |
 | Alleata USA | 3 | `JPN`, `KOR`, `TWN` |
-| Amministrato dagli Stati Uniti | 3 | `ASM`, `GUM`, `USI` |
 | Amministrato dalla Nuova Zelanda | 3 | `COK`, `NIU`, `TKL` |
 | Amministrato dalla Spagna | 3 | `GNQ`, `IFN`, `SAH` |
 | Amministrato dall’Australia | 3 | `CCK`, `CXR`, `NFK` |
@@ -109,6 +112,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Colonia britannica | 2 | `BRB`, `HKG` |
 | Colonia portoghese | 2 | `MAC`, `TLS` |
 | Nessun patto di difesa registrato nel 1960 | 2 | `ETH`, `GIN` |
+| Paese autonomo del Regno dei Paesi Bassi | 2 | `ANT`, `SUR` |
 | SEATO | 2 | `PHL`, `THA` |
 | Territorio fiduciario ONU sotto amministrazione britannica | 2 | `BCM`, `TAN` |
 | Territorio spagnolo (piazza di sovranità) | 2 | `CEU`, `MEL` |
@@ -123,6 +127,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | CENTO | 1 | `IRN` |
 | Condominio anglo-francese | 1 | `NHB` |
 | Condominio anglo-statunitense | 1 | `CEN` |
+| Crisi con gli Stati Uniti e avvicinamento all’URSS | 1 | `CUB` |
 | Intesa di consultazione con gli Stati Uniti; nessun patto di difesa registrato | 1 | `LBR` |
 | Isole sotto autorità del ministro francese d’oltremare | 1 | `EPR` |
 | Neutralità e trattato di assistenza condizionata con URSS (1948) | 1 | `FIN` |
@@ -133,7 +138,6 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | Non aggressione e consultazione con i Paesi arabi; intesa con la Francia | 1 | `MAR` |
 | Non allineamento militare in pace; neutralità in guerra | 1 | `SWE` |
 | Orientamento da verificare | 1 | `ISR` |
-| Paese autonomo del Regno dei Paesi Bassi | 1 | `SUR` |
 | Patti di difesa con Regno Unito e Tunisia; consultazione con la Francia | 1 | `LBY` |
 | Patto di difesa con Francia, Ciad e Congo | 1 | `CAF` |
 | Patto di difesa con Francia, Repubblica Centrafricana e Ciad | 1 | `COG` |
@@ -183,12 +187,14 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `DZA` | Algeria | Algeri | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `VOL` | Alto Volta | Ouagadougou | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `AGO` | Angola | Luanda | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
+| `ANT` | Antille Olandesi | Willemstad | Paese autonomo del Regno dei Paesi Bassi | sì / sì | 4 | 50/50/50 | — |
 | `SAU` | Arabia Saudita | Riyad | Lega araba (appartenenza politica) | sì / sì | 1 | 35/60/75 | — |
 | `ARG` | Argentina | Buenos Aires | Trattato di Rio (TIAR) | sì / sì | 24 | 50/50/50 | — |
 | `ARM` | Armenia | Erevan | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
 | `AUS` | Australia | Canberra | ANZUS e SEATO | sì / sì | 8 | 50/50/50 | — |
 | `AUT` | Austria | Vienna | Neutralità permanente (legge del 1955) | sì / sì | 9 | 55/68/40 | — |
 | `AZE` | Azerbaigian | Baku | RSS dell’URSS (non membro autonomo del Patto di Varsavia) | sì / sì | 1 | 35/50/40 | — |
+| `BHS` | Bahamas | Nassau | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `BHR` | Bahrein | Manama | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `BAS` | Basutoland | Maseru | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `BEC` | Bechuanaland | Mafeking (sede esterna) | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
@@ -221,12 +227,16 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `KOR` | Corea del Sud | Seul | Alleata USA | sì / sì | 10 | 45/40/70 | — |
 | `CIV` | Costa d’Avorio | Abidjan | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `DJI` | Costa francese dei Somali | Gibuti | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
+| `CRI` | Costa Rica | San José | Trattato di Rio (TIAR) | sì / sì | 7 | 50/50/50 | — |
+| `CUB` | Cuba | L’Avana | Crisi con gli Stati Uniti e avvicinamento all’URSS | sì / sì | 6 | 50/50/50 | — |
 | `DAH` | Dahomey | Porto-Novo | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `DNK` | Danimarca | Copenaghen | NATO | sì / sì | 22 | 55/68/45 | — |
 | `ECU` | Ecuador | Quito | Trattato di Rio (TIAR) | sì / sì | 20 | 50/50/50 | — |
+| `SLV` | El Salvador | San Salvador | Trattato di Rio (TIAR) | sì / sì | 14 | 50/50/50 | — |
 | `EST` | Estonia | Tallinn | RSS sotto controllo sovietico (annessione non universalmente riconosciuta) | sì / sì | 1 | 40/50/55 | — |
 | `ETH` | Etiopia | Addis Abeba | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `RHF` | Federazione della Rhodesia e del Nyasaland | Salisbury | Amministrato dal Regno Unito | sì / sì | 3 | 50/50/50 | — |
+| `BWI` | Federazione delle Indie Occidentali | Port of Spain | Amministrato dal Regno Unito | sì / sì | 12 | 50/50/50 | — |
 | `FJI` | Figi | Suva | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `PHL` | Filippine | Quezon City (capitale ufficiale dal 1948 al 1976; molte funzioni di governo restavano a Manila) | SEATO | sì / sì | 54 | 40/55/55 | — |
 | `FIN` | Finlandia | Helsinki | Neutralità e trattato di assistenza condizionata con URSS (1948) | sì / sì | 12 | 45/60/50 | — |
@@ -241,12 +251,17 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `GEL` | Gilbert ed Ellice | Tarawa | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `JOR` | Giordania | Amman | Lega araba (appartenenza politica) | sì / sì | 8 | 35/50/40 | — |
 | `GRC` | Grecia | Atene | NATO | sì / sì | 49 | 45/55/60 | — |
+| `GLP` | Guadalupa | Basse-Terre | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `GUM` | Guam | Agana | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
+| `GTM` | Guatemala | Città del Guatemala | Trattato di Rio (TIAR) | sì / sì | 22 | 50/50/50 | — |
 | `GIN` | Guinea | Conakry | Nessun patto di difesa registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `GNB` | Guinea portoghese | Bissau | Amministrato dal Portogallo | sì / sì | 1 | 50/50/50 | — |
 | `GUY` | Guyana britannica | Georgetown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `GUF` | Guyana francese | Caienna | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
+| `HTI` | Haiti | Port-au-Prince | Trattato di Rio (TIAR) | sì / sì | 6 | 50/50/50 | — |
 | `HAW` | Hawaii | Honolulu | Stato federato degli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
+| `HND` | Honduras | Tegucigalpa | Trattato di Rio (TIAR) | sì / sì | 18 | 50/50/50 | — |
+| `BLZ` | Honduras britannico | Belize City | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `HKG` | Hong Kong | Victoria | Colonia britannica | sì / sì | 1 | 65/60/55 | — |
 | `IFN` | Ifni | Sidi Ifni | Amministrato dalla Spagna | sì / sì | 1 | 50/50/50 | — |
 | `IND` | India | Nuova Delhi | Non allineata | sì / sì | 18 | 40/60/80 | — |
@@ -265,6 +280,8 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `USI` | Isole minori statunitensi del Pacifico | Nessuna sede comune accertata (da verificare) | Amministrato dagli Stati Uniti | no / sì | 1 | 50/50/50 | capitale |
 | `SLB` | Isole Salomone britanniche | Honiara | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `EPR` | Isole sparse francesi dell’Oceano Indiano | Prefettura della Riunione (sede esterna, dal 1960) | Isole sotto autorità del ministro francese d’oltremare | sì / sì | 1 | 50/50/50 | — |
+| `VGB` | Isole Vergini britanniche | Road Town | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
+| `VIR` | Isole Vergini statunitensi | Charlotte Amalie | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `ISR` | Israele | Gerusalemme (sede del governo; status contestato; ambasciate a Tel Aviv) | Orientamento da verificare | sì / no | 1 | 60/65/70 | alleanza |
 | `ITA` | Italia | Roma | NATO | sì / sì | 19 | 55/55/60 | — |
 | `YUG` | Iugoslavia | Belgrado | Non allineata | sì / sì | 8 | più valori (4) | — |
@@ -281,6 +298,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `MAC` | Macao | Macao (capitale della provincia portoghese) | Colonia portoghese | sì / sì | 1 | 35/50/40 | — |
 | `MYS` | Malaya (Federazione della Malesia) | Kuala Lumpur | Alleata del Regno Unito | sì / sì | 11 | 45/60/50 | — |
 | `MAR` | Marocco | Rabat | Non aggressione e consultazione con i Paesi arabi; intesa con la Francia | sì / sì | 1 | 50/50/50 | — |
+| `MTQ` | Martinica | Fort-de-France | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `MRT` | Mauritania | Nouakchott | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `MUS` | Mauritius | Port Louis | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `MEL` | Melilla | Melilla | Territorio spagnolo (piazza di sovranità) | sì / sì | 1 | 50/50/50 | — |
@@ -289,6 +307,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `MOZ` | Mozambico | Lourenço Marques | Amministrato dal Portogallo | sì / sì | 9 | 50/50/50 | — |
 | `NRU` | Nauru | Sede amministrativa da verificare | Territorio fiduciario ONU (Australia, Nuova Zelanda e Regno Unito) | no / sì | 1 | 50/50/50 | capitale |
 | `NPL` | Nepal | Kathmandu | Trattato di pace e amicizia con India (1950) | sì / sì | 1 | 35/50/40 | — |
+| `NIC` | Nicaragua | Managua | Trattato di Rio (TIAR) | sì / sì | 16 | 50/50/50 | — |
 | `NER` | Niger | Niamey | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `NGA` | Nigeria | Lagos | Patto di difesa con il Regno Unito firmato solo nel 1961 | sì / sì | 1 | 50/50/50 | — |
 | `NIU` | Niue | Alofi (villaggio principale) | Amministrato dalla Nuova Zelanda | sì / sì | 1 | 50/50/50 | — |
@@ -301,11 +320,13 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `OMN` | Oman | Mascate | Accordo di assistenza con il Regno Unito (1958) | no / sì | 1 | 35/50/40 | — |
 | `NLD` | Paesi Bassi | Amsterdam (capitale riconosciuta dal 1814; governo e parlamento all'Aia) | NATO | sì / sì | 11 | 60/65/50 | — |
 | `PAK` | Pakistan | Rawalpindi (sede del governo dal 1960; trasferimento da Karachi, Islamabad in costruzione) | SEATO e CENTO | sì / sì | 12 | 32/48/55 | — |
+| `PAN` | Panama | Panama | Trattato di Rio (TIAR) | sì / sì | 10 | 50/50/50 | — |
 | `PRY` | Paraguay | Asunción | Trattato di Rio (TIAR) | sì / sì | 17 | 50/50/50 | — |
 | `PER` | Perù | Lima | Trattato di Rio (TIAR) | sì / sì | 24 | 50/50/50 | — |
 | `PCN` | Pitcairn | Adamstown | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
 | `PYF` | Polinesia francese | Papeete | Amministrato dalla Francia | sì / sì | 5 | 50/50/50 | — |
 | `POL` | Polonia | Varsavia | Patto di Varsavia | sì / sì | 22 | 45/55/65 | — |
+| `PRI` | Porto Rico | San Juan | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 | `PRT` | Portogallo | Lisbona | NATO | sì / sì | 22 | 45/60/40 | — |
 | `QAT` | Qatar | Doha | Stato protetto britannico | sì / sì | 1 | 35/50/40 | — |
 | `EGY` | Regione egiziana della RAU | Il Cairo | Regione egiziana della Repubblica Araba Unita (RAU) | sì / sì | 1 | 50/50/50 | — |
@@ -316,6 +337,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `CMR` | Repubblica del Camerun | Yaoundé | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `MLI` | Repubblica del Mali | Bamako | Alleanze e orientamento da verificare | sì / no | 1 | 50/50/50 | alleanza |
 | `TWN` | Repubblica di Cina (Taiwan) | Taipei (sede provvisoria del governo dal 1949) | Alleata USA | sì / sì | 18 | 50/60/70 | — |
+| `DOM` | Repubblica Dominicana | Ciudad Trujillo | Trattato di Rio (TIAR) | sì / sì | 25 | 50/50/50 | — |
 | `MDG` | Repubblica Malgascia | Tananarive | Patto di difesa con la Francia | sì / sì | 6 | 50/50/50 | — |
 | `SOM` | Repubblica Somala | Mogadiscio | Nessun trattato di alleanza registrato nel 1960 | sì / sì | 1 | 50/50/50 | — |
 | `REU` | Riunione | Saint-Denis | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
@@ -365,6 +387,7 @@ Come è stato trovato il punto di ogni unità regionale (`REGION_METHODS`, dichi
 | `WLF` | Wallis e Futuna | Mata-Utu | Amministrato dalla Francia | sì / sì | 1 | 50/50/50 | — |
 | `YEM` | Yemen | Taiz (capitale dal 1948 al 1962; Sana'a prima e dopo) | Lega araba (appartenenza politica) | sì / sì | 1 | 35/50/40 | — |
 | `ZNZ` | Zanzibar | Zanzibar | Amministrato dal Regno Unito | sì / sì | 1 | 50/50/50 | — |
+| `PCZ` | Zona del Canale di Panama | Balboa | Amministrato dagli Stati Uniti | sì / sì | 1 | 50/50/50 | — |
 <!-- CENSIMENTO stati FINE -->
 
 ## 2. Unità regionali e province

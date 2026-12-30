@@ -7,7 +7,10 @@ const g=JSON.parse(read('src/data/expansion-geometry-1960.json'));
 const G=JSON.parse(read('src/data/province-geometry-private-1960.json'));
 // Il Sud America entra già diviso: le sue unità e le sue forme stanno in due file a parte.
 const SA=JSON.parse(read('src/data/sudamerica-plan-1960.json')),SG=JSON.parse(read('src/data/sudamerica-geometry-1960.json'));
-const children=c=>G.child[c+'_MAIN']||(SA.states[c]?SA.states[c].units.map(u=>u.id):[c+'_MAIN']);
+// Anche il Centro America e i Caraibi: un territorio di una sola unità ha lì il suo ID «_MAIN».
+const CA=JSON.parse(read('src/data/centroamerica-plan-1960.json')),CG=JSON.parse(read('src/data/centroamerica-geometry-1960.json'));
+const children=c=>G.child[c+'_MAIN']||(SA.states[c]||CA.states[c]?(SA.states[c]||CA.states[c]).units.map(u=>u.id):[c+'_MAIN']);
+const centroamericani=new Set(STATES.states.filter(r=>r.expansion==='Centro America').map(r=>r.id));
 const sudamericani=new Set(STATES.states.filter(r=>r.expansion==='Sud America').map(r=>r.id));
 const PROVINCE_1960_AUDIT=G.notes;
 const d=require('../scripts/censimento-dati').leggiPagina(html);
@@ -27,21 +30,21 @@ test('base audit v41: tutti i record originali identici; nessuna correzione pers
  assert.equal(hash(POP.records.filter(r=>!r.id.startsWith('exp_'))),'f0e93283b10e37777acce0af8d6f9b0b44f8c2a899fad8076e4f2848c7a9cff0');
  // 27/12/2026: Germania Ovest ed Est con i dati ufficiali al 31 dicembre 1960; il valore di prima resta nell'alternativa.
  // 25/12/2026: 62 valori di popolazione ripresi da WPP 2024; il valore di prima resta nell'alternativa.
- // Per il Sud America il valore WPP 2024 è il primo: non c'è un valore precedente da conservare.
- for(const r of POP.records.filter(p=>p.source_id==='WPP2024'&&!sudamericani.has(p.map_id))){const a=r.alternative_values.at(-1);assert.ok(a&&a.value>0&&POP.meta.sources[a.source_id],r.id);}
+ // Per il Sud America, il Centro America e i Caraibi il valore WPP 2024 è il primo: non c'è un valore precedente da conservare.
+ for(const r of POP.records.filter(p=>p.source_id==='WPP2024'&&!sudamericani.has(p.map_id)&&!centroamericani.has(p.map_id))){const a=r.alternative_values.at(-1);assert.ok(a&&a.value>0&&POP.meta.sources[a.source_id],r.id);}
  assert.equal(countries.ISR.alliance,'Orientamento da verificare');
  assert.equal(countries.OMN.record.alliance_kind,'cooperazione');
 });
-test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania, 14 Sud America; tutte le unità hanno geometria, scheda e provincia',()=>{
+test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania, 14 Sud America, 19 Centro America e Caraibi; tutte le unità hanno geometria, scheda e provincia',()=>{
  assert.equal(exp.filter(r=>r.expansion==='Africa').length,59);
  assert.equal(exp.filter(r=>r.expansion==='Oceania').length,32);
- assert.equal(sudamericani.size,14);
- assert.equal(STATES.states.length,188);assert.equal(ids.length,(G.lotto==='Africa'?1152:1190)+219);
+ assert.equal(sudamericani.size,14);assert.equal(centroamericani.size,19);
+ assert.equal(STATES.states.length,207);assert.equal(ids.length,(G.lotto==='Africa'?1152:1190)+219+148);
  assert.equal(new Set(ids).size,ids.length);
  assert.equal(Object.keys(map.provincePolys).length,ids.length);
  for(const r of exp){
-  const sud=r.expansion==='Sud America';
-  assert.ok(sud?SG.countryBoxes[r.id]:g.units[r.id],r.id);assert.ok(map.labels[r.id]);assert.ok(map.countryBoxes[r.id].length);
+  const sud=r.expansion==='Sud America',centro=r.expansion==='Centro America';
+  assert.ok(sud?SG.countryBoxes[r.id]:centro?CG.countryBoxes[r.id]:g.units[r.id],r.id);assert.ok(map.labels[r.id]);assert.ok(map.countryBoxes[r.id].length);
   for(const id of children(r.id)){assert.equal(provinces[id].owner,r.id);assert.equal(provinces[id].controller,r.id);
   for(const s of map.provincePolys[id]){
    const ps=s.split(' ').map(p=>p.split(',').map(Number));assert.ok(new Set(s.split(' ')).size>=3,r.id);
@@ -49,7 +52,7 @@ test('lotti, mappa, id e conteggi: 59 Africa, 32 Oceania, 14 Sud America; tutte 
    assert.ok(ps.reduce((a,[x,y],i)=>{const [u,v]=ps[(i+1)%ps.length];return a+x*v-y*u},0)!==0,r.id+' area zero');
   }
   }
-  if(sud)continue;
+  if(sud||centro)continue;
   if(g.units[r.id].kind==='cshapes'&&!['PAP','NGU'].includes(r.id)){
    const p=g.units[r.id].feature.properties;assert.ok(p.cshapes_first_day<='1960-12-31'&&p.cshapes_last_day>='1960-12-31',r.id);
   }
@@ -61,7 +64,7 @@ test('topologia: reciproca e raggiungibile; separazione dei territori del 1960',
  for(const id of ids){assert.ok(provinces[id].neighbors.length,id+' isolato');for(const n of provinces[id].neighbors)assert.ok(provinces[n].neighbors.includes(id),id+'→'+n)}
  const seen=new Set(), stack=['ISR_MAIN'];while(stack.length){let k=stack.pop();if(seen.has(k))continue;seen.add(k);stack.push(...provinces[k].neighbors)}
  assert.ok(exp.every(r=>children(r.id).every(id=>seen.has(id))),'nuova unità non collegata alla mappa esistente');
- for(const [a,b] of [['EGY','SDN'],['PAP','NGU'],['WNG','PAP'],['AUS','NZL'],['MAR','SAH'],['BRA','SEN'],['CHL','RAP'],['ARG','CHL'],['BRA','GUF'],['GUY','VEN'],['FLK','ARG']])assert.ok(children(a).some(id=>provinces[id].neighbors.some(n=>children(b).includes(n))),a+'→'+b);
+ for(const [a,b] of [['EGY','SDN'],['PAP','NGU'],['WNG','PAP'],['AUS','NZL'],['MAR','SAH'],['BRA','SEN'],['CHL','RAP'],['ARG','CHL'],['BRA','GUF'],['GUY','VEN'],['FLK','ARG'],['PAN','COL'],['ANT','VEN'],['BWI','VEN'],['HTI','DOM'],['BLZ','GTM']])assert.ok(children(a).some(id=>provinces[id].neighbors.some(n=>children(b).includes(n))),a+'→'+b);
  for(const id of ['TAN','ZNZ','BCM','CMR','WNG','PAP','NGU','RUA','RHF','HAW','CEN','GEL','NHB','TTP'])assert.ok(countries[id]);
 });
 test('status e popolazioni: nessuna alleanza dedotta, nessun numero senza fonte, perimetri distinti',()=>{
