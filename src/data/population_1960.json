@@ -22,7 +22,9 @@
       "NZ1992": "New Zealand Official Year-Book 1992, Total population at 31 December, https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1992/NZOYB_1992.html",
       "DYB1964": "ONU, Demographic Yearbook 1964, tab. 4, p. 128 (PDF p. 141), stime metà 1960 in migliaia, note 87–94, https://digitallibrary.un.org/nanna/record/3892682/files/1964_DYB.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=141",
       "US1964": "US Census Bureau, Statistical Abstract 1964, Population and Area, censimento 1960, PDF p. 8, https://www2.census.gov/library/publications/1964/compendia/statab/85ed/1964-02.pdf#page=8",
-      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)"
+      "WPP2024": "ONU, World Population Prospects 2024, stima retrospettiva sui confini attuali (github.com/PPgp/wpp2024, letto il 25 dicembre 2026)",
+      "DDR_SJ1961": "Statistisches Jahrbuch der DDR 1961, popolazione al 31 dicembre 1960, https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402644_1961/pdf/514402644_0039.pdf",
+      "BRD_FSA_1960": "Statistisches Bundesamt, Fachserie A, Reihe 1, 1960, popolazione al 31 dicembre 1960, https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/DEHeft_derivate_00038109/FS-A-1-2-J-1960.pdf"
     },
     "status_sources": {
       "UN_MEMBERS": "Nazioni Unite, elenco degli Stati membri con la data di ammissione (PDF, edizione 2025): https://www.un.org/sites/un2.un.org/files/un_member_states_2025.pdf",
@@ -62,7 +64,6 @@
       "UN_UK_LAW": "Raccolta legislativa ONU del Regno Unito, protected states: https://legal.un.org/legislativeseries/pdfs/chapters/book4/book4_uk.pdf#page=27",
       "SGP_COURT": "Corte d’appello di Singapore, cessazione dello status formale di colonia nel 1959: https://www.elitigation.sg/gd/s/2011_SGCA_9",
       "SGP_NA": "National Archives britannici, autonomia di Singapore: https://cdn.nationalarchives.gov.uk/documents/migrated-archives-7-tranche-guide.pdf#page=13",
-      "EXP_UN": "ONU, inventario territori, https://www.un.org/dppa/decolonization/sites/www.un.org.dppa.decolonization/files/decon_num_6-2.pdf",
       "SCHEDA_STATO": "Le stesse indicate nella scheda dello Stato alla voce «Fonti dello status», conservate in https://github.com/defabbrifranco-crypto/alternativa-storia/blob/main/src/data/states_1960.json"
     }
   },
@@ -98,17 +99,27 @@
       "id": "frg",
       "entity": "Repubblica Federale Tedesca",
       "map_id": "FRG",
-      "value": 56589000,
+      "value": 55958000,
       "status_1960_12_31": null,
       "status_origin": null,
-      "perimeter": "Germania Ovest",
-      "source_id": "STATISTICS_AND_DATA",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "serie_diversa"
+      "perimeter": "Germania Ovest con Saarland e Berlino Ovest",
+      "source_id": "BRD_FSA_1960",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 53756000,
+          "source_id": "BRD_FSA_1960",
+          "note": "Stessa tavola, senza Berlino Ovest."
+        },
+        {
+          "value": 56589000,
+          "source_id": "STATISTICS_AND_DATA",
+          "note": "Valore precedente, serie diversa."
+        }
       ],
-      "note": "Serie diversa da Maddison."
+      "flags": [],
+      "note": "Dato ufficiale in migliaia. Berlino Ovest era sotto statuto alleato; sulla mappa è una provincia della Germania Ovest.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "gbr",
@@ -324,17 +335,22 @@
       "id": "gdr",
       "entity": "Repubblica Democratica Tedesca",
       "map_id": "GDR",
-      "value": 17188000,
+      "value": 17188488,
       "status_1960_12_31": null,
       "status_origin": null,
-      "perimeter": "Germania Est",
-      "source_id": "STATISTICS_AND_DATA",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "serie_diversa"
+      "perimeter": "Germania Est con Berlino Est",
+      "source_id": "DDR_SJ1961",
+      "verified": true,
+      "alternative_values": [
+        {
+          "value": 17188000,
+          "source_id": "STATISTICS_AND_DATA",
+          "note": "Valore precedente, arrotondato."
+        }
       ],
-      "note": "Serie diversa da Maddison."
+      "flags": [],
+      "note": "Popolazione residente al 31 dicembre 1960, Berlino Est compresa.",
+      "reference_date": "31 dicembre 1960"
     },
     {
       "id": "tch",
@@ -2013,7 +2029,7 @@
       "entity": "Algeria",
       "map_id": "DZA",
       "value": 11629000,
-      "status_1960_12_31": "Dipartimenti francesi in guerra d’indipendenza (dettagli giuridici da verificare)",
+      "status_1960_12_31": "Dipartimenti francesi in guerra d’indipendenza",
       "status_origin": "revisione",
       "perimeter": "Algeria, 2.382.000 km²",
       "source_id": "WPP2024",
@@ -2028,9 +2044,9 @@
       "flags": [],
       "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
       "status_sources": [
-        "EXP_UN"
+        "SCHEDA_STATO"
       ],
-      "status_review_date": "2026-12-22",
+      "status_review_date": "2026-12-27",
       "reference_date": "31 dicembre 1960"
     },
     {
@@ -3516,6 +3532,272 @@
         "SCHEDA_STATO"
       ],
       "status_review_date": "2026-12-26",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_arg",
+      "entity": "Argentina",
+      "map_id": "ARG",
+      "value": 20726000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Argentina",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bol",
+      "entity": "Bolivia",
+      "map_id": "BOL",
+      "value": 3779000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Bolivia",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bra",
+      "entity": "Brasile",
+      "map_id": "BRA",
+      "value": 74605000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Brasile",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_chl",
+      "entity": "Cile",
+      "map_id": "CHL",
+      "value": 8325000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Cile",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Comprende l’Isola di Pasqua, che nel gioco è un’unità a parte.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_col",
+      "entity": "Colombia",
+      "map_id": "COL",
+      "value": 16095000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Colombia",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ecu",
+      "entity": "Ecuador",
+      "map_id": "ECU",
+      "value": 4722000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Ecuador",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_pry",
+      "entity": "Paraguay",
+      "map_id": "PRY",
+      "value": 1927000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Paraguay",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_per",
+      "entity": "Perù",
+      "map_id": "PER",
+      "value": 10475000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Perù",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ury",
+      "entity": "Uruguay",
+      "map_id": "URY",
+      "value": 2562000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Uruguay",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_ven",
+      "entity": "Venezuela",
+      "map_id": "VEN",
+      "value": 8456000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Venezuela",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_guy",
+      "entity": "Guyana britannica",
+      "map_id": "GUY",
+      "value": 583000,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Guyana britannica",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_sur",
+      "entity": "Suriname",
+      "map_id": "SUR",
+      "value": 273000,
+      "status_1960_12_31": "Paese autonomo del Regno dei Paesi Bassi",
+      "status_origin": "revisione",
+      "perimeter": "Suriname",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_guf",
+      "entity": "Guyana francese",
+      "map_id": "GUF",
+      "value": 32400,
+      "status_1960_12_31": "Dipartimento d’oltremare francese",
+      "status_origin": "revisione",
+      "perimeter": "Guyana francese",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_flk",
+      "entity": "Isole Falkland",
+      "map_id": "FLK",
+      "value": 2300,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Isole Falkland",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Non comprende la Georgia del Sud.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-28",
       "reference_date": "31 dicembre 1960"
     }
   ]

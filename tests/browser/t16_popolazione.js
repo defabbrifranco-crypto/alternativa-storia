@@ -103,7 +103,9 @@ const BLOCCO = /<script type="application\/json" id="population-1960-data">[\s\S
   check('l\'avvertenza generale viene da meta.global_warning, una sola volta', L(lom, 'Avvertenza generale:') === 'Avvertenza generale: ' + FILE.meta.global_warning && lom.lines.filter(t => t.startsWith('Avvertenza generale:')).length === 1, L(lom, 'Avvertenza generale:'));
   check('l\'avvertenza generale non è ripetuta nei record del file', FILE.records.every(r => !JSON.stringify(r).includes(FILE.meta.global_warning.slice(0, 40))));
   const frg = await card(await firstOf('FRG'));
-  check('Germania Ovest: perimetro, serie diversa e fonte propria', L(frg, 'Perimetro:') === 'Perimetro: Germania Ovest' && (L(frg, 'Avvertenze:') || '').includes('serie statistica diversa') && (L(frg, 'Fonte:') || '').includes('Statistics and Data'), frg.lines);
+  check('Germania Ovest: perimetro con Saarland e Berlino Ovest, fonte ufficiale, valore di prima come «Altro valore»', L(frg, 'Perimetro:') === 'Perimetro: Germania Ovest con Saarland e Berlino Ovest' && !(L(frg, 'Avvertenze:') || '').includes('serie statistica diversa') && (L(frg, 'Fonte:') || '').includes('Statistisches Bundesamt') && frg.lines.some(x => x.startsWith('Altro valore: 56.589.000')), frg.lines);
+  const haw = await card(await firstOf('HAW'));
+  check('Hawaii: la serie statistica diversa è segnalata', (L(haw, 'Avvertenze:') || '').includes('serie statistica diversa'), haw.lines);
   const jor = await card(await firstOf('JOR'));
   check('Giordania: perimetro «da verificare» e avvertenza', (L(jor, 'Perimetro:') || '').includes('Da verificare (inclusione della Cisgiordania)') && (L(jor, 'Avvertenze:') || '').includes('perimetro da verificare'), jor.lines);
   const mys = await card(await firstOf('MYS'));

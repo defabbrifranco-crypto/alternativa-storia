@@ -160,7 +160,7 @@ function scanTargets() {
   console.log('— the map by keyboard');
   await ev(() => window.__t.goHome());
   const home = await ev(() => ({ s: window.__t.scale, id: document.querySelector('#mapLayer .province-poly[tabindex="0"]').dataset.id }));
-  await page.focus('#oceaniaBtn');
+  await page.focus('#southAmericaBtn');
   await page.keyboard.press('Tab');
   const f1 = await ev(() => { const a = document.activeElement; return { id: a.dataset.id, role: a.getAttribute('role'), label: a.getAttribute('aria-label'), ring: document.querySelectorAll('#mapLayer .foc-ring').length,
     rings: (window.MAP_SVG.provincePolys[a.dataset.id] || []).length }; });
@@ -207,7 +207,7 @@ function scanTargets() {
   const z0 = await ev(() => window.__t.scale);
   await page.keyboard.press('+');
   const z1 = await ev(id => { const T = window.__t, c = T.provCenter(id); return { s: T.scale, vx: T.tx + T.scale * c.x, vy: T.ty + T.scale * c.y }; }, bId);
-  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 3400) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
+  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 4200) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
   await page.keyboard.press('-');
   check('− zooms out', (await ev(() => window.__t.scale)) < z1.s);
   await page.keyboard.press('0');
@@ -227,7 +227,7 @@ function scanTargets() {
     check('the same message twice in a row changes the live region (so it is announced again) and reads the same', raw1 !== raw2 && raw2.replace(/ $/, '') === raw1.replace(/ $/, ''), { raw1, raw2 });
   }
   // a territory that is off the visible part of the map is brought into view (the zoom does not change)
-  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
+  const pan = await ev(() => { const T = window.__t, rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = T.VBW * (rect.height / rect.width);
     const D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
     const ids = Object.keys(T.provinces).filter(i => (T.provinces[i].neighbors || []).length >= 3).slice(0, 300);
     for (const id of ids) { const c = T.provCenter(id); T.setView(c.x, c.y, 14);
@@ -238,7 +238,7 @@ function scanTargets() {
   if (pan) {
     await ev(o => { const T = window.__t, c = T.provCenter(o.id); T.setView(c.x, c.y, 14); T.provinceEls[o.id][0].focus(); }, pan);
     await page.keyboard.press(pan.k);
-    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = 6800 * (rect.height / rect.width);
+    const pv = await ev(o => { const T = window.__t, q = T.provCenter(o.n), rect = document.getElementById('euroSvg').getBoundingClientRect(), viewH = T.VBW * (rect.height / rect.width);
       const vx = T.tx + T.scale * q.x, vy = T.ty + T.scale * q.y;
       return { at: document.activeElement.dataset.id, s: T.scale, inX: vx >= 680 && vx <= 6120, inY: vy >= 1600 - viewH / 2 && vy <= 1600 + viewH / 2 }; }, pan);
     check('the territory that gets the focus is in view afterwards, at the same zoom', pv.at === pan.n && pv.s === 14 && pv.inX && pv.inY, pv);
@@ -247,6 +247,7 @@ function scanTargets() {
   // a tap or a click selects without drawing the keyboard ring; the tab stop follows
   const lombId = await ev(() => { const T = window.__t, id = Object.keys(T.provinces).find(i => T.provinces[i].name === 'Lombardia' && T.provinces[i].owner === 'ITA'); T.focusProvince(id); return id; });
   await settleView();                                        // focusProvince slides the map: measure only when it has stopped
+  await ev(() => document.getElementById('euroSvg').scrollIntoView({ block: 'center', behavior: 'instant' }));   // the card may have scrolled the page: the map has to be on screen to be clicked
   const tap = await ev(id => { const T = window.__t, els = T.provinceEls[id], b = els[0].getBoundingClientRect();
     for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) { const x = b.x + b.width * i / 12, y = b.y + b.height * j / 12; const hit = document.elementFromPoint(x, y); if (hit && hit.dataset && hit.dataset.id === id) return { id, x, y }; }
     return { id, x: null, y: null }; }, lombId);

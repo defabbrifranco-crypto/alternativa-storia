@@ -219,7 +219,8 @@
           "expansion": {
             "enum": [
               "Africa",
-              "Oceania"
+              "Oceania",
+              "Sud America"
             ]
           },
           "status_1960": {

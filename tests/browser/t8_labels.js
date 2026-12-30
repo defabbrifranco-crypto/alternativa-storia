@@ -29,7 +29,9 @@ const scan = async (page) => page.evaluate(() => {
   for (const c of Object.keys(t.countries)) { t.goHome(); t.focusCountry(c); probe(); views++; }
   const ids = Object.keys(t.provinces).filter(id => t.provinces[id].region);
   ids.forEach((id, i) => { if (i % 8) return; t.goHome(); t.focusProvince(id); probe(); views++; });
-  t.labelEls.forEach((L, i) => { if (i % 12) return; [2, 5, 10, 24].forEach(s => { t.setView(L.x, L.y, s); probe(); views++; }); });
+  // The zoom steps are the same size on screen as when the map was 6800 wide: its old maximum, 24, is today's 30.
+  const steps = [2, 5, 10, 24].map(s => s * t.VBW / 6800);
+  t.labelEls.forEach((L, i) => { if (i % 12) return; steps.forEach(s => { t.setView(L.x, L.y, s); probe(); views++; }); });
   t.goHome();
   return { views, ...bad };
 });
