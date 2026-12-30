@@ -1,0 +1,2062 @@
+{
+ "reference_date": "1960-12-31",
+ "license": "Natural Earth: pubblico dominio. geoBoundaries (distretti di Panama): CC BY 4.0, con attribuzione.",
+ "geometry_sources": [
+  "https://www.naturalearthdata.com/ (admin-1 10m)",
+  "https://www.geoboundaries.org/ (PAN ADM2, Smithsonian Tropical Research Institute, 2012)"
+ ],
+ "states": {
+  "GTM": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti del Guatemala, https://statoids.com/ugt.html (pagina letta il 30 dicembre 2026).",
+   "note": "I 22 dipartimenti (Amatitlán era già stato assorbito nel Guatemala verso il 1948). Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "GTM_01",
+     "name": "Alta Verapaz",
+     "src": [
+      [
+       "GTM",
+       "Alta Verapaz"
+      ]
+     ],
+     "seat": "Cobán"
+    },
+    {
+     "id": "GTM_02",
+     "name": "Baja Verapaz",
+     "src": [
+      [
+       "GTM",
+       "Baja Verapaz"
+      ]
+     ],
+     "seat": "Salamá"
+    },
+    {
+     "id": "GTM_03",
+     "name": "Chimaltenango",
+     "src": [
+      [
+       "GTM",
+       "Chimaltenango"
+      ]
+     ],
+     "seat": "Chimaltenango"
+    },
+    {
+     "id": "GTM_04",
+     "name": "Chiquimula",
+     "src": [
+      [
+       "GTM",
+       "Chiquimula"
+      ]
+     ],
+     "seat": "Chiquimula"
+    },
+    {
+     "id": "GTM_05",
+     "name": "El Progreso",
+     "src": [
+      [
+       "GTM",
+       "El Progreso"
+      ]
+     ],
+     "seat": "Guastatoya"
+    },
+    {
+     "id": "GTM_06",
+     "name": "Escuintla",
+     "src": [
+      [
+       "GTM",
+       "Escuintla"
+      ]
+     ],
+     "seat": "Escuintla"
+    },
+    {
+     "id": "GTM_07",
+     "name": "Guatemala",
+     "src": [
+      [
+       "GTM",
+       "Guatemala"
+      ]
+     ],
+     "seat": "Città del Guatemala"
+    },
+    {
+     "id": "GTM_08",
+     "name": "Huehuetenango",
+     "src": [
+      [
+       "GTM",
+       "Huehuetenango"
+      ]
+     ],
+     "seat": "Huehuetenango"
+    },
+    {
+     "id": "GTM_09",
+     "name": "Izabal",
+     "src": [
+      [
+       "GTM",
+       "Izabal"
+      ]
+     ],
+     "seat": "Puerto Barrios"
+    },
+    {
+     "id": "GTM_10",
+     "name": "Jalapa",
+     "src": [
+      [
+       "GTM",
+       "Jalapa"
+      ]
+     ],
+     "seat": "Jalapa"
+    },
+    {
+     "id": "GTM_11",
+     "name": "Jutiapa",
+     "src": [
+      [
+       "GTM",
+       "Jutiapa"
+      ]
+     ],
+     "seat": "Jutiapa"
+    },
+    {
+     "id": "GTM_12",
+     "name": "Petén",
+     "src": [
+      [
+       "GTM",
+       "Petén"
+      ]
+     ],
+     "seat": "Flores"
+    },
+    {
+     "id": "GTM_13",
+     "name": "Quezaltenango",
+     "src": [
+      [
+       "GTM",
+       "Quezaltenango"
+      ]
+     ],
+     "seat": "Quetzaltenango"
+    },
+    {
+     "id": "GTM_14",
+     "name": "Quiché",
+     "src": [
+      [
+       "GTM",
+       "Quiché"
+      ]
+     ],
+     "seat": "Santa Cruz del Quiché"
+    },
+    {
+     "id": "GTM_15",
+     "name": "Retalhuleu",
+     "src": [
+      [
+       "GTM",
+       "Retalhuleu"
+      ]
+     ],
+     "seat": "Retalhuleu"
+    },
+    {
+     "id": "GTM_16",
+     "name": "Sacatepéquez",
+     "src": [
+      [
+       "GTM",
+       "Sacatepéquez"
+      ]
+     ],
+     "seat": "Antigua Guatemala"
+    },
+    {
+     "id": "GTM_17",
+     "name": "San Marcos",
+     "src": [
+      [
+       "GTM",
+       "San Marcos"
+      ]
+     ],
+     "seat": "San Marcos"
+    },
+    {
+     "id": "GTM_18",
+     "name": "Santa Rosa",
+     "src": [
+      [
+       "GTM",
+       "Santa Rosa"
+      ]
+     ],
+     "seat": "Cuilapa"
+    },
+    {
+     "id": "GTM_19",
+     "name": "Sololá",
+     "src": [
+      [
+       "GTM",
+       "Sololá"
+      ]
+     ],
+     "seat": "Sololá"
+    },
+    {
+     "id": "GTM_20",
+     "name": "Suchitepéquez",
+     "src": [
+      [
+       "GTM",
+       "Suchitepéquez"
+      ]
+     ],
+     "seat": "Mazatenango"
+    },
+    {
+     "id": "GTM_21",
+     "name": "Totonicapán",
+     "src": [
+      [
+       "GTM",
+       "Totonicapán"
+      ]
+     ],
+     "seat": "Totonicapán"
+    },
+    {
+     "id": "GTM_22",
+     "name": "Zacapa",
+     "src": [
+      [
+       "GTM",
+       "Zacapa"
+      ]
+     ],
+     "seat": "Zacapa"
+    }
+   ]
+  },
+  "HND": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti dell’Honduras, https://statoids.com/uhn.html (pagina letta il 30 dicembre 2026).",
+   "note": "I 18 dipartimenti (Gracias a Dios è del 21 febbraio 1957, con sede a Brus Laguna). Il territorio a nord del fiume Coco è disegnato all’Honduras, come stabilito dalla Corte internazionale di giustizia il 18 novembre 1960. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "HND_01",
+     "name": "Atlántida",
+     "src": [
+      [
+       "HND",
+       "Atlántida"
+      ]
+     ],
+     "seat": "La Ceiba"
+    },
+    {
+     "id": "HND_02",
+     "name": "Choluteca",
+     "src": [
+      [
+       "HND",
+       "Choluteca"
+      ]
+     ],
+     "seat": "Choluteca"
+    },
+    {
+     "id": "HND_03",
+     "name": "Colón",
+     "src": [
+      [
+       "HND",
+       "Colón"
+      ]
+     ],
+     "seat": "Trujillo"
+    },
+    {
+     "id": "HND_04",
+     "name": "Comayagua",
+     "src": [
+      [
+       "HND",
+       "Comayagua"
+      ]
+     ],
+     "seat": "Comayagua"
+    },
+    {
+     "id": "HND_05",
+     "name": "Copán",
+     "src": [
+      [
+       "HND",
+       "Copán"
+      ]
+     ],
+     "seat": "Santa Rosa de Copán"
+    },
+    {
+     "id": "HND_06",
+     "name": "Cortés",
+     "src": [
+      [
+       "HND",
+       "Cortés"
+      ]
+     ],
+     "seat": "San Pedro Sula"
+    },
+    {
+     "id": "HND_07",
+     "name": "El Paraíso",
+     "src": [
+      [
+       "HND",
+       "El Paraíso"
+      ]
+     ],
+     "seat": "Yuscarán"
+    },
+    {
+     "id": "HND_08",
+     "name": "Francisco Morazán",
+     "src": [
+      [
+       "HND",
+       "Francisco Morazán"
+      ]
+     ],
+     "seat": "Tegucigalpa"
+    },
+    {
+     "id": "HND_09",
+     "name": "Gracias a Dios",
+     "src": [
+      [
+       "HND",
+       "Gracias a Dios"
+      ]
+     ],
+     "seat": "Brus Laguna"
+    },
+    {
+     "id": "HND_10",
+     "name": "Intibucá",
+     "src": [
+      [
+       "HND",
+       "Intibucá"
+      ]
+     ],
+     "seat": "La Esperanza"
+    },
+    {
+     "id": "HND_11",
+     "name": "Islas de la Bahía",
+     "src": [
+      [
+       "HND",
+       "Islas de la Bahía"
+      ]
+     ],
+     "seat": "Roatán"
+    },
+    {
+     "id": "HND_12",
+     "name": "La Paz",
+     "src": [
+      [
+       "HND",
+       "La Paz"
+      ]
+     ],
+     "seat": "La Paz"
+    },
+    {
+     "id": "HND_13",
+     "name": "Lempira",
+     "src": [
+      [
+       "HND",
+       "Lempira"
+      ]
+     ],
+     "seat": "Gracias"
+    },
+    {
+     "id": "HND_14",
+     "name": "Ocotepeque",
+     "src": [
+      [
+       "HND",
+       "Ocotepeque"
+      ]
+     ],
+     "seat": "Ocotepeque"
+    },
+    {
+     "id": "HND_15",
+     "name": "Olancho",
+     "src": [
+      [
+       "HND",
+       "Olancho"
+      ]
+     ],
+     "seat": "Juticalpa"
+    },
+    {
+     "id": "HND_16",
+     "name": "Santa Bárbara",
+     "src": [
+      [
+       "HND",
+       "Santa Bárbara"
+      ]
+     ],
+     "seat": "Santa Bárbara"
+    },
+    {
+     "id": "HND_17",
+     "name": "Valle",
+     "src": [
+      [
+       "HND",
+       "Valle"
+      ]
+     ],
+     "seat": "Nacaome"
+    },
+    {
+     "id": "HND_18",
+     "name": "Yoro",
+     "src": [
+      [
+       "HND",
+       "Yoro"
+      ]
+     ],
+     "seat": "Yoro"
+    }
+   ]
+  },
+  "SLV": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti di El Salvador, https://statoids.com/usv.html (pagina letta il 30 dicembre 2026).",
+   "note": "I 14 dipartimenti, invariati nel Novecento. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "SLV_01",
+     "name": "Ahuachapán",
+     "src": [
+      [
+       "SLV",
+       "Ahuachapán"
+      ]
+     ],
+     "seat": "Ahuachapán"
+    },
+    {
+     "id": "SLV_02",
+     "name": "Cabañas",
+     "src": [
+      [
+       "SLV",
+       "Cabañas"
+      ]
+     ],
+     "seat": "Sensuntepeque"
+    },
+    {
+     "id": "SLV_03",
+     "name": "Chalatenango",
+     "src": [
+      [
+       "SLV",
+       "Chalatenango"
+      ]
+     ],
+     "seat": "Chalatenango"
+    },
+    {
+     "id": "SLV_04",
+     "name": "Cuscatlán",
+     "src": [
+      [
+       "SLV",
+       "Cuscatlán"
+      ]
+     ],
+     "seat": "Cojutepeque"
+    },
+    {
+     "id": "SLV_05",
+     "name": "La Libertad",
+     "src": [
+      [
+       "SLV",
+       "La Libertad"
+      ]
+     ],
+     "seat": "Santa Tecla"
+    },
+    {
+     "id": "SLV_06",
+     "name": "La Paz",
+     "src": [
+      [
+       "SLV",
+       "La Paz"
+      ]
+     ],
+     "seat": "Zacatecoluca"
+    },
+    {
+     "id": "SLV_07",
+     "name": "La Unión",
+     "src": [
+      [
+       "SLV",
+       "La Unión"
+      ]
+     ],
+     "seat": "La Unión"
+    },
+    {
+     "id": "SLV_08",
+     "name": "Morazán",
+     "src": [
+      [
+       "SLV",
+       "Morazán"
+      ]
+     ],
+     "seat": "San Francisco Gotera"
+    },
+    {
+     "id": "SLV_09",
+     "name": "San Miguel",
+     "src": [
+      [
+       "SLV",
+       "San Miguel"
+      ]
+     ],
+     "seat": "San Miguel"
+    },
+    {
+     "id": "SLV_10",
+     "name": "San Salvador",
+     "src": [
+      [
+       "SLV",
+       "San Salvador"
+      ]
+     ],
+     "seat": "San Salvador"
+    },
+    {
+     "id": "SLV_11",
+     "name": "San Vicente",
+     "src": [
+      [
+       "SLV",
+       "San Vicente"
+      ]
+     ],
+     "seat": "San Vicente"
+    },
+    {
+     "id": "SLV_12",
+     "name": "Santa Ana",
+     "src": [
+      [
+       "SLV",
+       "Santa Ana"
+      ]
+     ],
+     "seat": "Santa Ana"
+    },
+    {
+     "id": "SLV_13",
+     "name": "Sonsonate",
+     "src": [
+      [
+       "SLV",
+       "Sonsonate"
+      ]
+     ],
+     "seat": "Sonsonate"
+    },
+    {
+     "id": "SLV_14",
+     "name": "Usulután",
+     "src": [
+      [
+       "SLV",
+       "Usulután"
+      ]
+     ],
+     "seat": "Usulután"
+    }
+   ]
+  },
+  "NIC": {
+   "level": "Dipartimento",
+   "source": "Statoids, storia dei dipartimenti del Nicaragua, https://statoids.com/uni.html (pagina letta il 30 dicembre 2026).",
+   "note": "16 dipartimenti. La Comarca del Cabo Gracias a Dios, allora distinta, non ha un contorno affidabile ed è unita allo Zelaya. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "NIC_01",
+     "name": "Boaco",
+     "src": [
+      [
+       "NIC",
+       "Boaco"
+      ]
+     ],
+     "seat": "Boaco"
+    },
+    {
+     "id": "NIC_02",
+     "name": "Carazo",
+     "src": [
+      [
+       "NIC",
+       "Carazo"
+      ]
+     ],
+     "seat": "Jinotepe"
+    },
+    {
+     "id": "NIC_03",
+     "name": "Chinandega",
+     "src": [
+      [
+       "NIC",
+       "Chinandega"
+      ]
+     ],
+     "seat": "Chinandega"
+    },
+    {
+     "id": "NIC_04",
+     "name": "Chontales",
+     "src": [
+      [
+       "NIC",
+       "Chontales"
+      ]
+     ],
+     "seat": "Juigalpa"
+    },
+    {
+     "id": "NIC_05",
+     "name": "Estelí",
+     "src": [
+      [
+       "NIC",
+       "Estelí"
+      ]
+     ],
+     "seat": "Estelí"
+    },
+    {
+     "id": "NIC_06",
+     "name": "Granada",
+     "src": [
+      [
+       "NIC",
+       "Granada"
+      ]
+     ],
+     "seat": "Granada"
+    },
+    {
+     "id": "NIC_07",
+     "name": "Jinotega",
+     "src": [
+      [
+       "NIC",
+       "Jinotega"
+      ]
+     ],
+     "seat": "Jinotega"
+    },
+    {
+     "id": "NIC_08",
+     "name": "León",
+     "src": [
+      [
+       "NIC",
+       "León"
+      ]
+     ],
+     "seat": "León"
+    },
+    {
+     "id": "NIC_09",
+     "name": "Madriz",
+     "src": [
+      [
+       "NIC",
+       "Madriz"
+      ]
+     ],
+     "seat": "Somoto"
+    },
+    {
+     "id": "NIC_10",
+     "name": "Managua",
+     "src": [
+      [
+       "NIC",
+       "Managua"
+      ]
+     ],
+     "seat": "Managua"
+    },
+    {
+     "id": "NIC_11",
+     "name": "Masaya",
+     "src": [
+      [
+       "NIC",
+       "Masaya"
+      ]
+     ],
+     "seat": "Masaya"
+    },
+    {
+     "id": "NIC_12",
+     "name": "Matagalpa",
+     "src": [
+      [
+       "NIC",
+       "Matagalpa"
+      ]
+     ],
+     "seat": "Matagalpa"
+    },
+    {
+     "id": "NIC_13",
+     "name": "Nueva Segovia",
+     "src": [
+      [
+       "NIC",
+       "Nueva Segovia"
+      ]
+     ],
+     "seat": "Ocotal"
+    },
+    {
+     "id": "NIC_14",
+     "name": "Río San Juan",
+     "src": [
+      [
+       "NIC",
+       "Rio San Juan"
+      ]
+     ],
+     "seat": "San Carlos"
+    },
+    {
+     "id": "NIC_15",
+     "name": "Rivas",
+     "src": [
+      [
+       "NIC",
+       "Rivas"
+      ]
+     ],
+     "seat": "Rivas"
+    },
+    {
+     "id": "NIC_16",
+     "name": "Zelaya",
+     "src": [
+      [
+       "NIC",
+       "Atlántico Norte"
+      ],
+      [
+       "NIC",
+       "Atlántico Sur"
+      ]
+     ],
+     "seat": "Bluefields",
+     "more": "Comprende le attuali regioni autonome dell’Atlantico e la Comarca del Cabo."
+    }
+   ]
+  },
+  "CRI": {
+   "level": "Provincia",
+   "source": "Statoids, province della Costa Rica, https://statoids.com/ucr.html (pagina letta il 30 dicembre 2026).",
+   "note": "Le sette province, invariate nel Novecento salvo piccoli trasferimenti. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "CRI_01",
+     "name": "Alajuela",
+     "src": [
+      [
+       "CRI",
+       "Alajuela"
+      ]
+     ],
+     "seat": "Alajuela"
+    },
+    {
+     "id": "CRI_02",
+     "name": "Cartago",
+     "src": [
+      [
+       "CRI",
+       "Cartago"
+      ]
+     ],
+     "seat": "Cartago"
+    },
+    {
+     "id": "CRI_03",
+     "name": "Guanacaste",
+     "src": [
+      [
+       "CRI",
+       "Guanacaste"
+      ]
+     ],
+     "seat": "Liberia"
+    },
+    {
+     "id": "CRI_04",
+     "name": "Heredia",
+     "src": [
+      [
+       "CRI",
+       "Heredia"
+      ]
+     ],
+     "seat": "Heredia"
+    },
+    {
+     "id": "CRI_05",
+     "name": "Limón",
+     "src": [
+      [
+       "CRI",
+       "Limón"
+      ]
+     ],
+     "seat": "Limón"
+    },
+    {
+     "id": "CRI_06",
+     "name": "Puntarenas",
+     "src": [
+      [
+       "CRI",
+       "Puntarenas"
+      ]
+     ],
+     "seat": "Puntarenas"
+    },
+    {
+     "id": "CRI_07",
+     "name": "San José",
+     "src": [
+      [
+       "CRI",
+       "San José"
+      ]
+     ],
+     "seat": "San José"
+    }
+   ]
+  },
+  "PAN": {
+   "level": "Provincia",
+   "source": "Statoids, province e comarche di Panama, https://statoids.com/upa.html (pagina letta il 30 dicembre 2026); distretti di geoBoundaries per dividere l’odierna comarca Ngäbe-Buglé.",
+   "note": "Nove province e la comarca di San Blas. La comarca Ngäbe-Buglé (1997) è ridivisa tra Bocas del Toro, Chiriquí e Veraguas secondo i distretti di oggi: il limite è approssimato. La Zona del Canale è un’unità a parte.",
+   "units": [
+    {
+     "id": "PAN_01",
+     "name": "Bocas del Toro",
+     "src": [
+      [
+       "PAN",
+       "Bocas del Toro"
+      ]
+     ],
+     "seat": "Bocas del Toro",
+     "special": "ngabe"
+    },
+    {
+     "id": "PAN_02",
+     "name": "Chiriquí",
+     "src": [
+      [
+       "PAN",
+       "Chiriquí"
+      ]
+     ],
+     "seat": "David",
+     "special": "ngabe"
+    },
+    {
+     "id": "PAN_03",
+     "name": "Coclé",
+     "src": [
+      [
+       "PAN",
+       "Coclé"
+      ]
+     ],
+     "seat": "Penonomé"
+    },
+    {
+     "id": "PAN_04",
+     "name": "Colón",
+     "src": [
+      [
+       "PAN",
+       "Colón"
+      ]
+     ],
+     "seat": "Colón"
+    },
+    {
+     "id": "PAN_05",
+     "name": "Darién",
+     "src": [
+      [
+       "PAN",
+       "Darién"
+      ],
+      [
+       "PAN",
+       "Emberá"
+      ]
+     ],
+     "seat": "La Palma",
+     "more": "Comprende l’attuale comarca Emberá."
+    },
+    {
+     "id": "PAN_06",
+     "name": "Herrera",
+     "src": [
+      [
+       "PAN",
+       "Herrera"
+      ]
+     ],
+     "seat": "Chitré"
+    },
+    {
+     "id": "PAN_07",
+     "name": "Los Santos",
+     "src": [
+      [
+       "PAN",
+       "Los Santos"
+      ]
+     ],
+     "seat": "Las Tablas"
+    },
+    {
+     "id": "PAN_08",
+     "name": "Panama",
+     "src": [
+      [
+       "PAN",
+       "Panama"
+      ]
+     ],
+     "seat": "Panama",
+     "more": "Comprende l’attuale Panamá Oeste."
+    },
+    {
+     "id": "PAN_09",
+     "name": "Veraguas",
+     "src": [
+      [
+       "PAN",
+       "Veraguas"
+      ]
+     ],
+     "seat": "Santiago de Veraguas",
+     "special": "ngabe"
+    },
+    {
+     "id": "PAN_10",
+     "name": "Comarca di San Blas",
+     "src": [
+      [
+       "PAN",
+       "Kuna Yala"
+      ]
+     ],
+     "seat": "El Porvenir",
+     "type": "Comarca"
+    }
+   ]
+  },
+  "CUB": {
+   "level": "Provincia",
+   "source": "Statoids, province di Cuba prima della riforma del 1976, https://statoids.com/ucu.html (pagina letta il 30 dicembre 2026).",
+   "note": "Le sei province del 1960, ricostruite unendo le province di oggi. Dove il riordino del 1976 ha spostato dei comuni (ovest di Artemisa, sud-ovest di Las Tunas, parti di Matanzas e di Sancti Spíritus) i confini sono approssimati.",
+   "units": [
+    {
+     "id": "CUB_01",
+     "name": "Pinar del Río",
+     "src": [
+      [
+       "CUB",
+       "Pinar del Río"
+      ]
+     ],
+     "seat": "Pinar del Río"
+    },
+    {
+     "id": "CUB_02",
+     "name": "L’Avana",
+     "src": [
+      [
+       "CUB",
+       "Ciudad de la Habana"
+      ],
+      [
+       "CUB",
+       "Artemisa"
+      ],
+      [
+       "CUB",
+       "Mayabeque"
+      ],
+      [
+       "CUB",
+       "Isla de la Juventud"
+      ]
+     ],
+     "seat": "L’Avana",
+     "more": "Comprende l’Isola dei Pini."
+    },
+    {
+     "id": "CUB_03",
+     "name": "Matanzas",
+     "src": [
+      [
+       "CUB",
+       "Matanzas"
+      ]
+     ],
+     "seat": "Matanzas"
+    },
+    {
+     "id": "CUB_04",
+     "name": "Las Villas",
+     "src": [
+      [
+       "CUB",
+       "Villa Clara"
+      ],
+      [
+       "CUB",
+       "Cienfuegos"
+      ],
+      [
+       "CUB",
+       "Sancti Spíritus"
+      ]
+     ],
+     "seat": "Santa Clara"
+    },
+    {
+     "id": "CUB_05",
+     "name": "Camagüey",
+     "src": [
+      [
+       "CUB",
+       "Camagüey"
+      ],
+      [
+       "CUB",
+       "Ciego de Ávila"
+      ]
+     ],
+     "seat": "Camagüey"
+    },
+    {
+     "id": "CUB_06",
+     "name": "Oriente",
+     "src": [
+      [
+       "CUB",
+       "Las Tunas"
+      ],
+      [
+       "CUB",
+       "Holguín"
+      ],
+      [
+       "CUB",
+       "Granma"
+      ],
+      [
+       "CUB",
+       "Santiago de Cuba"
+      ],
+      [
+       "CUB",
+       "Guantánamo"
+      ]
+     ],
+     "seat": "Santiago de Cuba"
+    }
+   ]
+  },
+  "HTI": {
+   "level": "Dipartimento",
+   "source": "Statoids, dipartimenti di Haiti, https://statoids.com/uht.html (pagina letta il 30 dicembre 2026).",
+   "note": "Nel 1960 i dipartimenti erano cinque (la riforma a nove è del 1962). L’odierno dipartimento del Centro stava allora dentro tre di essi: non avendo un confine affidabile, è disegnato come zona a sé. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "HTI_01",
+     "name": "Nord-Ovest",
+     "src": [
+      [
+       "HTI",
+       "Nord-Ouest"
+      ]
+     ],
+     "seat": "Port-de-Paix"
+    },
+    {
+     "id": "HTI_02",
+     "name": "Nord",
+     "src": [
+      [
+       "HTI",
+       "Nord"
+      ],
+      [
+       "HTI",
+       "Nord-Est"
+      ]
+     ],
+     "seat": "Cap-Haïtien"
+    },
+    {
+     "id": "HTI_03",
+     "name": "Artibonite",
+     "src": [
+      [
+       "HTI",
+       "L'Artibonite"
+      ]
+     ],
+     "seat": "Gonaïves"
+    },
+    {
+     "id": "HTI_04",
+     "name": "Ovest",
+     "src": [
+      [
+       "HTI",
+       "Ouest"
+      ],
+      [
+       "HTI",
+       "Sud-Est"
+      ]
+     ],
+     "seat": "Port-au-Prince"
+    },
+    {
+     "id": "HTI_05",
+     "name": "Sud",
+     "src": [
+      [
+       "HTI",
+       "Sud"
+      ],
+      [
+       "HTI",
+       "Grand'Anse"
+      ],
+      [
+       "HTI",
+       "Nippes"
+      ]
+     ],
+     "seat": "Les Cayes"
+    },
+    {
+     "id": "HTI_06",
+     "name": "Altopiano Centrale",
+     "src": [
+      [
+       "HTI",
+       "Centre"
+      ]
+     ],
+     "seat": "Hinche",
+     "type": "Zona",
+     "more": "Nel 1960 non era un dipartimento: era divisa fra Artibonite, Ovest e Nord."
+    }
+   ]
+  },
+  "DOM": {
+   "level": "Provincia",
+   "source": "Statoids, province della Repubblica Dominicana e loro storia, https://statoids.com/udo.html (pagina letta il 30 dicembre 2026).",
+   "note": "Le 24 province e il Distretto Nazionale del 1960, con i nomi di allora. La capitale si chiamava Ciudad Trujillo. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "DOM_01",
+     "name": "Distretto Nazionale",
+     "src": [
+      [
+       "DOM",
+       "Distrito Nacional"
+      ],
+      [
+       "DOM",
+       "Santo Domingo"
+      ]
+     ],
+     "seat": "Ciudad Trujillo",
+     "type": "Distretto"
+    },
+    {
+     "id": "DOM_02",
+     "name": "Azua",
+     "src": [
+      [
+       "DOM",
+       "Azua"
+      ]
+     ],
+     "seat": "Azua"
+    },
+    {
+     "id": "DOM_03",
+     "name": "Bahoruco",
+     "src": [
+      [
+       "DOM",
+       "Bahoruco"
+      ]
+     ],
+     "seat": "Neiba"
+    },
+    {
+     "id": "DOM_04",
+     "name": "Barahona",
+     "src": [
+      [
+       "DOM",
+       "Barahona"
+      ]
+     ],
+     "seat": "Barahona"
+    },
+    {
+     "id": "DOM_05",
+     "name": "Benefactor",
+     "src": [
+      [
+       "DOM",
+       "San Juan"
+      ]
+     ],
+     "seat": "San Juan de la Maguana",
+     "more": "Oggi San Juan."
+    },
+    {
+     "id": "DOM_06",
+     "name": "Libertador",
+     "src": [
+      [
+       "DOM",
+       "Dajabón"
+      ]
+     ],
+     "seat": "Dajabón",
+     "more": "Oggi Dajabón."
+    },
+    {
+     "id": "DOM_07",
+     "name": "Duarte",
+     "src": [
+      [
+       "DOM",
+       "Duarte"
+      ]
+     ],
+     "seat": "San Francisco de Macorís"
+    },
+    {
+     "id": "DOM_08",
+     "name": "El Seibo",
+     "src": [
+      [
+       "DOM",
+       "El Seybo"
+      ],
+      [
+       "DOM",
+       "La Altagracia"
+      ],
+      [
+       "DOM",
+       "La Romana"
+      ],
+      [
+       "DOM",
+       "Hato Mayor"
+      ]
+     ],
+     "seat": "El Seibo",
+     "more": "Comprendeva le attuali La Altagracia, La Romana e Hato Mayor."
+    },
+    {
+     "id": "DOM_09",
+     "name": "Espaillat",
+     "src": [
+      [
+       "DOM",
+       "Espaillat"
+      ]
+     ],
+     "seat": "Moca"
+    },
+    {
+     "id": "DOM_10",
+     "name": "Independencia",
+     "src": [
+      [
+       "DOM",
+       "Independencia"
+      ]
+     ],
+     "seat": "Jimaní"
+    },
+    {
+     "id": "DOM_11",
+     "name": "La Vega",
+     "src": [
+      [
+       "DOM",
+       "La Vega"
+      ],
+      [
+       "DOM",
+       "Monseñor Nouel"
+      ]
+     ],
+     "seat": "La Vega",
+     "more": "Comprende l’attuale Monseñor Nouel."
+    },
+    {
+     "id": "DOM_12",
+     "name": "Monte Cristi",
+     "src": [
+      [
+       "DOM",
+       "Monte Cristi"
+      ]
+     ],
+     "seat": "Monte Cristi"
+    },
+    {
+     "id": "DOM_13",
+     "name": "Pedernales",
+     "src": [
+      [
+       "DOM",
+       "Pedernales"
+      ]
+     ],
+     "seat": "Pedernales"
+    },
+    {
+     "id": "DOM_14",
+     "name": "Puerto Plata",
+     "src": [
+      [
+       "DOM",
+       "Puerto Plata"
+      ]
+     ],
+     "seat": "Puerto Plata"
+    },
+    {
+     "id": "DOM_15",
+     "name": "Salcedo",
+     "src": [
+      [
+       "DOM",
+       "Hermanas"
+      ]
+     ],
+     "seat": "Salcedo",
+     "more": "Oggi Hermanas Mirabal."
+    },
+    {
+     "id": "DOM_16",
+     "name": "Samaná",
+     "src": [
+      [
+       "DOM",
+       "Samaná"
+      ]
+     ],
+     "seat": "Samaná"
+    },
+    {
+     "id": "DOM_17",
+     "name": "Sánchez Ramírez",
+     "src": [
+      [
+       "DOM",
+       "Sánchez Ramírez"
+      ]
+     ],
+     "seat": "Cotuí"
+    },
+    {
+     "id": "DOM_18",
+     "name": "San Pedro de Macorís",
+     "src": [
+      [
+       "DOM",
+       "San Pedro de Macorís"
+      ]
+     ],
+     "seat": "San Pedro de Macorís"
+    },
+    {
+     "id": "DOM_19",
+     "name": "San Rafael",
+     "src": [
+      [
+       "DOM",
+       "La Estrelleta"
+      ]
+     ],
+     "seat": "Elías Piña",
+     "more": "Oggi Elías Piña."
+    },
+    {
+     "id": "DOM_20",
+     "name": "Santiago",
+     "src": [
+      [
+       "DOM",
+       "Santiago"
+      ]
+     ],
+     "seat": "Santiago de los Caballeros"
+    },
+    {
+     "id": "DOM_21",
+     "name": "Santiago Rodríguez",
+     "src": [
+      [
+       "DOM",
+       "Santiago Rodríguez"
+      ]
+     ],
+     "seat": "Sabaneta"
+    },
+    {
+     "id": "DOM_22",
+     "name": "Trujillo",
+     "src": [
+      [
+       "DOM",
+       "San Cristóbal"
+      ],
+      [
+       "DOM",
+       "Monte Plata"
+      ]
+     ],
+     "seat": "San Cristóbal",
+     "more": "Oggi San Cristóbal; comprendeva l’attuale Monte Plata."
+    },
+    {
+     "id": "DOM_23",
+     "name": "Trujillo Valdez",
+     "src": [
+      [
+       "DOM",
+       "Peravia"
+      ],
+      [
+       "DOM",
+       "San José de Ocoa"
+      ]
+     ],
+     "seat": "Baní",
+     "more": "Oggi Peravia; comprendeva l’attuale San José de Ocoa."
+    },
+    {
+     "id": "DOM_24",
+     "name": "Julia Molina",
+     "src": [
+      [
+       "DOM",
+       "María Trinidad Sánchez"
+      ]
+     ],
+     "seat": "Nagua",
+     "more": "Oggi María Trinidad Sánchez."
+    },
+    {
+     "id": "DOM_25",
+     "name": "Valverde",
+     "src": [
+      [
+       "DOM",
+       "Valverde"
+      ]
+     ],
+     "seat": "Mao"
+    }
+   ]
+  },
+  "BLZ": {
+   "level": "Colonia",
+   "source": "Natural Earth 10m, contorno di Belize.",
+   "note": "La colonia britannica, oggi Belize.",
+   "units": [
+    {
+     "id": "BLZ_MAIN",
+     "name": "Honduras britannico",
+     "src": [
+      [
+       "BLZ",
+       null
+      ]
+     ],
+     "seat": "Belize City"
+    }
+   ]
+  },
+  "PCZ": {
+   "level": "Zona",
+   "source": "Ufficio del censimento degli Stati Uniti, censimenti della Zona del Canale, https://census.gov/history/pdf/1970canalzone-oct2016.pdf (pagina letta il 30 dicembre 2026).",
+   "note": "Striscia approssimata: cinque miglia per lato attorno al tracciato del Canale, senza le città di Panama e Colón. Non è un confine rilevato.",
+   "units": [
+    {
+     "id": "PCZ_MAIN",
+     "name": "Zona del Canale",
+     "src": [],
+     "seat": "Balboa",
+     "special": "canal"
+    }
+   ]
+  },
+  "BWI": {
+   "level": "Territorio membro",
+   "source": "Wikipedia (inglese), West Indies Federation, https://en.wikipedia.org/wiki/West_Indies_Federation (pagina letta il 30 dicembre 2026); CARICOM, The West Indies Federation, https://caricom.org/?p=21798 (pagina letta il 30 dicembre 2026).",
+   "note": "I dieci membri della Federazione (1958–1962), più le Cayman e Turks e Caicos, legate alla Giamaica.",
+   "units": [
+    {
+     "id": "BWI_01",
+     "name": "Giamaica",
+     "src": [
+      [
+       "JAM",
+       null
+      ]
+     ],
+     "seat": "Kingston"
+    },
+    {
+     "id": "BWI_02",
+     "name": "Trinidad e Tobago",
+     "src": [
+      [
+       "TTO",
+       null
+      ]
+     ],
+     "seat": "Port of Spain"
+    },
+    {
+     "id": "BWI_03",
+     "name": "Barbados",
+     "src": [
+      [
+       "BRB",
+       null
+      ]
+     ],
+     "seat": "Bridgetown"
+    },
+    {
+     "id": "BWI_04",
+     "name": "Antigua e Barbuda",
+     "src": [
+      [
+       "ATG",
+       null
+      ]
+     ],
+     "seat": "St. John’s"
+    },
+    {
+     "id": "BWI_05",
+     "name": "Saint Christopher-Nevis-Anguilla",
+     "src": [
+      [
+       "KNA",
+       null
+      ],
+      [
+       "AIA",
+       null
+      ]
+     ],
+     "seat": "Basseterre"
+    },
+    {
+     "id": "BWI_06",
+     "name": "Montserrat",
+     "src": [
+      [
+       "MSR",
+       null
+      ]
+     ],
+     "seat": "Plymouth",
+     "marker": true,
+     "r": 3
+    },
+    {
+     "id": "BWI_07",
+     "name": "Dominica",
+     "src": [
+      [
+       "DMA",
+       null
+      ]
+     ],
+     "seat": "Roseau"
+    },
+    {
+     "id": "BWI_08",
+     "name": "Saint Lucia",
+     "src": [
+      [
+       "LCA",
+       null
+      ]
+     ],
+     "seat": "Castries"
+    },
+    {
+     "id": "BWI_09",
+     "name": "Saint Vincent",
+     "src": [
+      [
+       "VCT",
+       null
+      ]
+     ],
+     "seat": "Kingstown"
+    },
+    {
+     "id": "BWI_10",
+     "name": "Grenada",
+     "src": [
+      [
+       "GRD",
+       null
+      ]
+     ],
+     "seat": "St. George’s"
+    },
+    {
+     "id": "BWI_11",
+     "name": "Isole Cayman",
+     "src": [
+      [
+       "CYM",
+       null
+      ]
+     ],
+     "seat": "George Town"
+    },
+    {
+     "id": "BWI_12",
+     "name": "Turks e Caicos",
+     "src": [
+      [
+       "TCA",
+       null
+      ]
+     ],
+     "seat": "Cockburn Town"
+    }
+   ]
+  },
+  "BHS": {
+   "level": "Colonia",
+   "source": "Natural Earth 10m, contorni delle Bahamas.",
+   "note": "La colonia britannica delle Bahamas, fuori dalla Federazione.",
+   "units": [
+    {
+     "id": "BHS_MAIN",
+     "name": "Bahamas",
+     "src": [
+      [
+       "BHS",
+       null
+      ]
+     ],
+     "seat": "Nassau"
+    }
+   ]
+  },
+  "VGB": {
+   "level": "Colonia",
+   "source": "Natural Earth 10m.",
+   "note": "Colonia britannica, fuori dalla Federazione. Marcatore convenzionale.",
+   "units": [
+    {
+     "id": "VGB_MAIN",
+     "name": "Isole Vergini britanniche",
+     "src": [
+      [
+       "VGB",
+       null
+      ]
+     ],
+     "seat": "Road Town",
+     "marker": true,
+     "r": 2.5,
+     "at": [
+      -64.42,
+      18.47
+     ]
+    }
+   ]
+  },
+  "ANT": {
+   "level": "Territorio insulare",
+   "source": "Wikipedia, Dutch Caribbean: dal 1951 quattro territori insulari, https://www.wikipedia.org/wiki/CAS_islands (pagina letta il 30 dicembre 2026).",
+   "note": "I quattro territori insulari: Aruba, Curaçao, Bonaire e le Isole Sopravento (Sint Maarten, Sint Eustatius e Saba).",
+   "units": [
+    {
+     "id": "ANT_01",
+     "name": "Aruba",
+     "src": [
+      [
+       "ABW",
+       null
+      ]
+     ],
+     "seat": "Oranjestad"
+    },
+    {
+     "id": "ANT_02",
+     "name": "Curaçao",
+     "src": [
+      [
+       "CUW",
+       null
+      ]
+     ],
+     "seat": "Willemstad"
+    },
+    {
+     "id": "ANT_03",
+     "name": "Bonaire",
+     "src": [
+      [
+       "NLD",
+       "Bonaire"
+      ]
+     ],
+     "seat": "Kralendijk"
+    },
+    {
+     "id": "ANT_04",
+     "name": "Isole Sopravento",
+     "src": [
+      [
+       "SXM",
+       null
+      ],
+      [
+       "NLD",
+       "St. Eustatius"
+      ],
+      [
+       "NLD",
+       "Saba"
+      ]
+     ],
+     "seat": "Philipsburg",
+     "marker": true,
+     "r": 2.5,
+     "at": [
+      -63.12,
+      17.56
+     ]
+    }
+   ]
+  },
+  "GLP": {
+   "level": "Dipartimento d’oltremare",
+   "source": "Francia, legge n. 46-451 del 19 marzo 1946, https://mjp.univ-perp.fr/france/loi1946-451.htm (pagina letta il 30 dicembre 2026).",
+   "note": "Comprende Saint-Martin (parte francese) e Saint-Barthélemy, allora comuni della Guadalupa.",
+   "units": [
+    {
+     "id": "GLP_MAIN",
+     "name": "Guadalupa",
+     "src": [
+      [
+       "FRA",
+       "Guadeloupe"
+      ],
+      [
+       "MAF",
+       null
+      ],
+      [
+       "BLM",
+       null
+      ]
+     ],
+     "seat": "Basse-Terre"
+    }
+   ]
+  },
+  "MTQ": {
+   "level": "Dipartimento d’oltremare",
+   "source": "Francia, legge n. 46-451 del 19 marzo 1946, https://mjp.univ-perp.fr/france/loi1946-451.htm (pagina letta il 30 dicembre 2026).",
+   "note": "Dipartimento d’oltremare francese.",
+   "units": [
+    {
+     "id": "MTQ_MAIN",
+     "name": "Martinica",
+     "src": [
+      [
+       "FRA",
+       "Martinique"
+      ]
+     ],
+     "seat": "Fort-de-France"
+    }
+   ]
+  },
+  "PRI": {
+   "level": "Commonwealth",
+   "source": "Natural Earth 10m.",
+   "note": "Stato libero associato agli Stati Uniti dal 1952.",
+   "units": [
+    {
+     "id": "PRI_MAIN",
+     "name": "Porto Rico",
+     "src": [
+      [
+       "PRI",
+       null
+      ]
+     ],
+     "seat": "San Juan"
+    }
+   ]
+  },
+  "VIR": {
+   "level": "Territorio",
+   "source": "Natural Earth 10m.",
+   "note": "Saint Thomas, Saint John e Saint Croix.",
+   "units": [
+    {
+     "id": "VIR_MAIN",
+     "name": "Isole Vergini statunitensi",
+     "src": [
+      [
+       "VIR",
+       null
+      ]
+     ],
+     "seat": "Charlotte Amalie"
+    }
+   ]
+  }
+ },
+ "sea_links": [
+  [
+   "CUB_06",
+   "HTI_01"
+  ],
+  [
+   "CUB_06",
+   "BWI_01"
+  ],
+  [
+   "CUB_05",
+   "BHS_MAIN"
+  ],
+  [
+   "CUB_04",
+   "BWI_11"
+  ],
+  [
+   "HTI_05",
+   "BWI_01"
+  ],
+  [
+   "HTI_02",
+   "BWI_12"
+  ],
+  [
+   "BHS_MAIN",
+   "BWI_12"
+  ],
+  [
+   "DOM_08",
+   "PRI_MAIN"
+  ],
+  [
+   "PRI_MAIN",
+   "VIR_MAIN"
+  ],
+  [
+   "VIR_MAIN",
+   "VGB_MAIN"
+  ],
+  [
+   "VGB_MAIN",
+   "ANT_04"
+  ],
+  [
+   "ANT_04",
+   "GLP_MAIN"
+  ],
+  [
+   "ANT_04",
+   "BWI_05"
+  ],
+  [
+   "GLP_MAIN",
+   "BWI_04"
+  ],
+  [
+   "GLP_MAIN",
+   "BWI_06"
+  ],
+  [
+   "GLP_MAIN",
+   "BWI_07"
+  ],
+  [
+   "MTQ_MAIN",
+   "BWI_07"
+  ],
+  [
+   "MTQ_MAIN",
+   "BWI_08"
+  ]
+ ],
+ "nearest_links": [
+  [
+   "ANT_01",
+   "VEN"
+  ],
+  [
+   "ANT_02",
+   "VEN"
+  ],
+  [
+   "ANT_03",
+   "VEN"
+  ],
+  [
+   "BWI_02",
+   "VEN"
+  ]
+ ],
+ "canal": {
+  "line": [
+   [
+    -79.915,
+    9.385
+   ],
+   [
+    -79.92,
+    9.28
+   ],
+   [
+    -79.86,
+    9.19
+   ],
+   [
+    -79.78,
+    9.14
+   ],
+   [
+    -79.7,
+    9.115
+   ],
+   [
+    -79.66,
+    9.06
+   ],
+   [
+    -79.61,
+    9.015
+   ],
+   [
+    -79.59,
+    8.995
+   ],
+   [
+    -79.567,
+    8.945
+   ],
+   [
+    -79.55,
+    8.9
+   ]
+  ],
+  "half_width_km": 8.05,
+  "exclude": [
+   [
+    -79.525,
+    8.985,
+    5.0
+   ],
+   [
+    -79.897,
+    9.362,
+    2.0
+   ]
+  ]
+ }
+}
