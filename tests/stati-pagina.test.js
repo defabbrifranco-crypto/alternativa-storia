@@ -168,9 +168,10 @@ test('nel codice della pagina non resta nessuna tabella degli Stati scritta a ma
 
 test('le province degli Stati senza suddivisioni prendono la capitale dal file: nessuna è scritta nella provincia', () => {
   const codice = codiceSenzaDati();
-  // Africa e Oceania: province «_MAIN» poi divise. Sud America: entrato già diviso.
+  // Africa e Oceania: province «_MAIN» poi divise. Sud America, Centro America e Caraibi: entrati già divisi.
   const split = Object.keys(JSON.parse(censimento.letterale(html, 'const PROVINCE_1960_PARENT = '))).length
-    + Object.keys(require('../src/data/sudamerica-plan-1960.json').states).length;
+    + Object.keys(require('../src/data/sudamerica-plan-1960.json').states).length
+    + Object.keys(require('../src/data/centroamerica-plan-1960.json').states).length;
   const chiamate = codice.match(/\bmkMain\("/g) || [];
   assert.strictEqual(chiamate.length, 36 + data.states.filter(s => s.expansion).length - split, `«mkMain(» compare ${chiamate.length} volte invece di 36`);
   const senzaCapitale = codice.match(/\bmkMain\("[^"]+","[A-Z]{3,4}",\d+,\d+,\d+/g) || [];

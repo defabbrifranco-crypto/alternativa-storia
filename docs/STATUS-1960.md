@@ -197,3 +197,16 @@ Con il Sud America sono entrate 14 voci. Lo status di ciascuna è quello della s
 - Guyana britannica, Isole Falkland: Colonia britannica
 - Suriname: Paese autonomo del Regno dei Paesi Bassi
 - Guyana francese: Dipartimento d’oltremare francese
+
+## 30 dicembre 2026: Centro America e Caraibi
+
+Con il Centro America e i Caraibi sono entrate 19 voci. Lo status di ciascuna è quello della scheda dello Stato, con le fonti conservate lì (`SCHEDA_STATO`).
+
+- Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Haiti, Repubblica Dominicana: Stato indipendente
+- Honduras britannico, Bahamas, Isole Vergini britanniche: Colonia britannica
+- Zona del Canale di Panama: Concessione amministrata dagli Stati Uniti
+- Federazione delle Indie Occidentali: Federazione di colonie britanniche
+- Antille Olandesi: Paese autonomo del Regno dei Paesi Bassi
+- Guadalupa, Martinica: Dipartimento d’oltremare francese
+- Porto Rico: Commonwealth associato agli Stati Uniti
+- Isole Vergini statunitensi: Territorio non incorporato degli Stati Uniti

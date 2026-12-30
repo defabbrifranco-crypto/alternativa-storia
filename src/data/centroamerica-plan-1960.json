@@ -1547,7 +1547,7 @@
   },
   "BLZ": {
    "level": "Colonia",
-   "source": "Natural Earth 10m, contorno di Belize.",
+   "source": "Natural Earth 10m, contorno di Belize, https://www.naturalearthdata.com/ (contorno del territorio, non suddiviso nel gioco).",
    "note": "La colonia britannica, oggi Belize.",
    "units": [
     {
@@ -1724,7 +1724,7 @@
   },
   "BHS": {
    "level": "Colonia",
-   "source": "Natural Earth 10m, contorni delle Bahamas.",
+   "source": "Natural Earth 10m, contorni delle Bahamas, https://www.naturalearthdata.com/ (contorno del territorio, non suddiviso nel gioco).",
    "note": "La colonia britannica delle Bahamas, fuori dalla Federazione.",
    "units": [
     {
@@ -1742,7 +1742,7 @@
   },
   "VGB": {
    "level": "Colonia",
-   "source": "Natural Earth 10m.",
+   "source": "Natural Earth 10m, https://www.naturalearthdata.com/ (contorno del territorio, non suddiviso nel gioco).",
    "note": "Colonia britannica, fuori dalla Federazione. Marcatore convenzionale.",
    "units": [
     {
@@ -1875,7 +1875,7 @@
   },
   "PRI": {
    "level": "Commonwealth",
-   "source": "Natural Earth 10m.",
+   "source": "Natural Earth 10m, https://www.naturalearthdata.com/ (contorno del territorio, non suddiviso nel gioco).",
    "note": "Stato libero associato agli Stati Uniti dal 1952.",
    "units": [
     {
@@ -1893,7 +1893,7 @@
   },
   "VIR": {
    "level": "Territorio",
-   "source": "Natural Earth 10m.",
+   "source": "Natural Earth 10m, https://www.naturalearthdata.com/ (contorno del territorio, non suddiviso nel gioco).",
    "note": "Saint Thomas, Saint John e Saint Croix.",
    "units": [
     {
