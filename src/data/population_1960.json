@@ -3135,27 +3135,6 @@
       "reference_date": "31 dicembre 1960"
     },
     {
-      "id": "exp_haw",
-      "entity": "Hawaii",
-      "map_id": "HAW",
-      "value": 632772,
-      "status_1960_12_31": "Stato federato degli Stati Uniti dal 1959",
-      "status_origin": "revisione",
-      "perimeter": "Hawaii",
-      "source_id": "US1964",
-      "verified": false,
-      "alternative_values": [],
-      "flags": [
-        "serie_diversa"
-      ],
-      "note": "Data del dato: 1 aprile 1960. Stima o censimento documentato ma non valore del 31 dicembre 1960; da verificare. Censimento 1960.",
-      "status_sources": [
-        "SCHEDA_STATO"
-      ],
-      "status_review_date": "2026-12-26",
-      "reference_date": "1 aprile 1960"
-    },
-    {
       "id": "exp_asm",
       "entity": "Samoa americane",
       "map_id": "ASM",
@@ -4162,6 +4141,101 @@
         "SCHEDA_STATO"
       ],
       "status_review_date": "2026-12-30",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_usa",
+      "entity": "Stati Uniti",
+      "map_id": "USA",
+      "value": 183489000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Stati Uniti",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960. Comprende Alaska e Hawaii; Porto Rico, Guam e gli altri territori sono a parte.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-31",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_can",
+      "entity": "Canada",
+      "map_id": "CAN",
+      "value": 18263000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Canada",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-31",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_mex",
+      "entity": "Messico",
+      "map_id": "MEX",
+      "value": 37890000,
+      "status_1960_12_31": "Stato indipendente",
+      "status_origin": "revisione",
+      "perimeter": "Messico",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-31",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_bmu",
+      "entity": "Bermuda",
+      "map_id": "BMU",
+      "value": 43100,
+      "status_1960_12_31": "Colonia britannica",
+      "status_origin": "revisione",
+      "perimeter": "Bermuda",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-31",
+      "reference_date": "31 dicembre 1960"
+    },
+    {
+      "id": "exp_spm",
+      "entity": "Saint-Pierre e Miquelon",
+      "map_id": "SPM",
+      "value": 5000,
+      "status_1960_12_31": "Territorio d’oltremare francese",
+      "status_origin": "revisione",
+      "perimeter": "Saint-Pierre e Miquelon",
+      "source_id": "WPP2024",
+      "verified": true,
+      "alternative_values": [],
+      "flags": [],
+      "note": "Stima retrospettiva ONU al 31 dicembre 1960.",
+      "status_sources": [
+        "SCHEDA_STATO"
+      ],
+      "status_review_date": "2026-12-31",
       "reference_date": "31 dicembre 1960"
     }
   ]
