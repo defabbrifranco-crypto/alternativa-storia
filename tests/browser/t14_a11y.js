@@ -160,7 +160,7 @@ function scanTargets() {
   console.log('— the map by keyboard');
   await ev(() => window.__t.goHome());
   const home = await ev(() => ({ s: window.__t.scale, id: document.querySelector('#mapLayer .province-poly[tabindex="0"]').dataset.id }));
-  await page.focus('#centralAmericaBtn');
+  await page.focus('#northAmericaBtn');
   await page.keyboard.press('Tab');
   const f1 = await ev(() => { const a = document.activeElement; return { id: a.dataset.id, role: a.getAttribute('role'), label: a.getAttribute('aria-label'), ring: document.querySelectorAll('#mapLayer .foc-ring').length,
     rings: (window.MAP_SVG.provincePolys[a.dataset.id] || []).length }; });
@@ -207,7 +207,7 @@ function scanTargets() {
   const z0 = await ev(() => window.__t.scale);
   await page.keyboard.press('+');
   const z1 = await ev(id => { const T = window.__t, c = T.provCenter(id); return { s: T.scale, vx: T.tx + T.scale * c.x, vy: T.ty + T.scale * c.y }; }, bId);
-  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 4200) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
+  check('+ zooms in, around the territory that has the focus', z1.s > z0 * 1.25 && Math.abs(z1.vx - 4425) < 2 && Math.abs(z1.vy - 1600) < 2, { z0, z1 });
   await page.keyboard.press('-');
   check('− zooms out', (await ev(() => window.__t.scale)) < z1.s);
   await page.keyboard.press('0');

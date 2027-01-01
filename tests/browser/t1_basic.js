@@ -20,15 +20,15 @@ const { launch, check, summary } = require('./harness');
              texts: document.querySelectorAll('#mapLayer text').length, titles: document.querySelectorAll('#mapLayer .province-poly > title').length };
   });
   console.log(r);
-  check('1557 provinces', r.n === 1557, r.n);
-  check('every province has polygon element(s) with data-id', r.withoutEl === 0 && r.uniqueDataIds === 1557, r);
-  check('polygon count >= 1557', r.polys >= 1557, r.polys);
+  check('1654 provinces', r.n === 1654, r.n);
+  check('every province has polygon element(s) with data-id', r.withoutEl === 0 && r.uniqueDataIds === 1654, r);
+  check('polygon count >= 1654', r.polys >= 1654, r.polys);
   check('every province has neighbours', r.noNb === 0, r.noNb);
   check('adjacency symmetric and valid', r.asym === 0, r.asym);
   check('all owners are known countries', r.badOwner === 0);
   check('ITA 19, FRA 21, URSS 20, TUR 65, THA 69, GBR 4', r.ITA === 19 && r.FRA === 21 && r.URSS === 20 && r.TUR === 65 && r.THA === 69 && r.GBR === 4, r);
-  check('viewBox widened to the east for South America', r.viewBox === '0 0 8400 3200' && r.VBW === 8400, r);
-  check('labels: 207 states + 1441 regions', r.labels === 207 + 1441, r.labels);
+  check('viewBox widened to the east for the Americas and Greenland', r.viewBox === '0 0 8850 3200' && r.VBW === 8850, r);
+  check('labels: 211 states + 1539 regions', r.labels === 211 + 1539, r.labels);
   check('text nodes created lazily (far fewer than labels at start)', r.texts < 400, r.texts);
   const hd = await page.evaluate(() => {
     const t = window.__t, cards = {};
@@ -52,7 +52,7 @@ const { launch, check, summary } = require('./harness');
   check('page title unchanged', hd.pageTitle === 'Storia Alternativa — prototipo', hd.pageTitle);
   check('legend: five game colour families, not legal memberships',
     JSON.stringify(hd.legend) === JSON.stringify(['Blocco occidentale', 'Blocco orientale', 'Altri orientamenti', 'Amministrati o protetti', 'Blocco non definito']) &&
-    hd.note === 'Capitali verificate: 201 su 207. Etichette politico-militari verificate: 205 su 207 (di cui 61 alleanze formali). Le altre restano non verificate. I colori sono raggruppamenti di gioco, non appartenenze giuridiche.', hd);
+    hd.note === 'Capitali verificate: 205 su 211. Etichette politico-militari verificate: 209 su 211 (di cui 64 alleanze formali). Le altre restano non verificate. I colori sono raggruppamenti di gioco, non appartenenze giuridiche.', hd);
   // Fixed colours/blocs are game conventions; the card separately describes the documented political status.
   const expected = {
     KWT: ['#ab9e78', 'colonial', 'Stato protetto britannico', 'Status politico-territoriale'],
