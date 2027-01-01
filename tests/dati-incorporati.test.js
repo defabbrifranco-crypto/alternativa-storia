@@ -175,7 +175,8 @@ test('le note sono coerenti con le unità: conteggi, Stati e unità esistenti', 
   for(const [id,a] of Object.entries(audit)) assert.ok(dati.unita.some(u => u[0]===id && u[2]===a.parent) && a.source && a.note, id);
   assert.deepStrictEqual(Object.keys(dati.noteStati).sort(), suddivisi, 'COUNTRY_NOTES deve avere una voce per ogni Stato suddiviso e nessun\'altra');
   for (const [id, n] of Object.entries(dati.noteStati)) {
-    assert.strictEqual(n.nUnits, dati.unita.filter(u => u[2] === id).length, `${id}: nUnits non coincide con le unità disegnate`);
+    // le unità aggiunte dopo (con la loro scheda in PROVINCE_1960_AUDIT, come la Groenlandia) non vengono dal file dello Stato
+    assert.strictEqual(n.nUnits, dati.unita.filter(u => u[2] === id && !audit[u[0]]).length, `${id}: nUnits non coincide con le unità del file disegnate`);
     assert.strictEqual(n.nCsv, n.nUnits + n.unplaced.length + n.containers.length, `${id}: le unità del file non tornano (disegnate + non disegnate + contenitori)`);
   }
   const singoli = new Set(Object.values(dati.singole).map(p => p.owner));
