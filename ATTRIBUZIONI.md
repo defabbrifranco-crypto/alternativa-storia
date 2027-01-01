@@ -4,7 +4,7 @@
 
 La licenza [MIT](LICENSE) copre **il codice del gioco e i testi scritti per il progetto** (pagine, script, prove, documenti). Il titolare indicato è il nome utente GitHub dell'autore.
 
-**Eccezione importante:** i contorni di Africa e Oceania (e delle loro province) sono **CC BY-NC-SA 4.0**, solo per uso non commerciale: vedi le sezioni in fondo. I contorni del Sud America vengono da Natural Earth (dominio pubblico) e geoBoundaries (CC BY 3.0 IGO, con attribuzione); quelli del Centro America e dei Caraibi da Natural Earth e geoBoundaries (CC BY 4.0, con attribuzione).
+**Eccezione importante:** i contorni di Africa e Oceania (e delle loro province) sono **CC BY-NC-SA 4.0**, solo per uso non commerciale: vedi le sezioni in fondo. I contorni del Sud America vengono da Natural Earth (dominio pubblico) e geoBoundaries (CC BY 3.0 IGO, con attribuzione); quelli del Centro America e dei Caraibi da Natural Earth e geoBoundaries (CC BY 4.0, con attribuzione); quelli del Nord America e della Groenlandia da Natural Earth (dominio pubblico).
 
 La licenza **non cambia le condizioni dei dati di terzi** che il progetto contiene: i contorni degli Stati, gli elenchi delle unità regionali e i dati di popolazione. Qui sotto, per ciascuno, è scritto cosa si sa e cosa resta da verificare. I contorni sono scritti dentro i file `.html` di `src/` e `archive/`, accanto al codice. Una licenza separata per i dati è stata valutata in [`docs/LICENZA-DATI.md`](docs/LICENZA-DATI.md): il 3 novembre 2026 l'autore ha scelto di restare con la sola MIT.
 
@@ -60,3 +60,8 @@ Geometria derivata da Schvitz, Girardin, Rüegger, Weidmann, Cederman e Gleditsc
 - **Natural Earth 1:10m**, unità di primo livello (`ne_10m_admin_1_states_provinces`), dominio pubblico, https://www.naturalearthdata.com/about/terms-of-use/ .
 - **geoBoundaries** (gbOpen), https://www.geoboundaries.org : Panama ADM2 (fonte Smithsonian Tropical Research Institute), licenza **CC BY 4.0**, https://creativecommons.org/licenses/by/4.0/ . Administrative boundaries courtesy of geoBoundaries.org.
 - Modifiche: proiezione equirettangolare, raggruppamento nelle unità del 1960, semplificazione, isole piccole tolte, fascia della Zona del Canale ricostruita, marcatori aggiunti. Geometria in `src/data/centroamerica-geometry-1960.json` e copia incorporata nella pagina. Sono confini di oggi usati come approssimazione: [`docs/CENTRO-AMERICA-1960.md`](docs/CENTRO-AMERICA-1960.md).
+
+## Nord America 1960
+
+- **Natural Earth 1:10m**, unità di primo livello (`ne_10m_admin_1_states_provinces`) e laghi (`ne_10m_lakes`), dominio pubblico, https://www.naturalearthdata.com/about/terms-of-use/ .
+- Modifiche: proiezione equirettangolare, longitudini negative spostate di 360°, raggruppamento nelle unità del 1960, grandi laghi tolti, semplificazione, isole piccole tolte, marcatori aggiunti. Geometria in `src/data/nordamerica-geometry-1960.json` e copia incorporata nella pagina. Sono confini di oggi usati come approssimazione: [`docs/NORD-AMERICA-1960.md`](docs/NORD-AMERICA-1960.md).

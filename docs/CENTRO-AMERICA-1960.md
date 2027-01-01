@@ -2,7 +2,7 @@
 
 Aggiunti allo scenario fisso dopo il Sud America (lavoro del 30–31 dicembre 2026): **9 Stati indipendenti e 10 territori**, in tutto **148 unità**. Il gioco ha ora 207 Stati e territori e 1.557 province. Sulla mappa ci si arriva con il pulsante **CA**.
 
-Messico, Stati Uniti, Canada e Bermuda **non** sono sulla mappa.
+Messico, Stati Uniti, Canada e Bermuda sono stati aggiunti dopo: vedi [`NORD-AMERICA-1960.md`](NORD-AMERICA-1960.md).
 
 ## Che cosa c'è
 

@@ -1,6 +1,6 @@
 # Alternativa Storia
 
-Prototipo di gioco di storia alternativa con mappa interattiva. Lo scenario di partenza è il **31 dicembre 1960**: si sceglie uno Stato sulla mappa (Europa, Asia, Africa, Oceania, Sud America, Centro America e Caraibi), si scrivono le azioni, si fa passare il tempo e un modello linguistico (l'«AI») racconta che cosa succede, comprese le mosse delle altre nazioni.
+Prototipo di gioco di storia alternativa con mappa interattiva. Lo scenario di partenza è il **31 dicembre 1960**: si sceglie uno Stato sulla mappa (Europa, Asia, Africa, Oceania e le Americhe), si scrivono le azioni, si fa passare il tempo e un modello linguistico (l'«AI») racconta che cosa succede, comprese le mosse delle altre nazioni.
 
 > **Stato: prototipo in sviluppo.** I dati storici e territoriali sono verificati solo in parte e non vanno usati come riferimento storico. Le narrazioni e le mosse delle altre nazioni sono generate da un modello linguistico: sono finzione, non storia.
 
@@ -84,6 +84,7 @@ GitHub le esegue a ogni push e a ogni pull request (workflow «Prove automatiche
 | [`docs/CONFINI-MAPPA.md`](docs/CONFINI-MAPPA.md) | Come è costruita la mappa |
 | [`docs/SUD-AMERICA-1960.md`](docs/SUD-AMERICA-1960.md) | Sud America: Stati e unità, fonti, approssimazioni, licenze |
 | [`docs/CENTRO-AMERICA-1960.md`](docs/CENTRO-AMERICA-1960.md) | Centro America e Caraibi: Stati e unità, fonti, approssimazioni, licenze |
+| [`docs/NORD-AMERICA-1960.md`](docs/NORD-AMERICA-1960.md) | Nord America e Groenlandia: Stati e unità, fonti, approssimazioni, licenze |
 | [`CHANGELOG.md`](CHANGELOG.md) | Registro delle modifiche, versione per versione |
 
 ## Sviluppo
@@ -105,6 +106,8 @@ Il codice e i testi del progetto sono distribuiti con licenza **MIT** (vedi [`LI
 **Sud America.** I contorni vengono da Natural Earth (dominio pubblico) e geoBoundaries (CC BY 3.0 IGO, con attribuzione), non da CShapes: fonti e limiti in [`docs/SUD-AMERICA-1960.md`](docs/SUD-AMERICA-1960.md).
 
 **Centro America e Caraibi.** I contorni vengono da Natural Earth (dominio pubblico) e geoBoundaries (CC BY 4.0, con attribuzione): fonti e limiti in [`docs/CENTRO-AMERICA-1960.md`](docs/CENTRO-AMERICA-1960.md).
+
+**Nord America e Groenlandia.** I contorni vengono da Natural Earth (dominio pubblico): fonti e limiti in [`docs/NORD-AMERICA-1960.md`](docs/NORD-AMERICA-1960.md).
 
 ## Come citare
 
