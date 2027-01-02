@@ -10,6 +10,8 @@ const SUITES = [
   ['t27_province_1960.js', 'Province Africa/Oceania: hit-test, schede, partita e trasferimento'],
   ['t26_expansion.js', 'Africa/Oceania: navigazione, schede, partita, salvataggio isolato'],
   ['t28_sudamerica.js', 'Sud America: pulsante «SA», province, schede, partita e salvataggio, anche su schermo stretto'],
+  ['t29_centroamerica.js', 'Centro America e Caraibi: pulsante «CA», province, schede, partita e salvataggio, anche su schermo stretto'],
+  ['t30_nordamerica.js', 'Nord America: pulsante «NA», Hawaii negli Stati Uniti, Groenlandia, schede, partita e salvataggio, anche su schermo stretto'],
   ['t1_basic.js', 'Caricamento, mappa e province'],
   ['t2_panel.js', 'Pannello della nazione e scheda della provincia'],
   ['t3_game.js', 'Partita, turni e contesto inviato all\'AI (risposte simulate)'],

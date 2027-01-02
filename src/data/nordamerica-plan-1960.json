@@ -1,0 +1,1197 @@
+{
+ "reference_date": "1960-12-31",
+ "license": "Natural Earth: pubblico dominio.",
+ "geometry_sources": [
+  "https://www.naturalearthdata.com/ (admin-1 10m e laghi 10m)"
+ ],
+ "states": {
+  "USA": {
+   "level": "Stato",
+   "source": "Ufficio del censimento degli Stati Uniti, ingresso degli Stati nell’Unione, https://www.census.gov/dataviz/visualizations/048/ (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca); forme da Natural Earth 10m, https://www.naturalearthdata.com/.",
+   "note": "I 50 Stati e il Distretto di Columbia (Alaska e Hawaii sono Stati dal 1959). Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "USA_01",
+     "name": "Alabama",
+     "src": [
+      [
+       "USA",
+       "Alabama"
+      ]
+     ],
+     "seat": "Montgomery"
+    },
+    {
+     "id": "USA_02",
+     "name": "Alaska",
+     "src": [
+      [
+       "USA",
+       "Alaska"
+      ]
+     ],
+     "seat": "Juneau"
+    },
+    {
+     "id": "USA_03",
+     "name": "Arizona",
+     "src": [
+      [
+       "USA",
+       "Arizona"
+      ]
+     ],
+     "seat": "Phoenix"
+    },
+    {
+     "id": "USA_04",
+     "name": "Arkansas",
+     "src": [
+      [
+       "USA",
+       "Arkansas"
+      ]
+     ],
+     "seat": "Little Rock"
+    },
+    {
+     "id": "USA_05",
+     "name": "California",
+     "src": [
+      [
+       "USA",
+       "California"
+      ]
+     ],
+     "seat": "Sacramento"
+    },
+    {
+     "id": "USA_06",
+     "name": "Carolina del Nord",
+     "src": [
+      [
+       "USA",
+       "North Carolina"
+      ]
+     ],
+     "seat": "Raleigh"
+    },
+    {
+     "id": "USA_07",
+     "name": "Carolina del Sud",
+     "src": [
+      [
+       "USA",
+       "South Carolina"
+      ]
+     ],
+     "seat": "Columbia"
+    },
+    {
+     "id": "USA_08",
+     "name": "Colorado",
+     "src": [
+      [
+       "USA",
+       "Colorado"
+      ]
+     ],
+     "seat": "Denver"
+    },
+    {
+     "id": "USA_09",
+     "name": "Connecticut",
+     "src": [
+      [
+       "USA",
+       "Connecticut"
+      ]
+     ],
+     "seat": "Hartford"
+    },
+    {
+     "id": "USA_10",
+     "name": "Dakota del Nord",
+     "src": [
+      [
+       "USA",
+       "North Dakota"
+      ]
+     ],
+     "seat": "Bismarck"
+    },
+    {
+     "id": "USA_11",
+     "name": "Dakota del Sud",
+     "src": [
+      [
+       "USA",
+       "South Dakota"
+      ]
+     ],
+     "seat": "Pierre"
+    },
+    {
+     "id": "USA_12",
+     "name": "Delaware",
+     "src": [
+      [
+       "USA",
+       "Delaware"
+      ]
+     ],
+     "seat": "Dover"
+    },
+    {
+     "id": "USA_13",
+     "name": "Distretto di Columbia",
+     "src": [
+      [
+       "USA",
+       "District of Columbia"
+      ]
+     ],
+     "seat": "Washington",
+     "type": "Distretto"
+    },
+    {
+     "id": "USA_14",
+     "name": "Florida",
+     "src": [
+      [
+       "USA",
+       "Florida"
+      ]
+     ],
+     "seat": "Tallahassee"
+    },
+    {
+     "id": "USA_15",
+     "name": "Georgia",
+     "src": [
+      [
+       "USA",
+       "Georgia"
+      ]
+     ],
+     "seat": "Atlanta"
+    },
+    {
+     "id": "HAW_MAIN",
+     "name": "Hawaii",
+     "src": [
+      [
+       "USA",
+       "Hawaii"
+      ]
+     ],
+     "seat": "Honolulu",
+     "more": "Stato dal 21 agosto 1959."
+    },
+    {
+     "id": "USA_17",
+     "name": "Idaho",
+     "src": [
+      [
+       "USA",
+       "Idaho"
+      ]
+     ],
+     "seat": "Boise"
+    },
+    {
+     "id": "USA_18",
+     "name": "Illinois",
+     "src": [
+      [
+       "USA",
+       "Illinois"
+      ]
+     ],
+     "seat": "Springfield"
+    },
+    {
+     "id": "USA_19",
+     "name": "Indiana",
+     "src": [
+      [
+       "USA",
+       "Indiana"
+      ]
+     ],
+     "seat": "Indianapolis"
+    },
+    {
+     "id": "USA_20",
+     "name": "Iowa",
+     "src": [
+      [
+       "USA",
+       "Iowa"
+      ]
+     ],
+     "seat": "Des Moines"
+    },
+    {
+     "id": "USA_21",
+     "name": "Kansas",
+     "src": [
+      [
+       "USA",
+       "Kansas"
+      ]
+     ],
+     "seat": "Topeka"
+    },
+    {
+     "id": "USA_22",
+     "name": "Kentucky",
+     "src": [
+      [
+       "USA",
+       "Kentucky"
+      ]
+     ],
+     "seat": "Frankfort"
+    },
+    {
+     "id": "USA_23",
+     "name": "Louisiana",
+     "src": [
+      [
+       "USA",
+       "Louisiana"
+      ]
+     ],
+     "seat": "Baton Rouge"
+    },
+    {
+     "id": "USA_24",
+     "name": "Maine",
+     "src": [
+      [
+       "USA",
+       "Maine"
+      ]
+     ],
+     "seat": "Augusta"
+    },
+    {
+     "id": "USA_25",
+     "name": "Maryland",
+     "src": [
+      [
+       "USA",
+       "Maryland"
+      ]
+     ],
+     "seat": "Annapolis"
+    },
+    {
+     "id": "USA_26",
+     "name": "Massachusetts",
+     "src": [
+      [
+       "USA",
+       "Massachusetts"
+      ]
+     ],
+     "seat": "Boston"
+    },
+    {
+     "id": "USA_27",
+     "name": "Michigan",
+     "src": [
+      [
+       "USA",
+       "Michigan"
+      ]
+     ],
+     "seat": "Lansing"
+    },
+    {
+     "id": "USA_28",
+     "name": "Minnesota",
+     "src": [
+      [
+       "USA",
+       "Minnesota"
+      ]
+     ],
+     "seat": "Saint Paul"
+    },
+    {
+     "id": "USA_29",
+     "name": "Mississippi",
+     "src": [
+      [
+       "USA",
+       "Mississippi"
+      ]
+     ],
+     "seat": "Jackson"
+    },
+    {
+     "id": "USA_30",
+     "name": "Missouri",
+     "src": [
+      [
+       "USA",
+       "Missouri"
+      ]
+     ],
+     "seat": "Jefferson City"
+    },
+    {
+     "id": "USA_31",
+     "name": "Montana",
+     "src": [
+      [
+       "USA",
+       "Montana"
+      ]
+     ],
+     "seat": "Helena"
+    },
+    {
+     "id": "USA_32",
+     "name": "Nebraska",
+     "src": [
+      [
+       "USA",
+       "Nebraska"
+      ]
+     ],
+     "seat": "Lincoln"
+    },
+    {
+     "id": "USA_33",
+     "name": "Nevada",
+     "src": [
+      [
+       "USA",
+       "Nevada"
+      ]
+     ],
+     "seat": "Carson City"
+    },
+    {
+     "id": "USA_34",
+     "name": "New Hampshire",
+     "src": [
+      [
+       "USA",
+       "New Hampshire"
+      ]
+     ],
+     "seat": "Concord"
+    },
+    {
+     "id": "USA_35",
+     "name": "New Jersey",
+     "src": [
+      [
+       "USA",
+       "New Jersey"
+      ]
+     ],
+     "seat": "Trenton"
+    },
+    {
+     "id": "USA_36",
+     "name": "New York",
+     "src": [
+      [
+       "USA",
+       "New York"
+      ]
+     ],
+     "seat": "Albany"
+    },
+    {
+     "id": "USA_37",
+     "name": "Nuovo Messico",
+     "src": [
+      [
+       "USA",
+       "New Mexico"
+      ]
+     ],
+     "seat": "Santa Fe"
+    },
+    {
+     "id": "USA_38",
+     "name": "Ohio",
+     "src": [
+      [
+       "USA",
+       "Ohio"
+      ]
+     ],
+     "seat": "Columbus"
+    },
+    {
+     "id": "USA_39",
+     "name": "Oklahoma",
+     "src": [
+      [
+       "USA",
+       "Oklahoma"
+      ]
+     ],
+     "seat": "Oklahoma City"
+    },
+    {
+     "id": "USA_40",
+     "name": "Oregon",
+     "src": [
+      [
+       "USA",
+       "Oregon"
+      ]
+     ],
+     "seat": "Salem"
+    },
+    {
+     "id": "USA_41",
+     "name": "Pennsylvania",
+     "src": [
+      [
+       "USA",
+       "Pennsylvania"
+      ]
+     ],
+     "seat": "Harrisburg"
+    },
+    {
+     "id": "USA_42",
+     "name": "Rhode Island",
+     "src": [
+      [
+       "USA",
+       "Rhode Island"
+      ]
+     ],
+     "seat": "Providence"
+    },
+    {
+     "id": "USA_43",
+     "name": "Tennessee",
+     "src": [
+      [
+       "USA",
+       "Tennessee"
+      ]
+     ],
+     "seat": "Nashville"
+    },
+    {
+     "id": "USA_44",
+     "name": "Texas",
+     "src": [
+      [
+       "USA",
+       "Texas"
+      ]
+     ],
+     "seat": "Austin"
+    },
+    {
+     "id": "USA_45",
+     "name": "Utah",
+     "src": [
+      [
+       "USA",
+       "Utah"
+      ]
+     ],
+     "seat": "Salt Lake City"
+    },
+    {
+     "id": "USA_46",
+     "name": "Vermont",
+     "src": [
+      [
+       "USA",
+       "Vermont"
+      ]
+     ],
+     "seat": "Montpelier"
+    },
+    {
+     "id": "USA_47",
+     "name": "Virginia",
+     "src": [
+      [
+       "USA",
+       "Virginia"
+      ]
+     ],
+     "seat": "Richmond"
+    },
+    {
+     "id": "USA_48",
+     "name": "Virginia Occidentale",
+     "src": [
+      [
+       "USA",
+       "West Virginia"
+      ]
+     ],
+     "seat": "Charleston"
+    },
+    {
+     "id": "USA_49",
+     "name": "Washington",
+     "src": [
+      [
+       "USA",
+       "Washington"
+      ]
+     ],
+     "seat": "Olympia"
+    },
+    {
+     "id": "USA_50",
+     "name": "Wisconsin",
+     "src": [
+      [
+       "USA",
+       "Wisconsin"
+      ]
+     ],
+     "seat": "Madison"
+    },
+    {
+     "id": "USA_51",
+     "name": "Wyoming",
+     "src": [
+      [
+       "USA",
+       "Wyoming"
+      ]
+     ],
+     "seat": "Cheyenne"
+    }
+   ]
+  },
+  "CAN": {
+   "level": "Provincia",
+   "source": "Statoids, province e territori del Canada, https://statoids.com/uca.html (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca); Governo del Canada, https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca).",
+   "note": "Dieci province e due territori. Terranova comprende il Labrador; il Nunavut (1999) è dentro i Territori del Nord-Ovest. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "CAN_01",
+     "name": "Alberta",
+     "src": [
+      [
+       "CAN",
+       "Alberta"
+      ]
+     ],
+     "seat": "Edmonton"
+    },
+    {
+     "id": "CAN_02",
+     "name": "Columbia Britannica",
+     "src": [
+      [
+       "CAN",
+       "British Columbia"
+      ]
+     ],
+     "seat": "Victoria"
+    },
+    {
+     "id": "CAN_03",
+     "name": "Isola del Principe Edoardo",
+     "src": [
+      [
+       "CAN",
+       "Prince Edward Island"
+      ]
+     ],
+     "seat": "Charlottetown"
+    },
+    {
+     "id": "CAN_04",
+     "name": "Manitoba",
+     "src": [
+      [
+       "CAN",
+       "Manitoba"
+      ]
+     ],
+     "seat": "Winnipeg"
+    },
+    {
+     "id": "CAN_05",
+     "name": "Nuova Scozia",
+     "src": [
+      [
+       "CAN",
+       "Nova Scotia"
+      ]
+     ],
+     "seat": "Halifax"
+    },
+    {
+     "id": "CAN_06",
+     "name": "Nuovo Brunswick",
+     "src": [
+      [
+       "CAN",
+       "New Brunswick"
+      ]
+     ],
+     "seat": "Fredericton"
+    },
+    {
+     "id": "CAN_07",
+     "name": "Ontario",
+     "src": [
+      [
+       "CAN",
+       "Ontario"
+      ]
+     ],
+     "seat": "Toronto"
+    },
+    {
+     "id": "CAN_08",
+     "name": "Québec",
+     "src": [
+      [
+       "CAN",
+       "Québec"
+      ]
+     ],
+     "seat": "Québec"
+    },
+    {
+     "id": "CAN_09",
+     "name": "Saskatchewan",
+     "src": [
+      [
+       "CAN",
+       "Saskatchewan"
+      ]
+     ],
+     "seat": "Regina"
+    },
+    {
+     "id": "CAN_10",
+     "name": "Terranova",
+     "src": [
+      [
+       "CAN",
+       "Newfoundland and Labrador"
+      ]
+     ],
+     "seat": "St. John’s",
+     "more": "Si chiama Terranova e Labrador dal 2001."
+    },
+    {
+     "id": "CAN_11",
+     "name": "Territori del Nord-Ovest",
+     "src": [
+      [
+       "CAN",
+       "Northwest Territories"
+      ],
+      [
+       "CAN",
+       "Nunavut"
+      ]
+     ],
+     "seat": "Ottawa",
+     "type": "Territorio",
+     "more": "Nel 1960 il governo del territorio aveva sede a Ottawa; Yellowknife diventò capitale nel 1967 (https://www.nwttimeline.ca/1950/1965Carrothers.html (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca))."
+    },
+    {
+     "id": "CAN_12",
+     "name": "Yukon",
+     "src": [
+      [
+       "CAN",
+       "Yukon"
+      ]
+     ],
+     "seat": "Whitehorse",
+     "type": "Territorio"
+    }
+   ]
+  },
+  "MEX": {
+   "level": "Stato",
+   "source": "Statoids, Stati del Messico, https://statoids.com/umx.html (pagina letta il 31 dicembre 2026).",
+   "note": "29 Stati, due territori federali (Bassa California del Sud e Quintana Roo, Stati dal 1974) e il Distretto Federale. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "MEX_01",
+     "name": "Aguascalientes",
+     "src": [
+      [
+       "MEX",
+       "Aguascalientes"
+      ]
+     ],
+     "seat": "Aguascalientes"
+    },
+    {
+     "id": "MEX_02",
+     "name": "Bassa California",
+     "src": [
+      [
+       "MEX",
+       "Baja California"
+      ]
+     ],
+     "seat": "Mexicali"
+    },
+    {
+     "id": "MEX_03",
+     "name": "Bassa California del Sud",
+     "src": [
+      [
+       "MEX",
+       "Baja California Sur"
+      ]
+     ],
+     "seat": "La Paz",
+     "type": "Territorio"
+    },
+    {
+     "id": "MEX_04",
+     "name": "Campeche",
+     "src": [
+      [
+       "MEX",
+       "Campeche"
+      ]
+     ],
+     "seat": "Campeche"
+    },
+    {
+     "id": "MEX_05",
+     "name": "Chiapas",
+     "src": [
+      [
+       "MEX",
+       "Chiapas"
+      ]
+     ],
+     "seat": "Tuxtla Gutiérrez"
+    },
+    {
+     "id": "MEX_06",
+     "name": "Chihuahua",
+     "src": [
+      [
+       "MEX",
+       "Chihuahua"
+      ]
+     ],
+     "seat": "Chihuahua"
+    },
+    {
+     "id": "MEX_07",
+     "name": "Coahuila",
+     "src": [
+      [
+       "MEX",
+       "Coahuila"
+      ]
+     ],
+     "seat": "Saltillo"
+    },
+    {
+     "id": "MEX_08",
+     "name": "Colima",
+     "src": [
+      [
+       "MEX",
+       "Colima"
+      ]
+     ],
+     "seat": "Colima"
+    },
+    {
+     "id": "MEX_09",
+     "name": "Distretto Federale",
+     "src": [
+      [
+       "MEX",
+       "Distrito Federal"
+      ]
+     ],
+     "seat": "Città del Messico",
+     "type": "Distretto"
+    },
+    {
+     "id": "MEX_10",
+     "name": "Durango",
+     "src": [
+      [
+       "MEX",
+       "Durango"
+      ]
+     ],
+     "seat": "Durango"
+    },
+    {
+     "id": "MEX_11",
+     "name": "Guanajuato",
+     "src": [
+      [
+       "MEX",
+       "Guanajuato"
+      ]
+     ],
+     "seat": "Guanajuato"
+    },
+    {
+     "id": "MEX_12",
+     "name": "Guerrero",
+     "src": [
+      [
+       "MEX",
+       "Guerrero"
+      ]
+     ],
+     "seat": "Chilpancingo"
+    },
+    {
+     "id": "MEX_13",
+     "name": "Hidalgo",
+     "src": [
+      [
+       "MEX",
+       "Hidalgo"
+      ]
+     ],
+     "seat": "Pachuca"
+    },
+    {
+     "id": "MEX_14",
+     "name": "Jalisco",
+     "src": [
+      [
+       "MEX",
+       "Jalisco"
+      ]
+     ],
+     "seat": "Guadalajara"
+    },
+    {
+     "id": "MEX_15",
+     "name": "Stato del Messico",
+     "src": [
+      [
+       "MEX",
+       "México"
+      ]
+     ],
+     "seat": "Toluca"
+    },
+    {
+     "id": "MEX_16",
+     "name": "Michoacán",
+     "src": [
+      [
+       "MEX",
+       "Michoacán"
+      ]
+     ],
+     "seat": "Morelia"
+    },
+    {
+     "id": "MEX_17",
+     "name": "Morelos",
+     "src": [
+      [
+       "MEX",
+       "Morelos"
+      ]
+     ],
+     "seat": "Cuernavaca"
+    },
+    {
+     "id": "MEX_18",
+     "name": "Nayarit",
+     "src": [
+      [
+       "MEX",
+       "Nayarit"
+      ]
+     ],
+     "seat": "Tepic"
+    },
+    {
+     "id": "MEX_19",
+     "name": "Nuevo León",
+     "src": [
+      [
+       "MEX",
+       "Nuevo León"
+      ]
+     ],
+     "seat": "Monterrey"
+    },
+    {
+     "id": "MEX_20",
+     "name": "Oaxaca",
+     "src": [
+      [
+       "MEX",
+       "Oaxaca"
+      ]
+     ],
+     "seat": "Oaxaca"
+    },
+    {
+     "id": "MEX_21",
+     "name": "Puebla",
+     "src": [
+      [
+       "MEX",
+       "Puebla"
+      ]
+     ],
+     "seat": "Puebla"
+    },
+    {
+     "id": "MEX_22",
+     "name": "Querétaro",
+     "src": [
+      [
+       "MEX",
+       "Querétaro"
+      ]
+     ],
+     "seat": "Querétaro"
+    },
+    {
+     "id": "MEX_23",
+     "name": "Quintana Roo",
+     "src": [
+      [
+       "MEX",
+       "Quintana Roo"
+      ]
+     ],
+     "seat": "Chetumal",
+     "type": "Territorio"
+    },
+    {
+     "id": "MEX_24",
+     "name": "San Luis Potosí",
+     "src": [
+      [
+       "MEX",
+       "San Luis Potosí"
+      ]
+     ],
+     "seat": "San Luis Potosí"
+    },
+    {
+     "id": "MEX_25",
+     "name": "Sinaloa",
+     "src": [
+      [
+       "MEX",
+       "Sinaloa"
+      ]
+     ],
+     "seat": "Culiacán"
+    },
+    {
+     "id": "MEX_26",
+     "name": "Sonora",
+     "src": [
+      [
+       "MEX",
+       "Sonora"
+      ]
+     ],
+     "seat": "Hermosillo"
+    },
+    {
+     "id": "MEX_27",
+     "name": "Tabasco",
+     "src": [
+      [
+       "MEX",
+       "Tabasco"
+      ]
+     ],
+     "seat": "Villahermosa"
+    },
+    {
+     "id": "MEX_28",
+     "name": "Tamaulipas",
+     "src": [
+      [
+       "MEX",
+       "Tamaulipas"
+      ]
+     ],
+     "seat": "Ciudad Victoria"
+    },
+    {
+     "id": "MEX_29",
+     "name": "Tlaxcala",
+     "src": [
+      [
+       "MEX",
+       "Tlaxcala"
+      ]
+     ],
+     "seat": "Tlaxcala"
+    },
+    {
+     "id": "MEX_30",
+     "name": "Veracruz",
+     "src": [
+      [
+       "MEX",
+       "Veracruz"
+      ]
+     ],
+     "seat": "Jalapa"
+    },
+    {
+     "id": "MEX_31",
+     "name": "Yucatán",
+     "src": [
+      [
+       "MEX",
+       "Yucatán"
+      ],
+      [
+       "MEX",
+       "MX-X01~"
+      ]
+     ],
+     "seat": "Mérida"
+    },
+    {
+     "id": "MEX_32",
+     "name": "Zacatecas",
+     "src": [
+      [
+       "MEX",
+       "Zacatecas"
+      ]
+     ],
+     "seat": "Zacatecas"
+    }
+   ]
+  },
+  "BMU": {
+   "level": "Colonia",
+   "source": "Statoids, Bermuda, https://statoids.com/ubm.html (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca).",
+   "note": "Colonia britannica. Marcatore convenzionale.",
+   "units": [
+    {
+     "id": "BMU_MAIN",
+     "name": "Bermuda",
+     "src": [
+      [
+       "BMU",
+       null
+      ]
+     ],
+     "seat": "Hamilton",
+     "marker": true,
+     "r": 3,
+     "at": [
+      -64.78,
+      32.3
+     ]
+    }
+   ]
+  },
+  "SPM": {
+   "level": "Territorio d’oltremare",
+   "source": "World Statesmen, Saint Pierre and Miquelon, https://www.worldstatesmen.org/Saint_Pierre.html (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca).",
+   "note": "Territorio d’oltremare francese dal 1946. Marcatore convenzionale.",
+   "units": [
+    {
+     "id": "SPM_MAIN",
+     "name": "Saint-Pierre e Miquelon",
+     "src": [
+      [
+       "SPM",
+       null
+      ]
+     ],
+     "seat": "Saint-Pierre",
+     "marker": true,
+     "r": 3,
+     "at": [
+      -56.2,
+      46.8
+     ]
+    }
+   ]
+  },
+  "DNK": {
+   "level": "Amt",
+   "source": "Wikipedia (inglese), County of Greenland, https://en.wikipedia.org/wiki/County_of_Greenland (pagina letta il 31 dicembre 2026 nell’estratto restituito dalla ricerca).",
+   "note": "Dal 1953 al 1979 la Groenlandia fu una contea (amt) del Regno di Danimarca. Forme ricavate dai confini moderni: le differenze di dettaglio rispetto al 1960 non sono state controllate.",
+   "units": [
+    {
+     "id": "DNK_23",
+     "name": "Groenlandia",
+     "src": [
+      [
+       "GRL",
+       null
+      ]
+     ],
+     "seat": "Godthåb",
+     "more": "Godthåb è l’odierna Nuuk. La popolazione della Danimarca nel gioco non comprende la Groenlandia (circa 33.000 abitanti a fine 1960, stima ONU)."
+    }
+   ]
+  }
+ },
+ "sea_links": [
+  [
+   "HAW_MAIN",
+   "USA_05"
+  ],
+  [
+   "USA_14",
+   "BHS_MAIN"
+  ],
+  [
+   "USA_14",
+   "CUB_02"
+  ],
+  [
+   "MEX_23",
+   "CUB_01"
+  ],
+  [
+   "BMU_MAIN",
+   "USA_06"
+  ],
+  [
+   "SPM_MAIN",
+   "CAN_10"
+  ],
+  [
+   "DNK_23",
+   "CAN_11"
+  ],
+  [
+   "DNK_23",
+   "ISL_11"
+  ],
+  [
+   "USA_02",
+   "URSS_A15"
+  ]
+ ]
+}

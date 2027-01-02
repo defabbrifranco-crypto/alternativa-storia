@@ -36,3 +36,4 @@ Guide e documentazione del progetto. Per una panoramica vedi il [README](../READ
 - [ESPANSIONE-1960.md](ESPANSIONE-1960.md) — inventario e fonti dell’espansione privata Africa/Oceania (v41).
 - [SUD-AMERICA-1960.md](SUD-AMERICA-1960.md) — Sud America: Stati e unità, fonti, approssimazioni, licenze.
 - [CENTRO-AMERICA-1960.md](CENTRO-AMERICA-1960.md) — Centro America e Caraibi: Stati e unità, fonti, approssimazioni, licenze.
+- [NORD-AMERICA-1960.md](NORD-AMERICA-1960.md) — Nord America e Groenlandia: Stati e unità, fonti, approssimazioni, licenze.

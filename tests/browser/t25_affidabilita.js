@@ -652,12 +652,12 @@ const M3 = [MSG('PAK', 'accordo', 3, TESTO1), MSG('FRA', 'richiesta', 2, TESTO2)
       solo: misura(big, {}), mt: misura(big, { messaggi: true, trattative: true }), tutto: misura(big, { messaggi: true, trattative: true, resto: true }), mtIta: misura('ITA', { messaggi: true, trattative: true }), tuttoIta: misura('ITA', { messaggi: true, trattative: true, resto: true }) };
   });
   console.log(`   misure (caratteri): primo turno da ${RQ.small} a ${RQ.bigBase} (${RQ.big}), Italia ${RQ.ita}; con 3 messaggi e 3 trattative di 360: ${RQ.mt.len} (${RQ.big}), ${RQ.mtIta.len} (Italia); tutti i tetti pieni: ${RQ.tutto.len} (${RQ.big}), ${RQ.tuttoIta.len} (Italia)`);
-  check('il primo turno di ogni nazione che si può guidare pesa tra 10.000 e 14.000 caratteri (oggi da 10.601 a 13.215; Italia 11.783)', RQ.small >= 10000 && RQ.bigBase <= 14000, [RQ.small, RQ.bigBase]);
-  check('con tre messaggi e tre trattative, tutti di 360 caratteri (il massimo), la richiesta cresce di meno di 5.000 caratteri sulla nazione più grande e resta sotto i 18.500 (oggi 4.327 in più: 17.542 per la Tailandia, 16.110 per l\'Italia)',
-    RQ.mt.ok && RQ.mt.conta.inbox === 3 && RQ.mt.conta.neg === 3 && RQ.mt.len - RQ.solo.len < 5000 && RQ.mt.len < 18500, [RQ.solo.len, RQ.mt.len, RQ.mt.conta]);
+  check('il primo turno di ogni nazione che si può guidare pesa tra 10.000 e 14.500 caratteri (oggi da 10.027 a 14.257, gli Stati Uniti con 51 Stati; Italia 12.097)', RQ.small >= 10000 && RQ.bigBase <= 14500, [RQ.small, RQ.bigBase]);
+  check('con tre messaggi e tre trattative, tutti di 360 caratteri (il massimo), la richiesta cresce di meno di 5.000 caratteri sulla nazione più grande e resta sotto i 19.000 (oggi 4.372 in più: 18.629 per gli Stati Uniti, 16.443 per l\'Italia)',
+    RQ.mt.ok && RQ.mt.conta.inbox === 3 && RQ.mt.conta.neg === 3 && RQ.mt.len - RQ.solo.len < 5000 && RQ.mt.len < 19000, [RQ.solo.len, RQ.mt.len, RQ.mt.conta]);
   check('…e tutti e sei i testi, interi, sono nella richiesta: niente viene tagliato di nascosto', RQ.mt.tutti === true && RQ.mtIta.tutti === true);
-  check('con tutti i tetti pieni insieme (12 ordini da 400, riassunto di 1.200, 12 colloqui, 12 quaderni, 8 ordini già eseguiti, relazioni lontane) la richiesta resta sotto i 31.500 caratteri sulla nazione più grande (oggi 30.532) e sotto i 30.000 per l\'Italia (oggi 29.094)',
-    RQ.tutto.ok && RQ.tutto.len < 31500 && RQ.tuttoIta.len < 30000 && RQ.tutto.conta.pending === 12 && RQ.tutto.conta.talks === 12 && RQ.tutto.conta.orders === 8, [RQ.tutto.len, RQ.tuttoIta.len, RQ.tutto.conta]);
+  check('con tutti i tetti pieni insieme (12 ordini da 400, riassunto di 1.200, 12 colloqui, 12 quaderni, 8 ordini già eseguiti, relazioni lontane) la richiesta resta sotto i 32.000 caratteri sulla nazione più grande (oggi 31.619) e sotto i 30.000 per l\'Italia (oggi 29.427)',
+    RQ.tutto.ok && RQ.tutto.len < 32000 && RQ.tuttoIta.len < 30000 && RQ.tutto.conta.pending === 12 && RQ.tutto.conta.talks === 12 && RQ.tutto.conta.orders === 8, [RQ.tutto.len, RQ.tuttoIta.len, RQ.tutto.conta]);
 
   // =============================================================== 4. salvataggi delle versioni precedenti (scritti dalle pagine vecchie), caricati su copie
   console.log('— salvataggi delle versioni precedenti: si aprono nella pagina attuale e la partita prosegue');

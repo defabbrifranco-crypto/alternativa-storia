@@ -162,7 +162,7 @@ Fonte inventariale ONU: https://www.un.org/dppa/decolonization/sites/www.un.org.
 - Swaziland: Protettorato britannico (dettagli giuridici da verificare)
 - Nuova Zelanda: Dominion indipendente (dettagli giuridici da verificare)
 - Guam: Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)
-- Hawaii: Stato federato degli Stati Uniti dal 1959 (dettagli giuridici da verificare)
+- Hawaii: Stato federato degli Stati Uniti dal 1959 (dettagli giuridici da verificare). Dal 2 gennaio 2027 nel gioco è uno degli Stati degli Stati Uniti, non più una voce a sé.
 - Samoa americane: Territorio non incorporato degli Stati Uniti (dettagli giuridici da verificare)
 - Isola di Natale: Territorio esterno australiano (dettagli giuridici da verificare)
 - Isole Cocos (Keeling): Territorio esterno australiano (dettagli giuridici da verificare)
@@ -210,3 +210,14 @@ Con il Centro America e i Caraibi sono entrate 19 voci. Lo status di ciascuna è
 - Guadalupa, Martinica: Dipartimento d’oltremare francese
 - Porto Rico: Commonwealth associato agli Stati Uniti
 - Isole Vergini statunitensi: Territorio non incorporato degli Stati Uniti
+
+## 2 gennaio 2027: Nord America
+
+Con il Nord America sono entrate 5 voci. Lo status di ciascuna è quello della scheda dello Stato, con le fonti conservate lì (`SCHEDA_STATO`).
+
+- Stati Uniti, Canada, Messico: Stato indipendente
+- Bermuda: Colonia britannica
+- Saint-Pierre e Miquelon: Territorio d’oltremare francese
+
+La Groenlandia non è una voce a sé: è un'unità della Danimarca (contea dal 1953).
+
